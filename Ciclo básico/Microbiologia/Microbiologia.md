@@ -17,3 +17,6 @@ Checklist: [[Microbiologia (checklist)]]
 - [[Hepatites virais]] · prioridade alta · não iniciada
 - [[Influenza]] · prioridade média · não iniciada
 - [[Dengue]] · prioridade média · não iniciada
+
+## Estratégia de prova
+- [[Virologia - padrões da prova]]
