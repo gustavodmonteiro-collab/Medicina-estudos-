@@ -10,7 +10,7 @@ tags: [flashcards]
 ---
 # Malária
 
-Matéria: [[Parasitologia]] · Checklist: [[Parasitologia (checklist)]] · Apresentações: [[Febre aguda]], [[Esplenomegalia]]
+Matéria: [[Parasitologia]] · Checklist: [[Parasitologia (checklist)]] · Apresentações: [[Febre aguda]], [[Esplenomegalia]] · **Prova V ou F:** [[Malária - padrões da prova]]
 
 ## Reconhecer
 - Febre em **paroxismos**: calafrio (15–60 min) → febre até 41 °C (2–6 h) → sudorese profusa e fraqueza. Antes vêm mal-estar, cefaleia, cansaço e mialgia.
