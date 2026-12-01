@@ -1,0 +1,5 @@
+# Estado de janelas do Obsidian (muda a cada uso, não precisa versionar)
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+.DS_Store

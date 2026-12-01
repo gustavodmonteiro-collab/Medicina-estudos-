@@ -1,0 +1,13 @@
+{
+  "types": {
+    "ciclo": "text",
+    "materia": "text",
+    "prioridade": "text",
+    "status": "text",
+    "revisar": "date",
+    "referencia": "text",
+    "tipo": "text",
+    "data": "text",
+    "modulo": "number"
+  }
+}
