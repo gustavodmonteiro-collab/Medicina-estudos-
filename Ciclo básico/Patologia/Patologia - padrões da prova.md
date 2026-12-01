@@ -13,13 +13,13 @@ Treino: aba **Imuno e Pato** da página de revisão (https://claude.ai/artifact/
   - as provas de **Micro, Parasito e Imuno** do mesmo arquivo;
   - **2 questões de carcinógenos** da AP2 (o tema não está nos slides que você mandou);
   - **2 questões com duas respostas certas**: T37 Q8 (células com N/C alta × núcleos hipercromáticos) e T38 Q1 (RB e p53 × **BRCA1** e p53, os dois pares são supressores).
-- Total aproveitado: **34 questões**, agora no simulado e na aba Questões (filtro Patologia).
+- Total aproveitado: **36 questões**, agora no simulado e na aba Questões (filtro Patologia).
 
 ## Formato
 - **10 questões, 4 alternativas (a–d).**
 - A maioria é **"é correto afirmar"**. Aparecem também: **INCORRETA/EXCETO**, **sequência de V ou F**, **I–IV**, **asserção e razão** ("I… PORQUE II…"), **casos "Paciente, F, 50 anos, procurou a UBS…"** e **TNM com tabela** (gástrico, mama pós-neoadjuvante).
 
-## Peso dos temas (34 questões)
+## Peso dos temas (36 questões)
 | Tema | Questões | Nota |
 |---|---|---|
 | [[Bases moleculares do câncer]] | ~17 | **Metade da prova.** Oncogene × supressor, princípios, APC, RAS, RET, p53, iniciação e promoção |
