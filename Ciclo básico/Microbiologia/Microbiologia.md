@@ -5,7 +5,7 @@ modulo: 3
 ---
 # Microbiologia
 
-Virologia cobrada na AP2 do módulo 3.
+Virologia (Prof.ª Camila Coelho). Prova teórica **AP2M3 em 03/12/2026**: Introdução à virologia, Influenza, HIV e Hepatites virais. Dengue não está no plano.
 
 Checklist: [[Microbiologia (checklist)]]
 

@@ -12,4 +12,4 @@ Marque o que já estudou. Cada item abre a nota do tema.
 - [ ] [[HIV e aids]]
 - [ ] [[Hepatites virais]]
 - [ ] [[Influenza]]
-- [ ] [[Dengue]]
+- [ ] [[Dengue]] · fora da AP2

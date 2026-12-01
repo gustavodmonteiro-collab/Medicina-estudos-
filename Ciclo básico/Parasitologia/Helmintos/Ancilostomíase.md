@@ -5,6 +5,7 @@ prioridade: média
 status: não iniciada
 revisar:
 referencia: "Prática AP2 · lâminas"
+prova: "Prática de Parasitologia · 01/12/2026"
 tags: [flashcards]
 ---
 # Ancilostomíase

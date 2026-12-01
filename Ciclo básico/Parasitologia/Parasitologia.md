@@ -5,7 +5,10 @@ modulo: 3
 ---
 # Parasitologia
 
-Protozoários e helmintos de interesse médico. Avaliada na AP2 do módulo 3 (teórica + prática de lâminas).
+Prof.ª Cynara Parente.
+
+- **Prática (lâminas de helmintos): 01/12/2026, 15h às 16h**, revisão prática às 14h.
+- **Teórica AP2M3: 03/12/2026, apenas Malária.**
 
 Checklist: [[Parasitologia (checklist)]]
 

@@ -5,6 +5,7 @@ prioridade: alta
 status: em andamento
 revisar:
 referencia: "Resumo TMF T35 · Guia de Tratamento da Malária no Brasil, 3ª ed. (MS)"
+prova: "AP2M3 · 03/12/2026"
 tags: [flashcards]
 ---
 # Malária

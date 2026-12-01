@@ -1,17 +1,20 @@
 # Início
 
-**Medicina UFC · Módulo 3 · Parasitologia e Microbiologia**
+**Medicina UFC · Módulo 3**
+
+> [!important] Próximas provas
+> 01/12 prática de helmintos · 03/12 Virologia + Malária · 04/12 Imunologia + Patologia. Veja a [[Agenda de provas]].
 
 ## Matérias do módulo
 - [[Parasitologia]]: [[Parasitologia (checklist)|checklist]]
 - [[Microbiologia]]: [[Microbiologia (checklist)|checklist]]
+- [[Imunologia]]: [[Imunologia (checklist)|checklist]]
+- [[Patologia]]: [[Patologia (checklist)|checklist]]
 
-## Prioridade alta
-- [[Malária]]
-- [[Esquistossomose mansônica]]
-- [[Teníase e cisticercose]]
-- [[HIV e aids]]
-- [[Hepatites virais]]
+## Prioridade alta (ordem das provas)
+- 01/12: helmintos (prática)
+- 03/12: [[Malária]] · [[Virologia geral]] · [[HIV e aids]] · [[Hepatites virais]] · [[Influenza]]
+- 04/12: [[Imunodeficiência adquirida]] · [[Imunologia dos transplantes]] · os 6 temas de [[Patologia]]
 
 ## Atalhos
 - Apresentações clínicas: [[Febre aguda]] · [[Esplenomegalia]]

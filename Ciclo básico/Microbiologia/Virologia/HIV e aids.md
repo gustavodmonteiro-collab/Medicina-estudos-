@@ -5,6 +5,7 @@ prioridade: alta
 status: não iniciada
 revisar:
 referencia: "Provas Micro AP2 (T37, T38)"
+prova: "AP2M3 · 03/12/2026"
 tags: [flashcards]
 ---
 # HIV e aids

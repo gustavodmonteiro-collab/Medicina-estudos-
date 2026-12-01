@@ -1,13 +1,16 @@
 ---
 ciclo: básico
 materia: "[[Microbiologia]]"
-prioridade: média
+prioridade: baixa
 status: não iniciada
 revisar:
 referencia: "Provas Micro AP2"
 tags: [flashcards]
 ---
 # Dengue
+
+> [!info] Não está no plano da AP2M3
+> A Prof.ª Camila listou Introdução, Influenza, HIV e Hepatites. Dengue fica para consulta.
 
 Matéria: [[Microbiologia]] · Checklist: [[Microbiologia (checklist)]] · Apresentação: [[Febre aguda]]
 
