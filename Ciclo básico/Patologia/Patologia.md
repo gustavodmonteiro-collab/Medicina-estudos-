@@ -18,3 +18,6 @@ Prova: **AP1M3 · 04/12/2026**. Checklist: [[Patologia (checklist)]]
 
 ## Fora da lista de 04/12 (confirmar)
 - [[Hemostasia e distúrbios hemorrágicos]]
+
+## Estratégia de prova
+- [[Patologia - padrões da prova]]

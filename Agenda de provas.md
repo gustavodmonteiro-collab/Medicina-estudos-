@@ -31,3 +31,4 @@ tipo: agenda
 - Parasito: [[Malária - padrões da prova]]
 - Micro: [[Virologia - padrões da prova]]
 - Imuno e Pato: [[Agenda de provas - padrões de Imuno e Pato]]
+- Pato (provas antigas): [[Patologia - padrões da prova]]
