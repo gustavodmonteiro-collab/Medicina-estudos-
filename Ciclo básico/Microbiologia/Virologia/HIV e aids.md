@@ -27,7 +27,7 @@ Matéria: [[Microbiologia]] · Checklist: [[Microbiologia (checklist)]] · Imuno
 - **Carga viral e prognóstico**: < 10.000 cópias/mL baixo risco · 10.000–100.000 moderado · > 100.000 alto.
 
 ## Confirmar
-- **Janela imunológica**: da infecção até a detecção de anticorpos, **2 a 8 semanas**.
+- **Janela imunológica**: da infecção até a detecção de anticorpos, **2 a 8 semanas**. ⚠ Os slides de Imuno dizem 2 a 3 semanas.
 - **ELISA = triagem**. **Western blot = confirmação**.
 - **PCR quantitativa (carga viral)**: prognóstico, monitora a terapia e encurta a janela.
 

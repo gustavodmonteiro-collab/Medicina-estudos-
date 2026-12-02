@@ -41,7 +41,7 @@ def LA(r): return [round(r[0] * fa / 100, 1), r[1], round(r[2] * fa / 100, 1), r
 def LB(r): return [round(fb0 + r[0] * fb / 100, 1), r[1], round(fb0 + r[2] * fb / 100, 1), r[3]]
 size = save(comp, "estr.jpg")
 E["estr"] = dict(img="estr.jpg", size=size, masks=[LB([0, 0, 22, 100]), LB([25, 0, 80, 12]), LB([84, 28, 100, 42])],
-    tags=[[1, 1, "Envelopado (slide: Envelope viral)"], [round(fb0, 1), 1, "Não envelopado (slide: Hepatite A)"]],
+    tags=[[1, 1, "Envelopado"], [round(fb0, 1), 1, "Não envelopado (hepatite A)"]],
     rects={"env": [LA([71, 32, 81, 45]), LA([71, 60, 81, 75])], "gp": [LA([60, 2, 73, 12]), LA([80, 46, 97, 58]), LA([62, 88, 75, 99])],
            "cap": [LA([6, 28, 28, 72])], "gen": [LA([30, 36, 63, 72])], "nu": [LB([24, 8, 100, 100])]})
 

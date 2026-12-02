@@ -40,7 +40,7 @@ Pelo **Guia de Tratamento da Malária no Brasil, 3ª ed. (MS)**. Tratar só com 
 | ≥ 6,1 UI/gHb | Cloroquina 3 dias + **tafenoquina dose única** |
 | 4,1 a 6,0 | Cloroquina 3 dias + primaquina 0,5 mg/kg/dia por **7 dias** |
 | ≤ 4,0 | Cloroquina 3 dias + primaquina 0,75 mg/kg/**semana por 8 semanas**, supervisionada |
-| < 10 kg ou < 2 anos | Sem teste: cloroquina + primaquina 7 dias |
+| < 10 kg ou < 2 anos | Sem teste: esquema com primaquina 7 dias. Parceiro: cloroquina, **exceto < 10 kg ou < 1 ano (sem cloroquina → ACT)**. < 6 meses: só ACT |
 
 - Cloroquina: 10 mg/kg no D1 e 7,5 mg/kg no D2 e no D3.
 - **P. ovale**: cloroquina + primaquina 7 dias (sem tafenoquina, sem teste). **P. malariae**: só cloroquina 3 dias.
@@ -55,6 +55,7 @@ Pelo **Guia de Tratamento da Malária no Brasil, 3ª ed. (MS)**. Tratar só com 
 - Mista: ACT 3 dias + primaquina 7 dias.
 - Recorrência de vivax em até 60 dias: ACT 3 dias + primaquina 0,5 mg/kg/dia por **14 dias**, sem tafenoquina.
 - Recrudescência até D28 · recaída D29–D60 (hipnozoíto) · reinfecção após D60.
+  - ⚠ **Divergência**: Socrative/Neves dizem que as recaídas vão de **45 dias a 6 meses**; o Guia MS 3ª ed. usa D29–D60. Na prova da Prof.ª Cynara, vale o slide.
 
 **Gestantes e crianças**
 - Gestante: **nunca primaquina nem tafenoquina**.
