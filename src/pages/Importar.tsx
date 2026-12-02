@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { carregarExemplos } from '../actions';
+import { baixarArquivo, carregarExemplos } from '../actions';
+import modeloCsv from '../data/modelo-importacao.csv?raw';
+import modeloJson from '../data/modelo-importacao.json?raw';
 import { db, saveImport } from '../db';
 import { AREAS } from '../data/taxonomy';
 import { parseImport, type ImportResult } from '../lib/importer';
@@ -50,8 +52,8 @@ export default function Importar() {
         />
         <div className="row">
           <button className="btn primary" disabled={!texto.trim()} onClick={() => analisar(texto, nome)}>Analisar</button>
-          <a className="btn" href="./modelo-importacao.csv" download>Modelo CSV</a>
-          <a className="btn" href="./modelo-importacao.json" download>Modelo JSON</a>
+          <button className="btn" onClick={async () => setMsg((await baixarArquivo('modelo-importacao.csv', modeloCsv, 'text/csv')) ?? '')}>Modelo CSV</button>
+          <button className="btn" onClick={async () => setMsg((await baixarArquivo('modelo-importacao.json', modeloJson)) ?? '')}>Modelo JSON</button>
         </div>
         <details className="small">
           <summary>Colunas aceitas</summary>

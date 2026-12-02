@@ -1,19 +1,30 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { registerSW } from 'virtual:pwa-register';
 import App from './App';
-import { ensureSeed } from './db';
+import { startCloud } from './cloud';
+import { ensureSeed, openDb } from './db';
+import { IS_ARTIFACT } from './env';
 import './styles.css';
 
-registerSW({ immediate: true });
-
-// Pede ao navegador para não apagar o IndexedDB quando faltar espaço.
-navigator.storage?.persist?.().catch(() => {});
-
-ensureSeed().finally(() => {
+async function boot() {
+  if (!IS_ARTIFACT) {
+    const { registerSW } = await import('virtual:pwa-register');
+    registerSW({ immediate: true });
+    // Pede ao navegador para não apagar o IndexedDB quando faltar espaço.
+    navigator.storage?.persist?.().catch(() => {});
+  }
+  try {
+    await openDb();
+    await ensureSeed();
+  } catch (e) {
+    console.error(e);
+  }
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <App />
     </StrictMode>,
   );
-});
+  startCloud();
+}
+
+boot();

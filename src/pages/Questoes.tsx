@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { db } from '../db';
+import ConfirmButton from '../components/ConfirmButton';
+import { deleteQuestion, setAnulada } from '../db';
 import { AREA_IDS, AREAS } from '../data/taxonomy';
 import { useStudyData } from '../hooks';
 import type { AreaId } from '../types';
@@ -98,22 +99,12 @@ export default function Questoes() {
                   </ol>
                   {q.comentario && <div className="comentario">{q.comentario}</div>}
                   <div className="row">
-                    <button className="btn small" onClick={() => db.questions.update(q.id, { anulada: !q.anulada })}>
+                    <button className="btn small" onClick={() => setAnulada(q.id, !q.anulada)}>
                       {q.anulada ? 'Desmarcar anulada' : 'Marcar como anulada'}
                     </button>
-                    <button
-                      className="btn small danger"
-                      onClick={async () => {
-                        if (!confirm('Excluir esta questão e o histórico dela?')) return;
-                        await db.transaction('rw', db.questions, db.cards, db.attempts, async () => {
-                          await db.questions.delete(q.id);
-                          await db.cards.delete(q.id);
-                          await db.attempts.where('questionId').equals(q.id).delete();
-                        });
-                      }}
-                    >
+                    <ConfirmButton className="btn small danger" pergunta="Excluir esta questão e o histórico dela?" onConfirm={() => deleteQuestion(q.id)}>
                       Excluir
-                    </button>
+                    </ConfirmButton>
                   </div>
                 </div>
               )}

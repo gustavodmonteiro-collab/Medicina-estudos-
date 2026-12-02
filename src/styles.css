@@ -12,6 +12,7 @@
   --nok: #b91c1c;
   --nok-soft: #fee2e2;
   --warn: #b45309;
+  --on-warn: #ffffff;
   --radius: 14px;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.06);
   color-scheme: light;
@@ -32,9 +33,29 @@
     --nok: #f87171;
     --nok-soft: #3b1717;
     --warn: #fbbf24;
+    --on-warn: #1f1300;
     --shadow: none;
     color-scheme: dark;
   }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0f1720;
+  --surface: #18232f;
+  --text: #e6edf3;
+  --muted: #93a4b5;
+  --border: #2a3845;
+  --primary: #2dd4bf;
+  --primary-text: #062b27;
+  --primary-soft: #123c38;
+  --ok: #4ade80;
+  --ok-soft: #12321f;
+  --nok: #f87171;
+  --nok-soft: #3b1717;
+  --warn: #fbbf24;
+  --on-warn: #1f1300;
+  --shadow: none;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -53,7 +74,9 @@ code { font-size: 0.85em; word-break: break-word; }
 .container {
   max-width: 680px;
   margin: 0 auto;
-  padding: 16px 16px calc(88px + env(safe-area-inset-bottom));
+  padding-block: 16px calc(88px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 .page-head { margin: 8px 0 16px; }
 .muted { color: var(--muted); }
@@ -117,7 +140,7 @@ code { font-size: 0.85em; word-break: break-word; }
   white-space: nowrap;
 }
 .tag.subtle { background: transparent; border: 1px solid var(--border); color: var(--muted); }
-.tag.review { background: var(--warn); color: #fff; }
+.tag.review { background: var(--warn); color: var(--on-warn); }
 
 .prio { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 14px; }
 .prio-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
@@ -262,10 +285,24 @@ label.btn { flex-direction: row; }
 .bottom-nav a span { font-size: 1.2rem; line-height: 1; }
 .bottom-nav a.active { color: var(--primary); font-weight: 700; }
 
-.offline {
-  background: var(--warn);
-  color: #fff;
-  text-align: center;
+.statusbar {
   font-size: 0.85rem;
+  text-align: center;
   padding: 6px 16px;
 }
+.statusbar.warn { background: var(--warn); color: var(--on-warn); }
+.link.light { color: inherit; text-decoration: underline; padding: 0; }
+
+/* Confirmação na própria tela */
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1.5px solid var(--nok);
+  background: var(--nok-soft);
+  border-radius: 12px;
+  margin-top: 8px;
+}
+.row.tight { margin-top: 0; }
+.btn.danger-solid { background: var(--nok); border-color: var(--nok); color: var(--on-warn); }

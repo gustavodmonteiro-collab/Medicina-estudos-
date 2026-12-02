@@ -44,6 +44,15 @@ No celular, abra o link e use **"Adicionar à tela inicial"**. Depois do primeir
 
 ⚠️ Até a Fase 3 (sincronização com a nuvem), os dados ficam só no aparelho: use **Ajustes → Baixar backup** com frequência.
 
+## Abrir como artefato no Claude
+
+```bash
+npm run build:artifact   # gera dist-artifact/residencia.html (página única)
+```
+
+Nessa versão não há modo offline, e o progresso é salvo na nuvem, numa área privada da conta
+Claude (`src/cloud.ts`), igual em qualquer aparelho em que você abrir o artefato.
+
 ## Importar questões
 
 Baixe o modelo em **Importar → Modelo CSV/JSON**. Colunas:

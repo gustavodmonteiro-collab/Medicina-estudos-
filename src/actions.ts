@@ -1,3 +1,4 @@
+import { getDownloads } from './cloud';
 import exemplos from './data/exemplos.json';
 import { db, saveImport } from './db';
 import { parseImport } from './lib/importer';
@@ -8,11 +9,29 @@ export async function carregarExemplos() {
   return saveImport(r.questions, r.newTopics);
 }
 
-export function baixarArquivo(nome: string, conteudo: string, tipo = 'application/json') {
+/**
+ * Oferece um arquivo para salvar. Dentro do Claude usa a capacidade
+ * `downloads` (o visualizador bloqueia links de download comuns).
+ * Retorna uma mensagem de erro, ou null se deu certo.
+ */
+export async function baixarArquivo(nome: string, conteudo: string, tipo = 'application/json'): Promise<string | null> {
+  const dl = getDownloads();
+  if (dl) {
+    try {
+      await dl.save({ filename: nome, data: conteudo });
+      return null;
+    } catch (e) {
+      const code = (e as { code?: string })?.code;
+      if (code === 'declined') return 'Download cancelado.';
+      if (code === 'host_unavailable') return 'Este app do Claude não salva arquivos. Abra no navegador ou no computador.';
+      return 'Não foi possível baixar o arquivo aqui.';
+    }
+  }
   const url = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
   const a = document.createElement('a');
   a.href = url;
   a.download = nome;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return null;
 }
