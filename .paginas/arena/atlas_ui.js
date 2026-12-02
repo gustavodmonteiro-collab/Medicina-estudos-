@@ -1,11 +1,11 @@
 /* ---------- 🖼️ jogo e modo estudo do atlas ---------- */
 const ATL_OF=a=>Object.keys(ATLAS).filter(k=>ATLAS[k].area===a);
-function atlasSVG(id,quiz){return `<div class="atl ${quiz?"quiz":""}" style="--acc:var(--${ATLAS[id].area})">${ATLAS[id].svg()}</div>`;}
+function atlasSVG(id,quiz){return `<div class="atl" style="--acc:var(--${ATLAS[id].area})">${atlasPic(id,quiz)}</div>`;}
 function flashHS(root,h,cls){root.querySelectorAll(`.hs[data-h="${h}"]`).forEach(g=>{g.classList.add(cls);setTimeout(()=>g.classList.remove(cls),cls==="hl-bad"?700:100000);});}
 function gDes(i){const id=ATL_OF(run.a)[i],A=ATLAS[id];const qs=shuffle(A.q).slice(0,run.rol?3:5);let k=0,first=0,missed=false;
   const S2=$("#stage");
   const ask=()=>{S2.innerHTML=`<p class="hint"><b>${esc(A.t)}</b> · pergunta ${k+1} de ${qs.length}</p><div class="qbox">${esc(qs[k][0])}</div>${atlasSVG(id,true)}<div id="cap"></div>`;missed=false;
-    S2.querySelectorAll(".hs").forEach(g=>g.addEventListener("click",()=>{if(S2.dataset.lock==="1")return;const h=g.dataset.h,[nm,ds]=A.hot[h];
+    S2.querySelectorAll(".hs").forEach(g=>g.addEventListener("click",(ev)=>{ev.preventDefault();if(S2.dataset.lock==="1")return;const h=g.dataset.h,[nm,ds]=A.hot[h];
       if(h===qs[k][1]){S2.dataset.lock="1";if(!missed)first++;flashHS(S2,h,"hl-ok");
         $("#cap").innerHTML=`<div class="fb ok"><b>${esc(nm)}.</b> ${esc(ds)}</div><div class="row"><button class="btn" id="qn">${k+1<qs.length?"Próxima pergunta":"Ver resultado"}</button></div>`;
         $("#qn").onclick=()=>{S2.dataset.lock="0";k++;if(k<qs.length)ask();else end();};}
@@ -23,6 +23,6 @@ function renderStudy(){const A=ATLAS[view.id];const app=$("#app");
   $("#tst").onclick=()=>{const idx=ATL_OF(A.area).indexOf(view.id);view={v:"play"};run={a:A.area,g:"des",items:[idx],k:0,ok:0,res:[],rol:false};render();};}
 function renderAtlasIndex(){const app=$("#app");
   app.innerHTML=topbar("Mapa")+`<h2 style="margin:.4rem 0 .2rem">🖼️ Atlas visual</h2><p class="hint">Desenhos para decorar. Toque em um para estudar e depois teste sem os nomes.</p>
-  <div class="atlgrid">${Object.entries(ATLAS).map(([id,A])=>`<button class="atlcard" data-id="${id}" style="--acc:var(--${A.area})"><div class="mini">${A.svg()}</div><b>${esc(A.t)}</b><span>${AREAS[A.area].nome}</span></button>`).join("")}</div>`;
+  <div class="atlgrid">${Object.entries(ATLAS).map(([id,A])=>`<button class="atlcard" data-id="${id}" style="--acc:var(--${A.area})"><div class="mini"><img src="img/${A.img}" alt=""></div><b>${esc(A.t)}</b><span>${AREAS[A.area].nome}</span></button>`).join("")}</div>`;
   $("#bk").onclick=()=>go({v:"home"});
   app.querySelectorAll(".atlcard").forEach(b=>b.onclick=()=>{view={v:"study",id:b.dataset.id,from:"home"};render();window.scrollTo({top:0});});}

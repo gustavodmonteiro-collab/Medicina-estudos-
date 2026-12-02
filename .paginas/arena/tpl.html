@@ -1,0 +1,402 @@
+<title>Arena M3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one-column phone app; home = 2×2 map of four rooms, each room = four game cards; game screens fill the column */
+:root{
+  --bg:#f3f1ec; --panel:#ffffff; --ink:#1b1d24; --mute:#676a75; --line:#e2dfd7; --chip:#ebe8e1;
+  --par:#11896a; --mic:#6d4fe0; --imu:#2470d8; --pat:#d9474f;
+  --ok:#14834f; --okbg:#e2f4ea; --bad:#c42b2b; --badbg:#fbe5e4;
+  --f-d:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; --f-b:"Figtree",ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12141a; --panel:#1b1e27; --ink:#eef0f6; --mute:#9aa0b1; --line:#2c3040; --chip:#252936;
+  --par:#36c296; --mic:#9a83ff; --imu:#5a9cff; --pat:#ff7a80;
+  --ok:#4ad08b; --okbg:#163626; --bad:#ff7b72; --badbg:#3a1a1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12141a; --panel:#1b1e27; --ink:#eef0f6; --mute:#9aa0b1; --line:#2c3040; --chip:#252936;
+  --par:#36c296; --mic:#9a83ff; --imu:#5a9cff; --pat:#ff7a80;
+  --ok:#4ad08b; --okbg:#163626; --bad:#ff7b72; --badbg:#3a1a1a; color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 3rem}
+.app{max-width:560px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc,var(--imu));outline-offset:2px}
+h1,h2,h3{font-family:var(--f-d);letter-spacing:-.01em;margin:0;text-wrap:balance}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-block:1rem .6rem}
+.brand{font-family:var(--f-d);font-weight:800;font-size:1.5rem}
+.brand small{display:block;font-family:var(--f-b);font-weight:500;font-size:.78rem;color:var(--mute);letter-spacing:.02em}
+.stats{display:flex;gap:.4rem}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.28rem .7rem;font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.back{background:none;border:0;padding:.3rem 0;font-weight:600;color:var(--mute)}
+/* home */
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.6rem}
+.room{--acc:var(--par);position:relative;overflow:hidden;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:.9rem .9rem 1rem;min-height:168px;display:flex;flex-direction:column;justify-content:space-between}
+.room::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--acc)}
+.room svg{width:46px;height:46px;color:var(--acc)}
+.room h2{font-size:1.3rem;margin-top:.4rem}
+.room .s{font-size:.8rem;color:var(--mute);line-height:1.3}
+.bar{height:8px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:.6rem}
+.bar span{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+.room .pct{font-size:.78rem;font-weight:700;color:var(--acc);margin-top:.3rem;font-variant-numeric:tabular-nums}
+.roulette{width:100%;margin-top:.8rem;border:0;border-radius:20px;padding:1rem 1.1rem;text-align:left;color:#fff;
+  background:linear-gradient(110deg,var(--par),var(--mic) 38%,var(--imu) 66%,var(--pat));display:flex;align-items:center;gap:.9rem}
+.roulette b{font-family:var(--f-d);font-size:1.25rem;display:block}
+.roulette span{font-size:.85rem;opacity:.92}
+.roulette .die{font-size:2rem;line-height:1}
+.note{font-size:.82rem;color:var(--mute);margin-top:1rem}
+/* room screen */
+.rhead{--acc:var(--par);border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:1rem;display:flex;gap:.9rem;align-items:center;margin-top:.4rem}
+.rhead svg{width:54px;height:54px;color:var(--acc);flex:none}
+.rhead h2{font-size:1.5rem}
+.rhead p{margin:.1rem 0 0;font-size:.85rem;color:var(--mute)}
+.games{display:grid;gap:.6rem;margin-top:.8rem}
+.game{--acc:var(--par);display:grid;grid-template-columns:52px 1fr auto;gap:.8rem;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:.8rem .9rem}
+.game .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.game b{font-family:var(--f-d);font-size:1.08rem;display:block}
+.game span{font-size:.83rem;color:var(--mute)}
+.game .best{font-weight:700;font-size:.8rem;color:var(--acc);font-variant-numeric:tabular-nums}
+/* play */
+.play{--acc:var(--par);margin-top:.4rem}
+.ptitle{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.ptitle h3{font-size:1.2rem}
+.ptitle .k{font-size:.8rem;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.hint{font-size:.88rem;color:var(--mute);margin:.3rem 0 .8rem}
+.progress{display:flex;gap:4px;margin:.6rem 0 .9rem}
+.progress i{flex:1;height:5px;border-radius:9px;background:var(--chip)}
+.progress i.on{background:var(--acc)}
+.progress i.bad{background:var(--bad)}
+.btn{border:0;border-radius:14px;padding:.85rem 1.1rem;font-weight:700;background:var(--acc);color:#fff;width:100%}
+.btn.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.row{display:flex;gap:.6rem;margin-top:.9rem}
+.row .btn{flex:1}
+.fb{border-radius:14px;padding:.8rem .9rem;margin-top:.8rem;font-size:.93rem}
+.fb.ok{background:var(--okbg)} .fb.bad{background:var(--badbg)}
+.fb small{display:block;color:var(--mute);margin-top:.3rem;font-size:.78rem}
+/* ligações */
+.lig{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.lig svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{display:grid;gap:.55rem;align-content:start}
+.node{position:relative;z-index:1;border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:.6rem .65rem;font-size:.9rem;font-weight:600;line-height:1.25;text-align:left;min-height:54px}
+.node.sel{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.node.done{border-color:var(--ok);background:var(--okbg)}
+.node.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* caça */
+.sent{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.1rem;font-size:1.12rem;line-height:1.9}
+.w{display:inline;border:0;background:none;padding:.1rem .14rem;border-radius:6px;font:inherit;line-height:inherit}
+.w:active{background:var(--chip)}
+.w.miss{background:var(--badbg);text-decoration:line-through}
+.w.found{background:color-mix(in srgb,var(--acc) 22%,transparent);font-weight:700}
+.w.fixed{background:var(--okbg);font-weight:700;color:var(--ok)}
+.fix{display:grid;gap:.5rem;margin-top:.8rem}
+.fix button{border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:.75rem .9rem;text-align:left;font-weight:600}
+.fix button.ok{border-color:var(--ok);background:var(--okbg)} .fix button.bad{border-color:var(--bad);background:var(--badbg)}
+.src{font-size:.75rem;color:var(--mute);margin-top:.5rem}
+/* deslize */
+.deck{position:relative;height:300px;margin-top:.4rem}
+.card{position:absolute;inset:0;background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:1.4rem;display:flex;flex-direction:column;justify-content:center;font-size:1.18rem;font-weight:600;line-height:1.4;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card .lab{position:absolute;top:1rem;font-family:var(--f-d);font-weight:800;font-size:1.3rem;padding:.1rem .6rem;border-radius:10px;opacity:0;border:3px solid}
+.card .lv{right:1rem;color:var(--ok);border-color:var(--ok)} .card .lf{left:1rem;color:var(--bad);border-color:var(--bad)}
+.card.under{transform:scale(.95) translateY(10px);opacity:.6}
+.swipehint{display:flex;justify-content:space-between;font-size:.82rem;color:var(--mute);margin-top:.6rem;font-weight:600}
+.vfb{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
+.vfb button{border:0;border-radius:16px;padding:.95rem;font-family:var(--f-d);font-weight:800;font-size:1.25rem;color:#fff}
+.vfb .f{background:var(--bad)} .vfb .v{background:var(--ok)}
+/* sequência */
+.slots{display:grid;gap:.45rem;margin-bottom:.9rem}
+.slot{display:grid;grid-template-columns:2rem 1fr;gap:.5rem;align-items:center;min-height:46px;border:2px dashed var(--line);border-radius:12px;padding:.35rem .6rem;font-weight:600;font-size:.92rem;text-align:left;background:transparent}
+.slot .n{font-family:var(--f-d);font-weight:800;color:var(--acc)}
+.slot.filled{border-style:solid;background:var(--panel)}
+.slot.ok{border-color:var(--ok);background:var(--okbg)} .slot.bad{border-color:var(--bad);background:var(--badbg)}
+.pool{display:flex;flex-wrap:wrap;gap:.45rem}
+.chipb{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--panel));border-radius:999px;padding:.5rem .85rem;font-weight:600;font-size:.9rem}
+/* resultado */
+.result{text-align:center;padding:1.4rem 1rem;background:var(--panel);border:1px solid var(--line);border-radius:22px;margin-top:.6rem}
+.result .big{font-family:var(--f-d);font-weight:800;font-size:3.2rem;color:var(--acc);line-height:1}
+.result p{color:var(--mute);margin:.4rem 0 1rem}
+.lives{font-size:1.2rem;letter-spacing:.15em}
+
+/* atlas */
+.atl{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:.5rem;margin-top:.6rem}
+.atl svg{display:block;width:100%;height:auto;overflow:visible}
+.k-ink{stroke:var(--ink)} .k-mute{stroke:var(--mute)} .k-mic{stroke:var(--mic)} .k-par{stroke:var(--par)} .k-imu{stroke:var(--imu)} .k-pat{stroke:var(--pat)}
+.f-mic{fill:var(--mic)} .f-par{fill:var(--par)} .f-imu{fill:var(--imu)} .f-pat{fill:var(--pat)} .f-mute{fill:var(--mute)}
+.f-mict{fill:var(--mic)} .f-part{fill:var(--par)} .f-imut{fill:var(--imu)} .f-patt{fill:var(--pat)}
+.f-soft{fill:color-mix(in srgb,var(--acc) 16%,var(--panel))} .f-soft2{fill:color-mix(in srgb,var(--acc) 32%,var(--panel))} .f-softc{fill:var(--panel)}
+.hit,.hitd{stroke:transparent;fill:none;pointer-events:stroke} .hit2,.hit3{fill:transparent}
+.lbl{fill:var(--ink);font:700 11px var(--f-b)} line.lbl{stroke:var(--mute)}
+.tin{fill:#fff;font:800 10px var(--f-b);pointer-events:none} .big{font:800 24px var(--f-d)} .ico{font-size:22px;pointer-events:none}
+.sm{fill:var(--mute);font:600 10px var(--f-b)} .sm.b{fill:var(--ink);font-weight:800}
+.band{fill-opacity:.22} .b1{fill:var(--par)} .b2{fill:var(--imu)} .b3{fill:var(--mic)} .b4{fill:var(--pat)}
+.card-bg{fill:var(--bg);stroke:var(--line)} .zone{fill:var(--bg)} .z-m{fill:color-mix(in srgb,var(--imu) 8%,var(--bg))}
+.hs{cursor:pointer} .hs *{transition:opacity .2s}
+.hs.hl-ok{filter:drop-shadow(0 0 5px var(--ok)) drop-shadow(0 0 2px var(--ok))} .hs.hl-bad{filter:drop-shadow(0 0 6px var(--bad))}
+.hs.hl-ok .card-bg{stroke:var(--ok);stroke-width:3}
+.quiz .lbl{display:none}
+.qbox{font-family:var(--f-d);font-weight:800;font-size:1.15rem;line-height:1.3;background:color-mix(in srgb,var(--acc) 12%,var(--panel));border-radius:14px;padding:.7rem .9rem}
+.mem{margin-top:.8rem;background:var(--panel);border:1px dashed var(--acc);border-radius:14px;padding:.8rem .9rem;font-size:.93rem}
+.atlgrid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+.atlcard{text-align:left;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:16px;padding:.6rem;display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.atlcard .mini svg{width:100%;height:auto;pointer-events:none}
+.atlcard b{font-family:var(--f-d);font-size:.98rem} .atlcard span{font-size:.78rem;color:var(--mute)}
+.atlbtn{width:100%;margin-top:.6rem;border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:.9rem 1.1rem;display:flex;gap:.8rem;align-items:center;text-align:left}
+.atlbtn b{font-family:var(--f-d);font-size:1.15rem;display:block} .atlbtn span{font-size:.85rem;color:var(--mute)}
+
+.pic{position:relative;width:100%;max-width:100%;border-radius:12px;overflow:hidden;background:#fff;user-select:none;-webkit-user-select:none}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.pic .mask{position:absolute;background:#eceae4;border-radius:4px;display:none}
+.pic.quiz .mask{display:block}
+.pic .hs{position:absolute;border:0;padding:0;background:transparent;border-radius:8px;cursor:pointer}
+.pic .hs.hl-ok{background:color-mix(in srgb,var(--ok) 28%,transparent);outline:3px solid var(--ok);filter:none}
+.pic .hs.hl-bad{background:color-mix(in srgb,var(--bad) 28%,transparent);outline:3px solid var(--bad);filter:none}
+.pic .tagl{position:absolute;background:color-mix(in srgb,var(--acc) 88%,#000);color:#fff;font:700 11px var(--f-b);padding:.12rem .4rem;border-radius:6px;pointer-events:none;white-space:nowrap}
+.pic.quiz .tagl{display:none}
+.src2{font-size:.72rem;color:var(--mute);margin-top:.3rem}
+.atlcard .mini img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:8px;display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="app" id="app"></div>
+
+<script>
+{{DATA}}
+const ICON={
+par:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M24 20c0-5 3-8 6-8M24 20c0-5-3-8-6-8"/><ellipse cx="24" cy="26" rx="4" ry="9" fill="currentColor" fill-opacity=".18"/><path d="M20 22 7 14M28 22l13-8M20 27 8 30M28 27l12 3M21 32l-8 8M27 32l8 8M24 35v9"/><path d="M14 10c3 3 6 4 10 4s7-1 10-4" opacity=".55"/></svg>',
+mic:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="11" fill="currentColor" fill-opacity=".18"/><path d="M24 13V6M24 42v-7M13 24H6M42 24h-7M16 16l-5-5M37 37l-5-5M32 16l5-5M11 37l5-5"/><circle cx="24" cy="5" r="2.2" fill="currentColor"/><circle cx="24" cy="43" r="2.2" fill="currentColor"/><circle cx="5" cy="24" r="2.2" fill="currentColor"/><circle cx="43" cy="24" r="2.2" fill="currentColor"/><circle cx="20" cy="22" r="2" fill="currentColor"/><circle cx="27" cy="27" r="2.5" fill="currentColor"/></svg>',
+imu:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 9 11v12c0 9 6 16 15 20 9-4 15-11 15-20V11Z" fill="currentColor" fill-opacity=".18"/><path d="M24 34V22M24 22l-7-7M24 22l7-7"/><circle cx="16" cy="14" r="2.2" fill="currentColor"/><circle cx="32" cy="14" r="2.2" fill="currentColor"/></svg>',
+pat:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6h8M22 6v10l-8 14a6 6 0 0 0 5 9h10a6 6 0 0 0 5-9l-8-14V6"/><path d="M15 31h18" opacity=".5"/><circle cx="21" cy="34" r="2" fill="currentColor"/><circle cx="27" cy="33" r="1.6" fill="currentColor"/><path d="M14 44h20"/></svg>'};
+const GAMES={des:{n:"Toque na figura",i:"🖼️",d:"Ache a estrutura na figura do slide, sem os nomes"},lig:{n:"Ligações",i:"🔗",d:"Toque num item e depois no par dele"},caca:{n:"Caça à palavra trocada",i:"🕵️",d:"Ache a palavra errada e conserte"},vf:{n:"Deslize V ou F",i:"👆",d:"Direita = verdadeiro · esquerda = falso"},seq:{n:"Monte a sequência",i:"🧩",d:"Toque nos blocos na ordem certa"}};
+const ORDER=["par","mic","imu","pat"];
+
+/* ---------- estado salvo ---------- */
+let S={xp:0,best:{},seen:{},rec:0};
+try{const r=localStorage.getItem("arena-m3");if(r)S={...S,...JSON.parse(r)};}catch(e){}
+let dbRef=null,saveT=null,writing=false,dirty=false;
+function save(){try{localStorage.setItem("arena-m3",JSON.stringify(S));}catch(e){}if(!dbRef)return;dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,1200);}
+async function flush(){if(!dbRef||writing||!dirty)return;writing=true;dirty=false;try{await dbRef.set(JSON.parse(JSON.stringify(S)));}catch(e){}writing=false;if(dirty)flush();}
+(async()=>{const use=window.claude?.use;if(!use)return;try{const [db,user]=await Promise.all([use("db"),use("user")]);if(!db||!user)return;const id=await user.id();if(!id)return;
+  dbRef=db.doc("data/users/"+id+"/arena");const snap=await dbRef.get();if(snap.exists){const c=snap.data()||{};
+  S={...S,...c,xp:Math.max(S.xp||0,c.xp||0),rec:Math.max(S.rec||0,c.rec||0),best:{...(c.best||{}),...(S.best||{})},seen:{...(c.seen||{}),...(S.seen||{})}};if(view.v!=="play")render();}save();}catch(e){}})();
+
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function total(area){return LIG[area].length+CACA[area].length+VF[area].length+SEQ[area].length+ATL_OF(area).length;}
+const GAMES_OF=a=>Object.keys(GAMES).filter(g=>g!=="des"||ATL_OF(a).length);
+const LIST=(a,g)=>g==="des"?ATL_OF(a):({lig:LIG,caca:CACA,vf:VF,seq:SEQ}[g][a]);
+function seenCount(area){return Object.keys(S.seen).filter(k=>k.startsWith(area+":")&&S.seen[k]).length;}
+function mark(key,ok){if(ok)S.seen[key]=1;}
+function gain(n){S.xp=(S.xp||0)+n;}
+function pick(area,type,list){/* prioriza o que ainda não acertou */
+  const idx=list.map((_,i)=>i);const fresh=idx.filter(i=>!S.seen[area+":"+type+":"+i]);return shuffle(fresh.length?fresh:idx);}
+
+/* ---------- navegação ---------- */
+let view={v:"home"},run=null;
+function go(v){view=v;run=null;render();window.scrollTo({top:0});}
+function topbar(back){return `<div class="top">${back?`<button class="back" id="bk">← ${back}</button>`:`<div class="brand">Arena M3<small>Provas antigas como jogo</small></div>`}<div class="stats"><span class="pill">⭐ ${S.xp||0} XP</span><span class="pill">🔥 ${S.rec||0}</span></div></div>`;}
+
+function render(){const app=$("#app");
+  if(view.v==="home"){
+    app.innerHTML=topbar()+`<div class="rooms">${ORDER.map(a=>{const p=Math.round(100*seenCount(a)/total(a));
+      return `<button class="room" style="--acc:var(--${a})" data-a="${a}"><div>${ICON[a]}<h2>${AREAS[a].nome}</h2><div class="s">${AREAS[a].prova}</div></div><div><div class="bar"><span style="width:${p}%"></span></div><div class="pct">${p}% dominado</div></div></button>`;}).join("")}</div>
+      <button class="atlbtn" id="atl"><span style="font-size:2rem">🖼️</span><span><b>Atlas visual</b><span>As figuras dos slides das aulas: vírus por dentro, ciclo do HIV, hepatites, CD4 e ciclo da malária.</span></span></button>
+      <button class="roulette" id="rol"><span class="die">🎲</span><span><b>Roleta</b><span>Um desafio de cada vez, de qualquer sala e de qualquer jogo. Você tem 3 vidas.</span></span></button>
+      <p class="note">Tudo aqui vem das suas provas antigas, dos slides e da monitoria. Uma sala fica 100% quando você acerta cada item pelo menos uma vez.</p>`;
+    app.querySelectorAll(".room").forEach(b=>b.onclick=()=>go({v:"room",a:b.dataset.a}));
+    $("#rol").onclick=startRoulette;$("#atl").onclick=()=>go({v:"atlas"});return;}
+  if(view.v==="atlas")return renderAtlasIndex();
+  if(view.v==="study")return renderStudy();
+  if(view.v==="room"){const a=view.a;
+    app.innerHTML=topbar("Mapa")+`<div class="rhead" style="--acc:var(--${a})">${ICON[a]}<div><h2>${AREAS[a].nome}</h2><p>${AREAS[a].sub}</p><p><b>${AREAS[a].prova}</b></p></div></div>
+    <div class="games">${GAMES_OF(a).map(g=>[g,GAMES[g]]).map(([g,x])=>{const b=S.best[a+":"+g];
+      return `<button class="game" style="--acc:var(--${a})" data-g="${g}"><span class="ic">${x.i}</span><span><b>${x.n}</b><span>${x.d}</span></span><span class="best">${b!=null?"recorde "+b+"%":"novo"}</span></button>`;}).join("")}</div>`;
+    $("#bk").onclick=()=>go({v:"home"});
+    app.querySelectorAll(".game").forEach(b=>b.onclick=()=>startMission(a,b.dataset.g));
+    if(ATL_OF(a).length){app.insertAdjacentHTML("beforeend",`<h3 style="margin:1.2rem 0 .2rem">📖 Estudar as figuras dos slides</h3><div class="atlgrid">${ATL_OF(a).map(id=>`<button class="atlcard" data-id="${id}" style="--acc:var(--${a})"><div class="mini"><img src="img/${ATLAS[id].img}" alt=""></div><b>${esc(ATLAS[id].t)}</b></button>`).join("")}</div>`);
+      app.querySelectorAll(".atlcard").forEach(b=>b.onclick=()=>{view={v:"study",id:b.dataset.id,from:"room"};render();window.scrollTo({top:0});});}
+    return;}
+  if(view.v==="play"){app.innerHTML=topbar(run.rol?"Sair da roleta":AREAS[run.a].nome)+`<div class="play" id="play" style="--acc:var(--${run.a})"></div>`;
+    $("#bk").onclick=()=>run.rol?endRoulette():go({v:"room",a:run.a});drawStep();}
+}
+
+/* ---------- missão: 5 desafios do mesmo jogo ---------- */
+function startMission(a,g){const list=LIST(a,g);const ord=pick(a,g,list);
+  const n=g==="vf"?10:g==="lig"?3:g==="seq"?3:g==="des"?2:6;
+  view={v:"play"};run={a,g,items:ord.slice(0,Math.min(n,ord.length)),k:0,ok:0,res:[],rol:false};render();}
+function drawStep(){const P=$("#play");
+  if(run.rol){P.style.setProperty("--acc",`var(--${run.a})`);}
+  if(!run.rol&&run.k>=run.items.length)return showResult();
+  const prog=run.rol?`<div class="lives">${"❤️".repeat(run.lives)}${"🤍".repeat(3-run.lives)} <span class="pill">${run.streak} acertos</span></div>`:`<div class="progress">${run.items.map((_,i)=>`<i class="${i<run.k?(run.res[i]?"on":"bad"):""}"></i>`).join("")}</div>`;
+  P.innerHTML=`<div class="ptitle"><h3>${GAMES[run.g].i} ${GAMES[run.g].n}</h3><span class="k">${AREAS[run.a].nome}</span></div>${prog}<div id="stage"></div>`;
+  ({lig:gLig,caca:gCaca,vf:gVF,seq:gSeq,des:gDes})[run.g](run.items[run.k]);}
+function done(ok,weight){/* chamado ao fim de cada desafio */
+  run.res[run.k]=ok;if(ok){run.ok++;gain(weight||10);}mark(run.a+":"+run.g+":"+run.items[run.k],ok);save();
+  if(run.rol){if(ok){run.streak++;if(run.streak>(S.rec||0)){S.rec=run.streak;save();}}else run.lives--;}}
+function nextBtn(label){return `<div class="row"><button class="btn" id="nx">${label||"Próximo"}</button></div>`;}
+function bindNext(){const b=$("#nx");if(b){b.onclick=()=>{if(run.rol)return rollNext();run.k++;drawStep();};b.focus();}}
+function showResult(){const pct=Math.round(100*run.ok/run.items.length);const key=run.a+":"+run.g;
+  if(S.best[key]==null||pct>S.best[key])S.best[key]=pct;save();
+  const others=GAMES_OF(run.a).filter(g=>g!==run.g);const nextG=rnd(others);
+  $("#play").innerHTML=`<div class="result"><div class="big">${pct}%</div><p>${run.ok} de ${run.items.length} em ${GAMES[run.g].n}</p>
+    <button class="btn" id="nxg">${GAMES[nextG].i} Agora: ${GAMES[nextG].n}</button>
+    <div class="row"><button class="btn ghost" id="rep">Jogar de novo</button><button class="btn ghost" id="rm">Voltar à sala</button></div></div>`;
+  $("#nxg").onclick=()=>startMission(run.a,nextG);$("#rep").onclick=()=>startMission(run.a,run.g);$("#rm").onclick=()=>go({v:"room",a:run.a});}
+
+/* ---------- 🔗 ligações ---------- */
+function gLig(i){const [tit,pairs]=LIG[run.a][i];const use=run.rol?shuffle(pairs).slice(0,4):pairs;
+  const L=shuffle(use.map((p,j)=>({t:p[0],j}))),R=shuffle(use.map((p,j)=>({t:p[1],j})));
+  $("#stage").innerHTML=`<p class="hint"><b>${esc(tit)}</b>. Toque à esquerda e depois no par à direita.</p>
+   <div class="lig" id="lig"><svg class="lines" id="lines"></svg><div class="col">${L.map(x=>`<button class="node" data-s="L" data-j="${x.j}">${esc(x.t)}</button>`).join("")}</div>
+   <div class="col">${R.map(x=>`<button class="node" data-s="R" data-j="${x.j}">${esc(x.t)}</button>`).join("")}</div></div><div id="after"></div>`;
+  let sel=null,errs=0,left=use.length;const lines=[];
+  function draw(){const box=$("#lig"),svg=$("#lines");if(!box)return;const r0=box.getBoundingClientRect();
+    svg.innerHTML=lines.map(([a,b])=>{const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+      const x1=ra.right-r0.left,y1=ra.top+ra.height/2-r0.top,x2=rb.left-r0.left,y2=rb.top+rb.height/2-r0.top;
+      return `<path d="M${x1} ${y1} C ${x1+18} ${y1}, ${x2-18} ${y2}, ${x2} ${y2}" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="4" fill="var(--ok)"/><circle cx="${x2}" cy="${y2}" r="4" fill="var(--ok)"/>`;}).join("");}
+  window.onresize=draw;
+  document.querySelectorAll("#lig .node").forEach(b=>b.onclick=()=>{if(b.classList.contains("done"))return;
+    if(b.dataset.s==="L"){document.querySelectorAll('#lig .node[data-s="L"]').forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b;return;}
+    if(!sel){b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),350);return;}
+    if(sel.dataset.j===b.dataset.j){sel.classList.remove("sel");sel.classList.add("done");b.classList.add("done");lines.push([sel,b]);sel=null;left--;draw();
+      if(!left){const ok=errs<=1;done(ok,ok?15:5);$("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}">${ok?"Tudo ligado":"Ligado, mas com "+errs+" erros"}${errs?". Tente de novo depois para fixar.":"."}</div>`+(run.rol&&run.lives<=0?"":nextBtn());bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,900);}}
+    else{errs++;b.classList.add("shake");sel.classList.add("shake");const s2=sel;setTimeout(()=>{b.classList.remove("shake");s2.classList.remove("shake");},350);}});}
+
+/* ---------- 🕵️ caça à palavra trocada ---------- */
+function gCaca(i){const [frase,certo,dist,exp,src]=CACA[run.a][i];
+  const m=frase.match(/^(.*)\[\[(.+?)\]\](.*)$/);const pre=m[1],wrong=m[2],pos=m[3];
+  const words=s=>s.split(/(\s+)/).filter(x=>x.length).map(x=>/^\s+$/.test(x)?x:`<button class="w" data-t="0">${esc(x)}</button>`).join("");
+  $("#stage").innerHTML=`<p class="hint">Uma palavra (ou expressão) desta frase de prova foi trocada. <b>Toque nela.</b></p>
+   <div class="sent" id="sent">${words(pre)}<button class="w" data-t="1">${esc(wrong)}</button>${words(pos)}</div><div id="after"></div>`;
+  let tries=0;
+  document.querySelectorAll("#sent .w").forEach(b=>b.onclick=()=>{if(document.querySelector("#sent .found"))return;
+    if(b.dataset.t==="1"){b.classList.add("found");const opts=shuffle([certo,...dist]);
+      $("#after").innerHTML=`<p class="hint" style="margin-top:.8rem">Achou. Agora <b>troque pela palavra certa</b>:</p><div class="fix">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+      document.querySelectorAll(".fix button").forEach(f=>f.onclick=()=>{if(document.querySelector(".fix .ok"))return;
+        const ok=f.dataset.o===certo;document.querySelectorAll(".fix button").forEach(x=>{x.disabled=true;if(x.dataset.o===certo)x.classList.add("ok");else if(x===f)x.classList.add("bad");});
+        b.textContent=certo;b.classList.remove("found");b.classList.add("fixed");
+        const full=ok&&tries===0;done(full,full?15:5);
+        $("#after").insertAdjacentHTML("beforeend",`<div class="fb ${full?"ok":"bad"}"><b>${full?"Perfeito.":ok?"Consertou, mas errou o lugar antes.":"Era: "+esc(certo)+"."}</b> ${esc(exp)}<small>${esc(src)}</small></div>`+(run.rol&&run.lives<=0?"":nextBtn()));bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1200);});}
+    else{tries++;b.classList.add("miss");}});}
+
+/* ---------- 👆 deslize V ou F ---------- */
+function gVF(i){const [t,v,exp]=VF[run.a][i];const nextIdx=run.rol?null:run.items[run.k+1];
+  $("#stage").innerHTML=`<div class="deck">${nextIdx!=null?`<div class="card under">${esc(VF[run.a][nextIdx][0])}</div>`:""}<div class="card" id="card"><span class="lab lf">FALSO</span><span class="lab lv">VERDADEIRO</span>${esc(t)}</div></div>
+   <div class="swipehint"><span>← falso</span><span>verdadeiro →</span></div><div class="vfb" id="vfb"><button class="f" id="bf">F</button><button class="v" id="bv">V</button></div><div id="after"></div>`;
+  const c=$("#card");let x0=null,dx=0,answered=false;
+  const decide=ans=>{if(answered)return;answered=true;const ok=ans===v;c.style.transition="transform .3s, opacity .3s";c.style.transform=`translateX(${ans?420:-420}px) rotate(${ans?18:-18}deg)`;c.style.opacity="0";
+    done(ok,8);$("#vfb").hidden=true;
+    $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo":"Errou"}: é ${v?"VERDADEIRO":"FALSO"}.</b> ${esc(exp||"")}</div>`+(run.rol&&run.lives<=0?"":nextBtn());bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1200);};
+  c.addEventListener("pointerdown",e=>{x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition="none";});
+  c.addEventListener("pointermove",e=>{if(x0==null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+    c.querySelector(".lv").style.opacity=Math.max(0,Math.min(1,dx/90));c.querySelector(".lf").style.opacity=Math.max(0,Math.min(1,-dx/90));});
+  const up=()=>{if(x0==null)return;x0=null;if(Math.abs(dx)>90)decide(dx>0?1:0);else{c.style.transition="transform .2s";c.style.transform="";c.querySelectorAll(".lab").forEach(l=>l.style.opacity=0);}dx=0;};
+  c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+  $("#bf").onclick=()=>decide(0);$("#bv").onclick=()=>decide(1);}
+
+/* ---------- 🧩 sequência ---------- */
+function gSeq(i){const [tit,items]=SEQ[run.a][i];const pool=shuffle(items.map((t,j)=>({t,j})));const ans=[];
+  const paint=()=>{$("#stage").innerHTML=`<p class="hint"><b>${esc(tit)}</b>. Toque nos blocos na ordem certa. Toque num espaço preenchido para devolver o bloco.</p>
+    <div class="slots">${items.map((_,k)=>`<button class="slot ${ans[k]?"filled":""}" data-k="${k}"><span class="n">${k+1}</span><span>${ans[k]?esc(ans[k].t):""}</span></button>`).join("")}</div>
+    <div class="pool">${pool.filter(p=>!ans.includes(p)).map(p=>`<button class="chipb" data-j="${p.j}">${esc(p.t)}</button>`).join("")}</div>
+    ${ans.length===items.length?`<div class="row"><button class="btn" id="chk">Conferir</button></div>`:""}<div id="after"></div>`;
+    document.querySelectorAll(".chipb").forEach(b=>b.onclick=()=>{ans.push(pool.find(p=>p.j==b.dataset.j));paint();});
+    document.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(ans[k]){ans.splice(k,1);paint();}});
+    const ck=$("#chk");if(ck)ck.onclick=check;};
+  const check=()=>{let right=0;document.querySelectorAll(".slot").forEach((s,k)=>{s.onclick=null;const ok=ans[k].j===k;if(ok)right++;s.classList.add(ok?"ok":"bad");});
+    $("#chk").remove();const ok=right===items.length;done(ok,ok?20:5);
+    $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Sequência perfeita.":right+" de "+items.length+" no lugar certo."}</b>${ok?"":"<br>Ordem certa: "+items.map(esc).join(" → ")}</div>`+(run.rol&&run.lives<=0?"":nextBtn());bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1500);};
+  paint();}
+
+/* ---------- 🎲 roleta ---------- */
+function startRoulette(){view={v:"play"};run={rol:true,lives:3,streak:0,ok:0,res:[],k:0,items:[]};rollNext(true);}
+function rollNext(first){if(run.lives<=0)return endRoulette();
+  const a=rnd(ORDER),g=rnd(GAMES_OF(a).filter(x=>x!==run.g));
+  const list=LIST(a,g);run.a=a;run.g=g;run.k=0;run.items=[pick(a,g,list)[0]];run.res=[];
+  if(first)render();else drawStep();}
+function endRoulette(){const n=run.streak||0;$("#play").innerHTML=`<div class="result"><div class="big">🔥 ${n}</div><p>acertos nesta rodada · seu recorde: ${S.rec||0}</p><button class="btn" id="again">Girar de novo</button><div class="row"><button class="btn ghost" id="home">Mapa</button></div></div>`;
+  $("#again").onclick=startRoulette;$("#home").onclick=()=>go({v:"home"});}
+
+const IMGMETA={"sim": {"img": "sim.jpg", "size": [1000, 295], "masks": [], "tags": [[2, 2, "Icosaédrica"], [56, 2, "Helicoidal"], [2, 88, "ex.: adenovírus"], [56, 88, "ex.: vírus da raiva"]], "rects": {"ico": [[0, 0, 51, 100]], "hel": [[54, 0, 100, 100]]}}, "estr": {"img": "estr.jpg", "size": [1000, 459], "masks": [[45.9, 0, 57.8, 100], [59.4, 0, 89.2, 12], [91.3, 28, 100.0, 42]], "tags": [[1, 1, "Envelopado (slide: Envelope viral)"], [45.9, 1, "Não envelopado (slide: Hepatite A)"]], "rects": {"env": [[29.7, 32, 33.9, 45], [29.7, 60, 33.9, 75]], "gp": [[25.1, 2, 30.6, 12], [33.5, 46, 40.6, 58], [26.0, 88, 31.4, 99]], "cap": [[2.5, 28, 11.7, 72]], "gen": [[12.6, 36, 26.4, 72]], "nu": [[58.9, 8, 100.0, 100]]}}, "flu": {"img": "flu.jpg", "size": [616, 456], "masks": [[13, 2, 39, 10], [0, 14, 31, 23], [83, 56, 100, 64], [77, 66, 99, 75], [1, 82, 37, 92], [69, 80, 100, 94]], "tags": [], "rects": {"ha": [[19, 23, 31, 33], [24, 37, 35, 46], [52, 74, 59, 86], [53, 9, 62, 19]], "na": [[64, 67, 74, 79], [63, 7, 72, 16], [29, 6, 37, 15]], "seg": [[50, 30, 72, 62]], "cap": [[38, 63, 52, 73]], "env": [[27, 47, 38, 66]]}}, "hiv": {"img": "hiv.jpg", "size": [786, 828], "masks": [], "tags": [[72, 37, "gp120"], [55, 44, "gp41"], [50, 16, "envelope"], [1, 28, "matriz p17"], [9, 61, "capsídeo p24"], [22, 34, "RNA + TR, IN, PR"]], "rects": {"gp120": [[69.1, 37.4, 82.5, 52.7], [72.2, 16.5, 82.5, 27.5], [53.6, 64.8, 66.0, 76.9]], "gp41": [[62.9, 41.8, 70.1, 50.5]], "env": [[45.4, 8.8, 62.9, 34.1]], "mat": [[0.0, 29.7, 6.2, 60.4], [11.3, 62.6, 48.5, 69.2]], "cap": [[7.2, 23.1, 16.5, 53.8]], "core": [[17.5, 31.9, 44.3, 58.2]]}}, "hivc": {"img": "hivciclo.jpg", "size": [1000, 775], "masks": [[16, 11, 28, 16], [31, 19, 52, 25], [36, 36, 42, 41], [44, 37, 57, 42], [8, 47, 15, 52], [33, 53, 38, 58], [14, 62, 23, 67], [30, 69, 43, 77], [36, 80, 46, 85], [11, 83, 23, 92], [44, 92, 61, 99], [53, 71, 66, 76], [57, 55, 67, 60], [73, 55, 91, 62], [71, 75, 86, 79], [71, 18, 81, 26]], "tags": [], "rects": {"gp": [[2, 14, 22, 45]], "lig": [[25, 40, 42, 56]], "rt": [[17, 62, 36, 82]], "int": [[30, 83, 70, 99]], "prot": [[58, 58, 69, 71]], "bud": [[58, 28, 80, 55]], "novo": [[80, 8, 99, 43]]}}, "cd4": {"img": "cd4.jpg", "size": [1000, 597], "masks": [[10, 0, 21, 10], [28, 0, 52, 13], [40, 22, 61, 30], [69, 11, 83, 26], [61, 35, 78, 46], [80, 3, 90, 10]], "tags": [], "rects": {"aguda": [[18, 12, 30, 22]], "assint": [[28, 23, 72, 32]], "oport": [[73, 9, 86, 22]], "cd4": [[14, 12, 20, 48], [31, 40, 48, 56], [50, 52, 80, 84]], "rna": [[29, 60, 70, 69], [77, 22, 86, 55]]}}, "hbv": {"img": "hbv.jpg", "size": [1000, 773], "masks": [[0.0, 32.2, 21.3, 42.2], [14.7, 47.8, 22.7, 54.4], [0.0, 60.0, 22.7, 71.1], [70.7, 24.4, 85.3, 35.6], [76.0, 43.3, 89.3, 54.4], [70.7, 61.1, 96.0, 72.2], [57.3, 86.7, 84.0, 98.9], [37.3, 93.3, 57.3, 100.0], [36.0, 1.1, 62.7, 8.9]], "tags": [], "rects": {"hbs": [[37.3, 11.1, 61.3, 21.1], [37.3, 77.8, 61.3, 88.9], [62.7, 33.3, 72.0, 55.6], [25.3, 33.3, 34.7, 55.6]], "hbc": [[36.7, 33.3, 40.7, 62.2], [56.0, 33.3, 60.0, 62.2], [40.0, 29.4, 56.0, 35.0], [40.0, 62.2, 56.0, 67.8]], "dna": [[41.3, 36.7, 54.7, 47.8]], "pol": [[44.0, 50.0, 51.3, 57.8]]}}, "hep": {"img": "hep.jpg", "size": [900, 600], "masks": [[1, 1, 32, 12], [66, 1, 79, 10], [58, 5, 66, 28], [52, 33, 66, 40]], "tags": [[2.0, 2, "A"], [35.3, 2, "B"], [68.7, 2, "C"], [2.0, 52, "D"], [35.3, 52, "E"]], "rects": {"A": [[1.0, 1, 32.3, 49]], "B": [[34.3, 1, 65.7, 49]], "C": [[67.7, 1, 99.0, 49]], "D": [[1.0, 51, 32.3, 99]], "E": [[34.3, 51, 65.7, 99]]}}, "mal": {"img": "malaria.jpg", "size": [1100, 958], "masks": [[52, 10, 72, 20.5], [82, 18, 99.5, 27.5], [16, 20, 38, 27.5], [10, 29.5, 35, 38], [43.5, 27, 61, 36], [62, 39, 84.5, 47.5], [6.5, 42, 30, 49], [8.5, 52, 34, 59], [10.5, 61.5, 34, 70.5], [48.5, 65, 71, 75.5], [76, 72, 98, 82.5], [33, 83, 50, 92.5], [52, 87, 76.5, 96.5], [50.5, 21, 59, 27], [25, 71, 31, 77], [50, 59, 57, 65]], "tags": [], "rects": {"spz": [[67, 2, 78, 10]], "hep": [[77, 3, 88, 16.5]], "fig": [[61, 20, 83, 37]], "esq": [[86, 29, 99, 41]], "mzl": [[82, 43, 96, 57]], "hem": [[58, 51, 71, 64]], "tro": [[88, 65, 99, 72.5]], "ros": [[79, 86, 97, 99]], "pic1": [[38, 13, 50, 26]], "pic3": [[29.5, 70, 41, 82]], "mosq": [[33, 41, 54, 57]]}}};
+/* ====== 🖼️ ATLAS VISUAL: figuras dos slides das aulas, com áreas tocáveis ====== */
+const ATXT={
+sim:{area:"mic",t:"Simetria do capsídeo",src:"Slide: Introdução à virologia · Tipos de simetria",
+ mem:"Helicoidal = \"mola\" (como no desenho do slide): influenza, raiva, Ebola, hantavírus. Icosaédrica = \"bola de 20 faces\": adenovírus, herpes, pólio, HPV, rotavírus, HIV.",
+ hot:{ico:["Icosaédrica","Ex. do slide: adenovírus. Também herpes, poliovírus, HPV, rotavírus, HIV."],hel:["Helicoidal","Ex. do slide: vírus da raiva. Também influenza, Ebola, hantavírus, mosaico do tabaco."]},
+ q:[["Toque na simetria do vírus influenza","hel"],["Toque na simetria do adenovírus","ico"],["Toque na simetria do vírus da raiva","hel"],["Toque na simetria do herpesvírus","ico"],["Toque na simetria do Ebola","hel"],["Toque na simetria do poliovírus","ico"]]},
+estr:{area:"mic",t:"Envelopado × não envelopado",src:"Slides: Envelope viral (Introdução) e Hepatite A",
+ mem:"O envelope é \"emprestado\" da célula: frágil, por isso esses vírus passam por secreções, sangue e sexo. O vírus da hepatite A não tem envelope: resiste ao ambiente e ao ácido do estômago, por isso passa por via fecal-oral.",
+ hot:{env:["Envelope","Bicamada lipídica que vem da membrana do HOSPEDEIRO. Frágil no ambiente."],gp:["Glicoproteínas (espículas)","Proteínas do VÍRUS no envelope. São os principais antígenos."],cap:["Capsídeo","Capa proteica feita de protômeros. Protege o genoma."],gen:["Ácido nucleico","DNA ou RNA."],nu:["Vírus não envelopado (hepatite A)","Só capsídeo icosaédrico. Resiste a 60 °C por 60 min. Via fecal-oral."]},
+ q:[["Toque na parte que vem da membrana do hospedeiro","env"],["Toque nos principais antígenos virais","gp"],["Toque na capa proteica feita de protômeros","cap"],["Toque no material genético","gen"],["Toque no vírus que resiste ao ambiente e passa por via fecal-oral","nu"]]},
+flu:{area:"mic",t:"Vírus influenza",src:"Slide: Influenza · Proteínas virais",
+ mem:"HA = \"Hora de Acoplar\": espícula amarela em cone, gruda no ácido siálico, alvo da vacina. NA = \"Na hora de sair\": espícula de cabeça vermelha, libera os vírions, alvo do oseltamivir. RNP = os 8 segmentos de RNA, que se embaralham no shift.",
+ hot:{ha:["Hemaglutinina (HA)","Liga ao ácido siálico, aglutina hemácias, alvo dos anticorpos e da vacina. 15 subtipos (H1–H15)."],na:["Neuraminidase (NA)","Libera os vírions no brotamento, reduz a viscosidade do muco. Alvo do oseltamivir. 9 subtipos (N1–N9)."],seg:["RNP: os segmentos de RNA","8 segmentos em A e B (C tem 7). Permitem o rearranjo do shift (pandemias)."],cap:["Capsídeo","Camada proteica sob o envelope (como está no slide)."],env:["Envelope lipídico","Vem do hospedeiro. Família Orthomyxoviridae."]},
+ q:[["Toque na proteína que se liga ao ácido siálico","ha"],["Toque no alvo do oseltamivir","na"],["Toque no que permite o rearranjo que causa pandemias","seg"],["Toque na proteína que libera os vírions no brotamento","na"],["Toque no principal alvo da vacina","ha"],["Toque na estrutura que aglutina hemácias","ha"],["Toque no envelope que vem da célula hospedeira","env"]]},
+hiv:{area:"mic",t:"Vírion do HIV",src:"Slide: AIDS · Classificação e morfologia",
+ mem:"De fora para dentro: bolinhas laranja = gp120 (\"chave\" do CD4) presas pela haste gp41 (fusão) → membrana rosa (envelope) → faixa azul (matriz p17) → faixa amarela (capsídeo p24) → miolo com 2 RNA e as enzimas TR, IN e PR.",
+ hot:{gp120:["gp120","Liga ao CD4 e ao correceptor (CCR5 ou CXCR4). Tem a alça V3, a mais variável."],gp41:["gp41","A haste que prende a gp120. Expõe o peptídeo de fusão."],env:["Envelope (bicamada lipídica)","Vem da célula hospedeira."],mat:["Matriz p17","Camada sob o envelope (gene gag)."],cap:["Capsídeo p24","Antígeno p24: detectado antes da soroconversão."],core:["Miolo: 2 RNA + enzimas","2 fitas de RNA positivo, transcriptase reversa (tenofovir, lamivudina), integrase (dolutegravir) e protease (ritonavir)."]},
+ q:[["Toque na glicoproteína que se liga ao CD4","gp120"],["Toque na haste que faz a fusão","gp41"],["Toque no capsídeo p24","cap"],["Toque na matriz p17","mat"],["Toque onde ficam o RNA e as enzimas que a TARV bloqueia","core"],["Toque na estrutura com a alça V3, a mais variável","gp120"],["Toque na membrana que vem da célula hospedeira","env"]]},
+hivc:{area:"mic",t:"Ciclo do HIV",src:"Slide: AIDS · HIV - Ciclo de replicação viral",
+ mem:"Cada etapa tem um remédio: ENTRAR (gp120 → CD4 + CCR5) · VIRAR DNA (transcriptase reversa: tenofovir, lamivudina) · INTEGRAR (integrase: dolutegravir) · MONTAR E AMADURECER (protease: ritonavir). O vírus brota imaturo e a protease termina o serviço.",
+ hot:{gp:["gp120 do vírus","As \"chaves\" na superfície da partícula."],lig:["Ligação ao CD4 + CCR5","gp120 liga ao CD4 e ao correceptor CCR5 (ou CXCR4)."],rt:["Transcrição reversa","RNA → DNA. Alvo de tenofovir e lamivudina."],int:["Integração","O DNA viral entra no genoma da célula (provírus). Alvo do dolutegravir."],prot:["Protease","Corta as proteínas virais. Alvo de ritonavir e indinavir."],bud:["Brotamento","Sai uma partícula IMATURA e não infecciosa, que depois amadurece pela protease."],novo:["Novas partículas","Vírions maduros que infectam outras células CD4."]},
+ q:[["Toque na glicoproteína que se liga ao CD4","gp"],["Toque na ligação ao CD4 e ao correceptor","lig"],["Toque na etapa bloqueada por tenofovir e lamivudina","rt"],["Toque na etapa bloqueada pelo dolutegravir","int"],["Toque na etapa da protease (alvo do ritonavir)","prot"],["Toque no brotamento de partículas imaturas","bud"],["Toque nas novas partículas virais","novo"]]},
+cd4:{area:"mic",t:"HIV: CD4 × carga viral",src:"Slide: AIDS · Fisiopatogenia",
+ mem:"Azul = CD4 (desce). Vermelho = carga viral (sobe). No começo, pico vermelho de viremia (síndrome aguda) e queda do azul. Depois, anos de platô: fase assintomática. No fim, as linhas se cruzam: o CD4 despenca, a carga viral explode e vêm as doenças oportunistas.",
+ hot:{aguda:["Síndrome aguda","Semanas após a infecção: viremia alta, disseminação do HIV, queda transitória do CD4."],assint:["Fase assintomática","5 a 10 anos sem tratamento. Replicação contínua, e o paciente transmite."],oport:["Doenças oportunistas (aids)","CD4 baixo, carga viral alta."],cd4:["Curva do CD4 (azul)","Normal de 800 a 1.200 céls/mm³. Cai ao longo dos anos."],rna:["Curva da carga viral (vermelha)","RNA do HIV no plasma: pico na fase aguda, platô e subida final."]},
+ q:[["Toque na curva do CD4","cd4"],["Toque na curva da carga viral","rna"],["Toque na fase de síndrome aguda, com o pico de viremia","aguda"],["Toque na fase assintomática","assint"],["Toque no momento em que surgem as doenças oportunistas","oport"]]},
+hbv:{area:"mic",t:"Hepatite B: partícula de Dane",src:"Slide: Hepatites virais · Hepatite B",
+ mem:"De fora para dentro: espículas laranja = HBsAg (S de Superfície, é o que o vírus D \"pega emprestado\" e o que a vacina induz) → contas vermelhas = HBcAg (C de Core) → miolo com o DNA (o único DNA entre as hepatites) e a DNA polimerase (alvo de tenofovir e entecavir).",
+ hot:{hbs:["HBsAg (proteínas de superfície)","Antígeno de superfície. Marca infecção. A vacina gera anti-HBs. O vírus D precisa dele."],hbc:["HBcAg (antígeno do core)","Nucleocapsídeo. O anti-HBc mostra contato com o vírus."],dna:["DNA","Hepadnaviridae: a única hepatite de DNA."],pol:["DNA polimerase","Alvo de tenofovir e entecavir."]},
+ q:[["Toque no HBsAg, o antígeno que o vírus D usa","hbs"],["Toque no antígeno do core (HBcAg)","hbc"],["Toque no genoma: o único DNA entre as hepatites","dna"],["Toque na enzima que tenofovir e entecavir inibem","pol"],["Toque no antígeno induzido pela vacina","hbs"]]},
+hep:{area:"mic",t:"As cinco hepatites",src:"Figuras dos slides de cada hepatite",
+ mem:"As VOGAIS (A e E) entram pela BOCA: fecal-oral, sem envelope, não cronificam. As CONSOANTES (B, C e D) entram pelo SANGUE. B é a única de DNA. C de \"Cura, mas sem vaCina\". D de \"Dependente\" do B. Repare: A é uma bola sem envelope, C tem envelope.",
+ hot:{A:["Hepatite A","Picornaviridae, RNA, sem envelope. Fecal-oral, não cronifica, imunidade para a vida toda. Tem vacina."],B:["Hepatite B","Hepadnaviridae, ÚNICA DE DNA. Sexual e parenteral. Cronifica em 90% dos RN. Vacina. Tratamento sem cura."],C:["Hepatite C","Flaviviridae, RNA, envelopada. Parenteral. Cronifica em 80%. SEM vacina, mas TEM cura."],D:["Hepatite D","RNA defectivo: usa o HBsAg do B. Superinfecção → fulminante (40% das fulminantes)."],E:["Hepatite E","Hepeviridae, RNA, sem envelope. Fecal-oral e carne de porco. Grave em GESTANTES. Não há figura nos slides."]},
+ q:[["Toque na única de DNA","B"],["Toque na que não tem vacina, mas tem cura","C"],["Toque na que precisa do HBsAg para existir","D"],["Toque na que é grave em gestantes","E"],["Toque na sem envelope, que dá imunidade para a vida toda","A"],["Toque na que cronifica em 80% em qualquer idade","C"],["Toque na que cronifica em 90% dos recém-nascidos","B"]]},
+mal:{area:"par",t:"Ciclo do Plasmodium",src:"Figura do resumo de malária (Guia de Parasitologia UFCSPA)",
+ mem:"Siga o círculo: picada 1 (esporozoítos) → fígado silencioso (esquizonte tecidual) → merozoítos → hemácias (2) → rosácea que estoura = FEBRE → alguns viram gametócitos → picada 3 (o mosquito suga) → dentro do mosquito: fecundação no estômago e esporogonia no oocisto → glândula salivar.",
+ hot:{spz:["Esporozoíto","Forma alongada inoculada pela fêmea do Anopheles. Vai ao hepatócito."],hep:["Hepatócito invadido","O esporozoíto entra e vira trofozoíto pré-eritrocítico."],fig:["Fígado","Fase pré-eritrocítica: ASSINTOMÁTICA. Hipnozoítos ficam aqui (vivax e ovale)."],esq:["Esquizonte tecidual (hepático)","Núcleos se dividem sem dividir o citoplasma."],mzl:["Liberação de merozoítos do fígado","O hepatócito arrebenta e libera de 10 a 40 mil merozoítos."],hem:["Hemácias invadidas (2)","Merozoítos entram (Duffy no vivax, glicoforina no falciparum). Começa a esquizogonia eritrocítica."],tro:["Trofozoíto → esquizonte eritrocitário","Amadurece dentro da hemácia com vários núcleos."],ros:["Rosácea rompendo = FEBRE","O esquizonte maduro estoura a hemácia e libera de 24 a 32 merozoítos. É a fase dos sintomas."],pic1:["Picada 1: inoculação","A fêmea do Anopheles inocula esporozoítos."],pic3:["Picada 3: o mosquito suga gametócitos","Alguns merozoítos viram gametócitos, sugados no repasto."],mosq:["Dentro do mosquito","Fecundação no estômago (sexuada) → oocineto → oocisto (esporogonia) → esporozoítos na glândula salivar."]},
+ q:[["Toque na picada que inocula os esporozoítos","pic1"],["Toque no órgão da fase assintomática","fig"],["Toque no esquizonte tecidual (hepático)","esq"],["Toque na liberação dos merozoítos do fígado","mzl"],["Toque nas hemácias invadidas pelos merozoítos","hem"],["Toque na rosácea que se rompe e causa a febre","ros"],["Toque na picada em que o mosquito suga os gametócitos","pic3"],["Toque no hospedeiro onde ocorrem a fecundação e a esporogonia","mosq"],["Toque no esporozoíto","spz"]]}
+};
+const ATLAS={};for(const k in ATXT)ATLAS[k]={...ATXT[k],...IMGMETA[k]};
+function atlasPic(id,quiz){const A=ATLAS[id];const pct=r=>`left:${r[0]}%;top:${r[1]}%;width:${r[2]-r[0]}%;height:${r[3]-r[1]}%`;
+  return `<div class="pic ${quiz?"quiz":""}" style="aspect-ratio:${A.size[0]}/${A.size[1]}"><img src="img/${A.img}" alt="${esc(A.t)}" draggable="false">
+   ${A.masks.map(m=>`<span class="mask" style="${pct(m)}"></span>`).join("")}
+   ${Object.entries(A.rects).map(([h,rs])=>rs.map(r=>`<button class="hs" data-h="${h}" aria-label="${esc(A.hot[h][0])}" style="${pct(r)}"></button>`).join("")).join("")}
+   ${A.tags.map(t=>`<span class="tagl" style="left:${t[0]}%;top:${t[1]}%">${esc(t[2])}</span>`).join("")}</div><div class="src2">${esc(A.src)}</div>`;}
+
+/* ---------- 🖼️ jogo e modo estudo do atlas ---------- */
+const ATL_OF=a=>Object.keys(ATLAS).filter(k=>ATLAS[k].area===a);
+function atlasSVG(id,quiz){return `<div class="atl" style="--acc:var(--${ATLAS[id].area})">${atlasPic(id,quiz)}</div>`;}
+function flashHS(root,h,cls){root.querySelectorAll(`.hs[data-h="${h}"]`).forEach(g=>{g.classList.add(cls);setTimeout(()=>g.classList.remove(cls),cls==="hl-bad"?700:100000);});}
+function gDes(i){const id=ATL_OF(run.a)[i],A=ATLAS[id];const qs=shuffle(A.q).slice(0,run.rol?3:5);let k=0,first=0,missed=false;
+  const S2=$("#stage");
+  const ask=()=>{S2.innerHTML=`<p class="hint"><b>${esc(A.t)}</b> · pergunta ${k+1} de ${qs.length}</p><div class="qbox">${esc(qs[k][0])}</div>${atlasSVG(id,true)}<div id="cap"></div>`;missed=false;
+    S2.querySelectorAll(".hs").forEach(g=>g.addEventListener("click",(ev)=>{ev.preventDefault();if(S2.dataset.lock==="1")return;const h=g.dataset.h,[nm,ds]=A.hot[h];
+      if(h===qs[k][1]){S2.dataset.lock="1";if(!missed)first++;flashHS(S2,h,"hl-ok");
+        $("#cap").innerHTML=`<div class="fb ok"><b>${esc(nm)}.</b> ${esc(ds)}</div><div class="row"><button class="btn" id="qn">${k+1<qs.length?"Próxima pergunta":"Ver resultado"}</button></div>`;
+        $("#qn").onclick=()=>{S2.dataset.lock="0";k++;if(k<qs.length)ask();else end();};}
+      else{missed=true;flashHS(S2,h,"hl-bad");$("#cap").innerHTML=`<div class="fb bad">Isso é <b>${esc(nm)}</b>: ${esc(ds)} Tente de novo.</div>`;}}));};
+  const end=()=>{const ok=first>=Math.ceil(qs.length*.8);done(ok,first*4);
+    S2.innerHTML=`<p class="hint"><b>${esc(A.t)}</b></p>${atlasSVG(id,false)}<div class="fb ${ok?"ok":"bad"}"><b>${first} de ${qs.length} de primeira.</b></div><div class="mem">🧠 <b>Para decorar:</b> ${esc(A.mem)}</div>`+(run.rol&&run.lives<=0?"":nextBtn());bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1500);};
+  S2.dataset.lock="0";ask();}
+function openStudy(id){view={v:"study",id};render();window.scrollTo({top:0});}
+function renderStudy(){const A=ATLAS[view.id];const app=$("#app");
+  app.innerHTML=topbar(view.from==="home"?"Mapa":AREAS[A.area].nome)+`<div class="play" style="--acc:var(--${A.area})"><div class="ptitle"><h3>🖼️ ${esc(A.t)}</h3><span class="k">${AREAS[A.area].nome}</span></div>
+   <p class="hint">Toque em cada parte da figura para ler o que ela é. Depois teste sem os nomes.</p>${atlasSVG(view.id,false)}<div id="cap"></div>
+   <div class="mem">🧠 <b>Para decorar:</b> ${esc(A.mem)}</div><div class="row"><button class="btn" id="tst">Testar sem os nomes</button></div></div>`;
+  $("#bk").onclick=()=>view.from==="home"?go({v:"atlas"}):go({v:"room",a:A.area});
+  app.querySelectorAll(".hs").forEach(g=>g.addEventListener("click",()=>{const [nm,ds]=A.hot[g.dataset.h];app.querySelectorAll(".hs").forEach(x=>x.classList.remove("hl-ok"));g.classList.add("hl-ok");$("#cap").innerHTML=`<div class="fb ok"><b>${esc(nm)}.</b> ${esc(ds)}</div>`;}));
+  $("#tst").onclick=()=>{const idx=ATL_OF(A.area).indexOf(view.id);view={v:"play"};run={a:A.area,g:"des",items:[idx],k:0,ok:0,res:[],rol:false};render();};}
+function renderAtlasIndex(){const app=$("#app");
+  app.innerHTML=topbar("Mapa")+`<h2 style="margin:.4rem 0 .2rem">🖼️ Atlas visual</h2><p class="hint">Figuras dos slides das suas aulas. Toque em uma para estudar e depois teste sem os nomes.</p>
+  <div class="atlgrid">${Object.entries(ATLAS).map(([id,A])=>`<button class="atlcard" data-id="${id}" style="--acc:var(--${A.area})"><div class="mini"><img src="img/${A.img}" alt=""></div><b>${esc(A.t)}</b><span>${AREAS[A.area].nome}</span></button>`).join("")}</div>`;
+  $("#bk").onclick=()=>go({v:"home"});
+  app.querySelectorAll(".atlcard").forEach(b=>b.onclick=()=>{view={v:"study",id:b.dataset.id,from:"home"};render();window.scrollTo({top:0});});}
+
+render();
+</script>
