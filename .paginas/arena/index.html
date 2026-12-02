@@ -1,0 +1,393 @@
+<title>Arena M3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one-column phone app; home = 2×2 map of four rooms, each room = four game cards; game screens fill the column */
+:root{
+  --bg:#f3f1ec; --panel:#ffffff; --ink:#1b1d24; --mute:#676a75; --line:#e2dfd7; --chip:#ebe8e1;
+  --par:#11896a; --mic:#6d4fe0; --imu:#2470d8; --pat:#d9474f;
+  --ok:#14834f; --okbg:#e2f4ea; --bad:#c42b2b; --badbg:#fbe5e4;
+  --f-d:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; --f-b:"Figtree",ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12141a; --panel:#1b1e27; --ink:#eef0f6; --mute:#9aa0b1; --line:#2c3040; --chip:#252936;
+  --par:#36c296; --mic:#9a83ff; --imu:#5a9cff; --pat:#ff7a80;
+  --ok:#4ad08b; --okbg:#163626; --bad:#ff7b72; --badbg:#3a1a1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12141a; --panel:#1b1e27; --ink:#eef0f6; --mute:#9aa0b1; --line:#2c3040; --chip:#252936;
+  --par:#36c296; --mic:#9a83ff; --imu:#5a9cff; --pat:#ff7a80;
+  --ok:#4ad08b; --okbg:#163626; --bad:#ff7b72; --badbg:#3a1a1a; color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 3rem}
+.app{max-width:560px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc,var(--imu));outline-offset:2px}
+h1,h2,h3{font-family:var(--f-d);letter-spacing:-.01em;margin:0;text-wrap:balance}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-block:1rem .6rem}
+.brand{font-family:var(--f-d);font-weight:800;font-size:1.5rem}
+.brand small{display:block;font-family:var(--f-b);font-weight:500;font-size:.78rem;color:var(--mute);letter-spacing:.02em}
+.stats{display:flex;gap:.4rem}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.28rem .7rem;font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.back{background:none;border:0;padding:.3rem 0;font-weight:600;color:var(--mute)}
+/* home */
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.6rem}
+.room{--acc:var(--par);position:relative;overflow:hidden;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:.9rem .9rem 1rem;min-height:168px;display:flex;flex-direction:column;justify-content:space-between}
+.room::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--acc)}
+.room svg{width:46px;height:46px;color:var(--acc)}
+.room h2{font-size:1.3rem;margin-top:.4rem}
+.room .s{font-size:.8rem;color:var(--mute);line-height:1.3}
+.bar{height:8px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:.6rem}
+.bar span{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+.room .pct{font-size:.78rem;font-weight:700;color:var(--acc);margin-top:.3rem;font-variant-numeric:tabular-nums}
+.roulette{width:100%;margin-top:.8rem;border:0;border-radius:20px;padding:1rem 1.1rem;text-align:left;color:#fff;
+  background:linear-gradient(110deg,var(--par),var(--mic) 38%,var(--imu) 66%,var(--pat));display:flex;align-items:center;gap:.9rem}
+.roulette b{font-family:var(--f-d);font-size:1.25rem;display:block}
+.roulette span{font-size:.85rem;opacity:.92}
+.roulette .die{font-size:2rem;line-height:1}
+.note{font-size:.82rem;color:var(--mute);margin-top:1rem}
+/* room screen */
+.rhead{--acc:var(--par);border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:1rem;display:flex;gap:.9rem;align-items:center;margin-top:.4rem}
+.rhead svg{width:54px;height:54px;color:var(--acc);flex:none}
+.rhead h2{font-size:1.5rem}
+.rhead p{margin:.1rem 0 0;font-size:.85rem;color:var(--mute)}
+.games{display:grid;gap:.6rem;margin-top:.8rem}
+.game{--acc:var(--par);display:grid;grid-template-columns:52px 1fr auto;gap:.8rem;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:.8rem .9rem}
+.game .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.game b{font-family:var(--f-d);font-size:1.08rem;display:block}
+.game span{font-size:.83rem;color:var(--mute)}
+.game .best{font-weight:700;font-size:.8rem;color:var(--acc);font-variant-numeric:tabular-nums}
+/* play */
+.play{--acc:var(--par);margin-top:.4rem}
+.ptitle{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.ptitle h3{font-size:1.2rem}
+.ptitle .k{font-size:.8rem;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.hint{font-size:.88rem;color:var(--mute);margin:.3rem 0 .8rem}
+.progress{display:flex;gap:4px;margin:.6rem 0 .9rem}
+.progress i{flex:1;height:5px;border-radius:9px;background:var(--chip)}
+.progress i.on{background:var(--acc)}
+.progress i.bad{background:var(--bad)}
+.btn{border:0;border-radius:14px;padding:.85rem 1.1rem;font-weight:700;background:var(--acc);color:#fff;width:100%}
+.btn.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.row{display:flex;gap:.6rem;margin-top:.9rem}
+.row .btn{flex:1}
+.fb{border-radius:14px;padding:.8rem .9rem;margin-top:.8rem;font-size:.93rem}
+.fb.ok{background:var(--okbg)} .fb.bad{background:var(--badbg)}
+.fb small{display:block;color:var(--mute);margin-top:.3rem;font-size:.78rem}
+/* ligações */
+.lig{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.lig svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{display:grid;gap:.55rem;align-content:start}
+.node{position:relative;z-index:1;border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:.6rem .65rem;font-size:.9rem;font-weight:600;line-height:1.25;text-align:left;min-height:54px}
+.node.sel{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.node.done{border-color:var(--ok);background:var(--okbg)}
+.node.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* caça */
+.sent{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.1rem;font-size:1.12rem;line-height:1.9}
+.w{display:inline;border:0;background:none;padding:.1rem .14rem;border-radius:6px;font:inherit;line-height:inherit}
+.w:active{background:var(--chip)}
+.w.miss{background:var(--badbg);text-decoration:line-through}
+.w.found{background:color-mix(in srgb,var(--acc) 22%,transparent);font-weight:700}
+.w.fixed{background:var(--okbg);font-weight:700;color:var(--ok)}
+.fix{display:grid;gap:.5rem;margin-top:.8rem}
+.fix button{border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:.75rem .9rem;text-align:left;font-weight:600}
+.fix button.ok{border-color:var(--ok);background:var(--okbg)} .fix button.bad{border-color:var(--bad);background:var(--badbg)}
+.src{font-size:.75rem;color:var(--mute);margin-top:.5rem}
+/* deslize */
+.deck{position:relative;height:300px;margin-top:.4rem}
+.card{position:absolute;inset:0;background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:1.4rem;display:flex;flex-direction:column;justify-content:center;font-size:1.18rem;font-weight:600;line-height:1.4;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card .lab{position:absolute;top:1rem;font-family:var(--f-d);font-weight:800;font-size:1.3rem;padding:.1rem .6rem;border-radius:10px;opacity:0;border:3px solid}
+.card .lv{right:1rem;color:var(--ok);border-color:var(--ok)} .card .lf{left:1rem;color:var(--bad);border-color:var(--bad)}
+.card.under{transform:scale(.95) translateY(10px);opacity:.6}
+.swipehint{display:flex;justify-content:space-between;font-size:.82rem;color:var(--mute);margin-top:.6rem;font-weight:600}
+.vfb{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
+.vfb button{border:0;border-radius:16px;padding:.95rem;font-family:var(--f-d);font-weight:800;font-size:1.25rem;color:#fff}
+.vfb .f{background:var(--bad)} .vfb .v{background:var(--ok)}
+/* sequência */
+.slots{display:grid;gap:.45rem;margin-bottom:.9rem}
+.slot{display:grid;grid-template-columns:2rem 1fr;gap:.5rem;align-items:center;min-height:46px;border:2px dashed var(--line);border-radius:12px;padding:.35rem .6rem;font-weight:600;font-size:.92rem;text-align:left;background:transparent}
+.slot .n{font-family:var(--f-d);font-weight:800;color:var(--acc)}
+.slot.filled{border-style:solid;background:var(--panel)}
+.slot.ok{border-color:var(--ok);background:var(--okbg)} .slot.bad{border-color:var(--bad);background:var(--badbg)}
+.pool{display:flex;flex-wrap:wrap;gap:.45rem}
+.chipb{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--panel));border-radius:999px;padding:.5rem .85rem;font-weight:600;font-size:.9rem}
+/* resultado */
+.result{text-align:center;padding:1.4rem 1rem;background:var(--panel);border:1px solid var(--line);border-radius:22px;margin-top:.6rem}
+.result .big{font-family:var(--f-d);font-weight:800;font-size:3.2rem;color:var(--acc);line-height:1}
+.result p{color:var(--mute);margin:.4rem 0 1rem}
+.lives{font-size:1.2rem;letter-spacing:.15em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="app" id="app"></div>
+
+<script>
+/* ====== DADOS DA ARENA (todas as frases vêm das provas antigas, slides e monitoria) ====== */
+const AREAS={
+par:{nome:"Parasito",sub:"Malária · Prof.ª Cynara",prova:"Qui 03/12 · 40 itens V ou F"},
+mic:{nome:"Micro",sub:"Virologia · Prof.ª Camila",prova:"Qui 03/12 · marque a incorreta"},
+imu:{nome:"Imuno",sub:"Hipersensibilidade, imunodeficiências e transplantes",prova:"Sex 04/12 · caso clínico, assinale a correta"},
+pat:{nome:"Pato",sub:"Neoplasias",prova:"Sex 04/12 · 10 questões, é correto afirmar"}
+};
+
+/* ---------- 🔗 LIGAÇÕES: [título, [[esquerda, direita], ...]] ---------- */
+const LIG={
+par:[["Espécie × marca registrada",[["P. falciparum","Sequestro por PfEMP1"],["P. vivax","Receptor Duffy"],["P. malariae","Febre quartã (72 h)"],["P. ovale","Hipnozoíto, raro no Brasil"]]],
+ ["Forma × onde está",[["Esporozoíto","Glândula salivar do mosquito"],["Hipnozoíto","Hepatócito, dormente"],["Trofozoíto jovem (anel)","Dentro da hemácia"],["Oocisto","Parede do intestino médio do mosquito"],["Zigoto","Fecundação no estômago do mosquito"]]],
+ ["Exame × para que serve",[["Gota espessa","Padrão, mede a parasitemia"],["Teste rápido","Não serve para controle de cura"],["Sorologia","Não usar na suspeita aguda"],["PCR","Alta sensibilidade, distingue espécie"]]],
+ ["Droga × alvo",[["Cloroquina","Formas sanguíneas do vivax"],["Primaquina","Hipnozoíto e gametócito"],["Artesunato IV","Malária grave"],["Tafenoquina","Dose única se G6PD normal"],["ASMQ","1ª opção no falciparum"]]],
+ ["Mecanismo × consequência",[["Hemozoína","Libera TNF, IL-1 e IL-6 (febre)"],["ICAM-1","Adesão no cérebro"],["CSA","Adesão na placenta"],["Imunocomplexos","Síndrome nefrótica (malariae)"]]]],
+mic:[["Vírus × família",[["Influenza","Orthomyxoviridae"],["HIV","Retroviridae (Lentivírus)"],["Hepatite A","Picornaviridae"],["Hepatite B","Hepadnaviridae (DNA)"],["Hepatite C","Flaviviridae"]]],
+ ["Hepatite × marca",[["Hepatite A","Imunidade para a vida toda"],["Hepatite B","Cronifica em 90% dos RN"],["Hepatite C","Sem vacina, mas tem cura"],["Hepatite D","Precisa do HBsAg"],["Hepatite E","Grave em gestantes"]]],
+ ["Esquema × situação",[["Tenofovir + entricitabina","PrEP"],["Tenofovir + lamivudina + dolutegravir","TARV inicial e PEP"],["Oseltamivir","Influenza em grupo de risco, até 48 h"],["Vacina + imunoglobulina até 12 h","RN de mãe HBsAg positivo"]]],
+ ["CD4 × doença típica",[["> 500","Herpes zoster"],["200 a 500","Tuberculose, candidíase oral"],["50 a 200","Neurotoxoplasmose, pneumocistose"],["< 50","CMV disseminado, Kaposi"]]],
+ ["Exemplo × característica",[["Adenovírus","Não envelopado, fecal-oral"],["Influenza","Simetria helicoidal"],["Febre amarela","Vacina de vírus vivo atenuado"],["Raiva","Vacina de vírus inativado"]]]],
+imu:[["Doença × tipo de hipersensibilidade",[["Anafilaxia por camarão","Tipo I"],["Anemia hemolítica autoimune","Tipo II"],["Doença do soro","Tipo III"],["Dermatite de contato por níquel","Tipo IV"]]],
+ ["Doença × tipo (de novo, outras doenças)",[["Asma alérgica","Tipo I"],["Miastenia gravis","Tipo II"],["LES","Tipo III"],["Teste PPD","Tipo IV"]]],
+ ["Imunodeficiência × defeito",[["Doença granulomatosa crônica","Oxidase dos fagócitos"],["LAD-1","Integrina β2 (CD18)"],["Chédiak-Higashi","LYST"],["SCID","Adenosina desaminase"],["Hiper-IgM","CD40L (CD154)"],["DiGeorge","Ausência de timo"]]],
+ ["Rejeição × marca",[["Hiperaguda","Anticorpos pré-formados, minutos"],["Aguda celular","Tubulite e endotelite"],["Crônica","Vasculopatia do enxerto"],["DECH","Linfócitos do doador atacam"]]],
+ ["Citocina × função",[["IL-4","Troca de isotipo para IgE"],["IL-5","Eosinófilos"],["IL-13","Muco"],["IFN-γ","Ativa macrófago"],["IL-17","Recruta neutrófilos"]]]],
+pat:[["Gene × tumor",[["RET","Carcinoma de tireoide"],["RAS","Adenocarcinoma de pâncreas"],["BCR-ABL","Leucemia mieloide crônica"],["MYC","Linfoma de Burkitt"],["JAK2","Policitemia vera"],["APC","Polipose adenomatosa colônica"]]],
+ ["Tecido × tumor maligno",[["Epitélio","Carcinoma"],["Músculo liso","Leiomiossarcoma"],["Tecido linfoide","Linfoma"],["Plasmócito","Mieloma"]]],
+ ["Mama: achado × TNM",[["Tumor de 1,5 cm","T1"],["Tumor de 4 cm","T2"],["Tumor de 6 cm","T3"],["Infiltra a pele","T4"],["3 linfonodos axilares","N1"],["7 linfonodos axilares","N2"]]],
+ ["Mecanismo × exemplo",[["Antígeno oncofetal","CEA e AFP"],["Checkpoint","PD-1 (pembrolizumabe)"],["Mucina","CA-125"],["Antígeno de diferenciação","CD20, HER2"]]],
+ ["Primário × primeiro sítio de metástase",[["Boca","Linfonodos cervicais"],["Colo do útero","Linfonodos pélvicos"],["Mama","Linfonodos axilares"],["Pulmão","Linfonodos mediastinais"]]]]
+};
+
+/* ---------- 🕵️ CAÇA À PALAVRA TROCADA: [frase com [[errado]], certo, [distratores], explicação, fonte] ---------- */
+const CACA={
+par:[["O sequestro, com desaparecimento das formas maduras do sangue periférico, é uma forma de virulência do [[P. vivax]] e se dá pelo desenvolvimento de protuberâncias.","P. falciparum",["P. malariae","P. ovale"],"Knobs com PfEMP1 são do falciparum.","Socrative T32 · Q4"],
+ ["O P. falciparum invade hemácias de qualquer idade, enquanto o P. vivax invade preferencialmente hemácias [[maduras]].","reticulócitos",["nucleadas","falciformes"],"O vivax invade reticulócitos. Quem invade as maduras é o malariae.","Socrative T32 · Q6"],
+ ["Após invadir o hepatócito, o parasito perde o complexo apical e se arredonda. Essa forma é chamada de [[merozoíto]].","trofozoíto",["esporozoíto","gametócito"],"A forma arredondada é o trofozoíto. Ela vira esquizonte, que libera merozoítos.","Socrative T32 · Q12"],
+ ["O Plasmodium falciparum está relacionado à febre terçã [[benigna]].","maligna",["quartã","contínua"],"Vivax e ovale causam a terçã benigna.","Socrative T32 · Q5"],
+ ["Nos oocistos da parede gástrica do mosquito ocorre reprodução [[sexuada]].","assexuada (esporogonia)",["por fecundação","por exflagelação"],"A sexuada é a fecundação no estômago. No oocisto ocorre a esporogonia.","Socrative T32 · Q2"],
+ ["Os casos mais fatais de malária estão relacionados com o [[P. vivax]].","P. falciparum",["P. ovale","P. malariae"],"O falciparum invade hemácias de qualquer idade e faz sequestro.","Socrative T32 · Q14"],
+ ["A malária é uma infecção febril [[crônica]] causada por Plasmodium e transmitida pelo Anopheles.","aguda",["latente","assintomática"],"A malária é uma doença febril aguda.","Compilado · Q7"],
+ ["Pacientes com traço falcêmico e talassemia são [[mais suscetíveis]] à malária.","mais protegidos",["imunes a todas as espécies","resistentes ao tratamento"],"O K⁺ intracelular baixo mata o parasito.","Compilado · Q10"],
+ ["O exame mais sensível e específico para malária é a pesquisa do parasito em [[esfregaço de sangue periférico]].","gota espessa",["sorologia","aspirado de medula"],"A gota espessa concentra mais sangue por campo.","Compilado · Q4"],
+ ["O ciclo eritrocítico causa os sintomas, assim como a passagem pelo fígado, que é [[patogênica]].","assintomática",["hemorrágica","febril"],"A fase hepática não dá sintomas.","Compilado · Q17"],
+ ["Os hipnozoítos são formas dormentes de [[P. falciparum]] e P. malariae.","P. vivax e P. ovale",["P. knowlesi","P. falciparum e P. ovale"],"Só vivax e ovale formam hipnozoíto.","Padrão da prova"],
+ ["Após a fase inicial, a febre da malária assume caráter [[contínuo]].","intermitente",["vespertino","ausente"],"A febre acompanha o ciclo eritrocítico: 48 h ou 72 h.","Compilado · Q14"]],
+mic:[["Os vírus [[envelopados]] são mais estáveis ao ambiente e frequentemente transmitidos pela via fecal-oral.","não envelopados",["helicoidais","de DNA"],"O envelope é frágil. Os não envelopados (HAV, adenovírus, rotavírus) resistem.","Micro T?? · Q1"],
+ ["O HIV é transmitido por via sexual, sanguínea, vertical, ocupacional e por [[picadas de insetos hematófagos]].","compartilhamento de agulhas",["contato casual","uso de banheiros"],"Insetos não transmitem HIV. Era o intruso da lista.","Micro T?? · Q2"],
+ ["A mãe HIV positiva [[pode e deve]] amamentar, pois o leite aumenta a imunidade do RN.","não deve",["deve só no 1º mês para","pode só com TARV e"],"No Brasil a amamentação é contraindicada.","Micro T37 · Q4"],
+ ["O principal exame de triagem para o diagnóstico do HIV é o [[Western blot]].","ELISA",["PCR","cultura de células"],"Caiu nas três provas. O Western blot confirma.","Micro T??, T37 e T38"],
+ ["Recomenda-se que a [[PrEP]] se inicie o mais breve possível após a exposição de risco, até 72 h.","PEP",["TARV","vacina"],"PrEP é antes. PEP é depois.","Micro T38 · Q5"],
+ ["A principal forma de transmissão da hepatite C é [[sexual]], daí a prevenção com preservativo.","parenteral",["fecal-oral","vertical"],"A via sexual é pouco frequente na hepatite C.","Micro T37 · Q8"],
+ ["O vírus A confere imunidade por toda a vida, [[assim como o vírus da hepatite C]].","o que não ocorre na hepatite C",["assim como o da hepatite D","assim como o da hepatite B crônica"],"A hepatite C não confere imunidade. A cauda era falsa.","Micro T37 · Q7"],
+ ["O vírus da hepatite [[E]], transmitido pela via fecal-oral, cronifica em 80% dos acometidos.","C",["A","D"],"Quem cronifica em 80% é a C (parenteral).","Micro T38 · Q7"],
+ ["[[Todos os]] pacientes com sintomas de gripe devem receber oseltamivir.","Só os de grupo de risco",["Nenhum dos","Só os vacinados"],"Oseltamivir é para grupo de risco, até 48 h.","Micro T37 · Q6"],
+ ["O HIV, quando liberado das células, [[já é infeccioso]] e pode infectar novas células imediatamente.","precisa da protease para amadurecer",["precisa da integrase para sair","precisa do CD8 para entrar"],"O vírion recém-brotado é imaturo.","Micro T37 · Q1"],
+ ["O vírus da Influenza possui genoma de RNA, sendo [[apenas o tipo A]] segmentado.","os tipos A, B e C",["apenas o tipo B","nenhum tipo"],"A e B têm 8 segmentos, C tem 7.","Micro T?? · Q9"],
+ ["A hepatite C tem maior chance de cronificar em [[crianças e recém-nascidos]].","qualquer idade (cerca de 80%)",["idosos","gestantes"],"Cronificar em 90% dos RN é a hepatite B.","Micro T37 · Q10"],
+ ["O esquema inicial da TARV tem 2 inibidores de transcriptase reversa e 1 inibidor de [[protease]].","integrase",["neuraminidase","fusão"],"Tenofovir + lamivudina + dolutegravir. Atualização de 2026.","Slides da Prof.ª Camila"]],
+imu:[["A reação tipo I é rápida no 2º contato porque a IgE já está fixada em [[linfócitos T citotóxicos]].","mastócitos e basófilos",["neutrófilos","hemácias"],"O 1º contato sensibiliza e a IgE fica nos receptores de mastócitos e basófilos.","Monitoria · Q1"],
+ ["O papel central da IL-4 é [[inibir]] a troca de isotipo para IgE.","promover",["bloquear","reverter"],"IL-4 leva o linfócito B a produzir IgE.","Monitoria · Q2"],
+ ["A IL-13 atua [[reduzindo]] a secreção de muco nas vias aéreas.","aumentando",["bloqueando","não alterando"],"IL-13 aumenta o muco na asma.","Monitoria · Q2"],
+ ["Os linfócitos Th2 são ativados principalmente por [[IL-12 e IFN-γ]].","IL-4",["IL-17","TGF-β"],"IL-12 e IFN-γ induzem Th1.","Monitoria · Q2"],
+ ["Na anafilaxia, a hipotensão e o edema de glote vêm de [[vasoconstrição]] generalizada.","vasodilatação e aumento da permeabilidade",["bradicardia","trombose"],"Liberação maciça de histamina pelos mastócitos.","Monitoria · Q4"],
+ ["Na miastenia gravis, os anticorpos [[estimulam]] os receptores de acetilcolina.","bloqueiam",["destroem a mielina dos","fagocitam"],"Tipo II sem destruição: bloqueio funcional.","Monitoria · Q6"],
+ ["O PPD é hipersensibilidade tipo [[I]], com endurado em 48 h.","IV",["II","III"],"Linfócitos T sensibilizados (CD4) e macrófagos.","Monitoria · Q9"],
+ ["Na doença do soro, o tamanho dos imunocomplexos [[não influencia]] onde eles se depositam.","influencia",["anula","inverte"],"Complexos pequenos escapam da fagocitose.","Monitoria · Q7"],
+ ["A rejeição hiperaguda é mediada por [[linfócitos T CD8]] gerados após o transplante.","anticorpos pré-formados",["células NK","macrófagos"],"Ocorre em minutos a horas, com trombose do enxerto.","Aula de transplantes"],
+ ["No início da infecção pelo HIV predomina o correceptor [[CXCR4]].","CCR5",["CD8","CD28"],"CCR5 no início, CXCR4 na fase avançada.","Aula de imunodeficiências"],
+ ["Na DECH, os linfócitos [[do receptor]] atacam pele, fígado e intestino.","do doador",["maternos","do gêmeo"],"A DECH é o enxerto atacando o hospedeiro.","Aula de transplantes"],
+ ["O déficit de C1-inibidor tem herança [[autossômica recessiva]], como os demais déficits do complemento.","autossômica dominante",["ligada ao X","mitocondrial"],"Ele é a exceção. A properdina é ligada ao X.","Aula de imunodeficiências"]],
+pat:[["O centro da carcinogênese é o dano genético [[letal]].","não letal",["reversível","epigenético"],"Célula com dano letal morre e não forma tumor.","Pato AP1 T36 · Q7"],
+ ["A carcinogênese se dá por [[ativação]] de genes supressores de tumor.","perda ou lesão",["duplicação","superexpressão"],"Supressores e genes de reparo são perdidos. Proto-oncogenes são ativados.","Pato AP1 T36 · Q7"],
+ ["O tumor é formado pela expansão clonal de [[várias células]] que sofreram mutação.","uma única célula",["células-tronco normais","células inflamatórias"],"Caiu duas vezes, na T38 Q4 e na Q7.","Pato AP1 T38"],
+ ["O estadiamento possui [[menor]] valor clínico que a graduação.","maior",["igual","nenhum"],"A frase que mais volta: caiu em 3 formatos.","Pato AP1 T38 · Q8"],
+ ["O gene RET está ligado ao carcinoma [[gástrico]].","de tireoide",["de pâncreas","de cólon"],"RAS está ligado ao pâncreas.","Pato AP1 T36 · Q8"],
+ ["Os linfócitos T CD8 reconhecem antígenos tumorais em MHC de classe [[II]].","I",["III","IV"],"CD8 → MHC I. CD4 → MHC II.","Pato AP2 T37 · Q4"],
+ ["A principal célula ativa diretamente contra os tumores é o linfócito T [[CD4]].","CD8",["regulatório","B"],"O citotóxico é o CD8.","Pato AP2 T37 · Q4"],
+ ["O oncogene mais associado a neoplasias é o [[p53]], mutado em cerca de 50% dos cânceres.","RAS",["RB","APC"],"O p53 é supressor, não oncogene.","Pato AP1 T38 · Q6"],
+ ["Receptores de fator de crescimento mutados [[precisam]] se ligar ao fator para haver carcinogênese.","não precisam",["precisam em dobro","dependem sempre"],"O receptor mutado se ativa sozinho.","Pato AP1 T36 · Q8"],
+ ["A via de disseminação mais comum das neoplasias epiteliais é a [[hematogênica]].","linfática",["implante em cavidades","perineural"],"Carcinoma prefere a via linfática. Sarcoma, a hematogênica.","Pato AP1 T36 · Q10"],
+ ["A caquexia é o principal representante das [[síndromes paraneoplásicas]].","manifestações sistêmicas (não é SPN)",["metástases","efeitos locais"],"A caquexia não é classificada como SPN.","Pato AP2 T37 · Q9"],
+ ["A produção ectópica de ACTH é mais relacionada ao carcinoma [[escamoso]] de pulmão.","de pequenas células",["adenocarcinoma","de grandes células"],"O PTHrP é que é típico do escamoso.","Pato AP2 T37 · Q9"],
+ ["A hipercalcemia por [[osteólise metastática]] é uma síndrome paraneoplásica.","PTHrP",["imobilização","vitamina D"],"A osteólise é efeito direto da metástase.","Slides de alterações clínicas"]]
+};
+
+/* ---------- 👆 DESLIZE V/F: [afirmativa, V=1/F=0, comentário] ---------- */
+const VF={
+par:[["Hipnozoítos de P. vivax e P. ovale causam recaídas tardias, de 45 dias a 6 meses.",1,""],["O P. malariae invade apenas reticulócitos.",0,"O malariae invade hemácias maduras."],["Na transfusão não há ciclo exoeritrocítico.",1,""],["A fecundação ocorre nas glândulas salivares do mosquito.",0,"A fecundação ocorre no intestino médio."],["O ritmo febril é determinado pelo ciclo esquizogônico eritrocítico.",1,""],["A sorologia é o exame de escolha na suspeita aguda.",0,"O exame de escolha é a gota espessa."],["Duffy-negativos são resistentes ao P. vivax.",1,""],["O TNF-α pode causar lesão endotelial e malária pulmonar e renal.",1,""],["A cloroquina elimina os hipnozoítos.",0,"Os hipnozoítos pedem primaquina."],["A primaquina é contraindicada na gestação.",1,""],["No Brasil a malária é estável, com imunidade coletiva.",0,"No Brasil a malária é instável."],["Gametócitos se multiplicam nas hemácias e causam a febre.",0,"Gametócitos não se dividem no homem."],["O P. falciparum produz gametócitos tardiamente.",1,""],["Os merozoítos invadem hepatócitos e hemácias.",0,"Os merozoítos invadem só hemácias."],["Gota espessa negativa não exclui malária por P. vivax.",1,""],["Na malária cerebral, os sinais focais são a regra.",0,"Os sinais focais são incomuns."],["Quimioprofilaxia não é indicada para viagens dentro do Brasil.",1,""],["O P. malariae tem o maior período de incubação.",1,"De 18 a 40 dias."]],
+mic:[["Vírus são parasitas intracelulares obrigatórios.",1,""],["O envelope viral é totalmente produzido pelo vírus.",0,"A bicamada lipídica vem do hospedeiro."],["A hemaglutinina liga ao ácido siálico.",1,""],["Shift são mutações pontuais.",0,"Shift é rearranjo de segmentos. Mutações pontuais são o drift."],["Há tratamento, mas não há cura, para a hepatite B crônica.",1,""],["Há vacina para a hepatite C.",0,"Não existe vacina para a hepatite C."],["Mãe com hepatite B pode amamentar.",1,""],["A PEP dura 28 dias.",1,""],["Carga viral indetectável = intransmissível.",1,""],["O parto normal não oferece risco de transmissão do HIV.",0,"O parto é o momento de maior risco."],["Anticorpos anti-HA e anti-NA são protetores.",1,""],["O anti-HCV fica negativo após a cura.",0,"O anti-HCV fica positivo para sempre."],["A superinfecção pela hepatite D pode ser fulminante.",1,""],["A vacina da influenza é de vírus vivo.",0,"É de vírus inativado."],["O HBV é o único vírus hepatotrópico de DNA.",1,""],["Influenza A replica em aves, suínos e equinos.",1,""],["Dolutegravir é inibidor de protease.",0,"É inibidor de integrase."],["A janela imunológica vai até a detecção de anticorpos.",1,""]],
+imu:[["A fase tardia da asma alérgica ainda é tipo I.",1,""],["Miastenia gravis é hipersensibilidade tipo III.",0,"É tipo II."],["Febre reumática é tipo II por mimetismo.",1,""],["A doença do soro surge 7 a 10 dias após o soro.",1,""],["No LES o complemento fica alto.",0,"C3 e C4 ficam baixos."],["IFN-γ dos Th1 ativa macrófagos.",1,""],["Defeito humoral predispõe a bactérias encapsuladas.",1,""],["Déficit de C5–C9 predispõe a Neisseria.",1,""],["Na deficiência de adesão há excesso de pus.",0,"Não se forma pus."],["Hiper-IgM: falta CD40L.",1,""],["SCID afeta só a imunidade celular.",0,"Afeta a humoral e a celular."],["Gêmeos idênticos nunca rejeitam.",1,""],["A rejeição crônica é a principal causa atual de perda do enxerto.",1,""],["A DECH ocorre no autotransplante.",0,"Não ocorre no autotransplante."],["HLA-B57 protege no HIV.",1,""],["A Nef aumenta o MHC I.",0,"A Nef reduz o MHC I."],["RN de mãe HIV+: diagnóstico por RT-PCR.",1,"Os anticorpos maternos duram de 12 a 15 meses."],["Esplenectomia é imunodeficiência primária.",0,"É secundária (adquirida)."]],
+pat:[["O estadiamento vale mais que a graduação.",1,""],["Oncogenes são genes normais que sofreram mutação.",1,""],["Oncogenes induzem apoptose.",0,"Quem induz apoptose são os supressores."],["Fatores de crescimento costumam não estar mutados.",1,""],["APC diminui c-MYC e ciclina D1.",1,""],["bcl-2 é pró-apoptótico.",0,"bcl-2 é antiapoptótico."],["p21, p27 e p57 inibem CDKs.",1,""],["NK reconhece a perda de MHC I.",1,""],["Antígenos oncofetais existem em adultos normais.",0,"Existem em fetos e tumores."],["MMP-9 cliva o colágeno IV.",1,""],["A invasão sempre leva à metástase.",0,"Nem toda invasão leva à metástase."],["Mama T2 N1 M0 = estádio IIB.",1,""],["Qualquer M1 é estádio IV.",1,""],["Leiomioma é maligno.",0,"Leiomioma é benigno. O maligno é o leiomiossarcoma."],["Hipercalcemia por PTHrP é SPN.",1,""],["A neoplasia é reversível.",0,"A neoplasia é irreversível."],["Após quimio sem tumor residual: T0.",1,""],["Li-Fraumeni: TP53 germinativo.",1,""]]
+};
+
+/* ---------- 🧩 SEQUÊNCIA: [título, [itens na ordem certa]] ---------- */
+const SEQ={
+par:[["Ciclo no homem",["Esporozoíto inoculado","Hepatócito: trofozoíto","Esquizonte tecidual","Merozoítos","Hemácia: anel","Esquizonte sanguíneo","Ruptura e febre"]],
+ ["Ciclo no mosquito",["Gametócitos ingeridos","Exflagelação","Zigoto","Oocineto","Oocisto","Esporozoítos na glândula salivar"]],
+ ["O paroxismo",["Mal-estar e cefaleia","Calafrio","Febre até 41 °C","Sudorese profusa","Fraqueza e alívio"]],
+ ["Linha do tempo após o tratamento",["Recrudescência (até D28)","Recaída (D29 a D60)","Reinfecção (após D60)"]]],
+mic:[["Replicação viral",["Adsorção","Penetração","Desnudamento","Transcrição","Tradução","Montagem","Liberação"]],
+ ["Ciclo do HIV",["gp120 liga o CD4","Liga o correceptor","gp41 faz a fusão","Transcrição reversa","Integração (provírus)","Brotamento","Maturação pela protease"]],
+ ["Entrada e saída do Influenza",["HA liga o ácido siálico","Endocitose","Desnudamento","Transcrição e tradução","Brotamento","NA libera os vírions"]],
+ ["Fases do HIV",["Infecção aguda","Latência clínica","Sintomática inicial (CD4 > 500)","Intermediária (200 a 500)","Tardia (50 a 200)","Avançada (< 50)"]]],
+imu:[["Hipersensibilidade tipo I",["1º contato com o alérgeno","Th2 e IL-4","IgE fixa em mastócitos","2º contato: ligação cruzada","Degranulação (histamina)","Fase tardia: eosinófilos"]],
+ ["DTH (PPD)",["4 h: neutrófilos","12 h: linfócitos T e monócitos","18 a 24 h: fibrina e edema","48 h: endurado"]],
+ ["Rejeições no tempo",["Hiperaguda (minutos)","Aguda (dias a semanas)","Crônica (meses a anos)"]],
+ ["Entrada do HIV",["gp120 liga o CD4","Muda de conformação","Liga CCR5 ou CXCR4","gp41 expõe o peptídeo de fusão","Fusão das membranas"]]],
+pat:[["Carcinogênese",["Iniciação (mutação)","Promoção","Progressão"]],
+ ["Cascata da metástase",["Perde a E-caderina","MMP-9 degrada a MEC","Liga-se à nova MEC","Migração","Entra no vaso","Êmbolo com plaquetas","Para no leito capilar"]],
+ ["Proliferação normal",["Fator de crescimento liga o receptor","Receptor ativado","Proteínas transdutoras","Sinal ao núcleo","Fatores de transcrição","Entrada no ciclo celular"]],
+ ["Laudo → prognóstico (mama)",["Túbulos + atipia + mitoses","Grau (Elston)","Tamanho → T","Linfonodos → N","Metástase → M","Estádio","Sobrevida em 5 anos"]]]
+};
+
+const ICON={
+par:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M24 20c0-5 3-8 6-8M24 20c0-5-3-8-6-8"/><ellipse cx="24" cy="26" rx="4" ry="9" fill="currentColor" fill-opacity=".18"/><path d="M20 22 7 14M28 22l13-8M20 27 8 30M28 27l12 3M21 32l-8 8M27 32l8 8M24 35v9"/><path d="M14 10c3 3 6 4 10 4s7-1 10-4" opacity=".55"/></svg>',
+mic:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="11" fill="currentColor" fill-opacity=".18"/><path d="M24 13V6M24 42v-7M13 24H6M42 24h-7M16 16l-5-5M37 37l-5-5M32 16l5-5M11 37l5-5"/><circle cx="24" cy="5" r="2.2" fill="currentColor"/><circle cx="24" cy="43" r="2.2" fill="currentColor"/><circle cx="5" cy="24" r="2.2" fill="currentColor"/><circle cx="43" cy="24" r="2.2" fill="currentColor"/><circle cx="20" cy="22" r="2" fill="currentColor"/><circle cx="27" cy="27" r="2.5" fill="currentColor"/></svg>',
+imu:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 9 11v12c0 9 6 16 15 20 9-4 15-11 15-20V11Z" fill="currentColor" fill-opacity=".18"/><path d="M24 34V22M24 22l-7-7M24 22l7-7"/><circle cx="16" cy="14" r="2.2" fill="currentColor"/><circle cx="32" cy="14" r="2.2" fill="currentColor"/></svg>',
+pat:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6h8M22 6v10l-8 14a6 6 0 0 0 5 9h10a6 6 0 0 0 5-9l-8-14V6"/><path d="M15 31h18" opacity=".5"/><circle cx="21" cy="34" r="2" fill="currentColor"/><circle cx="27" cy="33" r="1.6" fill="currentColor"/><path d="M14 44h20"/></svg>'};
+const GAMES={lig:{n:"Ligações",i:"🔗",d:"Toque num item e depois no par dele"},caca:{n:"Caça à palavra trocada",i:"🕵️",d:"Ache a palavra errada e conserte"},vf:{n:"Deslize V ou F",i:"👆",d:"Direita = verdadeiro · esquerda = falso"},seq:{n:"Monte a sequência",i:"🧩",d:"Toque nos blocos na ordem certa"}};
+const ORDER=["par","mic","imu","pat"];
+
+/* ---------- estado salvo ---------- */
+let S={xp:0,best:{},seen:{},rec:0};
+try{const r=localStorage.getItem("arena-m3");if(r)S={...S,...JSON.parse(r)};}catch(e){}
+let dbRef=null,saveT=null,writing=false,dirty=false;
+function save(){try{localStorage.setItem("arena-m3",JSON.stringify(S));}catch(e){}if(!dbRef)return;dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,1200);}
+async function flush(){if(!dbRef||writing||!dirty)return;writing=true;dirty=false;try{await dbRef.set(JSON.parse(JSON.stringify(S)));}catch(e){}writing=false;if(dirty)flush();}
+(async()=>{const use=window.claude?.use;if(!use)return;try{const [db,user]=await Promise.all([use("db"),use("user")]);if(!db||!user)return;const id=await user.id();if(!id)return;
+  dbRef=db.doc("data/users/"+id+"/arena");const snap=await dbRef.get();if(snap.exists){const c=snap.data()||{};
+  S={...S,...c,xp:Math.max(S.xp||0,c.xp||0),rec:Math.max(S.rec||0,c.rec||0),best:{...(c.best||{}),...(S.best||{})},seen:{...(c.seen||{}),...(S.seen||{})}};if(view.v!=="play")render();}save();}catch(e){}})();
+
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function total(area){return LIG[area].length+CACA[area].length+VF[area].length+SEQ[area].length;}
+function seenCount(area){return Object.keys(S.seen).filter(k=>k.startsWith(area+":")&&S.seen[k]).length;}
+function mark(key,ok){if(ok)S.seen[key]=1;}
+function gain(n){S.xp=(S.xp||0)+n;}
+function pick(area,type,list){/* prioriza o que ainda não acertou */
+  const idx=list.map((_,i)=>i);const fresh=idx.filter(i=>!S.seen[area+":"+type+":"+i]);return shuffle(fresh.length?fresh:idx);}
+
+/* ---------- navegação ---------- */
+let view={v:"home"},run=null;
+function go(v){view=v;run=null;render();window.scrollTo({top:0});}
+function topbar(back){return `<div class="top">${back?`<button class="back" id="bk">← ${back}</button>`:`<div class="brand">Arena M3<small>Provas antigas como jogo</small></div>`}<div class="stats"><span class="pill">⭐ ${S.xp||0} XP</span><span class="pill">🔥 ${S.rec||0}</span></div></div>`;}
+
+function render(){const app=$("#app");
+  if(view.v==="home"){
+    app.innerHTML=topbar()+`<div class="rooms">${ORDER.map(a=>{const p=Math.round(100*seenCount(a)/total(a));
+      return `<button class="room" style="--acc:var(--${a})" data-a="${a}"><div>${ICON[a]}<h2>${AREAS[a].nome}</h2><div class="s">${AREAS[a].prova}</div></div><div><div class="bar"><span style="width:${p}%"></span></div><div class="pct">${p}% dominado</div></div></button>`;}).join("")}</div>
+      <button class="roulette" id="rol"><span class="die">🎲</span><span><b>Roleta</b><span>Um desafio de cada vez, de qualquer sala e de qualquer jogo. Você tem 3 vidas.</span></span></button>
+      <p class="note">Tudo aqui vem das suas provas antigas, dos slides e da monitoria. Uma sala fica 100% quando você acerta cada item pelo menos uma vez.</p>`;
+    app.querySelectorAll(".room").forEach(b=>b.onclick=()=>go({v:"room",a:b.dataset.a}));
+    $("#rol").onclick=startRoulette;return;}
+  if(view.v==="room"){const a=view.a;
+    app.innerHTML=topbar("Mapa")+`<div class="rhead" style="--acc:var(--${a})">${ICON[a]}<div><h2>${AREAS[a].nome}</h2><p>${AREAS[a].sub}</p><p><b>${AREAS[a].prova}</b></p></div></div>
+    <div class="games">${Object.entries(GAMES).map(([g,x])=>{const b=S.best[a+":"+g];
+      return `<button class="game" style="--acc:var(--${a})" data-g="${g}"><span class="ic">${x.i}</span><span><b>${x.n}</b><span>${x.d}</span></span><span class="best">${b!=null?"recorde "+b+"%":"novo"}</span></button>`;}).join("")}</div>`;
+    $("#bk").onclick=()=>go({v:"home"});
+    app.querySelectorAll(".game").forEach(b=>b.onclick=()=>startMission(a,b.dataset.g));return;}
+  if(view.v==="play"){app.innerHTML=topbar(run.rol?"Sair da roleta":AREAS[run.a].nome)+`<div class="play" id="play" style="--acc:var(--${run.a})"></div>`;
+    $("#bk").onclick=()=>run.rol?endRoulette():go({v:"room",a:run.a});drawStep();}
+}
+
+/* ---------- missão: 5 desafios do mesmo jogo ---------- */
+function startMission(a,g){const list={lig:LIG,caca:CACA,vf:VF,seq:SEQ}[g][a];const ord=pick(a,g,list);
+  const n=g==="vf"?10:g==="lig"?3:g==="seq"?3:6;
+  view={v:"play"};run={a,g,items:ord.slice(0,Math.min(n,ord.length)),k:0,ok:0,res:[],rol:false};render();}
+function drawStep(){const P=$("#play");
+  if(run.rol){P.style.setProperty("--acc",`var(--${run.a})`);}
+  if(!run.rol&&run.k>=run.items.length)return showResult();
+  const prog=run.rol?`<div class="lives">${"❤️".repeat(run.lives)}${"🤍".repeat(3-run.lives)} <span class="pill">${run.streak} acertos</span></div>`:`<div class="progress">${run.items.map((_,i)=>`<i class="${i<run.k?(run.res[i]?"on":"bad"):""}"></i>`).join("")}</div>`;
+  P.innerHTML=`<div class="ptitle"><h3>${GAMES[run.g].i} ${GAMES[run.g].n}</h3><span class="k">${AREAS[run.a].nome}</span></div>${prog}<div id="stage"></div>`;
+  ({lig:gLig,caca:gCaca,vf:gVF,seq:gSeq})[run.g](run.items[run.k]);}
+function done(ok,weight){/* chamado ao fim de cada desafio */
+  run.res[run.k]=ok;if(ok){run.ok++;gain(weight||10);}mark(run.a+":"+run.g+":"+run.items[run.k],ok);save();
+  if(run.rol){if(ok){run.streak++;if(run.streak>(S.rec||0)){S.rec=run.streak;save();}}else run.lives--;}}
+function nextBtn(label){return `<div class="row"><button class="btn" id="nx">${label||"Próximo"}</button></div>`;}
+function bindNext(){const b=$("#nx");if(b){b.onclick=()=>{if(run.rol)return rollNext();run.k++;drawStep();};b.focus();}}
+function showResult(){const pct=Math.round(100*run.ok/run.items.length);const key=run.a+":"+run.g;
+  if(S.best[key]==null||pct>S.best[key])S.best[key]=pct;save();
+  const others=Object.keys(GAMES).filter(g=>g!==run.g);const nextG=rnd(others);
+  $("#play").innerHTML=`<div class="result"><div class="big">${pct}%</div><p>${run.ok} de ${run.items.length} em ${GAMES[run.g].n}</p>
+    <button class="btn" id="nxg">${GAMES[nextG].i} Agora: ${GAMES[nextG].n}</button>
+    <div class="row"><button class="btn ghost" id="rep">Jogar de novo</button><button class="btn ghost" id="rm">Voltar à sala</button></div></div>`;
+  $("#nxg").onclick=()=>startMission(run.a,nextG);$("#rep").onclick=()=>startMission(run.a,run.g);$("#rm").onclick=()=>go({v:"room",a:run.a});}
+
+/* ---------- 🔗 ligações ---------- */
+function gLig(i){const [tit,pairs]=LIG[run.a][i];const use=run.rol?shuffle(pairs).slice(0,4):pairs;
+  const L=shuffle(use.map((p,j)=>({t:p[0],j}))),R=shuffle(use.map((p,j)=>({t:p[1],j})));
+  $("#stage").innerHTML=`<p class="hint"><b>${esc(tit)}</b>. Toque à esquerda e depois no par à direita.</p>
+   <div class="lig" id="lig"><svg class="lines" id="lines"></svg><div class="col">${L.map(x=>`<button class="node" data-s="L" data-j="${x.j}">${esc(x.t)}</button>`).join("")}</div>
+   <div class="col">${R.map(x=>`<button class="node" data-s="R" data-j="${x.j}">${esc(x.t)}</button>`).join("")}</div></div><div id="after"></div>`;
+  let sel=null,errs=0,left=use.length;const lines=[];
+  function draw(){const box=$("#lig"),svg=$("#lines");if(!box)return;const r0=box.getBoundingClientRect();
+    svg.innerHTML=lines.map(([a,b])=>{const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+      const x1=ra.right-r0.left,y1=ra.top+ra.height/2-r0.top,x2=rb.left-r0.left,y2=rb.top+rb.height/2-r0.top;
+      return `<path d="M${x1} ${y1} C ${x1+18} ${y1}, ${x2-18} ${y2}, ${x2} ${y2}" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="4" fill="var(--ok)"/><circle cx="${x2}" cy="${y2}" r="4" fill="var(--ok)"/>`;}).join("");}
+  window.onresize=draw;
+  document.querySelectorAll("#lig .node").forEach(b=>b.onclick=()=>{if(b.classList.contains("done"))return;
+    if(b.dataset.s==="L"){document.querySelectorAll('#lig .node[data-s="L"]').forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b;return;}
+    if(!sel){b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),350);return;}
+    if(sel.dataset.j===b.dataset.j){sel.classList.remove("sel");sel.classList.add("done");b.classList.add("done");lines.push([sel,b]);sel=null;left--;draw();
+      if(!left){const ok=errs<=1;done(ok,ok?15:5);$("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}">${ok?"Tudo ligado":"Ligado, mas com "+errs+" erros"}${errs?". Tente de novo depois para fixar.":"."}</div>`+(run.rol&&run.lives<=0?"":nextBtn());bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,900);}}
+    else{errs++;b.classList.add("shake");sel.classList.add("shake");const s2=sel;setTimeout(()=>{b.classList.remove("shake");s2.classList.remove("shake");},350);}});}
+
+/* ---------- 🕵️ caça à palavra trocada ---------- */
+function gCaca(i){const [frase,certo,dist,exp,src]=CACA[run.a][i];
+  const m=frase.match(/^(.*)\[\[(.+?)\]\](.*)$/);const pre=m[1],wrong=m[2],pos=m[3];
+  const words=s=>s.split(/(\s+)/).filter(x=>x.length).map(x=>/^\s+$/.test(x)?x:`<button class="w" data-t="0">${esc(x)}</button>`).join("");
+  $("#stage").innerHTML=`<p class="hint">Uma palavra (ou expressão) desta frase de prova foi trocada. <b>Toque nela.</b></p>
+   <div class="sent" id="sent">${words(pre)}<button class="w" data-t="1">${esc(wrong)}</button>${words(pos)}</div><div id="after"></div>`;
+  let tries=0;
+  document.querySelectorAll("#sent .w").forEach(b=>b.onclick=()=>{if(document.querySelector("#sent .found"))return;
+    if(b.dataset.t==="1"){b.classList.add("found");const opts=shuffle([certo,...dist]);
+      $("#after").innerHTML=`<p class="hint" style="margin-top:.8rem">Achou. Agora <b>troque pela palavra certa</b>:</p><div class="fix">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+      document.querySelectorAll(".fix button").forEach(f=>f.onclick=()=>{if(document.querySelector(".fix .ok"))return;
+        const ok=f.dataset.o===certo;document.querySelectorAll(".fix button").forEach(x=>{x.disabled=true;if(x.dataset.o===certo)x.classList.add("ok");else if(x===f)x.classList.add("bad");});
+        b.textContent=certo;b.classList.remove("found");b.classList.add("fixed");
+        const full=ok&&tries===0;done(full,full?15:5);
+        $("#after").insertAdjacentHTML("beforeend",`<div class="fb ${full?"ok":"bad"}"><b>${full?"Perfeito.":ok?"Consertou, mas errou o lugar antes.":"Era: "+esc(certo)+"."}</b> ${esc(exp)}<small>${esc(src)}</small></div>`+(run.rol&&run.lives<=0?"":nextBtn()));bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1200);});}
+    else{tries++;b.classList.add("miss");}});}
+
+/* ---------- 👆 deslize V ou F ---------- */
+function gVF(i){const [t,v,exp]=VF[run.a][i];const nextIdx=run.rol?null:run.items[run.k+1];
+  $("#stage").innerHTML=`<div class="deck">${nextIdx!=null?`<div class="card under">${esc(VF[run.a][nextIdx][0])}</div>`:""}<div class="card" id="card"><span class="lab lf">FALSO</span><span class="lab lv">VERDADEIRO</span>${esc(t)}</div></div>
+   <div class="swipehint"><span>← falso</span><span>verdadeiro →</span></div><div class="vfb" id="vfb"><button class="f" id="bf">F</button><button class="v" id="bv">V</button></div><div id="after"></div>`;
+  const c=$("#card");let x0=null,dx=0,answered=false;
+  const decide=ans=>{if(answered)return;answered=true;const ok=ans===v;c.style.transition="transform .3s, opacity .3s";c.style.transform=`translateX(${ans?420:-420}px) rotate(${ans?18:-18}deg)`;c.style.opacity="0";
+    done(ok,8);$("#vfb").hidden=true;
+    $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo":"Errou"}: é ${v?"VERDADEIRO":"FALSO"}.</b> ${esc(exp||"")}</div>`+(run.rol&&run.lives<=0?"":nextBtn());bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1200);};
+  c.addEventListener("pointerdown",e=>{x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition="none";});
+  c.addEventListener("pointermove",e=>{if(x0==null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+    c.querySelector(".lv").style.opacity=Math.max(0,Math.min(1,dx/90));c.querySelector(".lf").style.opacity=Math.max(0,Math.min(1,-dx/90));});
+  const up=()=>{if(x0==null)return;x0=null;if(Math.abs(dx)>90)decide(dx>0?1:0);else{c.style.transition="transform .2s";c.style.transform="";c.querySelectorAll(".lab").forEach(l=>l.style.opacity=0);}dx=0;};
+  c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+  $("#bf").onclick=()=>decide(0);$("#bv").onclick=()=>decide(1);}
+
+/* ---------- 🧩 sequência ---------- */
+function gSeq(i){const [tit,items]=SEQ[run.a][i];const pool=shuffle(items.map((t,j)=>({t,j})));const ans=[];
+  const paint=()=>{$("#stage").innerHTML=`<p class="hint"><b>${esc(tit)}</b>. Toque nos blocos na ordem certa. Toque num espaço preenchido para devolver o bloco.</p>
+    <div class="slots">${items.map((_,k)=>`<button class="slot ${ans[k]?"filled":""}" data-k="${k}"><span class="n">${k+1}</span><span>${ans[k]?esc(ans[k].t):""}</span></button>`).join("")}</div>
+    <div class="pool">${pool.filter(p=>!ans.includes(p)).map(p=>`<button class="chipb" data-j="${p.j}">${esc(p.t)}</button>`).join("")}</div>
+    ${ans.length===items.length?`<div class="row"><button class="btn" id="chk">Conferir</button></div>`:""}<div id="after"></div>`;
+    document.querySelectorAll(".chipb").forEach(b=>b.onclick=()=>{ans.push(pool.find(p=>p.j==b.dataset.j));paint();});
+    document.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(ans[k]){ans.splice(k,1);paint();}});
+    const ck=$("#chk");if(ck)ck.onclick=check;};
+  const check=()=>{let right=0;document.querySelectorAll(".slot").forEach((s,k)=>{s.onclick=null;const ok=ans[k].j===k;if(ok)right++;s.classList.add(ok?"ok":"bad");});
+    $("#chk").remove();const ok=right===items.length;done(ok,ok?20:5);
+    $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Sequência perfeita.":right+" de "+items.length+" no lugar certo."}</b>${ok?"":"<br>Ordem certa: "+items.map(esc).join(" → ")}</div>`+(run.rol&&run.lives<=0?"":nextBtn());bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1500);};
+  paint();}
+
+/* ---------- 🎲 roleta ---------- */
+function startRoulette(){view={v:"play"};run={rol:true,lives:3,streak:0,ok:0,res:[],k:0,items:[]};rollNext(true);}
+function rollNext(first){if(run.lives<=0)return endRoulette();
+  const a=rnd(ORDER),g=rnd(Object.keys(GAMES).filter(x=>x!==run.g));
+  const list={lig:LIG,caca:CACA,vf:VF,seq:SEQ}[g][a];run.a=a;run.g=g;run.k=0;run.items=[pick(a,g,list)[0]];run.res=[];
+  if(first)render();else drawStep();}
+function endRoulette(){const n=run.streak||0;$("#play").innerHTML=`<div class="result"><div class="big">🔥 ${n}</div><p>acertos nesta rodada · seu recorde: ${S.rec||0}</p><button class="btn" id="again">Girar de novo</button><div class="row"><button class="btn ghost" id="home">Mapa</button></div></div>`;
+  $("#again").onclick=startRoulette;$("#home").onclick=()=>go({v:"home"});}
+
+render();
+</script>
