@@ -6,10 +6,18 @@ B = "/tmp/claude-0/-home-user-Medicina-estudos-/8acad789-108f-5127-95d0-efc1b428
 OUT = "/tmp/claude-0/-home-user-Medicina-estudos-/8acad789-108f-5127-95d0-efc1b4287c74/scratchpad/arena/img/"
 os.makedirs(OUT, exist_ok=True)
 
-def save(im, name, maxw=1000):
-    if im.width > maxw:
-        im = im.resize((maxw, round(im.height * maxw / im.width)), Image.LANCZOS)
-    im.convert("RGB").save(OUT + name, quality=82, optimize=True)
+def save(im, name, maxw=None):
+    """Grava em alta resolução: no mínimo 1600 px de largura (amplia com nitidez se o
+    original do slide for pequeno) e no máximo 2200 px. maxw antigo é ignorado."""
+    from PIL import ImageFilter
+    im = im.convert("RGB")
+    W = min(max(im.width, 1600), 2200)
+    if W != im.width:
+        up = W > im.width
+        im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
+        if up:
+            im = im.filter(ImageFilter.UnsharpMask(radius=1.4, percent=70, threshold=2))
+    im.save(OUT + name, quality=88, optimize=True, progressive=True)
     return im.size
 
 def crop(img, box):  # box em % da imagem
@@ -133,13 +141,12 @@ E["mal"] = dict(img="malaria.jpg", size=size,
            "mzl": [[82, 43, 96, 57]], "hem": [[58, 51, 71, 64]], "tro": [[88, 65, 99, 72.5]], "ros": [[79, 86, 97, 99]],
            "pic1": [[38, 13, 50, 26]], "pic3": [[29.5, 70, 41, 82]], "mosq": [[33, 41, 54, 57]]})
 
-# ---------- Imuno: quatro tipos de hipersensibilidade (aula 19, slide 8) ----------
-im = Image.open(B + "c_hip.png"); size = save(im, "hip.jpg", 1100)
+# ---------- Imuno: quatro tipos de hipersensibilidade (monitoria, slide 2: imagem nativa de 1376 px) ----------
+im = Image.open(B + "c_hip.png"); size = save(im, "hip.jpg")
 E["hip"] = dict(img="hip.jpg", size=size,
-    masks=[[0, 0, 100, 8.5], [30, 93, 72, 100], [3, 81, 22, 93], [31, 47, 46, 53], [30, 82, 45, 93], [51, 9, 64, 19.5],
-           [80, 81.5, 96, 88], [2, 45, 10, 51.5], [36.5, 16.5, 42.5, 22.5], [4, 62, 14, 71], [30, 8.5, 48, 15], [80, 9.5, 92, 17]],
-    tags=[[1, 1, "I · IgE"], [27, 1, "II · Ac"], [51, 1, "III · IC"], [77, 1, "IV · T"]],
-    rects={"t1": [[0, 9, 25.5, 93]], "t2": [[26.5, 9, 50, 93]], "t3": [[51, 9, 75, 93]], "t4": [[76.5, 9, 100, 93]]})
+    masks=[[0, 0, 100, 11], [0, 51, 100, 61], [21.5, 18, 46, 41], [69, 15.5, 92, 44], [22, 64, 47.5, 94], [52, 65.5, 78, 94]],
+    tags=[],
+    rects={"t1": [[1, 11, 49.3, 49.5]], "t2": [[50.7, 11, 99, 49.5]], "t3": [[1, 61, 49.3, 98.5]], "t4": [[50.7, 61, 99, 98.5]]})
 
 # ---------- Imuno: ativação das células T alorreativas (aula 23, slide 65) ----------
 im = Image.open(B + "c_alo.png"); size = save(im, "alo.jpg", 1100)
