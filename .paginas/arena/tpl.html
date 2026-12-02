@@ -158,6 +158,20 @@ h1,h2,h3{font-family:var(--f-d);letter-spacing:-.01em;margin:0;text-wrap:balance
 .src2{font-size:.72rem;color:var(--mute);margin-top:.3rem}
 .atlcard .mini img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:8px;display:block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* prova antiga */
+.pq{background:color-mix(in srgb,var(--acc) 10%,var(--panel));border-radius:14px;padding:.8rem .9rem;font-size:.98rem;line-height:1.5}
+.pimg{display:block;width:100%;height:auto;border-radius:12px;margin-top:.6rem;background:#fff;border:1px solid var(--line)}
+.opts{display:flex;flex-direction:column;gap:.5rem;margin-top:.8rem}
+.opts button{display:flex;gap:.6rem;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--panel);border-radius:12px;padding:.7rem .8rem;font-size:.93rem;line-height:1.4}
+.opts .L{font-family:var(--f-d);font-weight:800;color:var(--acc);min-width:1.1rem}
+.opts button.ok{border-color:var(--ok);background:var(--okbg)} .opts button.bad{border-color:var(--bad);background:var(--badbg)}
+.opts button[disabled]{cursor:default}
+.warn{border-radius:12px;padding:.65rem .8rem;margin-top:.6rem;font-size:.86rem;background:color-mix(in srgb,#e0a100 18%,var(--panel));border:1px solid color-mix(in srgb,#e0a100 45%,var(--panel))}
+.model{border:1.5px dashed var(--acc);border-radius:14px;padding:.8rem .9rem;margin-top:.8rem;font-size:.93rem;line-height:1.5}
+.model ul{margin:.5rem 0 0;padding-left:1.1rem}
+.selfck{display:flex;gap:.5rem;margin-top:.7rem}
+.selfck button{flex:1;border:0;border-radius:12px;padding:.7rem;font-weight:700}
+.selfck .y{background:var(--okbg);color:var(--ok)} .selfck .n{background:var(--badbg);color:var(--bad)}
 /* salvar a tela */
 body{padding-block:0 5.5rem}
 .shotfab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;
@@ -185,6 +199,7 @@ mic:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.
 imu:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 9 11v12c0 9 6 16 15 20 9-4 15-11 15-20V11Z" fill="currentColor" fill-opacity=".18"/><path d="M24 34V22M24 22l-7-7M24 22l7-7"/><circle cx="16" cy="14" r="2.2" fill="currentColor"/><circle cx="32" cy="14" r="2.2" fill="currentColor"/></svg>',
 pat:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6h8M22 6v10l-8 14a6 6 0 0 0 5 9h10a6 6 0 0 0 5-9l-8-14V6"/><path d="M15 31h18" opacity=".5"/><circle cx="21" cy="34" r="2" fill="currentColor"/><circle cx="27" cy="33" r="1.6" fill="currentColor"/><path d="M14 44h20"/></svg>'};
 const GAMES={des:{n:"Toque na figura",i:"🖼️",d:"Ache a estrutura na figura do slide, sem os nomes"},lig:{n:"Ligações",i:"🔗",d:"Toque num item e depois no par dele"},caca:{n:"Caça à palavra trocada",i:"🕵️",d:"Ache a palavra errada e conserte"},vf:{n:"Deslize V ou F",i:"👆",d:"Direita = verdadeiro · esquerda = falso"},seq:{n:"Monte a sequência",i:"🧩",d:"Toque nos blocos na ordem certa"}};
+GAMES.prova={n:"Prova antiga",i:"📝",d:"Questões reais das AP2 e do Socrative, com o gabarito conferido"};
 const ORDER=["par","mic","imu","pat"];
 
 /* ---------- estado salvo ---------- */
@@ -202,9 +217,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
-function total(area){return LIG[area].length+CACA[area].length+VF[area].length+SEQ[area].length+ATL_OF(area).length;}
-const GAMES_OF=a=>Object.keys(GAMES).filter(g=>g!=="des"||ATL_OF(a).length);
-const LIST=(a,g)=>g==="des"?ATL_OF(a):({lig:LIG,caca:CACA,vf:VF,seq:SEQ}[g][a]);
+function total(area){return LIG[area].length+CACA[area].length+VF[area].length+SEQ[area].length+ATL_OF(area).length+(PROVA[area]||[]).length;}
+const GAMES_OF=a=>Object.keys(GAMES).filter(g=>(g!=="des"||ATL_OF(a).length)&&(g!=="prova"||(PROVA[a]||[]).length));
+const LIST=(a,g)=>g==="des"?ATL_OF(a):g==="prova"?(PROVA[a]||[]):({lig:LIG,caca:CACA,vf:VF,seq:SEQ}[g][a]);
 function seenCount(area){return Object.keys(S.seen).filter(k=>k.startsWith(area+":")&&S.seen[k]).length;}
 function mark(key,ok){if(ok)S.seen[key]=1;}
 function gain(n){S.xp=(S.xp||0)+n;}
@@ -242,14 +257,14 @@ function render(){const app=$("#app");
 
 /* ---------- missão: 5 desafios do mesmo jogo ---------- */
 function startMission(a,g){const list=LIST(a,g);const ord=pick(a,g,list);
-  const n=g==="vf"?10:g==="lig"?3:g==="seq"?3:g==="des"?2:6;
+  const n=g==="vf"?10:g==="lig"?3:g==="seq"?3:g==="des"?2:g==="prova"?5:6;
   view={v:"play"};run={a,g,items:ord.slice(0,Math.min(n,ord.length)),k:0,ok:0,res:[],rol:false};render();}
 function drawStep(){const P=$("#play");
   if(run.rol){P.style.setProperty("--acc",`var(--${run.a})`);}
   if(!run.rol&&run.k>=run.items.length)return showResult();
   const prog=run.rol?`<div class="lives">${"❤️".repeat(run.lives)}${"🤍".repeat(3-run.lives)} <span class="pill">${run.streak} acertos</span></div>`:`<div class="progress">${run.items.map((_,i)=>`<i class="${i<run.k?(run.res[i]?"on":"bad"):""}"></i>`).join("")}</div>`;
   P.innerHTML=`<div class="ptitle"><h3>${GAMES[run.g].i} ${GAMES[run.g].n}</h3><span class="k">${AREAS[run.a].nome}</span></div>${prog}<div id="stage"></div>`;
-  ({lig:gLig,caca:gCaca,vf:gVF,seq:gSeq,des:gDes})[run.g](run.items[run.k]);}
+  ({lig:gLig,caca:gCaca,vf:gVF,seq:gSeq,des:gDes,prova:gProva})[run.g](run.items[run.k]);}
 function done(ok,weight){/* chamado ao fim de cada desafio */
   run.res[run.k]=ok;if(ok){run.ok++;gain(weight||10);}mark(run.a+":"+run.g+":"+run.items[run.k],ok);save();
   if(run.rol){if(ok){run.streak++;if(run.streak>(S.rec||0)){S.rec=run.streak;save();}}else run.lives--;}}
@@ -327,6 +342,24 @@ function gSeq(i){const [tit,items]=SEQ[run.a][i];const pool=shuffle(items.map((t
     $("#chk").remove();const ok=right===items.length;done(ok,ok?20:5);
     $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Sequência perfeita.":right+" de "+items.length+" no lugar certo."}</b>${ok?"":"<br>Ordem certa: "+items.map(esc).join(" → ")}</div>`+(run.rol&&run.lives<=0?"":nextBtn());bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1500);};
   paint();}
+
+/* ---------- 📝 prova antiga ---------- */
+function gProva(i){const Q=PROVA[run.a][i];const br=s=>esc(s).replace(/\n/g,"<br>");
+  const tail=()=>(run.rol&&run.lives<=0?"":nextBtn());const end=()=>{bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1500);};
+  const head=`<div class="pq">${br(Q.q)}</div>${Q.img?`<img class="pimg" src="img/${Q.img}" alt="Figura da questão">`:""}`;
+  if(Q.d){
+    $("#stage").innerHTML=`<p class="hint"><b>Discursiva.</b> Pense na resposta (ou escreva num papel) e depois compare.</p>${head}<div class="row"><button class="btn" id="rev">Ver resposta-modelo</button></div><div id="after"></div>`;
+    $("#rev").onclick=()=>{$("#rev").parentNode.remove();
+      $("#after").innerHTML=`<div class="model">${br(Q.r)}<ul>${Q.k.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+        <p class="hint" style="margin-top:.7rem">Sua resposta tinha os pontos principais?</p><div class="selfck"><button class="y" id="sy">Tinha</button><button class="n" id="sn">Faltou</button></div><small class="src">${esc(Q.s)}</small>`;
+      const pickA=ok=>{$(".selfck").remove();done(ok,ok?15:5);$("#after").insertAdjacentHTML("beforeend",`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Boa.":"Ela volta depois para você treinar."}</b></div>`+tail());end();};
+      $("#sy").onclick=()=>pickA(true);$("#sn").onclick=()=>pickA(false);};
+    return;}
+  $("#stage").innerHTML=`${head}<div class="opts" id="opts">${Q.o.map((o,j)=>`<button data-j="${j}"><span class="L">${"ABCDE"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div><div id="after"></div>`;
+  document.querySelectorAll("#opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===Q.a;
+    document.querySelectorAll("#opts button").forEach(x=>{x.disabled=true;if(+x.dataset.j===Q.a)x.classList.add("ok");else if(x===b)x.classList.add("bad");});
+    done(ok,12);
+    $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo.":"Era a "+"ABCDE"[Q.a]+"."}</b> ${esc(Q.e)}<small>${esc(Q.s)}</small></div>${Q.w?`<div class="warn">⚠️ ${esc(Q.w)}</div>`:""}`+tail();end();});}
 
 /* ---------- 🎲 roleta ---------- */
 function startRoulette(){view={v:"play"};run={rol:true,lives:3,streak:0,ok:0,res:[],k:0,items:[]};rollNext(true);}
