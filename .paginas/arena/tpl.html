@@ -159,6 +159,11 @@ h1,h2,h3{font-family:var(--f-d);letter-spacing:-.01em;margin:0;text-wrap:balance
 .atlcard .mini img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:8px;display:block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .cctx{display:block;font-size:.78rem;font-weight:600;color:var(--mute);margin-bottom:.45rem;line-height:1.35}
+.afbox{border:1.5px solid var(--line);border-radius:14px;padding:.7rem .85rem;margin-top:.8rem;font-size:.88rem;line-height:1.45;background:var(--panel)}
+.afbox b.h{display:block;margin-bottom:.35rem;font-family:var(--f-d)}
+.afbox .ai{display:flex;gap:.5rem;margin:.35rem 0}
+.afbox .vf{flex:none;min-width:2.1rem;text-align:center;border-radius:8px;font-weight:800;font-size:.78rem;padding:.1rem .3rem;height:fit-content}
+.afbox .vf.v{background:var(--okbg);color:var(--ok)} .afbox .vf.f{background:var(--badbg);color:var(--bad)}
 /* prova antiga */
 .pq{background:color-mix(in srgb,var(--acc) 10%,var(--panel));border-radius:14px;padding:.8rem .9rem;font-size:.98rem;line-height:1.5}
 .pimg{display:block;width:100%;height:auto;border-radius:12px;margin-top:.6rem;background:#fff;border:1px solid var(--line)}
@@ -365,6 +370,7 @@ function gSeq(i){const [tit,items,src]=SEQ[run.a][i];const pool=shuffle(items.ma
   paint();}
 
 /* ---------- 📝 prova antiga ---------- */
+function afHtml(Q){if(!Q.af)return "";return `<div class="afbox"><b class="h">Por que cada afirmativa</b>${Q.af.map(([l,v,r])=>`<div class="ai"><span class="vf ${v[0]==="V"?"v":"f"}">${esc(l)} ${v[0]}${v.includes("*")?"*":""}</span><span>${esc(r)}</span></div>`).join("")}${Q.af.some(z=>z[1].includes("*"))?'<small class="src">* segue o gabarito da professora; veja o aviso.</small>':""}</div>`;}
 function gProva(i){const Q=PROVA[run.a][i];const br=s=>esc(s).replace(/\n/g,"<br>");
   const tail=()=>(run.rol&&run.lives<=0?"":nextBtn());const end=()=>{bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1500);};
   const head=`<div class="pq">${br(Q.q)}</div>${Q.img?`<img class="pimg" src="img/${Q.img}" alt="Figura da questão">`:""}`;
@@ -381,7 +387,7 @@ function gProva(i){const Q=PROVA[run.a][i];const br=s=>esc(s).replace(/\n/g,"<br
     document.querySelectorAll("#opts button").forEach(x=>{const k=+x.dataset.j;x.disabled=true;if(k===Q.a)x.classList.add("ok");else if(x===b)x.classList.add("bad");
       if(Q.x&&Q.x[k])x.insertAdjacentHTML("afterend",`<div class="ox ${k===Q.a?"ok":""}${x===b&&k!==Q.a?" mine":""}">${k===Q.a?"✓":x===b?"✗":"•"} ${esc(Q.x[k])}</div>`);});
     done(ok,12);
-    $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo.":"Era a "+"ABCDE"[Q.a]+"."}</b> ${esc(Q.e)}<small>${esc(Q.s)}</small></div>${Q.w?`<div class="warn">⚠️ ${esc(Q.w)}</div>`:""}`+tail();end();});}
+    $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo.":"Era a "+"ABCDE"[Q.a]+"."}</b> ${esc(Q.e)}<small>${esc(Q.s)}</small></div>${afHtml(Q)}${Q.w?`<div class="warn">⚠️ ${esc(Q.w)}</div>`:""}`+tail();end();});}
 
 /* ---------- 🎯 simulado no formato de cada prova ---------- */
 const SIMFMT={par:"40 itens de V ou F tirados das provas antigas, corrigidos no fim",mic:"10 questões das provas antigas de Micro, quase todas \"marque a incorreta\"",imu:"10 questões das AP2 e do Socrative de Imuno",pat:"10 questões das AP1 e AP2 de Pato"};
@@ -405,7 +411,7 @@ function renderSim(){const app=$("#app"),a=SIM.a,R=SIM;const n=R.qs.length;
       const opts=q.o.map((o,j)=>{let c="";if(R.done){if(j===q.a)c="ok";else if(my===j)c="bad";}else if(my===j)c="sel";
         const ox=R.done&&q.x&&q.x[j]?`<div class="ox ${j===q.a?"ok":""}${my===j&&j!==q.a?" mine":""}">${j===q.a?"✓":my===j?"✗":"•"} ${esc(q.x[j])}</div>`:"";
         return `<button class="${c}" data-k="${k}" data-j="${j}" ${R.done?"disabled":""}><span class="L">${"ABCDE"[j]}</span><span>${esc(o)}</span></button>${ox}`;}).join("");
-      const fb=R.done?`<div class="fb ${my===q.a?"ok":"bad"}"><b>${my===q.a?"Certo.":(my===undefined?"Sem resposta. ":"")+"Era a "+"ABCDE"[q.a]+"."}</b> ${q.eh?q.e:esc(q.e||"")}</div>${q.w?`<div class="warn">⚠️ ${esc(q.w)}</div>`:""}`:"";
+      const fb=R.done?`<div class="fb ${my===q.a?"ok":"bad"}"><b>${my===q.a?"Certo.":(my===undefined?"Sem resposta. ":"")+"Era a "+"ABCDE"[q.a]+"."}</b> ${q.eh?q.e:esc(q.e||"")}</div>${afHtml(q)}${q.w?`<div class="warn">⚠️ ${esc(q.w)}</div>`:""}`:"";
       return `<div class="sq ${cls}">${head}<div class="opts">${opts}</div>${fb}</div>`;}).join("")}
     ${R.done?score:`<div class="simbar"><span id="simcount">${Object.keys(R.ans).length} de ${n} respondidas</span><button class="btn" id="simfix">Corrigir</button></div>`}</div>`;
   $("#bk").onclick=()=>{if(!R.done&&Object.keys(R.ans).length&&!confirm("Sair do simulado? As respostas serão perdidas."))return;go({v:"room",a});};
