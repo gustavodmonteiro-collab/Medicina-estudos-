@@ -69,7 +69,7 @@ h1,h2,h3{font-family:var(--f-d);letter-spacing:-.01em;margin:0;text-wrap:balance
 .progress i{flex:1;height:5px;border-radius:9px;background:var(--chip)}
 .progress i.on{background:var(--acc)}
 .progress i.bad{background:var(--bad)}
-.btn{border:0;border-radius:14px;padding:.85rem 1.1rem;font-weight:700;background:var(--acc);color:#fff;width:100%}
+.btn{border:0;border-radius:14px;padding:.85rem 1.1rem;font-weight:700;background:var(--acc);color:var(--panel);width:100%}
 .btn.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
 .row{display:flex;gap:.6rem;margin-top:.9rem}
 .row .btn{flex:1}
@@ -175,7 +175,7 @@ h1,h2,h3{font-family:var(--f-d);letter-spacing:-.01em;margin:0;text-wrap:balance
 .selfck button{flex:1;border:0;border-radius:12px;padding:.7rem;font-weight:700}
 .selfck .y{background:var(--okbg);color:var(--ok)} .selfck .n{background:var(--badbg);color:var(--bad)}
 /* simulado */
-.simbtn{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;border:0;border-radius:18px;padding:1rem;margin:.9rem 0 .2rem;background:var(--acc);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 35%,transparent)}
+.simbtn{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;border:0;border-radius:18px;padding:1rem;margin:.9rem 0 .2rem;background:var(--acc);color:var(--panel);box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 35%,transparent)}
 .simbtn b{display:block;font-family:var(--f-d);font-size:1.15rem} .simbtn span span{font-size:.88rem;opacity:.92}
 .simbtn .ic{font-size:2rem}
 .simhead{margin:.3rem 0 .8rem} .simhead p{margin:.2rem 0;color:var(--mute);font-size:.9rem}
@@ -586,7 +586,7 @@ function simMic(top,used){const M=SIMD.mic[top];
   const f=rnd(M.F.filter(z=>!used.has(z[0])));used.add(f[0]);const pos=Math.floor(Math.random()*5);const o=[...T];o.splice(pos,0,f[0]);
   return {t:top,q:`Em relação ${M.rot}, marque a alternativa incorreta:`,o,a:pos,x:o.map((s,j)=>j===pos?"É a incorreta: "+f[1]:why(s)),e:f[1],s:"Gerada dos slides e das provas antigas"};}
 function simImuTopic(q){const s=(q.q+" "+q.o.join(" ")).toLowerCase();
-  if(/transplant|enxerto|histocompat|rejei|aloant/.test(s))return "Transplantes";if(/granulomatosa|chédiak|digeorge|scid|cd18/.test(s))return "Imunodeficiência congênita";return "Imunodeficiência adquirida";}
+  if(/transplant|enxerto|histocompat|rejei|aloant/.test(s))return "Transplantes";if(/hiv|aids/.test(s))return "Imunodeficiência adquirida";if(/granulomatosa|chédiak|digeorge|scid|cd18/.test(s))return "Imunodeficiência congênita";return "Imunodeficiência adquirida";}
 function startSim(a){let qs=[];
   if(a==="par"){const pool=shuffle(SIMD.vf.map((v,i)=>i));const tk=i=>new Set(SIMD.vf[i][0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3));
     const sim=(x,y)=>{let c=0;x.forEach(w=>{if(y.has(w))c++;});return c/Math.max(1,Math.min(x.size,y.size));};const pt=[];
@@ -738,12 +738,15 @@ function shotTitle(){const v=view.v;
   if(run&&run.rol)return "Roleta";
   if(run)return AREAS[run.a].nome+" · "+GAMES[run.g].n;return "Arena M3";}
 function slug(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase();}
+let whole=true;
 async function takeShot(){const fab=$("#shotfab");if(fab.disabled)return;fab.disabled=true;const lbl=fab.innerHTML;fab.innerHTML="⏳ Gerando…";
   try{await loadShotLib();await (document.fonts?document.fonts.ready:Promise.resolve());
     const cs=getComputedStyle(document.body),bg=cs.backgroundColor,mute=getComputedStyle(document.documentElement).getPropertyValue("--mute").trim()||"#777";
     const sc=Math.min(2,Math.max(1,window.devicePixelRatio||1)),app=$("#app");
-    const c=await html2canvas(app,{backgroundColor:bg,scale:sc,useCORS:true,logging:false,windowWidth:document.documentElement.clientWidth,
-      ignoreElements:el=>el.classList&&(el.classList.contains("stats")||el.classList.contains("back")||el.id==="shotfab")});
+    const opt={backgroundColor:bg,scale:sc,useCORS:true,logging:false,windowWidth:document.documentElement.clientWidth,
+      ignoreElements:el=>el.classList&&(el.classList.contains("stats")||el.classList.contains("back")||el.id==="shotfab")};
+    const r=app.getBoundingClientRect();whole=r.width*r.height*sc*sc<12e6;
+    const c=whole?await html2canvas(app,opt):await html2canvas(app,{...opt,y:window.scrollY+Math.max(0,r.top),height:Math.max(200,Math.min(window.innerHeight,r.bottom)-Math.max(0,r.top))});
     const pad=Math.round(16*sc),foot=Math.round(34*sc),out=document.createElement("canvas");
     out.width=c.width+pad*2;out.height=c.height+pad+foot;const g=out.getContext("2d");
     g.fillStyle=bg;g.fillRect(0,0,out.width,out.height);g.drawImage(c,pad,pad);
@@ -757,7 +760,7 @@ async function takeShot(){const fab=$("#shotfab");if(fab.disabled)return;fab.dis
   fab.disabled=false;fab.innerHTML=lbl;}
 function openShot(blob,name){const url=URL.createObjectURL(blob);const ov=document.createElement("div");ov.className="shotov";ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Imagem da tela");
   ov.innerHTML=`<div class="shotbox"><h3>Imagem desta tela</h3><div class="shotimg"><img alt="Imagem da tela"></div>
-    <p class="shotmsg" id="shotmsg">${dlNs?"Baixe para guardar ou mandar a um colega.":"Toque e segure a imagem para salvar ou compartilhar."}</p>
+    <p class="shotmsg" id="shotmsg">${whole?"":"Esta tela é longa, então salvei só a parte visível. Role e salve de novo para o resto. "}${dlNs?"Baixe para guardar ou mandar a um colega.":"Toque e segure a imagem para salvar ou compartilhar."}</p>
     <div class="shotbtns">${dlNs?'<button class="pri" id="shotdl">⬇️ Baixar</button>':''}<button class="sec" id="shotx">Fechar</button></div></div>`;
   ov.querySelector("img").src=url;document.body.appendChild(ov);
   const close=()=>{ov.remove();URL.revokeObjectURL(url);};
