@@ -158,6 +158,7 @@ h1,h2,h3{font-family:var(--f-d);letter-spacing:-.01em;margin:0;text-wrap:balance
 .src2{font-size:.72rem;color:var(--mute);margin-top:.3rem}
 .atlcard .mini img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:8px;display:block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cctx{display:block;font-size:.78rem;font-weight:600;color:var(--mute);margin-bottom:.45rem;line-height:1.35}
 /* prova antiga */
 .pq{background:color-mix(in srgb,var(--acc) 10%,var(--panel));border-radius:14px;padding:.8rem .9rem;font-size:.98rem;line-height:1.5}
 .pimg{display:block;width:100%;height:auto;border-radius:12px;margin-top:.6rem;background:#fff;border:1px solid var(--line)}
@@ -217,7 +218,7 @@ par:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.
 mic:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="11" fill="currentColor" fill-opacity=".18"/><path d="M24 13V6M24 42v-7M13 24H6M42 24h-7M16 16l-5-5M37 37l-5-5M32 16l5-5M11 37l5-5"/><circle cx="24" cy="5" r="2.2" fill="currentColor"/><circle cx="24" cy="43" r="2.2" fill="currentColor"/><circle cx="5" cy="24" r="2.2" fill="currentColor"/><circle cx="43" cy="24" r="2.2" fill="currentColor"/><circle cx="20" cy="22" r="2" fill="currentColor"/><circle cx="27" cy="27" r="2.5" fill="currentColor"/></svg>',
 imu:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 9 11v12c0 9 6 16 15 20 9-4 15-11 15-20V11Z" fill="currentColor" fill-opacity=".18"/><path d="M24 34V22M24 22l-7-7M24 22l7-7"/><circle cx="16" cy="14" r="2.2" fill="currentColor"/><circle cx="32" cy="14" r="2.2" fill="currentColor"/></svg>',
 pat:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6h8M22 6v10l-8 14a6 6 0 0 0 5 9h10a6 6 0 0 0 5-9l-8-14V6"/><path d="M15 31h18" opacity=".5"/><circle cx="21" cy="34" r="2" fill="currentColor"/><circle cx="27" cy="33" r="1.6" fill="currentColor"/><path d="M14 44h20"/></svg>'};
-const GAMES={des:{n:"Toque na figura",i:"🖼️",d:"Ache a estrutura na figura do slide, sem os nomes"},lig:{n:"Ligações",i:"🔗",d:"Toque num item e depois no par dele"},caca:{n:"Caça à palavra trocada",i:"🕵️",d:"Ache a palavra errada e conserte"},vf:{n:"Deslize V ou F",i:"👆",d:"Direita = verdadeiro · esquerda = falso"},seq:{n:"Monte a sequência",i:"🧩",d:"Toque nos blocos na ordem certa"}};
+const GAMES={des:{n:"Toque na figura",i:"🖼️",d:"Ache a estrutura na figura do slide, sem os nomes"},lig:{n:"Ligações",i:"🔗",d:"Pares do que já caiu nas provas"},caca:{n:"Caça à palavra trocada",i:"🕵️",d:"Frase de prova com uma palavra errada: ache e conserte"},vf:{n:"Deslize V ou F",i:"👆",d:"Alternativas das provas: direita = verdadeira · esquerda = falsa"},seq:{n:"Monte a sequência",i:"🧩",d:"Toque nos blocos na ordem certa"}};
 GAMES.prova={n:"Prova antiga",i:"📝",d:"Questões reais das provas antigas, com o porquê de cada alternativa"};
 const ORDER=["par","mic","imu","pat"];
 
@@ -236,8 +237,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
-function total(area){return LIG[area].length+CACA[area].length+VF[area].length+SEQ[area].length+ATL_OF(area).length+(PROVA[area]||[]).length;}
-const GAMES_OF=a=>Object.keys(GAMES).filter(g=>(g!=="des"||ATL_OF(a).length)&&(g!=="prova"||(PROVA[a]||[]).length));
+function total(area){return LIG[area].length+CACA[area].length+VF[area].length+SEQ[area].length+(PROVA[area]||[]).length;}
+const GAMES_OF=a=>Object.keys(GAMES).filter(g=>g!=="des"&&(g!=="prova"||(PROVA[a]||[]).length));
 const LIST=(a,g)=>g==="des"?ATL_OF(a):g==="prova"?(PROVA[a]||[]):({lig:LIG,caca:CACA,vf:VF,seq:SEQ}[g][a]);
 function seenCount(area){return Object.keys(S.seen).filter(k=>k.startsWith(area+":")&&S.seen[k]).length;}
 function mark(key,ok){if(ok)S.seen[key]=1;}
@@ -254,9 +255,9 @@ function render(){const app=$("#app");
   if(view.v==="home"){
     app.innerHTML=topbar()+`<div class="rooms">${ORDER.map(a=>{const p=Math.round(100*seenCount(a)/total(a));
       return `<button class="room" style="--acc:var(--${a})" data-a="${a}"><div>${ICON[a]}<h2>${AREAS[a].nome}</h2><div class="s">${AREAS[a].prova}</div></div><div><div class="bar"><span style="width:${p}%"></span></div><div class="pct">${p}% dominado</div></div></button>`;}).join("")}</div>
-      <button class="atlbtn" id="atl"><span style="font-size:2rem">🖼️</span><span><b>Atlas visual</b><span>As figuras dos slides: vírus, HIV, hepatites, malária, hipersensibilidade, rejeição, metástase e oncogênese.</span></span></button>
+      <button class="atlbtn" id="atl"><span style="font-size:2rem">🖼️</span><span><b>Figuras das aulas (apoio)</b><span>Consulta para entender as explicações: vírus, HIV, hepatites, malária, hipersensibilidade, rejeição, metástase e oncogênese. Não são questões de prova.</span></span></button>
       <button class="roulette" id="rol"><span class="die">🎲</span><span><b>Roleta</b><span>Um desafio de cada vez, de qualquer sala e de qualquer jogo. Você tem 3 vidas.</span></span></button>
-      <p class="note">Tudo aqui vem das suas provas antigas, dos slides e da monitoria. Uma sala fica 100% quando você acerta cada item pelo menos uma vez.</p>`;
+      <p class="note">Tudo nos jogos vem das provas antigas da faculdade (AP1, AP2 e Socrative): cada item mostra de qual questão saiu. As aulas e os resumos entram só nas explicações. Uma sala fica 100% quando você acerta cada item pelo menos uma vez.</p>`;
     app.querySelectorAll(".room").forEach(b=>b.onclick=()=>go({v:"room",a:b.dataset.a}));
     $("#rol").onclick=startRoulette;$("#atl").onclick=()=>go({v:"atlas"});return;}
   if(view.v==="atlas")return renderAtlasIndex();
@@ -269,8 +270,6 @@ function render(){const app=$("#app");
     $("#bk").onclick=()=>go({v:"home"});
     app.querySelectorAll(".game").forEach(b=>b.onclick=()=>startMission(a,b.dataset.g));
     $("#simgo").onclick=()=>startSim(a);
-    if(ATL_OF(a).length){app.insertAdjacentHTML("beforeend",`<h3 style="margin:1.2rem 0 .2rem">📖 Estudar as figuras dos slides</h3><div class="atlgrid">${ATL_OF(a).map(id=>`<button class="atlcard" data-id="${id}" style="--acc:var(--${a})"><div class="mini"><img src="img/${ATLAS[id].img}" alt=""></div><b>${esc(ATLAS[id].t)}</b></button>`).join("")}</div>`);
-      app.querySelectorAll(".atlcard").forEach(b=>b.onclick=()=>{view={v:"study",id:b.dataset.id,from:"room"};render();window.scrollTo({top:0});});}
     return;}
   if(view.v==="sim")return renderSim();
   if(view.v==="play"){app.innerHTML=topbar(run.rol?"Sair da roleta":AREAS[run.a].nome)+`<div class="play" id="play" style="--acc:var(--${run.a})"></div>`;
@@ -301,9 +300,9 @@ function showResult(){const pct=Math.round(100*run.ok/run.items.length);const ke
   $("#nxg").onclick=()=>startMission(run.a,nextG);$("#rep").onclick=()=>startMission(run.a,run.g);$("#rm").onclick=()=>go({v:"room",a:run.a});}
 
 /* ---------- 🔗 ligações ---------- */
-function gLig(i){const [tit,pairs]=LIG[run.a][i];const use=run.rol?shuffle(pairs).slice(0,4):pairs;
+function gLig(i){const [tit,pairs,src]=LIG[run.a][i];const use=run.rol?shuffle(pairs).slice(0,4):pairs;
   const L=shuffle(use.map((p,j)=>({t:p[0],j}))),R=shuffle(use.map((p,j)=>({t:p[1],j})));
-  $("#stage").innerHTML=`<p class="hint"><b>${esc(tit)}</b>. Toque à esquerda e depois no par à direita.</p>
+  $("#stage").innerHTML=`<p class="hint"><b>${esc(tit)}</b>. Toque à esquerda e depois no par à direita.${src?`<br><small>Caiu em: ${esc(src)}</small>`:""}</p>
    <div class="lig" id="lig"><svg class="lines" id="lines"></svg><div class="col">${L.map(x=>`<button class="node" data-s="L" data-j="${x.j}">${esc(x.t)}</button>`).join("")}</div>
    <div class="col">${R.map(x=>`<button class="node" data-s="R" data-j="${x.j}">${esc(x.t)}</button>`).join("")}</div></div><div id="after"></div>`;
   let sel=null,errs=0,left=use.length;const lines=[];
@@ -337,13 +336,13 @@ function gCaca(i){const [frase,certo,dist,exp,src]=CACA[run.a][i];
     else{tries++;b.classList.add("miss");}});}
 
 /* ---------- 👆 deslize V ou F ---------- */
-function gVF(i){const [t,v,exp]=VF[run.a][i];const nextIdx=run.rol?null:run.items[run.k+1];
-  $("#stage").innerHTML=`<div class="deck">${nextIdx!=null?`<div class="card under">${esc(VF[run.a][nextIdx][0])}</div>`:""}<div class="card" id="card"><span class="lab lf">FALSO</span><span class="lab lv">VERDADEIRO</span>${esc(t)}</div></div>
+function gVF(i){const C=VF[run.a][i],t=C.t,v=C.v,exp=C.e;const nextIdx=run.rol?null:run.items[run.k+1];
+  $("#stage").innerHTML=`<div class="deck">${nextIdx!=null?`<div class="card under">${esc(VF[run.a][nextIdx].t)}</div>`:""}<div class="card" id="card"><span class="lab lf">FALSO</span><span class="lab lv">VERDADEIRO</span>${C.ctx?`<span class="cctx">${esc(C.ctx)}</span>`:""}${esc(t)}</div></div>
    <div class="swipehint"><span>← falso</span><span>verdadeiro →</span></div><div class="vfb" id="vfb"><button class="f" id="bf">F</button><button class="v" id="bv">V</button></div><div id="after"></div>`;
   const c=$("#card");let x0=null,dx=0,answered=false;
   const decide=ans=>{if(answered)return;answered=true;const ok=ans===v;c.style.transition="transform .3s, opacity .3s";c.style.transform=`translateX(${ans?420:-420}px) rotate(${ans?18:-18}deg)`;c.style.opacity="0";
     done(ok,8);$("#vfb").hidden=true;
-    $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo":"Errou"}: é ${v?"VERDADEIRO":"FALSO"}.</b> ${esc(exp||"")}</div>`+(run.rol&&run.lives<=0?"":nextBtn());bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1200);};
+    $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo":"Errou"}: é ${v?"VERDADEIRO":"FALSO"}.</b> ${esc(exp||"")}<small>${esc(C.s||"")}</small></div>`+(run.rol&&run.lives<=0?"":nextBtn());bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1200);};
   c.addEventListener("pointerdown",e=>{x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition="none";});
   c.addEventListener("pointermove",e=>{if(x0==null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
     c.querySelector(".lv").style.opacity=Math.max(0,Math.min(1,dx/90));c.querySelector(".lf").style.opacity=Math.max(0,Math.min(1,-dx/90));});
@@ -352,8 +351,8 @@ function gVF(i){const [t,v,exp]=VF[run.a][i];const nextIdx=run.rol?null:run.item
   $("#bf").onclick=()=>decide(0);$("#bv").onclick=()=>decide(1);}
 
 /* ---------- 🧩 sequência ---------- */
-function gSeq(i){const [tit,items]=SEQ[run.a][i];const pool=shuffle(items.map((t,j)=>({t,j})));const ans=[];
-  const paint=()=>{$("#stage").innerHTML=`<p class="hint"><b>${esc(tit)}</b>. Toque nos blocos na ordem certa. Toque num espaço preenchido para devolver o bloco.</p>
+function gSeq(i){const [tit,items,src]=SEQ[run.a][i];const pool=shuffle(items.map((t,j)=>({t,j})));const ans=[];
+  const paint=()=>{$("#stage").innerHTML=`<p class="hint"><b>${esc(tit)}</b>. Toque nos blocos na ordem certa. Toque num espaço preenchido para devolver o bloco.${src?`<br><small>Caiu em: ${esc(src)}</small>`:""}</p>
     <div class="slots">${items.map((_,k)=>`<button class="slot ${ans[k]?"filled":""}" data-k="${k}"><span class="n">${k+1}</span><span>${ans[k]?esc(ans[k].t):""}</span></button>`).join("")}</div>
     <div class="pool">${pool.filter(p=>!ans.includes(p)).map(p=>`<button class="chipb" data-j="${p.j}">${esc(p.t)}</button>`).join("")}</div>
     ${ans.length===items.length?`<div class="row"><button class="btn" id="chk">Conferir</button></div>`:""}<div id="after"></div>`;
@@ -385,70 +384,28 @@ function gProva(i){const Q=PROVA[run.a][i];const br=s=>esc(s).replace(/\n/g,"<br
     $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo.":"Era a "+"ABCDE"[Q.a]+"."}</b> ${esc(Q.e)}<small>${esc(Q.s)}</small></div>${Q.w?`<div class="warn">⚠️ ${esc(Q.w)}</div>`:""}`+tail();end();});}
 
 /* ---------- 🎯 simulado no formato de cada prova ---------- */
-const SIMFMT={par:"40 itens de V ou F, corrigidos no fim (Prof.ª Cynara)",mic:"10 questões de 5 alternativas, marque a incorreta (Prof.ª Camila)",imu:"10 casos clínicos, assinale a correta (Prof.ª Emmanuelle)",pat:"10 questões, com laudo de mama (Elston e TNM)"};
+const SIMFMT={par:"40 itens de V ou F tirados das provas antigas, corrigidos no fim",mic:"10 questões das provas antigas de Micro, quase todas \"marque a incorreta\"",imu:"10 questões das AP2 e do Socrative de Imuno",pat:"10 questões das AP1 e AP2 de Pato"};
 let SIM=null;
-function patLaudo(){
-  const tub=rnd([[1,"acentuada formação tubular"],[2,"moderada formação tubular"],[3,"escassa formação tubular"]]);
-  const nuc=rnd([[1,"discreta atipia nuclear"],[2,"moderada atipia nuclear"],[3,"acentuada atipia nuclear"]]);
-  const mitN=rnd([2,3,5,9,12,18,22]);const mit=mitN<=7?1:mitN<=14?2:3;
-  const sc=tub[0]+nuc[0]+mit;const grau=sc<=5?"I":sc<=7?"II":"III";
-  const size=rnd([1.2,1.8,2.5,3.5,4.0,4.5,5.5,6.5]);const pele=Math.random()<0.12;
-  const tot=rnd([8,10,12,15]);const pos=rnd([0,0,1,2,3,5,7,11]);const met=Math.random()<0.12?rnd(["hepática","óssea","pulmonar"]):null;
-  const T=pele?"T4":size<=2?"T1":size<=5?"T2":"T3";
-  const N=pos===0?"N0":pos<=3?"N1":pos<=9?"N2":"N3";const M=met?"M1":"M0";
-  let est;
-  if(M==="M1")est="IV";else if(N==="N3")est="IIIC";else if(T==="T4")est="IIIB";
-  else if(N==="N2"||(T==="T3"&&N==="N1"))est="IIIA";else if((T==="T2"&&N==="N1")||(T==="T3"&&N==="N0"))est="IIB";
-  else if((T==="T2"&&N==="N0")||(T==="T1"&&N==="N1"))est="IIA";else est="IA";
-  const sob={"IA":"100%","IIA":"93%","IIB":"93%","IIIA":"72%","IIIB":"72%","IIIC":"72%","IV":"22%"}[est];
-  const laudo=`Neoplasia epitelial formada por ductos atípicos, exibindo ${tub[1]} e ${nuc[1]}, com ${mitN} mitoses em 10 campos de grande aumento. ${rnd(["Presença","Ausência"])} de invasão angiolinfática. Margens cirúrgicas livres. ${pos?`Presença de implantes tumorais em ${pos} ${pos>1?"linfonodos":"linfonodo"} dos ${tot} isolados.`:`Ausência de implantes tumorais nos ${tot} linfonodos isolados.`}${pele?" Tumor infiltrando a pele.":""}${met?` Exame de imagem com metástase ${met}.`:" Sem evidência de metástase a distância."} Tamanho = ${size.toFixed(1).replace(".",",")} cm.`;
-  const right=`Grau ${grau} · ${T} ${N} ${M} · estádio ${est} · ${sob}`;
-  const alt=new Set([right]);const grs=["I","II","III"],ests=["IA","IIA","IIB","IIIA","IIIB","IIIC","IV"],sobOf=e=>({"IA":"100%","IIA":"93%","IIB":"93%","IIIA":"72%","IIIB":"72%","IIIC":"72%","IV":"22%"}[e]);
-  const Ts=["T1","T2","T3","T4"],Ns=["N0","N1","N2","N3"];let guard=0;
-  while(alt.size<4&&guard++<200){const g=Math.random()<0.5?grau:rnd(grs);const t2=Math.random()<0.5?T:rnd(Ts);const n2=Math.random()<0.5?N:rnd(Ns);const e2=Math.random()<0.4?est:rnd(ests);
-    alt.add(`Grau ${g} · ${t2} ${n2} ${M} · estádio ${e2} · ${sobOf(e2)}`);}
-  const o=shuffle([...alt]);
-  const parse=s=>{const m=s.match(/Grau (\S+) · (T\d) (N\d) (M\d) · estádio (\S+)/);return m?{g:m[1],t:m[2],n:m[3],e:m[5]}:{};};
-  const R0=parse(right);
-  const xx=o.map(s=>{if(s===right)return `Sim: ${sc} pontos de Elston dão grau ${grau}; ${T} ${N} ${M} dá estádio ${est} (${sob}).`;
-    const P=parse(s),err=[];if(P.g!==R0.g)err.push(`o grau é ${grau}, não ${P.g}`);if(P.t!==R0.t)err.push(`o tamanho dá ${T}, não ${P.t}`);if(P.n!==R0.n)err.push(`${pos} linfonodo(s) dá ${N}, não ${P.n}`);if(P.e!==R0.e)err.push(`o estádio é ${est}, não ${P.e}`);
-    return "Não: "+(err.join("; ")||"um dos itens não confere")+".";});
-  const exp=`<b>Graduação de Elston:</b> túbulos ${tub[0]} + núcleo ${nuc[0]} + mitoses ${mit} (${mitN}/10 CGA; ≤ 7 = 1, 8–14 = 2, ≥ 15 = 3, varia com o campo do microscópio) = ${sc} pontos → <b>grau ${grau}</b> (3–5 I, 6–7 II, 8–9 III). <b>TNM:</b> ${size.toFixed(1).replace(".",",")} cm${pele?" com pele infiltrada":""} → ${T}; ${pos} linfonodo(s) → ${N}; ${M}. <b>Estádio ${est}</b> → sobrevida em 5 anos de <b>${sob}</b>. A invasão angiolinfática piora o prognóstico, mas não muda o TNM.`;
-  return {t:"Graduação e estadiamento",q:`Laudo · Mama (Elston)\n\n${laudo}\n\nDê a gradação, o estadiamento e a taxa de sobrevida em 5 anos:`,o,x:xx,a:o.indexOf(right),e:exp};
-}
-function simMic(top,used){const M=SIMD.mic[top];
-  const dir=SIMD.micdir.filter(d=>d.t===top&&!used.has(d.q));
-  if(dir.length&&Math.random()<0.3){const d=rnd(dir);used.add(d.q);return {t:top,q:d.q,o:d.o,a:d.a,e:d.e,x:d.x,s:"Questão direta das provas antigas"};}
-  const T=shuffle(M.T).filter(s=>!used.has(s)).slice(0,4);T.forEach(s=>used.add(s));
-  const why=s=>"Verdadeira: "+(SIMD.mict[s]||"está nos slides.");
-  if(Math.random()<0.12){const o=[...T,"Nenhuma das alternativas acima."];
-    return {t:top,q:`Em relação ${M.rot}, marque a alternativa errada:`,o,a:4,x:[...T.map(why),"Sim: as quatro afirmativas estão corretas, então nenhuma é a errada."],e:"Pegadinha da T38: as quatro estavam corretas.",s:"Gerada dos slides e das provas antigas"};}
-  const f=rnd(M.F.filter(z=>!used.has(z[0])));used.add(f[0]);const pos=Math.floor(Math.random()*5);const o=[...T];o.splice(pos,0,f[0]);
-  return {t:top,q:`Em relação ${M.rot}, marque a alternativa incorreta:`,o,a:pos,x:o.map((s,j)=>j===pos?"É a incorreta: "+f[1]:why(s)),e:f[1],s:"Gerada dos slides e das provas antigas"};}
-function simImuTopic(q){const s=(q.q+" "+q.o.join(" ")).toLowerCase();
-  if(/transplant|enxerto|histocompat|rejei|aloant/.test(s))return "Transplantes";if(/hiv|aids/.test(s))return "Imunodeficiência adquirida";if(/granulomatosa|chédiak|digeorge|scid|cd18/.test(s))return "Imunodeficiência congênita";return "Imunodeficiência adquirida";}
 function startSim(a){let qs=[];
-  if(a==="par"){const pool=shuffle(SIMD.vf.map((v,i)=>i));const tk=i=>new Set(SIMD.vf[i][0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3));
+  if(a==="par"){const tk=c=>new Set(c.t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3));
     const sim=(x,y)=>{let c=0;x.forEach(w=>{if(y.has(w))c++;});return c/Math.max(1,Math.min(x.size,y.size));};const pt=[];
-    for(const i of pool){if(qs.length>=40)break;const k=tk(i);if(pt.some(u=>sim(k,u)>=0.8))continue;pt.push(k);const v=SIMD.vf[i];qs.push({vf:1,q:v[0],a:v[1],e:v[2],s:v[3],t:v[4]});}}
-  else if(a==="mic"){const used=new Set();SIMD.micdist.forEach(([t,n])=>{for(let k=0;k<n;k++)qs.push(simMic(t,used));});}
-  else if(a==="imu"){const prov=PROVA.imu.filter(q=>!q.d).map(q=>({...q,t:simImuTopic(q)}));
-    SIMD.imudist.forEach(([t,n])=>{const pool=[...SIMD.imu.filter(x=>x.t===t),...prov.filter(x=>x.t===t)];shuffle(pool).slice(0,n).forEach(x=>qs.push(x));});qs=shuffle(qs);}
-  else{qs=[{...patLaudo(),eh:1,s:"Laudo gerado no formato da aula"},{...patLaudo(),eh:1,s:"Laudo gerado no formato da aula"},...shuffle(PROVA.pat).slice(0,6),...shuffle(SIMD.patnew).slice(0,2)];}
+    const per={};for(const c of shuffle(VF.par)){if(qs.length>=40)break;if((per[c.s]||0)>=2)continue;const k=tk(c);if(k.size>2&&pt.some(u=>sim(k,u)>=0.8))continue;pt.push(k);per[c.s]=(per[c.s]||0)+1;qs.push({vf:1,ctx:c.ctx,q:c.t,a:c.v,e:c.e,s:c.s});}
+    qs=shuffle(qs);}
+  else qs=shuffle(PROVA[a].filter(q=>!q.d)).slice(0,10);
   SIM={a,qs,ans:{},done:false};view={v:"sim",a};render();window.scrollTo({top:0});}
 function renderSim(){const app=$("#app"),a=SIM.a,R=SIM;const n=R.qs.length;
   const ok=R.done?R.qs.filter((q,k)=>R.ans[k]===q.a).length:0;
   const score=R.done?`<div class="simscore"><div class="big">${ok}/${n}</div><p>${Math.round(100*ok/n)}% · ${SIMFMT[a]}</p><div class="row"><button class="btn" id="simnew">Novo simulado</button><button class="btn ghost" id="simroom">Voltar à sala</button></div></div>`:"";
   app.innerHTML=topbar(AREAS[a].nome)+`<div style="--acc:var(--${a})"><div class="simhead"><h2>🎯 Simulado · ${esc(AREAS[a].nome)}</h2><p>${esc(SIMFMT[a])}. Responda tudo e toque em <b>Corrigir</b>, como na prova.</p></div>${score}
     ${R.qs.map((q,k)=>{const my=R.ans[k];const cls=R.done?(my===q.a?"right":"wrong"):"";
-      const head=`<div class="n">${k+1}${q.t?" · "+esc(q.t):""}</div><div class="st">${esc(q.q)}</div>`;
+      const head=`<div class="n">${k+1}${q.s?" · "+esc(q.s):""}</div>${q.ctx?`<div class="cctx">${esc(q.ctx)}</div>`:""}<div class="st">${esc(q.q)}</div>${q.img?`<img class="pimg" src="img/${q.img}" alt="Figura da questão">`:""}`;
       if(q.vf){const b=(v,l)=>{let c="";if(R.done){if(v===q.a)c="ok";else if(my===v)c="bad";}else if(my===v)c="sel";return `<button class="${c}" data-k="${k}" data-v="${v}" ${R.done?"disabled":""}>${l}</button>`;};
-        const fb=R.done?`<div class="fb ${my===q.a?"ok":"bad"}"><b>${my===undefined?"Sem resposta. ":""}É ${q.a?"VERDADEIRO":"FALSO"}.</b> ${esc(q.e||"A afirmativa está correta.")}<small>${esc(q.s||"")}</small></div>`:"";
+        const fb=R.done?`<div class="fb ${my===q.a?"ok":"bad"}"><b>${my===undefined?"Sem resposta. ":""}É ${q.a?"VERDADEIRO":"FALSO"}.</b> ${esc(q.e||"A afirmativa está correta.")}</div>`:"";
         return `<div class="sq ${cls}">${head}<div class="vfpair">${b(1,"V")}${b(0,"F")}</div>${fb}</div>`;}
       const opts=q.o.map((o,j)=>{let c="";if(R.done){if(j===q.a)c="ok";else if(my===j)c="bad";}else if(my===j)c="sel";
         const ox=R.done&&q.x&&q.x[j]?`<div class="ox ${j===q.a?"ok":""}${my===j&&j!==q.a?" mine":""}">${j===q.a?"✓":my===j?"✗":"•"} ${esc(q.x[j])}</div>`:"";
         return `<button class="${c}" data-k="${k}" data-j="${j}" ${R.done?"disabled":""}><span class="L">${"ABCDE"[j]}</span><span>${esc(o)}</span></button>${ox}`;}).join("");
-      const fb=R.done?`<div class="fb ${my===q.a?"ok":"bad"}"><b>${my===q.a?"Certo.":(my===undefined?"Sem resposta. ":"")+"Era a "+"ABCDE"[q.a]+"."}</b> ${q.eh?q.e:esc(q.e||"")}<small>${esc(q.s||"")}</small></div>${q.w?`<div class="warn">⚠️ ${esc(q.w)}</div>`:""}`:"";
+      const fb=R.done?`<div class="fb ${my===q.a?"ok":"bad"}"><b>${my===q.a?"Certo.":(my===undefined?"Sem resposta. ":"")+"Era a "+"ABCDE"[q.a]+"."}</b> ${q.eh?q.e:esc(q.e||"")}</div>${q.w?`<div class="warn">⚠️ ${esc(q.w)}</div>`:""}`:"";
       return `<div class="sq ${cls}">${head}<div class="opts">${opts}</div>${fb}</div>`;}).join("")}
     ${R.done?score:`<div class="simbar"><span id="simcount">${Object.keys(R.ans).length} de ${n} respondidas</span><button class="btn" id="simfix">Corrigir</button></div>`}</div>`;
   $("#bk").onclick=()=>{if(!R.done&&Object.keys(R.ans).length&&!confirm("Sair do simulado? As respostas serão perdidas."))return;go({v:"room",a});};
@@ -553,13 +510,13 @@ function gDes(i){const id=ATL_OF(run.a)[i],A=ATLAS[id];const qs=shuffle(A.q).sli
 function openStudy(id){view={v:"study",id};render();window.scrollTo({top:0});}
 function renderStudy(){const A=ATLAS[view.id];const app=$("#app");
   app.innerHTML=topbar(view.from==="home"?"Mapa":AREAS[A.area].nome)+`<div class="play" style="--acc:var(--${A.area})"><div class="ptitle"><h3>🖼️ ${esc(A.t)}</h3><span class="k">${AREAS[A.area].nome}</span></div>
-   <p class="hint">Toque em cada parte da figura para ler o que ela é. Depois teste sem os nomes.</p>${atlasSVG(view.id,false)}<div id="cap"></div>
-   <div class="mem">🧠 <b>Para decorar:</b> ${esc(A.mem)}</div><div class="row"><button class="btn" id="tst">Testar sem os nomes</button></div></div>`;
+   <p class="hint">Material de apoio das aulas. Toque em cada parte da figura para ler o que ela é.</p>${atlasSVG(view.id,false)}<div id="cap"></div>
+   <div class="mem">🧠 <b>Para decorar:</b> ${esc(A.mem)}</div></div>`;
   $("#bk").onclick=()=>view.from==="home"?go({v:"atlas"}):go({v:"room",a:A.area});
   app.querySelectorAll(".hs").forEach(g=>g.addEventListener("click",()=>{const [nm,ds]=A.hot[g.dataset.h];app.querySelectorAll(".hs").forEach(x=>x.classList.remove("hl-ok"));g.classList.add("hl-ok");$("#cap").innerHTML=`<div class="fb ok"><b>${esc(nm)}.</b> ${esc(ds)}</div>`;}));
-  $("#tst").onclick=()=>{const idx=ATL_OF(A.area).indexOf(view.id);view={v:"play"};run={a:A.area,g:"des",items:[idx],k:0,ok:0,res:[],rol:false};render();};}
+}
 function renderAtlasIndex(){const app=$("#app");
-  app.innerHTML=topbar("Mapa")+`<h2 style="margin:.4rem 0 .2rem">🖼️ Atlas visual</h2><p class="hint">Figuras dos slides das suas aulas. Toque em uma para estudar e depois teste sem os nomes.</p>
+  app.innerHTML=topbar("Mapa")+`<h2 style="margin:.4rem 0 .2rem">🖼️ Figuras das aulas</h2><p class="hint">Material de apoio para entender as explicações. Toque em uma figura para estudar.</p>
   <div class="atlgrid">${Object.entries(ATLAS).map(([id,A])=>`<button class="atlcard" data-id="${id}" style="--acc:var(--${A.area})"><div class="mini"><img src="img/${A.img}" alt=""></div><b>${esc(A.t)}</b><span>${AREAS[A.area].nome}</span></button>`).join("")}</div>`;
   $("#bk").onclick=()=>go({v:"home"});
   app.querySelectorAll(".atlcard").forEach(b=>b.onclick=()=>{view={v:"study",id:b.dataset.id,from:"home"};render();window.scrollTo({top:0});});}
