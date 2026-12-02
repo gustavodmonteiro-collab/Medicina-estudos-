@@ -133,6 +133,51 @@ E["mal"] = dict(img="malaria.jpg", size=size,
            "mzl": [[82, 43, 96, 57]], "hem": [[58, 51, 71, 64]], "tro": [[88, 65, 99, 72.5]], "ros": [[79, 86, 97, 99]],
            "pic1": [[38, 13, 50, 26]], "pic3": [[29.5, 70, 41, 82]], "mosq": [[33, 41, 54, 57]]})
 
+# ---------- Imuno: quatro tipos de hipersensibilidade (aula 19, slide 8) ----------
+im = Image.open(B + "c_hip.png"); size = save(im, "hip.jpg", 1100)
+E["hip"] = dict(img="hip.jpg", size=size,
+    masks=[[0, 0, 100, 8.5], [30, 93, 72, 100], [3, 81, 22, 93], [31, 47, 46, 53], [30, 82, 45, 93], [51, 9, 64, 19.5],
+           [80, 81.5, 96, 88], [2, 45, 10, 51.5], [36.5, 16.5, 42.5, 22.5], [4, 62, 14, 71], [30, 8.5, 48, 15], [80, 9.5, 92, 17]],
+    tags=[[1, 1, "I · IgE"], [27, 1, "II · Ac"], [51, 1, "III · IC"], [77, 1, "IV · T"]],
+    rects={"t1": [[0, 9, 25.5, 93]], "t2": [[26.5, 9, 50, 93]], "t3": [[51, 9, 75, 93]], "t4": [[76.5, 9, 100, 93]]})
+
+# ---------- Imuno: ativação das células T alorreativas (aula 23, slide 65) ----------
+im = Image.open(B + "c_alo.png"); size = save(im, "alo.jpg", 1100)
+E["alo"] = dict(img="alo.jpg", size=size,
+    masks=[[13, 6, 22, 14.5], [64, 1, 96, 12.5], [39, 25.5, 54, 36.5], [86, 18, 97.5, 27.5], [9.5, 29.5, 19, 38], [11, 39.5, 21, 45],
+           [48.5, 39, 57.5, 46.5], [48, 49.5, 63, 55.5], [8.5, 59, 20, 68], [38, 58.5, 49, 64], [8, 73, 19, 80.5], [39, 77, 51.5, 80.5],
+           [61, 66, 74, 71.5], [55.5, 73, 75, 85], [10.5, 90, 46, 99]],
+    tags=[[13, 3, "via DIRETA: APC do doador"], [6, 40, "via INDIRETA: APC do receptor"], [62, 47, "linfonodo do receptor"], [55, 86, "T efetoras vão ao enxerto"]],
+    rects={"dd": [[26, 8, 34, 18]], "dr": [[21, 28, 30, 39]], "trp": [[42, 14, 55, 25]], "cd4": [[70, 14, 85, 24.5]],
+           "cd8": [[64, 25, 75, 38]], "mig": [[53, 55, 74, 71]], "morte": [[20, 58, 26.5, 66]], "apc": [[25, 71, 31.5, 81]]})
+
+# ---------- Pato: cascata da metástase (aula de metástase, slide 13) ----------
+im = Image.open(B + "c_inv.png"); size = save(im, "inv.jpg", 1000)
+E["inv"] = dict(img="inv.jpg", size=size,
+    masks=[[2, 1, 27, 11], [37, 1, 60, 11], [70, 1, 96, 11], [71, 47, 100, 56], [0, 90.5, 100, 100]],
+    tags=[[2, 2, "1. cresce no local"], [37, 2, "2. invade (MEC)"], [70, 2, "3. entra no vaso"], [72, 49, "4. circula"], [1, 92, "5. adere ao vaso"], [38, 92, "6. sai e invade"], [68, 92, "7. metástase"]],
+    rects={"p1": [[3, 10, 31, 44]], "p2": [[36, 10, 61, 44]], "p3": [[69, 10, 95, 44]], "circ": [[26, 44.5, 70, 58]],
+           "p4": [[2, 60, 28, 90]], "p5": [[36, 60, 60, 90]], "p6": [[69, 60, 94, 90]]})
+
+# ---------- Pato: jornada molecular do câncer (bases moleculares, slide 7) ----------
+im = Image.open(B + "c_jor.png"); size = save(im, "jor.jpg", 1200)
+E["jor"] = dict(img="jor.jpg", size=size,
+    masks=[[1, 1, 100, 10.5], [1, 41.5, 100, 60], [1, 92.5, 100, 100], [42, 14.5, 47.5, 19.5], [42, 33, 47.5, 38],
+           [3, 63, 9.5, 71], [3, 79, 8.5, 88], [22, 61, 31.5, 65.5], [57, 61, 65.5, 66.5], [35, 85, 44, 90.5], [88, 61, 98.5, 69.5],
+           [24, 19, 33.5, 28.5], [90, 12, 98.5, 17.5]],
+    tags=[[3, 12, "iniciação"], [36, 12, "oncogenes"], [68, 12, "promoção"], [3, 61, "supressores"], [36, 61, "apoptose"], [68, 61, "progressão"]],
+    rects={"p1": [[2, 11, 33, 41]], "p2": [[34.5, 11, 66, 41]], "p3": [[67.5, 11, 99, 41]],
+           "p4": [[2, 61, 33, 92]], "p5": [[34.5, 61, 66, 92]], "p6": [[67.5, 61, 99, 92]]})
+
+# ---------- Pato: PD-1 / PD-L1 (imunologia dos tumores, slide 14) ----------
+im = Image.open(B + "c_pd1.png"); size = save(im, "pd1.jpg", 1200)
+E["pd1"] = dict(img="pd1.jpg", size=size,
+    masks=[[3, 21, 10, 29.5], [20, 9, 29.5, 18], [22, 29.5, 32, 37], [39, 23, 48, 28], [90, 23, 99, 28], [79, 9.5, 99, 16],
+           [12, 39, 38, 49], [9.5, 55, 36.5, 65], [24.5, 79.5, 50, 90], [60.5, 39, 93, 49], [64, 54.5, 90, 65], [79, 78, 99, 96]],
+    tags=[[2, 6, "tumor freia o T"], [56, 6, "anti-PD-1 solta o freio"]],
+    rects={"tum": [[9, 11, 20.3, 39]], "pdl1": [[20.5, 17, 24.8, 33]], "pd1": [[25, 21, 30, 30]], "linf": [[30.2, 14, 41, 36]],
+           "ac": [[74, 9, 82, 38]], "inat": [[36.5, 50, 47, 69]], "evas": [[3, 67, 24, 93]], "rest": [[56, 74, 81, 93]]})
+
 open("/tmp/claude-0/-home-user-Medicina-estudos-/8acad789-108f-5127-95d0-efc1b4287c74/scratchpad/arena/img_meta.json", "w").write(json.dumps(E, ensure_ascii=False))
 for k, v in E.items():
     print(k, v["img"], v["size"], os.path.getsize(OUT + v["img"]) // 1024, "KB")
