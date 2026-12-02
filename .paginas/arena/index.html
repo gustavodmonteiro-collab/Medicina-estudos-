@@ -158,6 +158,21 @@ h1,h2,h3{font-family:var(--f-d);letter-spacing:-.01em;margin:0;text-wrap:balance
 .src2{font-size:.72rem;color:var(--mute);margin-top:.3rem}
 .atlcard .mini img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:8px;display:block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* salvar a tela */
+body{padding-block:0 5.5rem}
+.shotfab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;
+  display:flex;align-items:center;gap:.4rem;border:0;border-radius:999px;padding:.65rem 1rem;background:var(--ink);color:var(--bg);font-weight:700;font-size:.92rem;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.shotfab[disabled]{opacity:.6}
+.shotov{position:fixed;inset:0;z-index:60;background:rgba(10,12,16,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.shotbox{background:var(--panel);color:var(--ink);border-radius:18px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;gap:.7rem;padding:1rem}
+.shotbox h3{font-size:1.1rem}
+.shotimg{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg);max-height:60vh}
+.shotimg img{display:block;width:100%;height:auto;-webkit-touch-callout:default}
+.shotbtns{display:flex;gap:.5rem}
+.shotbtns button{flex:1;border:0;border-radius:12px;padding:.75rem;font-weight:700}
+.shotbtns .pri{background:var(--imu);color:#fff}
+.shotbtns .sec{background:var(--chip)}
+.shotmsg{font-size:.88rem;color:var(--mute);margin:0}
 </style>
 
 <div class="app" id="app"></div>
@@ -512,4 +527,51 @@ function renderAtlasIndex(){const app=$("#app");
   app.querySelectorAll(".atlcard").forEach(b=>b.onclick=()=>{view={v:"study",id:b.dataset.id,from:"home"};render();window.scrollTo({top:0});});}
 
 render();
+
+/* ---------- salvar a tela como imagem ---------- */
+let dlNs=null;(async()=>{try{const u=window.claude?.use;if(u)dlNs=await u("downloads");}catch(e){}})();
+function loadShotLib(){if(window.html2canvas)return Promise.resolve();
+  return new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js";s.onload=ok;s.onerror=()=>no(new Error("lib"));document.head.appendChild(s);});}
+function shotTitle(){const v=view.v;
+  if(v==="home")return "Início";if(v==="atlas")return "Atlas visual";
+  if(v==="study")return (ATLAS[view.id]||{}).t||"Atlas";
+  if(v==="room")return AREAS[view.a].nome;
+  if(run&&run.rol)return "Roleta";
+  if(run)return AREAS[run.a].nome+" · "+GAMES[run.g].n;return "Arena M3";}
+function slug(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase();}
+async function takeShot(){const fab=$("#shotfab");if(fab.disabled)return;fab.disabled=true;const lbl=fab.innerHTML;fab.innerHTML="⏳ Gerando…";
+  try{await loadShotLib();await (document.fonts?document.fonts.ready:Promise.resolve());
+    const cs=getComputedStyle(document.body),bg=cs.backgroundColor,mute=getComputedStyle(document.documentElement).getPropertyValue("--mute").trim()||"#777";
+    const sc=Math.min(2,Math.max(1,window.devicePixelRatio||1)),app=$("#app");
+    const c=await html2canvas(app,{backgroundColor:bg,scale:sc,useCORS:true,logging:false,windowWidth:document.documentElement.clientWidth,
+      ignoreElements:el=>el.classList&&(el.classList.contains("stats")||el.classList.contains("back")||el.id==="shotfab")});
+    const pad=Math.round(16*sc),foot=Math.round(34*sc),out=document.createElement("canvas");
+    out.width=c.width+pad*2;out.height=c.height+pad+foot;const g=out.getContext("2d");
+    g.fillStyle=bg;g.fillRect(0,0,out.width,out.height);g.drawImage(c,pad,pad);
+    g.fillStyle=mute;g.font=`600 ${Math.round(12*sc)}px Figtree, system-ui, sans-serif`;g.textBaseline="middle";
+    const y=c.height+pad+foot/2,title=shotTitle();
+    g.textAlign="left";g.fillText("Arena M3 · "+title,pad,y);
+    g.textAlign="right";g.fillText(new Date().toLocaleDateString("pt-BR"),out.width-pad,y);
+    const blob=await new Promise(r=>out.toBlob(r,"image/png"));if(!blob)throw new Error("blob");
+    openShot(blob,"arena-m3-"+slug(title)+".png");
+  }catch(e){alert("Não consegui gerar a imagem desta tela. Tente de novo.");}
+  fab.disabled=false;fab.innerHTML=lbl;}
+function openShot(blob,name){const url=URL.createObjectURL(blob);const ov=document.createElement("div");ov.className="shotov";ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Imagem da tela");
+  ov.innerHTML=`<div class="shotbox"><h3>Imagem desta tela</h3><div class="shotimg"><img alt="Imagem da tela"></div>
+    <p class="shotmsg" id="shotmsg">${dlNs?"Baixe para guardar ou mandar a um colega.":"Toque e segure a imagem para salvar ou compartilhar."}</p>
+    <div class="shotbtns">${dlNs?'<button class="pri" id="shotdl">⬇️ Baixar</button>':''}<button class="sec" id="shotx">Fechar</button></div></div>`;
+  ov.querySelector("img").src=url;document.body.appendChild(ov);
+  const close=()=>{ov.remove();URL.revokeObjectURL(url);};
+  ov.querySelector("#shotx").onclick=close;ov.onclick=e=>{if(e.target===ov)close();};
+  const dl=ov.querySelector("#shotdl"),msg=ov.querySelector("#shotmsg");
+  if(dl)dl.onclick=async()=>{dl.disabled=true;
+    try{await dlNs.save({filename:name,data:blob});msg.textContent="Pronto. Imagem salva.";}
+    catch(e){const k=e&&e.code;
+      if(k==="declined")msg.textContent="Download cancelado.";
+      else if(k==="rate_limited")msg.textContent="Espere um instante e toque de novo.";
+      else if(k==="host_unavailable")msg.textContent="Este app não salva arquivos. Toque e segure a imagem, ou abra no navegador.";
+      else msg.textContent="Não deu para baixar aqui. Toque e segure a imagem para salvar.";}
+    dl.disabled=false;};
+  ov.querySelector("#shotx").focus();}
+(()=>{const b=document.createElement("button");b.id="shotfab";b.className="shotfab";b.innerHTML="📸 Salvar tela";b.setAttribute("aria-label","Salvar esta tela como imagem");b.onclick=takeShot;document.body.appendChild(b);})();
 </script>
