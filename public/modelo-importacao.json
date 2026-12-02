@@ -1,0 +1,23 @@
+{
+  "questoes": [
+    {
+      "instituicao": "ENARE",
+      "ano": 2025,
+      "area": "Clínica Médica",
+      "tema": "Cardiologia",
+      "subtema": "Insuficiência cardíaca",
+      "estilo": "conduta",
+      "enunciado": "Cole aqui o enunciado da questão.",
+      "alternativas": {
+        "A": "Alternativa A",
+        "B": "Alternativa B",
+        "C": "Alternativa C",
+        "D": "Alternativa D",
+        "E": "Alternativa E"
+      },
+      "gabarito": "C",
+      "comentario": "Seu comentário (opcional).",
+      "anulada": false
+    }
+  ]
+}

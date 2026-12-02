@@ -1,0 +1,3 @@
+instituicao;ano;area;tema;subtema;estilo;enunciado;A;B;C;D;E;gabarito;comentario;anulada
+ENARE;2025;Clínica Médica;Cardiologia;Insuficiência cardíaca;conduta;"Cole aqui o enunciado da questão. Pode ter vírgulas, pois o campo está entre aspas.";Alternativa A;Alternativa B;Alternativa C;Alternativa D;Alternativa E;C;"Seu comentário ou resumo da explicação (opcional).";
+ENARE;2025;Preventiva;Epidemiologia e Bioestatística;;epidemiologia;"Outro enunciado.";Alternativa A;Alternativa B;Alternativa C;Alternativa D;;A;;

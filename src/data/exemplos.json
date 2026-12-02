@@ -1,0 +1,184 @@
+[
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2026, "area": "CM", "tema": "Cardiologia", "subtema": "IAM com supra de ST", "estilo": "conduta",
+    "enunciado": "Homem, 58 anos, chega ao pronto-socorro de um hospital sem serviço de hemodinâmica com dor torácica típica iniciada há 1 hora. O ECG mostra supradesnivelamento do segmento ST em V1–V4. O centro de hemodinâmica mais próximo fica a 3 horas de transporte. Qual é a melhor estratégia de reperfusão?",
+    "alternativas": { "A": "Transferir para angioplastia primária, pois ela é sempre superior à fibrinólise", "B": "Fibrinólise em até 30 minutos da chegada, seguida de transferência para estratégia invasiva", "C": "Aguardar troponina para confirmar o diagnóstico antes de qualquer reperfusão", "D": "Apenas anticoagulação plena e observação em unidade coronariana", "E": "Angiotomografia de coronárias antes de decidir" },
+    "gabarito": "B",
+    "comentario": "Quando o tempo porta-balão previsto ultrapassa 120 minutos, a fibrinólise (meta porta-agulha ≤ 30 min) é preferível, seguida de transferência para cateterismo (estratégia fármaco-invasiva). O diagnóstico de IAM com supra é eletrocardiográfico; não se espera troponina para reperfundir."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2026, "area": "CM", "tema": "Cardiologia", "subtema": "Fibrilação atrial", "estilo": "conduta",
+    "enunciado": "Mulher, 67 anos, com palpitações há 3 horas. PA 70 x 40 mmHg, confusa, extremidades frias. ECG: fibrilação atrial com frequência ventricular de 170 bpm. Qual é a conduta imediata?",
+    "alternativas": { "A": "Amiodarona endovenosa e reavaliação em 24 horas", "B": "Metoprolol endovenoso", "C": "Cardioversão elétrica sincronizada", "D": "Anticoagulação por 3 semanas antes de qualquer cardioversão", "E": "Desfibrilação (choque não sincronizado)" },
+    "gabarito": "C",
+    "comentario": "Taquiarritmia com instabilidade hemodinâmica (hipotensão, rebaixamento do nível de consciência, má perfusão) indica cardioversão elétrica sincronizada imediata, independentemente da anticoagulação prévia. Betabloqueador pioraria a hipotensão."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2025, "area": "CM", "tema": "Endocrinologia", "subtema": "Diagnóstico de diabetes", "estilo": "diagnostico",
+    "enunciado": "Homem, 49 anos, assintomático, realiza exames de rotina. Na mesma amostra de sangue: glicemia de jejum de 132 mg/dL e hemoglobina glicada de 6,7%. Qual é a interpretação correta?",
+    "alternativas": { "A": "Pré-diabetes; repetir exames em 1 ano", "B": "Diabetes mellitus confirmado", "C": "É obrigatório repetir a glicemia de jejum em outro dia", "D": "É obrigatório o teste oral de tolerância à glicose", "E": "Exames normais para a idade" },
+    "gabarito": "B",
+    "comentario": "Dois critérios diferentes alterados na mesma amostra (glicemia de jejum ≥ 126 mg/dL e HbA1c ≥ 6,5%) confirmam o diagnóstico de diabetes, sem necessidade de repetição."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2025, "area": "CM", "tema": "Endocrinologia", "subtema": "Cetoacidose diabética", "estilo": "conduta",
+    "enunciado": "Jovem de 19 anos com cetoacidose diabética: glicemia 480 mg/dL, pH 7,10, bicarbonato 8 mEq/L e potássio sérico de 3,0 mEq/L. Já iniciou hidratação com soro fisiológico. Qual é o próximo passo?",
+    "alternativas": { "A": "Iniciar insulina regular em bolus e infusão contínua imediatamente", "B": "Administrar bicarbonato de sódio", "C": "Repor potássio e adiar a insulina até K ≥ 3,3 mEq/L", "D": "Suspender a hidratação até corrigir o potássio", "E": "Iniciar insulina subcutânea de ação prolongada" },
+    "gabarito": "C",
+    "comentario": "A insulina desloca potássio para dentro das células. Com K < 3,3 mEq/L, deve-se repor potássio e adiar a insulina, pelo risco de hipocalemia grave e arritmia. Bicarbonato só é considerado com pH < 6,9."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2025, "area": "CM", "tema": "Infectologia", "subtema": "Sífilis", "estilo": "conduta",
+    "enunciado": "Mulher, 32 anos, não gestante, com VDRL 1:16 e teste treponêmico reagente, sem sinais ou sintomas e sem exames anteriores. Qual é o tratamento recomendado?",
+    "alternativas": { "A": "Penicilina benzatina 2,4 milhões UI IM, dose única", "B": "Penicilina benzatina 2,4 milhões UI IM, semanal, por 3 semanas", "C": "Penicilina cristalina EV por 14 dias", "D": "Azitromicina 1 g VO, dose única", "E": "Não tratar; repetir o VDRL em 3 meses" },
+    "gabarito": "B",
+    "comentario": "Sem como datar a infecção, ela é classificada como sífilis latente de duração ignorada (tratada como tardia): penicilina benzatina 2,4 milhões UI, 1 vez por semana, por 3 semanas (total 7,2 milhões UI). Penicilina cristalina EV é para neurossífilis."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2024, "area": "CM", "tema": "Infectologia", "subtema": "HIV — profilaxias", "estilo": "conduta",
+    "enunciado": "Homem, 35 anos, com diagnóstico recente de HIV e contagem de linfócitos T-CD4+ de 150 células/mm³. Além de iniciar a terapia antirretroviral, qual profilaxia primária está indicada?",
+    "alternativas": { "A": "Sulfametoxazol-trimetoprima para pneumocistose", "B": "Fluconazol para criptococose", "C": "Azitromicina para complexo Mycobacterium avium", "D": "Ganciclovir para citomegalovírus", "E": "Nenhuma, pois a TARV dispensa profilaxias" },
+    "gabarito": "A",
+    "comentario": "CD4 < 200 células/mm³ indica profilaxia primária para Pneumocystis jirovecii com SMX-TMP (que também protege contra toxoplasmose quando CD4 < 100 e IgG positiva)."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2024, "area": "CM", "tema": "Pneumologia", "subtema": "Tromboembolismo pulmonar", "estilo": "conduta",
+    "enunciado": "Mulher, 54 anos, no 5º dia de pós-operatório de artroplastia de quadril, com dispneia súbita. Angiotomografia confirma TEP bilateral. PA 78 x 46 mmHg mesmo após volume, sem contraindicação a sangramento. Qual é a conduta?",
+    "alternativas": { "A": "Apenas heparina de baixo peso molecular em dose plena", "B": "Trombólise sistêmica", "C": "Filtro de veia cava inferior isolado", "D": "Anticoagulante oral direto e alta precoce", "E": "Observar e repetir a angiotomografia em 48 horas" },
+    "gabarito": "B",
+    "comentario": "TEP de alto risco (com hipotensão sustentada) e sem contraindicação: trombólise sistêmica associada à anticoagulação. O filtro de veia cava fica para quem tem contraindicação à anticoagulação."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2026, "area": "CM", "tema": "Nefrologia", "subtema": "Hipercalemia", "estilo": "conduta",
+    "enunciado": "Paciente renal crônico com potássio de 7,2 mEq/L e ECG com ondas T apiculadas e alargamento do QRS. Qual deve ser a primeira medida?",
+    "alternativas": { "A": "Gluconato de cálcio endovenoso", "B": "Resina de troca (poliestirenossulfonato)", "C": "Furosemida endovenosa", "D": "Bicarbonato de sódio como medida isolada", "E": "Aguardar hemodiálise" },
+    "gabarito": "A",
+    "comentario": "Com alteração eletrocardiográfica, a prioridade é estabilizar a membrana do miocárdio com cálcio EV. Ele não reduz o potássio: em seguida usam-se medidas de redistribuição (insulina + glicose, beta-2 agonista) e de eliminação."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2025, "area": "CM", "tema": "Gastroenterologia e Hepatologia", "subtema": "HDA varicosa", "estilo": "conduta",
+    "enunciado": "Cirrótico com hematêmese volumosa, já estabilizado e recebendo terlipressina, com endoscopia programada para as próximas horas. Qual outra medida reduz a mortalidade nesse cenário?",
+    "alternativas": { "A": "Inibidor de bomba de prótons por 8 semanas", "B": "Antibioticoprofilaxia (por exemplo, ceftriaxona)", "C": "Transfundir até hemoglobina > 10 g/dL", "D": "Propranolol endovenoso na fase aguda", "E": "Passagem imediata de TIPS em todos os casos" },
+    "gabarito": "B",
+    "comentario": "Na hemorragia digestiva do cirrótico, a antibioticoprofilaxia reduz infecções, ressangramento e mortalidade. A transfusão é restritiva (alvo de Hb em torno de 7–8 g/dL), e o betabloqueador não é usado na fase aguda."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2024, "area": "CM", "tema": "Hematologia", "subtema": "Anemia ferropriva", "estilo": "diagnostico",
+    "enunciado": "Qual perfil laboratorial é típico da anemia ferropriva?",
+    "alternativas": { "A": "Ferritina elevada e capacidade total de ligação do ferro baixa", "B": "Ferritina baixa e capacidade total de ligação do ferro elevada", "C": "Ferritina normal e VCM elevado", "D": "Ferro sérico elevado e saturação de transferrina elevada", "E": "Reticulócitos muito elevados e bilirrubina indireta alta" },
+    "gabarito": "B",
+    "comentario": "Na ferropenia, a ferritina (estoque) cai e a CTLF (transferrina) sobe. Ferritina alta com CTLF baixa sugere anemia de doença crônica; reticulocitose com bilirrubina indireta alta sugere hemólise."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2023, "area": "CM", "tema": "Reumatologia", "subtema": "Lúpus", "estilo": "diagnostico",
+    "enunciado": "Dentre os autoanticorpos abaixo, qual é o mais específico para lúpus eritematoso sistêmico?",
+    "alternativas": { "A": "FAN (fator antinuclear)", "B": "Anti-Ro (SSA)", "C": "Anti-Sm", "D": "Anti-histona", "E": "Fator reumatoide" },
+    "gabarito": "C",
+    "comentario": "O anti-Sm (assim como o anti-DNA nativo) é altamente específico para LES. O FAN é muito sensível, mas pouco específico; o anti-histona se associa ao lúpus induzido por drogas."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2026, "area": "CM", "tema": "Neurologia", "subtema": "AVC isquêmico", "estilo": "conduta",
+    "enunciado": "Homem, 70 anos, com hemiparesia direita e afasia iniciadas há 2 horas. TC de crânio sem sangramento. Glicemia 140 mg/dL. PA 200 x 115 mmHg. Não há outras contraindicações. Qual é a conduta?",
+    "alternativas": { "A": "Trombólise imediata, sem controle pressórico", "B": "Contraindicar definitivamente a trombólise por causa da pressão", "C": "Reduzir a PA para < 185 x 110 mmHg e então realizar trombólise", "D": "Antiagregação dupla e reavaliação em 24 horas", "E": "Aguardar ressonância magnética para decidir" },
+    "gabarito": "C",
+    "comentario": "Dentro da janela de 4,5 horas, a trombólise exige PA < 185 x 110 mmHg. A pressão elevada não contraindica definitivamente: reduz-se a PA (por exemplo, com labetalol ou nitroprussiato) e então trombolisa."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2025, "area": "CM", "tema": "Emergência e Terapia Intensiva", "subtema": "Sepse", "estilo": "conduta",
+    "enunciado": "Paciente com suspeita de pneumonia, PA 82 x 48 mmHg e lactato de 4,6 mmol/L. Na primeira hora, além de colher culturas e iniciar antibiótico, qual reposição volêmica é recomendada?",
+    "alternativas": { "A": "Cristaloide 30 mL/kg", "B": "Albumina 20% como primeira escolha", "C": "Solução coloide sintética (hidroxietilamido)", "D": "Restringir volume e iniciar diurético", "E": "Concentrado de hemácias" },
+    "gabarito": "A",
+    "comentario": "Na hipotensão ou com lactato ≥ 4 mmol/L, recomenda-se cristaloide 30 mL/kg nas primeiras 3 horas, com vasopressor (noradrenalina) se a PAM se mantiver < 65 mmHg. Hidroxietilamido é contraindicado na sepse."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2026, "area": "Cirurgia", "tema": "Trauma", "subtema": "Via aérea", "estilo": "conduta",
+    "enunciado": "Vítima de colisão automobilística com escala de coma de Glasgow 7, respirando espontaneamente, saturação de 93% em máscara. Qual é a conduta em relação à via aérea?",
+    "alternativas": { "A": "Manter máscara e reavaliar após TC de crânio", "B": "Cânula orofaríngea isolada", "C": "Via aérea definitiva (intubação orotraqueal) com restrição de movimento da coluna cervical", "D": "Cricotireoidostomia cirúrgica imediata como primeira escolha", "E": "Ventilação não invasiva" },
+    "gabarito": "C",
+    "comentario": "Glasgow ≤ 8 indica via aérea definitiva para proteção. A intubação é feita com restrição do movimento cervical. A via aérea cirúrgica fica para falha ou impossibilidade de intubação."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2025, "area": "Cirurgia", "tema": "Trauma", "subtema": "Pneumotórax hipertensivo", "estilo": "conduta",
+    "enunciado": "Vítima de ferimento torácico com dispneia intensa, hipotensão, turgência jugular, desvio da traqueia para a esquerda e murmúrio vesicular abolido à direita. Qual é a conduta imediata?",
+    "alternativas": { "A": "Radiografia de tórax para confirmar o diagnóstico", "B": "Descompressão torácica imediata à direita", "C": "Pericardiocentese", "D": "Toracotomia de reanimação", "E": "Intubação e ventilação com pressão positiva antes de qualquer outra medida" },
+    "gabarito": "B",
+    "comentario": "O pneumotórax hipertensivo é um diagnóstico clínico: descompressão imediata (agulha ou dedo; no adulto, 4º–5º espaço intercostal entre as linhas axilares anterior e média), seguida de drenagem torácica. Não se espera radiografia."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2024, "area": "Cirurgia", "tema": "Abdome Agudo", "subtema": "Colecistite aguda", "estilo": "diagnostico",
+    "enunciado": "Mulher, 45 anos, com dor em hipocôndrio direito há 2 dias, febre e sinal de Murphy positivo. Qual é o exame de imagem inicial de escolha?",
+    "alternativas": { "A": "Ultrassonografia de abdome", "B": "Tomografia de abdome com contraste", "C": "Colangiorressonância", "D": "CPRE", "E": "Radiografia simples de abdome" },
+    "gabarito": "A",
+    "comentario": "A ultrassonografia é o exame inicial para colecistite aguda: barata, sem radiação e com boa acurácia (cálculo, espessamento da parede, líquido pericolecístico, Murphy ultrassonográfico)."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2026, "area": "GO", "tema": "Síndromes Hipertensivas da Gestação", "subtema": "Pré-eclâmpsia", "estilo": "conduta",
+    "enunciado": "Gestante de 34 semanas com PA 170 x 112 mmHg, cefaleia intensa e escotomas. Qual medicação deve ser iniciada para prevenir eclâmpsia?",
+    "alternativas": { "A": "Diazepam", "B": "Fenitoína", "C": "Sulfato de magnésio", "D": "Metildopa", "E": "Furosemida" },
+    "gabarito": "C",
+    "comentario": "Pré-eclâmpsia com sinais de gravidade: sulfato de magnésio é a droga de escolha para prevenir e tratar a eclâmpsia, junto com anti-hipertensivo de ação rápida (por exemplo, hidralazina ou nifedipino) para PA ≥ 160 x 110 mmHg."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2025, "area": "GO", "tema": "Sangramentos da Gestação", "subtema": "Placenta prévia", "estilo": "diagnostico",
+    "enunciado": "Gestante de 32 semanas com sangramento vaginal vermelho-vivo, indolor, de início súbito, útero com tônus normal e feto com boa vitalidade. Qual atitude deve ser evitada até a localização placentária ser definida?",
+    "alternativas": { "A": "Ultrassonografia obstétrica", "B": "Exame especular cuidadoso", "C": "Toque vaginal", "D": "Cardiotocografia", "E": "Corticoide para maturação pulmonar" },
+    "gabarito": "C",
+    "comentario": "Sangramento indolor, vermelho-vivo e de repetição sugere placenta prévia. O toque vaginal é contraindicado até a ultrassonografia afastar a placenta prévia, pelo risco de hemorragia maciça."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2024, "area": "GO", "tema": "Oncologia Ginecológica e Rastreamento", "subtema": "Rastreamento do colo do útero", "estilo": "conduta",
+    "enunciado": "Segundo as Diretrizes Brasileiras para o Rastreamento do Câncer do Colo do Útero (INCA, 2016), como é feito o rastreamento citológico em mulheres que já iniciaram a vida sexual?",
+    "alternativas": { "A": "Dos 18 aos 70 anos, anualmente", "B": "Dos 25 aos 64 anos; após dois exames anuais normais, a cada 3 anos", "C": "Dos 21 aos 65 anos, a cada 5 anos", "D": "A partir do início da vida sexual, anualmente e sem idade para parar", "E": "Dos 30 aos 60 anos, a cada 2 anos" },
+    "gabarito": "B",
+    "comentario": "Pelas diretrizes de 2016: citologia dos 25 aos 64 anos, com os dois primeiros exames anuais e, se ambos normais, a cada 3 anos. Atenção: o Ministério da Saúde está implantando o rastreamento com teste de DNA-HPV; confira a diretriz vigente no edital da sua prova."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2026, "area": "Pediatria", "tema": "Neonatologia", "subtema": "Reanimação neonatal", "estilo": "conduta",
+    "enunciado": "RN a termo, após os passos iniciais (calor, posicionamento, aspiração se necessária e secagem), permanece em apneia. Qual é a conduta?",
+    "alternativas": { "A": "Massagem cardíaca imediata", "B": "Ventilação com pressão positiva com máscara, em ar ambiente, ainda no primeiro minuto de vida", "C": "Adrenalina endotraqueal", "D": "Ventilação com pressão positiva com oxigênio a 100%", "E": "Estimulação tátil vigorosa repetida por 2 minutos" },
+    "gabarito": "B",
+    "comentario": "No RN ≥ 34 semanas em apneia ou respiração irregular após os passos iniciais, inicia-se VPP com máscara em ar ambiente (21%) dentro do 'minuto de ouro'. A massagem só é indicada se FC < 60 bpm após VPP adequada."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2025, "area": "Pediatria", "tema": "Imunizações", "subtema": "BCG", "estilo": "conduta",
+    "enunciado": "RN de 36 semanas, com peso de nascimento de 1.850 g, clinicamente estável. Em relação à vacina BCG:",
+    "alternativas": { "A": "Deve ser aplicada antes da alta, como em qualquer RN", "B": "Deve ser adiada até o RN atingir 2.000 g", "C": "É contraindicada definitivamente", "D": "Deve ser aplicada em duas doses", "E": "Só deve ser aplicada aos 6 meses" },
+    "gabarito": "B",
+    "comentario": "A BCG é aplicada em dose única ao nascer, mas é adiada em RN com peso < 2.000 g até que esse peso seja atingido."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2024, "area": "Pediatria", "tema": "Diarreia e Desidratação", "subtema": "Planos de hidratação", "estilo": "conduta",
+    "enunciado": "Criança de 2 anos com diarreia aguda, inquieta, com sede intensa, olhos fundos e sinal da prega desaparecendo lentamente. Aceita bem a via oral. Qual plano de hidratação está indicado?",
+    "alternativas": { "A": "Plano A, no domicílio", "B": "Plano B, com terapia de reidratação oral na unidade de saúde", "C": "Plano C, com hidratação venosa rápida", "D": "Apenas soro caseiro e retorno em 48 horas", "E": "Hidratação venosa de manutenção" },
+    "gabarito": "B",
+    "comentario": "Dois ou mais sinais de desidratação sem sinais de gravidade (inquietude, sede, olhos fundos, prega que desaparece lentamente) indicam o Plano B: SRO 50–100 mL/kg em 4 a 6 horas, na unidade de saúde."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2026, "area": "Preventiva", "tema": "Testes Diagnósticos", "subtema": "Valor preditivo positivo", "estilo": "epidemiologia",
+    "enunciado": "Um teste foi aplicado em 100 doentes e 100 não doentes. Foi positivo em 90 doentes e negativo em 80 não doentes. Qual é o valor preditivo positivo aproximado nessa amostra?",
+    "alternativas": { "A": "80%", "B": "82%", "C": "90%", "D": "70%", "E": "45%" },
+    "gabarito": "B",
+    "comentario": "Verdadeiros positivos = 90; falsos positivos = 100 − 80 = 20. VPP = 90 / (90 + 20) ≈ 82%. Sensibilidade = 90% e especificidade = 80%."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2025, "area": "Preventiva", "tema": "SUS: Princípios e Legislação", "subtema": "Lei 8.142/1990", "estilo": "etica-sus",
+    "enunciado": "A Lei nº 8.142/1990 dispõe principalmente sobre:",
+    "alternativas": { "A": "A organização da Atenção Básica e a Estratégia Saúde da Família", "B": "A participação da comunidade na gestão do SUS e as transferências intergovernamentais de recursos", "C": "A criação das Comissões Intergestores Tripartite e Bipartite", "D": "O Contrato Organizativo da Ação Pública da Saúde", "E": "As diretrizes da Política Nacional de Humanização" },
+    "gabarito": "B",
+    "comentario": "A Lei 8.142/1990 trata da participação da comunidade (Conferências e Conselhos de Saúde) e das transferências intergovernamentais. O COAP é do Decreto 7.508/2011."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2024, "area": "Preventiva", "tema": "Estudos Epidemiológicos", "subtema": "Caso-controle", "estilo": "epidemiologia",
+    "enunciado": "Em um estudo, pacientes com câncer de pâncreas e indivíduos sem a doença foram comparados quanto à exposição prévia ao tabagismo. Qual é a medida de associação adequada?",
+    "alternativas": { "A": "Risco relativo", "B": "Razão de chances (odds ratio)", "C": "Razão de prevalências", "D": "Incidência acumulada", "E": "Número necessário para tratar" },
+    "gabarito": "B",
+    "comentario": "No estudo caso-controle os participantes são selecionados pelo desfecho, então não se calcula incidência. A medida de associação é a odds ratio. O risco relativo é próprio de estudos de coorte."
+  },
+  {
+    "instituicao": "Exemplo (fictícia)", "ano": 2026, "area": "Preventiva", "tema": "Vigilância em Saúde", "subtema": "Notificação compulsória", "estilo": "etica-sus",
+    "enunciado": "Criança com febre, exantema maculopapular e tosse, que voltou de viagem a um país com surto de sarampo. Em relação à notificação:",
+    "alternativas": { "A": "Notificação semanal, apenas após confirmação laboratorial", "B": "Notificação imediata (em até 24 horas) já na suspeita", "C": "Não é de notificação compulsória", "D": "Notificação apenas se houver óbito", "E": "Notificação mensal, por consolidado" },
+    "gabarito": "B",
+    "comentario": "O sarampo é de notificação compulsória imediata (até 24 horas) diante de caso suspeito, sem aguardar confirmação, para permitir o bloqueio vacinal oportuno."
+  }
+]
