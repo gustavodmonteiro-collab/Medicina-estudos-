@@ -190,7 +190,7 @@ details[open] summary::after{content:" −"}
 .qtext ol.alts li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
 .qtext ol.alts li::before{content:attr(data-l);width:24px;height:24px;border-radius:50%;background:var(--pen);color:var(--card);font:700 12px/24px var(--f-body);text-align:center;margin-top:2px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs nav{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabs nav{max-width:720px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;color:var(--muted);text-decoration:none;font-size:.64rem;font-weight:600}
 .tabs a[aria-current="page"]{color:var(--pen)}
 .loading{min-height:60vh;display:grid;place-items:center;text-align:center}
@@ -226,6 +226,21 @@ details.man summary{font-size:1.02rem;display:flex;align-items:center;justify-co
 .medal .bar{height:5px;margin-top:4px}
 .medal>.stack{flex:1}
 .medal .bar{width:100%}
+.tabs nav::-webkit-scrollbar{display:none}
+.tabs a{flex:1 0 60px}
+.deck{gap:10px;align-items:center}
+.dkname{border:0;background:none;text-align:left;color:inherit;display:flex;flex-direction:column;gap:2px;min-width:0;padding:0}
+.dk-on{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.dkc{display:inline-flex;gap:8px;font-weight:700}
+.dkc .n{color:var(--L)} .dkc .l{color:var(--bad)} .dkc .r{color:var(--ok)}
+.acard h2{font-size:1.25rem}
+.asep{border:0;border-top:1px dashed var(--line);margin:4px 0}
+.agrades{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ag{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;color:var(--card);border:0}
+.ag small{font:500 .72rem var(--f-mono);opacity:.9}
+.ag.bad{background:var(--bad)} .ag.warn{background:var(--warn)} .ag.ok{background:var(--ok)} .ag.easy{background:var(--L)}
+.arq summary{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.arqn{font-family:var(--f-mono);font-size:.72rem;word-break:break-all}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -234,10 +249,12 @@ details.man summary{font-size:1.02rem;display:flex;align-items:center;justify-co
   <a href="#inicio" data-tab="inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
   <a href="#treinar" data-tab="treinar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M12 6h8M12 12h8M12 18h8"/></svg>Treinar</a>
   <a href="#buscar" data-tab="buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</a>
+  <a href="#anki" data-tab="anki"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="3" width="13" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/></svg>Anki</a>
   <a href="#apostas" data-tab="apostas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Apostas</a>
   <a href="#formulas" data-tab="formulas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4H7l6 8-6 8h10"/></svg>Fórmulas</a>
   <a href="#erros" data-tab="erros"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M9 11l6 6M15 11l-6 6"/></svg>Erros</a>
   <a href="#desempenho" data-tab="desempenho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</a>
+  <a href="#arquivos" data-tab="arquivos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Arquivos</a>
 </nav></div>
 
 <script>
@@ -391,13 +408,13 @@ function groupStats(key){
 }
 
 /* ---------- rotas ---------- */
-const views = {inicio, treinar, questao, resultado, erros, desempenho, formulas, apostas, buscar, manual};
+const views = {inicio, treinar, questao, resultado, erros, desempenho, formulas, apostas, buscar, manual, anki, arquivos};
 function route(){
   const v = (location.hash||"#inicio").slice(1);
   const fn = views[v] || inicio;
   if(fn===questao && !S.sess){ location.hash="#treinar"; return; }
-  document.getElementById("tabs").hidden = fn===questao;
-  document.querySelectorAll("#tabs a").forEach(a => { if(a.dataset.tab===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  document.getElementById("tabs").hidden = fn===questao || (fn===anki && AQ && AQ.cur);
+  document.querySelectorAll("#tabs a").forEach(a => { if(a.dataset.tab===v){ a.setAttribute("aria-current","page"); const nv = a.parentElement; nv.scrollLeft = Math.max(0, a.offsetLeft - (nv.clientWidth - a.offsetWidth)/2); } else a.removeAttribute("aria-current"); });
   accent(null); stopTimer(); fn(); window.scrollTo(0,0);
 }
 /* cor de destaque da tela = cor da área (como os cadernos) */
@@ -424,6 +441,7 @@ function inicio(){
       <div class="muted small">${done? `${pct(tdOk,done)}% de acerto hoje` : "Um bloco de 10 leva uns 30 minutos."} · <span class="num">${s.streak}</span> dia${s.streak===1?"":"s"} seguido${s.streak===1?"":"s"}</div></div>
     </section>
     ${(()=>{ const d = dueIds(); return d.length ? `<button class="card resume row between" id="revtoday" style="--c:var(--warn)"><div><div class="eyebrow">Revisão espaçada</div><h3 style="margin-top:4px">${d.length} ${d.length===1?"questão volta":"questões voltam"} hoje</h3><div class="muted small">Erros e acertos no chute, no dia certo de rever.</div></div><span class="btn primary small">Revisar</span></button>` : ""; })()}
+    ${(()=>{ const A = ankiState(); const n = DECKS.filter(d=>A.on[d.id]).reduce((t,d)=>{ const k = counts(d.id); return t+k.nw+k.lr+k.rv; }, 0); return n ? `<a class="card resume row between" href="#anki" style="text-decoration:none;color:inherit"><div><div class="eyebrow">Anki</div><h3 style="margin-top:4px">${n} ${n===1?"carta":"cartas"} para hoje</h3><div class="muted small">Fórmulas, ideias-chave e os seus erros.</div></div><span class="btn small">Abrir</span></a>` : ""; })()}
     <div class="quick">
       <button class="btn primary" data-quick="10">Bloco rápido · 10</button>
       <button class="btn" data-quick="esc">Escalada TRI</button>
@@ -969,8 +987,8 @@ function desempenho(){
   $app.querySelector("#goal").onchange = e => { S.goal = Math.max(5, Math.min(300, +e.target.value||30)); save(); toast("Meta diária salva."); };
   $app.querySelector("#lang").onchange = e => { S.lang = e.target.value; save(); toast("Língua salva."); };
   const bk = $app.querySelector("#bk");
-  $app.querySelector("#copy").onclick = () => { bk.value = JSON.stringify({ans:S.ans, fav:S.fav, goal:S.goal, meta:S.meta, lang:S.lang, rev:S.rev, stats:S.stats, escBest:S.escBest, medals:S.medals}); bk.select(); (navigator.clipboard ? navigator.clipboard.writeText(bk.value).then(()=>toast("Copiado."), ()=>toast("Texto selecionado: copie manualmente.")) : toast("Texto selecionado: copie manualmente.")); };
-  $app.querySelector("#imp").onclick = () => { try{ const d = JSON.parse(bk.value); if(!d.ans) throw 0; for(const id in d.ans){ const mine = S.ans[id]||[]; const ts = new Set(mine.map(a=>a.t)); S.ans[id] = mine.concat(d.ans[id].filter(a=>!ts.has(a.t))).sort((a,b)=>a.t-b.t); } Object.assign(S.fav, d.fav||{}); for(const id in (d.rev||{})) if(!S.rev[id] || d.rev[id].due < S.rev[id].due) S.rev[id] = d.rev[id]; for(const a in (d.escBest||{})) S.escBest[a] = Math.max(S.escBest[a]||0, d.escBest[a]); S.stats = {revs: Math.max(S.stats.revs||0, (d.stats||{}).revs||0), provas: Math.max(S.stats.provas||0, (d.stats||{}).provas||0)}; Object.assign(S.medals, d.medals||{}); save(); toast("Progresso importado."); desempenho(); }catch(e){ toast("Código inválido. Cole o texto inteiro do backup."); } };
+  $app.querySelector("#copy").onclick = () => { bk.value = JSON.stringify({ans:S.ans, fav:S.fav, goal:S.goal, meta:S.meta, lang:S.lang, rev:S.rev, stats:S.stats, escBest:S.escBest, medals:S.medals, anki:S.anki}); bk.select(); (navigator.clipboard ? navigator.clipboard.writeText(bk.value).then(()=>toast("Copiado."), ()=>toast("Texto selecionado: copie manualmente.")) : toast("Texto selecionado: copie manualmente.")); };
+  $app.querySelector("#imp").onclick = () => { try{ const d = JSON.parse(bk.value); if(!d.ans) throw 0; for(const id in d.ans){ const mine = S.ans[id]||[]; const ts = new Set(mine.map(a=>a.t)); S.ans[id] = mine.concat(d.ans[id].filter(a=>!ts.has(a.t))).sort((a,b)=>a.t-b.t); } Object.assign(S.fav, d.fav||{}); for(const id in (d.rev||{})) if(!S.rev[id] || d.rev[id].due < S.rev[id].due) S.rev[id] = d.rev[id]; for(const a in (d.escBest||{})) S.escBest[a] = Math.max(S.escBest[a]||0, d.escBest[a]); S.stats = {revs: Math.max(S.stats.revs||0, (d.stats||{}).revs||0), provas: Math.max(S.stats.provas||0, (d.stats||{}).provas||0)}; Object.assign(S.medals, d.medals||{}); if(d.anki){ const A = ankiState(); for(const k in (d.anki.cards||{})) if(!A.cards[k] || (d.anki.cards[k].reps||0) > (A.cards[k].reps||0)) A.cards[k] = d.anki.cards[k]; Object.assign(A.mine, d.anki.mine||{}); } save(); toast("Progresso importado."); desempenho(); }catch(e){ toast("Código inválido. Cole o texto inteiro do backup."); } };
 }
 
 /* ---------- MÉTODO: revisão espaçada, certeza, causa do erro, mistura, escalada, conquistas ---------- */
@@ -1081,6 +1099,7 @@ function medals(){
     {k:"rev50", t:"Revisão em dia", d:"50 revisões espaçadas feitas no dia certo", v:st.revs||0, m:50},
     {k:"auto30", t:"Autocrítica", d:"30 erros com a causa registrada", v:causes, m:30},
     {k:"ritmo20", t:"No ritmo do ENEM", d:"20 acertos seguidos em até 3 minutos cada", v:paceBest, m:20},
+    {k:"anki100", t:"Memória treinada", d:"100 cartas do Anki estudadas", v:st.anki||0, m:100},
     {k:"prova", t:"Prova inteira", d:"Terminar uma prova real de 45 questões", v:st.provas||0, m:1},
     {k:"esc700", t:"Acima de 700", d:"Sustentar nível 700 numa Escalada TRI", v:esc, m:700, num:1},
     {k:"esc800", t:"Rumo ao 800", d:"Sustentar nível 800 numa Escalada TRI", v:esc, m:800, num:1}
@@ -1106,6 +1125,228 @@ function prevThought(hist){
   const p = hist.slice(0, -1).reverse().find(a => a.why || a.ec);
   if(!p) return "";
   return `<div class="card prevthought small"><b>Da última vez</b> (${new Date(p.t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}) você marcou ${p.p!=null?LET[p.p]:"em branco"}${p.ec?` · ${CAUSE_N[p.ec]}`:""}${p.why?`: <i>“${esc(p.why)}”</i>`:""}</div>`;
+}
+
+/* ---------- ANKI: cartões com o agendamento do Anki (SM-2) ---------- */
+const MIN = 6e4, LSTEPS = [1, 10];   /* passos de aprendizado, em minutos (como no Anki) */
+const DECKS = [
+  {id:"f", t:"Fórmulas", d:"A fórmula, quando usar e as pegadinhas do ENEM", c:"var(--M)"},
+  {id:"x", t:"Ideias-chave do ENEM", d:"O tema de cada questão explicada e a resposta direta", c:"var(--L)"},
+  {id:"e", t:"Meus erros", d:"Toda questão que você já errou, com a imagem da prova", c:"var(--bad)"},
+  {id:"a", t:"Apostas 2026", d:"Os comentários das questões inéditas do curso", c:"var(--H)"},
+  {id:"c", t:"Minhas cartas", d:"Cartas que você mesma escreve", c:"var(--gold)"}
+];
+function ankiState(){ S.anki = S.anki || {}; const A = S.anki; A.cards = A.cards||{}; A.mine = A.mine||{}; A.nd = A.nd||{}; A.npd = A.npd||20; A.on = A.on||{f:1,x:1,e:1,a:0,c:1}; return A; }
+function deckCards(dk){
+  const A = ankiState();
+  if(dk==="f") return FORM.map(f=>"f:"+f.id);
+  if(dk==="x") return Q.filter(q=>EXP[q.id] && !isNull(q) && (!q.lg||q.lg===S.lang)).sort((a,b)=>b.y-a.y||a.n-b.n).map(q=>"x:"+q.id);
+  if(dk==="a") return AP.filter(q=>EXP[q.id]).map(q=>"a:"+q.id);
+  if(dk==="e") return Object.keys(S.ans).filter(id=>BY[id] && !isNull(BY[id]) && S.ans[id].some(a=>!a.ok)).sort((a,b)=>S.ans[a][0].t-S.ans[b][0].t).map(id=>"e:"+id);
+  if(dk==="c") return Object.keys(A.mine).sort().map(k=>"c:"+k);
+  return [];
+}
+function counts(dk){
+  const A = ankiState(), now = Date.now(), eod = endOfToday();
+  let nw = 0, lr = 0, rv = 0;
+  for(const cid of deckCards(dk)){ const c = A.cards[cid];
+    if(!c) nw++; else if(c.q==="l"){ if(c.due <= eod) lr++; } else if(c.due <= eod) rv++; }
+  const used = (A.nd[today()]||{})[dk]||0;
+  return {nw: Math.max(0, Math.min(nw, A.npd - used)), nwAll: nw, lr, rv};
+}
+function ankiQueue(decks){
+  const A = ankiState(), eod = endOfToday(), now = Date.now(), out = {learn:[], rev:[], nw:[]};
+  for(const dk of decks){
+    let left = Math.max(0, A.npd - ((A.nd[today()]||{})[dk]||0));
+    for(const cid of deckCards(dk)){ const c = A.cards[cid];
+      if(!c){ if(left > 0){ out.nw.push(cid); left--; } }
+      else if(c.q==="l"){ if(c.due <= eod) out.learn.push(cid); }
+      else if(c.due <= eod) out.rev.push(cid); }
+  }
+  out.rev = shuffle(out.rev);
+  return out;
+}
+/* o agendamento: 0 Errei, 1 Difícil, 2 Bom, 3 Fácil */
+function ankiNext(c, g){
+  const now = Date.now();
+  c = c ? Object.assign({}, c) : {q:"l", st:0, ivl:0, ef:2.5, reps:0, lapses:0};
+  c.reps++;
+  if(c.q==="l"){
+    if(g===0){ c.st = 0; c.due = now + LSTEPS[0]*MIN; }
+    else if(g===1){ c.due = now + (c.st===0 ? (LSTEPS[0]+LSTEPS[1])/2 : LSTEPS[c.st]*1.5)*MIN; }
+    else if(g===2){ if(c.st+1 < LSTEPS.length){ c.st++; c.due = now + LSTEPS[c.st]*MIN; } else { c.q="r"; c.ivl = c.lapses ? Math.max(1, c.ivl) : 1; c.due = now + c.ivl*DAY; } }
+    else { c.q="r"; c.ivl = Math.max(4, c.ivl||0); c.due = now + c.ivl*DAY; }
+  } else {
+    if(g===0){ c.lapses++; c.ef = Math.max(1.3, c.ef-.2); c.ivl = Math.max(1, Math.round(c.ivl*.5)); c.q="l"; c.st = 1; c.due = now + LSTEPS[1]*MIN; }
+    else if(g===1){ c.ef = Math.max(1.3, c.ef-.15); c.ivl = Math.max(c.ivl+1, Math.round(c.ivl*1.2)); c.due = now + c.ivl*DAY; }
+    else if(g===2){ c.ivl = Math.max(c.ivl+1, Math.round(c.ivl*c.ef)); c.due = now + c.ivl*DAY; }
+    else { c.ef += .15; c.ivl = Math.max(c.ivl+1, Math.round(c.ivl*c.ef*1.3)); c.due = now + c.ivl*DAY; }
+  }
+  return c;
+}
+const ivlTxt = c => { const ms = c.due - Date.now(); if(ms < 3600e3) return Math.max(1, Math.round(ms/MIN)) + " min"; if(ms < DAY) return Math.round(ms/3600e3) + " h"; const d = Math.round(ms/DAY); return d < 30 ? d + " d" : d < 365 ? (d/30).toFixed(d<60?1:0).replace(".",",") + " m" : (d/365).toFixed(1).replace(".",",") + " a"; };
+function cardFace(cid, back){
+  const [dk, ...r] = cid.split(":"), key = r.join(":");
+  if(dk==="f"){ const f = FBY[key]; if(!f) return null;
+    return {c:"var(--M)", tag:"Fórmula · "+f.materia, front:`<h2>${esc(f.nome)}</h2><p class="muted">Qual é a fórmula? Quando ela aparece no ENEM?</p>`,
+      back:`<div class="fexpr">${esc(f.expr)}</div><div class="exp small"><p>${esc(f.explica)}</p><p><b>Quando usar:</b> ${esc(f.quando)}</p><p><b>Pegadinhas:</b> ${esc(f.pegadinhas)}</p></div>`}; }
+  if(dk==="x" || dk==="a" || dk==="e"){ const q = BY[key]; if(!q) return null; const e = EXP[key] || {};
+    const direta = e.direta || String((e.alts||{})[q.g]||"").replace(/^\*\*Correta\.\*\*\s*/,"");
+    const ar = AREAS[q.a];
+    if(dk==="e"){ const wr = (S.ans[key]||[]).filter(a=>!a.ok), lw = wr[wr.length-1];
+      return {c: ar ? ar.c : "var(--bad)", tag:`Meus erros · ${label(q)} · ${q.s}`, img:q,
+        front:`<p class="muted small">Qual é a resposta e por quê?</p>`,
+        back:`<div class="direct"><span class="mark ok">${q.g}</span><div class="exp small">${direta?md(direta):"<p>Gabarito oficial: <b>"+q.g+"</b>.</p>"}</div></div>${e.dica?`<p class="peso small"><b>Para não errar de novo:</b> ${md(e.dica).replace(/^<p>|<\/p>$/g,"")}</p>`:""}${lw?`<p class="muted small">Você errou ${wr.length}× · última vez marcou ${lw.p!=null?LET[lw.p]:"em branco"}${lw.ec?" · "+CAUSE_N[lw.ec]:""}${lw.why?`: <i>“${esc(lw.why)}”</i>`:""}</p>`:""}`}; }
+    return {c: ar ? ar.c : "var(--pen)", tag:`${dk==="a"?"Aposta 2026":label(q)} · ${q.s}`, img:q, imgOpt:1,
+      front:`<h2>${esc(e.tema||q.s)}</h2><p class="muted">Qual é a ideia-chave desta questão?</p>`,
+      back:`<div class="direct"><span class="mark ok">${q.g}</span><div class="exp small">${md(direta)}</div></div>${e.dica?`<p class="peso small"><b>Para não errar de novo:</b> ${md(e.dica).replace(/^<p>|<\/p>$/g,"")}</p>`:""}`}; }
+  if(dk==="c"){ const m = ankiState().mine[key]; if(!m) return null;
+    return {c:"var(--gold)", tag:"Minhas cartas", front:`<div class="exp">${md(m.f)}</div>`, back:`<div class="exp">${md(m.b)}</div>`}; }
+  return null;
+}
+let AQ = null;
+function anki(){
+  const A = ankiState();
+  if(AQ && AQ.cur) return ankiStudy();
+  document.getElementById("tabs").hidden = false;
+  const tot = DECKS.map(d=>({...d, k:counts(d.id), n:deckCards(d.id).length}));
+  const on = tot.filter(d=>A.on[d.id]);
+  const due = on.reduce((s,d)=>s+d.k.nw+d.k.lr+d.k.rv, 0);
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Anki</div><h1>Cartões com repetição espaçada</h1>
+    <p class="muted small">Funciona como o Anki: você vê a frente, tenta lembrar, abre o verso e diz como foi. O intervalo até a carta voltar cresce a cada acerto (1 dia, 3, 8, 20…) e encolhe quando você erra.</p></div>
+    <button class="card resume row between" id="all" ${due?"":"disabled"}><div><div class="eyebrow">Estudar agora</div><h3 style="margin-top:4px">${due?`${due} ${due===1?"carta":"cartas"} para hoje`:"Nada pendente hoje"}</h3><div class="muted small">Baralhos marcados abaixo, misturados</div></div><span class="btn primary small">Estudar</span></button>
+    <section class="card"><div class="list">${tot.map(d=>`<div class="li deck" style="grid-template-columns:auto minmax(0,1fr) auto">
+      <button class="chip dk-on" data-on="${d.id}" aria-pressed="${!!A.on[d.id]}" title="Incluir no Estudar agora">${A.on[d.id]?"✓":"+"}</button>
+      <button class="dkname" data-deck="${d.id}"><b style="color:${d.c}">${d.t}</b><span class="muted small">${d.d} · ${d.n} cartas</span></button>
+      <span class="dkc num"><span class="n" title="Novas">${d.k.nw}</span><span class="l" title="Aprendendo">${d.k.lr}</span><span class="r" title="Revisar">${d.k.rv}</span></span></div>`).join("")}</div>
+      <p class="muted small" style="margin-top:10px"><span class="dkc"><span class="n">azul</span></span> novas · <span class="dkc"><span class="l">vermelho</span></span> aprendendo · <span class="dkc"><span class="r">verde</span></span> para revisar. Toque no nome de um baralho para estudar só ele.</p></section>
+    <section class="card stack tight"><h2>Nova carta</h2>
+      <label class="small" for="nf">Frente</label><textarea id="nf" rows="2" placeholder="Ex.: Qual a diferença entre clima e tempo?"></textarea>
+      <label class="small" for="nb">Verso</label><textarea id="nb" rows="3" placeholder="Ex.: Tempo é o estado momentâneo; clima é o padrão de décadas."></textarea>
+      <button class="btn primary" id="nadd">Adicionar em Minhas cartas</button>
+      ${Object.keys(A.mine).length?`<details><summary class="muted small">Ver minhas ${Object.keys(A.mine).length} cartas</summary><div class="list">${Object.entries(A.mine).map(([k,m])=>`<div class="li" style="grid-template-columns:minmax(0,1fr) auto"><span class="snip small">${esc(m.f)}</span><button class="btn ghost small" data-del="${k}">Apagar</button></div>`).join("")}</div></details>`:""}
+    </section>
+    <section class="card stack tight"><h2>Opções</h2>
+      <label class="row between" for="npd"><span>Cartas novas por dia, em cada baralho</span><input id="npd" type="number" min="0" max="200" step="5" value="${A.npd}"></label>
+      <p class="muted small">Um ritmo bom é 10 a 20 novas por baralho. As revisões não têm limite: elas são o que segura a memória.</p>
+    </section>
+    <section class="card stack tight"><h2>Levar para o Anki de verdade</h2>
+      <p class="muted small">Gera um arquivo de texto que o Anki (computador ou AnkiDroid) importa: no Anki, <b>Arquivo → Importar</b>, escolha o arquivo e confirme. Cada baralho vira <i>Rumo ao 800::nome</i>. Imagens das provas não vão junto (o texto vai).</p>
+      <div class="row">${DECKS.map(d=>`<button class="chip" data-exd="${d.id}" aria-pressed="${d.id!=="a"}">${d.t}</button>`).join("")}</div>
+      <div class="row"><button class="btn small" id="exdl">Baixar arquivo .txt</button><button class="btn small" id="excp">Copiar o texto</button></div>
+      <textarea id="extxt" rows="3" spellcheck="false" aria-label="Texto para importar no Anki" hidden></textarea>
+    </section>
+  </div>`;
+  $app.querySelector("#all").onclick = () => startAnki(DECKS.map(d=>d.id).filter(d=>A.on[d]), "Estudar agora");
+  $app.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>{ const d = DECKS.find(x=>x.id===b.dataset.deck); startAnki([d.id], d.t); });
+  $app.querySelectorAll("[data-on]").forEach(b=>b.onclick=()=>{ A.on[b.dataset.on] = A.on[b.dataset.on] ? 0 : 1; save(); anki(); });
+  $app.querySelector("#nadd").onclick = () => { const f = $app.querySelector("#nf").value.trim(), bk = $app.querySelector("#nb").value.trim(); if(!f||!bk) return toast("Escreva a frente e o verso."); A.mine[Date.now().toString(36)] = {f, b:bk}; save(); toast("Carta adicionada."); anki(); };
+  $app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ delete A.mine[b.dataset.del]; delete A.cards["c:"+b.dataset.del]; save(); anki(); });
+  $app.querySelector("#npd").onchange = e => { A.npd = Math.max(0, Math.min(200, +e.target.value||0)); save(); anki(); };
+  $app.querySelectorAll("[data-exd]").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")!=="true"));
+  const exText = () => ankiExport([...$app.querySelectorAll('[data-exd][aria-pressed="true"]')].map(b=>b.dataset.exd));
+  $app.querySelector("#exdl").onclick = () => { const t = exText(); if(!t) return toast("Escolha ao menos um baralho.");
+    try{ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], {type:"text/plain;charset=utf-8"})); a.download = "rumo-ao-800-anki.txt"; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast("Arquivo gerado. Se não baixar, use Copiar o texto."); }catch(e){ toast("Seu navegador bloqueou o download: use Copiar o texto."); } };
+  $app.querySelector("#excp").onclick = () => { const t = exText(); if(!t) return toast("Escolha ao menos um baralho."); const ta = $app.querySelector("#extxt"); ta.hidden = false; ta.value = t; ta.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t).then(()=>toast("Copiado. Cole num arquivo .txt e importe no Anki."), ()=>toast("Texto selecionado: copie manualmente.")) : toast("Texto selecionado: copie manualmente.")); };
+}
+function ankiExport(decks){
+  if(!decks.length) return "";
+  const cell = h => String(h||"").replace(/\t/g," ").replace(/\r?\n/g,"<br>");
+  const txt = h => stripTags(h);
+  const L = ["#separator:tab", "#html:true", "#deck column:3", "#tags column:4"];
+  for(const dk of decks){ const d = DECKS.find(x=>x.id===dk);
+    for(const cid of deckCards(dk)){ const f = cardFace(cid); if(!f) continue;
+      const q = f.img; const front = (q && dk==="e" ? `<b>${esc(fullLabel(q))}</b><br>${esc((q.t||"").slice(0,600))}<br><br>` : q ? `<small>${esc(fullLabel(q))}</small><br>` : "") + f.front;
+      L.push([cell(front), cell(f.back), "Rumo ao 800::" + d.t, "rumo800 " + dk + (q ? " " + (q.ap ? "aposta" : "enem" + q.y) : "")].join("\t")); } }
+  return L.join("\n") + "\n";
+}
+function startAnki(decks, title){
+  const q = ankiQueue(decks);
+  if(!q.learn.length && !q.rev.length && !q.nw.length) return toast("Nada para estudar agora nesse baralho.");
+  AQ = {decks, title, learn:q.learn, rev:q.rev, nw:q.nw, cur:null, show:false, done:0, again:0};
+  ankiNextCard(); ankiStudy(); window.scrollTo(0,0);
+}
+function ankiNextCard(){
+  const A = ankiState(), now = Date.now();
+  AQ.learn.sort((a,b)=>A.cards[a].due - A.cards[b].due);
+  const ready = AQ.learn.find(c=>A.cards[c].due <= now);
+  /* ordem do Anki: aprendizado vencido, depois revisões e novas intercaladas; se só sobrou aprendizado, adianta (até 20 min) */
+  let cid = ready || null;
+  if(!cid){ const pickRev = AQ.rev.length && (!AQ.nw.length || Math.random() < AQ.rev.length/(AQ.rev.length+AQ.nw.length)); cid = pickRev ? AQ.rev.shift() : AQ.nw.shift() || null; }
+  else AQ.learn.splice(AQ.learn.indexOf(cid),1);
+  if(!cid && AQ.learn.length && A.cards[AQ.learn[0]].due - now < 20*MIN){ cid = AQ.learn.shift(); }
+  AQ.cur = cid; AQ.show = false;
+}
+function ankiStudy(){
+  const A = ankiState();
+  if(!AQ.cur){
+    document.getElementById("tabs").hidden = false; accent(null);
+    const pend = AQ.learn.length;
+    $app.innerHTML = `<div class="wrap stack"><div class="eyebrow">Anki · ${esc(AQ.title)}</div>
+      <section class="card stack tight"><h1>Pronto por agora</h1><p class="muted">${AQ.done} ${AQ.done===1?"carta estudada":"cartas estudadas"}${AQ.again?`, ${AQ.again} com Errei`:""}.${pend?` ${pend} ${pend===1?"carta ainda está":"cartas ainda estão"} em aprendizado e voltam em alguns minutos.`:" Volte amanhã para as próximas revisões."}</p>
+      <div class="quick"><button class="btn primary" id="aback">Voltar aos baralhos</button><a class="btn" href="#inicio">Início</a></div></section></div>`;
+    $app.querySelector("#aback").onclick = () => { AQ = null; anki(); };
+    return;
+  }
+  document.getElementById("tabs").hidden = true;
+  const cid = AQ.cur, f = cardFace(cid);
+  if(!f){ ankiNextCard(); return ankiStudy(); }
+  const c = A.cards[cid], isNew = !c, left = AQ.learn.length + AQ.rev.length + AQ.nw.length + 1;
+  const opts = [0,1,2,3].map(g=>({g, c:ankiNext(c, g)}));
+  const names = ["Errei","Difícil","Bom","Fácil"], cls = ["bad","warn","ok","easy"];
+  document.body.style.setProperty("--pen", f.c);
+  $app.innerHTML = `<div class="wrap stack" style="padding-top:0">
+    <div class="qbar"><div class="row between"><button class="btn ghost small" id="aexit">✕ Sair</button><span class="small muted num">${AQ.done} feitas · ${left} na fila</span><span class="tag">${isNew?"Nova":c.q==="l"?"Aprendendo":"Revisão"}</span></div></div>
+    <div class="eyebrow" style="color:${f.c}">${esc(f.tag)}</div>
+    <section class="card stack acard" style="border-top:5px solid ${f.c}">
+      ${f.img && !f.imgOpt ? `<div class="sheet-img loading" id="aimg">Carregando a questão…</div>` : ""}
+      ${f.front}
+      ${f.img && f.imgOpt ? `<details id="aimgd"><summary class="muted small">Ver a questão</summary><div class="sheet-img loading" id="aimg" style="margin-top:8px">Carregando…</div></details>` : ""}
+      ${AQ.show ? `<hr class="asep">${f.back}` : ""}
+    </section>
+  </div>
+  <div class="dock"><div class="in" style="grid-template-columns:1fr">
+    ${AQ.show ? `<div class="agrades">${opts.map(o=>`<button class="btn ag ${cls[o.g]}" data-g="${o.g}"><b>${names[o.g]}</b><small>${ivlTxt(o.c)}</small></button>`).join("")}</div>`
+      : `<button class="btn primary" id="ashow">Mostrar resposta</button>`}
+  </div></div>`;
+  const im = $app.querySelector("#aimg");
+  if(im){ if(f.imgOpt) $app.querySelector("#aimgd").addEventListener("toggle", ()=>{ if(im.classList.contains("loading")) qImage(f.img, im); }, {once:true}); else qImage(f.img, im); }
+  $app.querySelector("#aexit").onclick = () => { AQ = null; accent(null); anki(); };
+  $app.querySelector("#ashow")?.addEventListener("click", () => { AQ.show = true; const y = window.scrollY; ankiStudy(); window.scrollTo(0,y); });
+  $app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ const g = +b.dataset.g;
+    if(isNew){ const dk = cid.split(":")[0], t = today(); A.nd[t] = A.nd[t]||{}; A.nd[t][dk] = (A.nd[t][dk]||0)+1; for(const k in A.nd) if(k!==t) delete A.nd[k]; }
+    A.cards[cid] = opts[g].c; AQ.done++; if(g===0) AQ.again++;
+    if(A.cards[cid].q==="l") AQ.learn.push(cid);
+    S.stats = S.stats||{}; S.stats.anki = (S.stats.anki||0)+1;
+    save(); checkMedals(); ankiNextCard(); ankiStudy(); window.scrollTo(0,0); });
+}
+
+/* ---------- ARQUIVOS ---------- */
+let ARQ = null;
+function arquivos(){
+  if(!ARQ){
+    $app.innerHTML = `<div class="wrap stack"><div class="eyebrow">Arquivos</div><h1>Tudo o que foi usado</h1><p class="muted">Carregando a lista…</p></div>`;
+    getJSON("data/arquivos.json").then(d=>{ ARQ = d; if(location.hash==="#arquivos") arquivos(); }).catch(()=>{ $app.querySelector("p").textContent = "Não consegui carregar a lista de arquivos."; });
+    return;
+  }
+  const kb = k => k >= 1024 ? (k/1024).toFixed(1).replace(".",",") + " MB" : k + " KB";
+  const tot = ARQ.grupos.reduce((s,g)=>s+g.itens.length, 0);
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Arquivos</div><h1>Tudo o que foi usado para montar a plataforma</h1>
+    <p class="muted small">${tot} arquivos em ${ARQ.grupos.length} grupos: as fontes oficiais do INEP, o material que você enviou, o que foi escrito para cada questão e os dados que a plataforma carrega. Os arquivos do INEP têm link direto para o site oficial.</p></div>
+    <nav class="row" aria-label="Grupos de arquivos">${ARQ.grupos.map(g=>`<button class="chip" data-gj="${g.id}">${esc(g.t)} <span class="num muted">${g.itens.length}</span></button>`).join("")}</nav>
+    ${ARQ.grupos.map(g=>`<details class="card arq" id="g-${g.id}" ${["provas","enviados"].includes(g.id)?"open":""}>
+      <summary><span class="stack tight" style="gap:2px"><span>${esc(g.t)} <span class="num muted">· ${g.itens.length}</span></span><span class="muted small" style="font-weight:400">${esc(g.fonte)}${g.link?` · <a href="${g.link}" target="_blank" rel="noopener">página oficial</a>`:""}</span></span></summary>
+      <p class="muted small" style="margin-top:8px">${esc(g.sobre)}</p>
+      <div class="list">${g.itens.map(it=>`<div class="li arqi" style="grid-template-columns:minmax(0,1fr) auto">
+        <span class="stack tight" style="gap:3px;min-width:0"><b class="small">${esc(it.desc||it.nome)}</b><span class="mono small muted arqn">${esc(it.nome)}</span>${it.uso?`<span class="small">${esc(it.uso)}</span>`:""}</span>
+        <span class="stack tight" style="gap:4px;align-items:flex-end;text-align:right"><span class="num small muted">${kb(it.kb)}${it.pag?` · ${it.pag} p.`:""}</span>${it.url?`<a class="chip" href="${it.url}" target="_blank" rel="noopener">Abrir</a>`:""}</span></div>`).join("")}</div>
+    </details>`).join("")}
+    <p class="muted small">O código e o conteúdo escrito ficam no GitHub. O material do curso e os dados das Apostas ficam só aqui na plataforma.</p>
+  </div>`;
+  $app.querySelectorAll("[data-gj]").forEach(c=>c.onclick=()=>{ const d = document.getElementById("g-"+c.dataset.gj); d.open = true; d.scrollIntoView({behavior:"smooth", block:"start"}); });
 }
 
 /* ---------- BUSCAR ---------- */
@@ -1290,6 +1531,16 @@ const MANUAL = [
     ["Como escrever", "- Várias palavras: aparecem só as questões que têm **todas** elas (ex.: *Vargas suicídio*).\n- Expressão exata: use aspas (ex.: *\"função social\"*).\n- Ano e número: *2023 q45* vai direto à questão 45 de 2023. Só o ano (*2021*) mostra a prova inteira.\n- Código: *ENEM2025-CH-Q065*."],
     ["Filtros", "Área (incluindo Apostas 2026), ano, situação (inéditas, que errei, que acertei, favoritas) e **com explicação**. Funcionam também sem digitar nada."],
     ["Resultados", "Os mais relevantes vêm primeiro (tema da explicação vale mais que uma palavra solta no texto). Cada resultado mostra o trecho com a palavra destacada, a dificuldade TRI e o seu histórico: **✓** acertou, **✗** errou, **·** ainda não fez. Toque para abrir a questão, ou em **Treinar** para fazer até 60 resultados em sequência."]]},
+  {id:"anki", t:"Anki", href:"#anki", ico:"M7 3h13v16H7zM4 7v12a2 2 0 0 0 2 2h10", items:[
+    ["O que é", "Cartões de memorização com o mesmo agendamento do Anki. Você vê a frente, tenta lembrar, toca em **Mostrar resposta** e diz como foi: **Errei**, **Difícil**, **Bom** ou **Fácil**. Embaixo de cada botão aparece quando a carta volta."],
+    ["Baralhos", "- **Fórmulas**: nome da fórmula na frente; expressão, quando usar e pegadinhas no verso.\n- **Ideias-chave do ENEM**: o tema de cada questão explicada; no verso, a resposta direta e a dica. Dá para abrir a questão em **Ver a questão**.\n- **Meus erros**: toda questão que você já errou, com a imagem da prova na frente e, no verso, o gabarito, a explicação e o que você pensou quando errou. Cresce sozinho.\n- **Apostas 2026**: os comentários das questões do curso (desligado por padrão).\n- **Minhas cartas**: as que você escreve em **Nova carta**."],
+    ["Os números", "Ao lado de cada baralho: **azul** = novas de hoje, **vermelho** = em aprendizado, **verde** = revisões vencidas. Marque ✓ nos baralhos que entram no **Estudar agora**, ou toque no nome para estudar só um."],
+    ["Como os intervalos funcionam", "Carta nova passa por dois passos curtos (1 e 10 minutos). Depois de **Bom**, volta em 1 dia; **Fácil** pula para 4 dias. A cada revisão certa o intervalo multiplica (cerca de 2,5×): 1, 3, 8, 20 dias… **Difícil** cresce pouco; **Errei** faz a carta reaprender e encurta o intervalo."],
+    ["Limite de novas", "Em **Opções**, escolha quantas cartas novas por dia entram em cada baralho (padrão 20). Revisões não têm limite."],
+    ["Levar para o Anki de verdade", "Em **Levar para o Anki de verdade**, marque os baralhos e toque em **Baixar arquivo .txt** (ou **Copiar o texto** e salve num .txt). No Anki do computador ou no AnkiDroid: **Arquivo → Importar**. Os baralhos aparecem como *Rumo ao 800::nome*. As imagens das provas não vão junto; o texto da questão vai."]]},
+  {id:"arquivos", t:"Arquivos", href:"#arquivos", ico:"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z", items:[
+    ["O que tem", "A lista de todos os arquivos usados para montar a plataforma, em 7 grupos: provas do INEP, gabaritos do INEP, microdados do INEP (parâmetros TRI e notas de candidatos), material enviado por você, conteúdo escrito (explicações e fórmulas), arquivos de dados e scripts."],
+    ["Cada arquivo", "Mostra o nome, o tamanho, o número de páginas (PDFs) e **para que foi usado**. Os arquivos do INEP têm o botão **Abrir**, que leva ao arquivo no site oficial: dá para conferir qualquer questão ou gabarito na fonte."]]},
   {id:"apostas", t:"Apostas 2026", href:"#apostas", ico:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z", items:[
     ["O que são", "Questões **inéditas** do Curso Edcley Teixeira (Natureza e Humanas), organizadas por **objeto de conhecimento**, com gabarito e comentário do curso no mesmo formato das explicações."],
     ["Navegar", "Escolha **Natureza** ou **Humanas** e, se quiser, uma disciplina. Cada objeto de conhecimento abre e mostra os subtópicos: toque num subtópico para treinar só ele. A barra mostra o seu progresso."],
@@ -1309,7 +1560,7 @@ const MANUAL = [
     ["Erros de incoerência", "Questões fáceis para o seu nível (mais de 100 pontos abaixo da sua nota) que você errou. São os erros que **mais derrubam a nota** na TRI: refaça-os primeiro."],
     ["Prioridade de estudo", "As três matérias com menor acerto (mínimo de 5 questões). Toque para montar um treino só dela."],
     ["Revisão, calibração e causas", "- **Revisão espaçada**: quantas questões estão agendadas e as de hoje.\n- **Calibração da certeza**: seu acerto quando disse Certeza, Acho e Chutei. Se a certeza erra muito, aparece o aviso e um botão para refazer o que você errou com certeza.\n- **Por que você erra**: a porcentagem de cada causa e uma orientação para a principal."],
-    ["Conquistas", "Dez medalhas por constância e método: dias seguidos, Base obrigatória sem erro, certeza calibrada, revisões em dia, causas registradas, ritmo de prova, prova inteira e níveis 700 e 800 na Escalada. Cada uma mostra o progresso até ser liberada."],
+    ["Conquistas", "Onze medalhas por constância e método: dias seguidos, cartas do Anki, Base obrigatória sem erro, certeza calibrada, revisões em dia, causas registradas, ritmo de prova, prova inteira e níveis 700 e 800 na Escalada. Cada uma mostra o progresso até ser liberada."],
     ["Gráficos", "Acerto por dificuldade TRI, questões por dia nos últimos 14 dias e acerto por matéria."],
     ["Configurações e backup", "Meta de nota, meta diária e língua estrangeira. O progresso fica salvo **neste aparelho e navegador**: para levar para outro, toque em **Copiar meu progresso**, cole o código no outro aparelho e toque em **Importar**. A importação soma os históricos, não apaga nada."]]},
   {id:"tri", t:"Como a nota TRI funciona", ico:"M3 18c4 0 5-12 9-12s5 12 9 12", items:[
