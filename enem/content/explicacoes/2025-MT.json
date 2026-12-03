@@ -13,7 +13,8 @@
 "D": "21 m³ também atende, mas custa mais que o de 17 m³. A questão pede o de menor preço entre os que servem.",
 "E": "25 m³ atende com folga, mas é o mais caro de todos."
 },
-"dica": "Em questões de escolha com restrição, primeiro elimine o que não atende (aqui, capacidade < 16,15) e só depois aplique o critério de otimização (menor preço)."
+"dica": "Em questões de escolha com restrição, primeiro elimine o que não atende (aqui, capacidade < 16,15) e só depois aplique o critério de otimização (menor preço).",
+"direta": "São 210 km por semana, que pedem 16,15 m³ de gás. O menor cilindro que dá conta (e por isso o mais barato) é o de **17 m³**."
 },
 "2025-137": {
 "materia": "Estatística e Probabilidade",
@@ -30,7 +31,8 @@
 "D": "40/90 trata o 90% como espaço amostral, o que não faz sentido: o sorteio é entre todos os internautas, não entre 90 deles.",
 "E": "46/90 não sai de nenhuma operação válida com os dados do infográfico."
 },
-"dica": "Quando a porcentagem vem com «da quantidade de quem…», ela é condicional. Multiplique pela probabilidade da condição."
+"dica": "Quando a porcentagem vem com «da quantidade de quem…», ela é condicional. Multiplique pela probabilidade da condição.",
+"direta": "«Homem **e** acessa redes» = 0,90 × 0,40 = **36/100**. O 60% de mulheres é calculado só sobre quem acessa."
 },
 "2025-138": {
 "materia": "Geometria",
@@ -44,7 +46,8 @@
 "D": "Erra o deslocamento em x: a projeção no chão não se aproxima do eixo y.",
 "E": "**Correta.** x − 3, y + 5, z − 4, com as três projeções coerentes."
 },
-"dica": "Distância a um plano coordenado = a coordenada que falta no nome do plano (plano yz ↔ x)."
+"dica": "Distância a um plano coordenado = a coordenada que falta no nome do plano (plano yz ↔ x).",
+"direta": "Mudanças: **x − 3, y + 5, z − 4**. A única figura com as três projeções coerentes com isso é a **E**."
 },
 "2025-139": {
 "materia": "Geometria",
@@ -61,7 +64,8 @@
 "D": "30 é o resultado de considerar que cada policial cobre apenas 200 m (esquecendo que ele protege para os dois lados).",
 "E": "60 corresponde a 100 m por policial: duplo erro, metade do raio de proteção e um lado só."
 },
-"dica": "Raio de alcance r ao longo de uma linha cobre um trecho de comprimento 2r."
+"dica": "Raio de alcance r ao longo de uma linha cobre um trecho de comprimento 2r.",
+"direta": "A ciclovia tem 6 000 m e cada policial cobre 400 m (200 m para cada lado): **15 policiais**."
 },
 "2025-140": {
 "materia": "Aritmética e Proporção",
@@ -78,7 +82,8 @@
 "D": "4,9775 L aparece ao calcular 99,95% e 99,90% de volumes diferentes e subtrair, sem fixar a quantidade de S2.",
 "E": "**Correta.** S2 fixo em 0,005 L passa a ser 0,1% do total, logo o total é 5 L e saem 5 L de S1."
 },
-"dica": "Em misturas, ancore o cálculo no componente que permanece constante."
+"dica": "Em misturas, ancore o cálculo no componente que permanece constante.",
+"direta": "S2 não muda: 0,005 L passa a ser 0,1% do total, então o total vira 5 L. Retiram-se **5 L de S1**."
 },
 "2025-141": {
 "materia": "Aritmética e Proporção",
@@ -94,7 +99,8 @@
 "D": "20 400 L dobra a margem original de 200 L: trata a perda como proporcional.",
 "E": "20 600 L dobra o descarte de 300 L. O texto diz explicitamente que o descarte independe do volume."
 },
-"dica": "Leia com atenção expressões como «independe da quantidade»: elas indicam um termo constante, não proporcional."
+"dica": "Leia com atenção expressões como «independe da quantidade»: elas indicam um termo constante, não proporcional.",
+"direta": "O descarte é **fixo**, de 300 L: 20 000 + 300 = **20 300 L**."
 },
 "2025-142": {
 "materia": "Estatística e Probabilidade",
@@ -111,7 +117,8 @@
 "D": "390 é a **moda** (aparece 3 vezes).",
 "E": "400 é o maior valor."
 },
-"dica": "Mediana exige ordenar. Com n par, é a média das posições n/2 e n/2 + 1."
+"dica": "Mediana exige ordenar. Com n par, é a média das posições n/2 e n/2 + 1.",
+"direta": "Rol com 10 valores: a mediana é a média do 5º e do 6º termos, (380 + 380)/2 = **380 MB/s**."
 },
 "2025-143": {
 "materia": "Aritmética e Proporção",
@@ -127,7 +134,8 @@
 "D": "Polvilho: 1 050 mg, o dobro da batata.",
 "E": "Água e sal tem o **menor sódio por porção** (166 mg), mas 830 mg por pacote. É o distrator clássico: comparar por porção quando o critério é por pacote."
 },
-"dica": "Sublinhe a unidade do critério («por pacote», «por porção», «por grama») antes de calcular."
+"dica": "Sublinhe a unidade do critério («por pacote», «por porção», «por grama») antes de calcular.",
+"direta": "O critério é o sódio **por pacote**: batata chips tem 3 × 170 = **510 mg**, o menor total."
 },
 "2025-144": {
 "materia": "Geometria",
@@ -141,7 +149,8 @@
 "D": "**Correta.** Retângulo, hexágono grande, trapézio e hexágono pequeno.",
 "E": "Conta a face de contato entre os sólidos, que não é face externa."
 },
-"dica": "Face de encaixe entre dois sólidos colados some da superfície."
+"dica": "Face de encaixe entre dois sólidos colados some da superfície.",
+"direta": "Conte **tipos** de face: retângulo, hexágono grande, trapézio e hexágono pequeno, ou seja, **4**."
 },
 "2025-145": {
 "materia": "Funções e Álgebra",
@@ -155,7 +164,8 @@
 "D": "**Correta.** Diminui no intervalo [t₁, t₂] e permanece constante depois de t₂.",
 "E": "Após t₂ a frequência não diminui: está estável."
 },
-"dica": "«Proporcional» tem significado matemático preciso. Não use como sinônimo de «varia junto»."
+"dica": "«Proporcional» tem significado matemático preciso. Não use como sinônimo de «varia junto».",
+"direta": "A curva **desce** entre t₁ e t₂ e depois fica **horizontal**: a frequência diminui e então se mantém constante."
 },
 "2025-146": {
 "materia": "Aritmética e Proporção",
@@ -169,7 +179,8 @@
 "D": "1,02 erra a casa das unidades.",
 "E": "1,42 soma 1 indevidamente na parte inteira."
 },
-"dica": "Questão de nível muito baixo na TRI: é das que um candidato de 800 não pode errar. Confira as contas simples."
+"dica": "Questão de nível muito baixo na TRI: é das que um candidato de 800 não pode errar. Confira as contas simples.",
+"direta": "10,00 − 9,58 = **0,42 s**."
 },
 "2025-147": {
 "materia": "Estatística e Probabilidade",
@@ -185,7 +196,8 @@
 "D": "22 não sai de nenhuma operação coerente com os gráficos.",
 "E": "**Correta.** Total de 2024 (400) × participação do francês em 2023 (10%)."
 },
-"dica": "Quando há dois gráficos, identifique qual fornece o total e qual fornece a proporção."
+"dica": "Quando há dois gráficos, identifique qual fornece o total e qual fornece a proporção.",
+"direta": "Total de 2024 = 400 matrículas. Francês tinha 10% em 2023, logo a estimativa é **40**."
 },
 "2025-148": {
 "materia": "Aritmética e Proporção",
@@ -201,7 +213,8 @@
 "D": "IV corresponde a 21 m.",
 "E": "V tem a escala de maior denominador, mas o desenho é pequeno: 20 m."
 },
-"dica": "Nem o maior desenho nem a maior escala decidem sozinhos: multiplique sempre."
+"dica": "Nem o maior desenho nem a maior escala decidem sozinhos: multiplique sempre.",
+"direta": "Medida real = desenho × escala. O maior resultado é **III**: 5 cm × 600 = 30 m."
 },
 "2025-149": {
 "materia": "Geometria",
@@ -215,7 +228,8 @@
 "D": "80 não corresponde a nenhuma contagem do poliedro.",
 "E": "110 é o dobro das arestas (contando cada aresta pelas duas faces que a compartilham)."
 },
-"dica": "Use V − A + F = 2 para conferir contagens de poliedros convexos."
+"dica": "Use V − A + F = 2 para conferir contagens de poliedros convexos.",
+"direta": "Pentágono (5) + decágono (10) + decágono (10) = **25 vértices**, conferidos pela relação de Euler."
 },
 "2025-150": {
 "materia": "Aritmética e Proporção",
@@ -231,7 +245,8 @@
 "D": "**Correta.** 5 × 9 × 40 = 1 800.",
 "E": "2 520 soma a produção antiga à nova (720 + 1 800). A pergunta é a produção diária após o aumento."
 },
-"dica": "Na regra de três composta, cada grandeza deve ser comparada com a incógnita separadamente."
+"dica": "Na regra de três composta, cada grandeza deve ser comparada com a incógnita separadamente.",
+"direta": "Cada trabalhador faz 40 tijolos por hora: 5 × 9 × 40 = **1 800 tijolos**."
 },
 "2025-151": {
 "materia": "Aritmética e Proporção",
@@ -245,7 +260,8 @@
 "D": "**Correta.** Andar, setor com 2 dígitos, funcionário com 3 dígitos e turno.",
 "E": "Setor escrito como 81 e turno 0 deslocado: campos fora de posição."
 },
-"dica": "Questão de leitura atenta e baixa dificuldade TRI: não pode ser perdida."
+"dica": "Questão de leitura atenta e baixa dificuldade TRI: não pode ser perdida.",
+"direta": "Andar 2, setor 08, funcionário 109, turno 0: **2081090**."
 },
 "2025-152": {
 "materia": "Estatística e Probabilidade",
@@ -262,7 +278,8 @@
 "D": "**Correta.** 1 caso favorável em 4! = 24.",
 "E": "1/256 = (1/4)⁴ trata as entregas como independentes, com reposição. Mas um envelope entregue não volta para o sorteio."
 },
-"dica": "«Sem reposição» faz o denominador diminuir: 1/4, 1/3, 1/2, 1."
+"dica": "«Sem reposição» faz o denominador diminuir: 1/4, 1/3, 1/2, 1.",
+"direta": "Só 1 das 4! = 24 ordens de entrega é a correta: **1/24**."
 },
 "2025-153": {
 "materia": "Geometria",
@@ -278,7 +295,8 @@
 "D": "Inclinação +3 não é perpendicular a TV (inclinação 1/3 exige −3).",
 "E": "Inclinação +3: erro de sinal na relação m₁·m₂ = −1."
 },
-"dica": "Retas perpendiculares: m₁ · m₂ = −1. Equidistante de dois pontos: mediatriz."
+"dica": "Retas perpendiculares: m₁ · m₂ = −1. Equidistante de dois pontos: mediatriz.",
+"direta": "A mediatriz de TV passa por (5, 5) com inclinação −3: **y = −3x + 20** (a outra diagonal do quadrado)."
 },
 "2025-154": {
 "materia": "Estatística e Probabilidade",
@@ -292,7 +310,8 @@
 "D": "Biografia tem o menor estoque, mas ele (96) supera a demanda (80).",
 "E": "Considera só autores brasileiros. O estoque relevante é o total."
 },
-"dica": "Some as barras de cada categoria antes de comparar com a linha."
+"dica": "Some as barras de cada categoria antes de comparar com a linha.",
+"direta": "Estoque total versus demanda: só **autoajuda** (130 < ≈135) não dá conta."
 },
 "2025-155": {
 "materia": "Análise Combinatória",
@@ -308,7 +327,8 @@
 "D": "Multiplica por 2 uma vez só: faltam os fatores dos outros dois casais.",
 "E": "Multiplica por 2 a mais: conta cada diretoria duas vezes."
 },
-"dica": "Cargos diferentes = ordem importa = não divida por permutações."
+"dica": "Cargos diferentes = ordem importa = não divida por permutações.",
+"direta": "Cargos distintos, sem dois do mesmo casal: **20 × 18 × 16**."
 },
 "2025-156": {
 "materia": "Aritmética e Proporção",
@@ -325,7 +345,8 @@
 "D": "1 : 100 é só o fator de conversão de m para cm, sem a razão 20 : 30.",
 "E": "**Correta.** 20 cm : 3 000 cm = 1 : 150."
 },
-"dica": "Converta para a mesma unidade antes de montar a escala."
+"dica": "Converta para a mesma unidade antes de montar a escala.",
+"direta": "20 cm : 30 m = 20 : 3 000 = **1 : 150**."
 },
 "2025-157": {
 "materia": "Funções e Álgebra",
@@ -341,7 +362,8 @@
 "D": "F/T = 1,59 inverte a razão: diria que a folga tem mais cortisol que o trabalho.",
 "E": "O produto F · T não tem relação com «T é 1,59 vezes F»."
 },
-"dica": "«A é k vezes B» ⇒ A = k·B ⇒ A/B = k."
+"dica": "«A é k vezes B» ⇒ A = k·B ⇒ A/B = k.",
+"direta": "«T é 1,59 vezes F» quer dizer **T/F = 1,59**."
 },
 "2025-158": {
 "materia": "Aritmética e Proporção",
@@ -358,7 +380,8 @@
 "D": "268,93 não sai de nenhuma combinação coerente dos dados.",
 "E": "285,60 aplica o aumento de 20% sobre tudo, inclusive manutenção e lucro: (14 240 + 4 320 + 10 000) × 1,2 ÷ 120."
 },
-"dica": "Aplique o reajuste só na parcela que de fato aumentou."
+"dica": "Aplique o reajuste só na parcela que de fato aumentou.",
+"direta": "(14 240 + 120 × 43,20 + 10 000) ÷ 120 = **R$ 245,20**."
 },
 "2025-159": {
 "materia": "Aritmética e Proporção",
@@ -375,7 +398,8 @@
 "D": "**Correta.** 20 000 mL ÷ 250 mL = 80.",
 "E": "800 é dez vezes maior: erro de uma casa decimal."
 },
-"dica": "1 cm³ = 1 mL e 1 dm³ = 1 L."
+"dica": "1 cm³ = 1 mL e 1 dm³ = 1 L.",
+"direta": "20 000 cm³ = 20 000 mL, e 20 000 ÷ 250 = **80 taças**."
 },
 "2025-160": {
 "materia": "Funções e Álgebra",
@@ -391,7 +415,8 @@
 "D": "Translação horizontal de 5 em vez de 5/2: o centro iria para T = 5.",
 "E": "**Correta.** p = 1/2 (período 2π), centro em (2,5; 30)."
 },
-"dica": "Na tangente, o centro de simetria fica no meio de duas assíntotas, e período = π/p."
+"dica": "Na tangente, o centro de simetria fica no meio de duas assíntotas, e período = π/p.",
+"direta": "Assíntotas a 2π de distância dão p = 1/2, e o centro fica em (2,5; 30): **D = 30 + tg[½(T − 5/2)]**."
 },
 "2025-161": {
 "materia": "Geometria",
@@ -405,7 +430,8 @@
 "D": "S está na mesma linha de A: não haveria os 3 quarteirões ao norte.",
 "E": "T está uma coluna a leste: o amigo ficaria no 3º quarteirão a oeste, não no 2º."
 },
-"dica": "Em trajetos descritos, comece pelo ponto conhecido e inverta os movimentos."
+"dica": "Em trajetos descritos, comece pelo ponto conhecido e inverta os movimentos.",
+"direta": "Refazendo o trajeto **de trás para a frente** a partir da casa do amigo, chega-se ao quarteirão **P**."
 },
 "2025-162": {
 "materia": "Aritmética e Proporção",
@@ -422,7 +448,8 @@
 "D": "160 t é o dobro do reciclado atual (80 × 2): confunde reduzir o custo pela metade com dobrar a reciclagem.",
 "E": "175 t atende, mas não é o mínimo."
 },
-"dica": "Escreva a inequação do custo total com a quantidade fixa: a variável é só a divisão entre os dois processos."
+"dica": "Escreva a inequação do custo total com a quantidade fixa: a variável é só a divisão entre os dois processos.",
+"direta": "500r + 10 000(190 − r) ≤ 570 000 dá r ≥ **140 t**."
 },
 "2025-163": {
 "materia": "Estatística e Probabilidade",
@@ -438,7 +465,8 @@
 "D": "288 não corresponde a uma contagem coerente das barras.",
 "E": "240 subestima as divisões (por exemplo, considera só futebol e vôlei de duas séries)."
 },
-"dica": "Use o dado numérico conhecido para descobrir quanto vale cada divisão do gráfico."
+"dica": "Use o dado numérico conhecido para descobrir quanto vale cada divisão do gráfico.",
+"direta": "Basquete: 8 divisões = 80 estudantes, então cada divisão vale 10. Total: 36 × 10 = **360**."
 },
 "2025-164": {
 "materia": "Geometria",
@@ -454,7 +482,8 @@
 "D": "Direção certa, mas 6 h = 4 h + 2 h soma os tempos em vez de usar a lei dos cossenos.",
 "E": "Direção e tempo errados."
 },
-"dica": "Se dois trajetos terminam com o mesmo vetor, a correção é a diferença entre os vetores iniciais."
+"dica": "Se dois trajetos terminam com o mesmo vetor, a correção é a diferença entre os vetores iniciais.",
+"direta": "Lei dos cossenos no triângulo 4–4–130°: SQ ≈ 7,24 h ≈ **7 h 15 min**, no rumo **135°**."
 },
 "2025-165": {
 "materia": "Estatística e Probabilidade",
@@ -471,7 +500,8 @@
 "D": "**Correta.** Média 25 e desvio 1 forçam todas as idades a ficarem perto de 25.",
 "E": "Mínimo 20 e máximo 35 não garantem que a maioria esteja abaixo de 30."
 },
-"dica": "Desvio padrão pequeno = dados concentrados em torno da média."
+"dica": "Desvio padrão pequeno = dados concentrados em torno da média.",
+"direta": "Média 25 com **desvio padrão 1** impede qualquer idade fora de [20, 30]: **grupo 4**."
 },
 "2025-166": {
 "materia": "Aritmética e Proporção",
@@ -487,7 +517,8 @@
 "D": "9 s não sai do tempo total necessário.",
 "E": "**Correta.** O 5º trecho precisa de 273 s, 15 s a menos que os 288 s do 4º."
 },
-"dica": "Ritmo médio = tempo total ÷ distância total. Trabalhe com o total."
+"dica": "Ritmo médio = tempo total ÷ distância total. Trabalhe com o total.",
+"direta": "5º trecho = 5 × 281 − 1 132 = 273 s, ou seja, **15 s** mais rápido que o 4º (288 s)."
 },
 "2025-167": {
 "materia": "Funções e Álgebra",
@@ -503,7 +534,8 @@
 "D": "**Correta.** R$ 45 − R$ 24 = R$ 21.",
 "E": "R$ 30 superestima: viria de ler a gasolina em uma velocidade menor."
 },
-"dica": "Leia o gráfico exatamente na abscissa pedida e sempre divida distância por rendimento."
+"dica": "Leia o gráfico exatamente na abscissa pedida e sempre divida distância por rendimento.",
+"direta": "A 60 km/h: GNV custa R$ 24 e gasolina R$ 45 no trecho de 120 km. Diferença: **R$ 21**."
 },
 "2025-168": {
 "materia": "Aritmética e Proporção",
@@ -517,7 +549,8 @@
 "D": "R$ 460 comete o mesmo erro da B, na autoescola III.",
 "E": "**Correta.** III com R$ 1 200."
 },
-"dica": "Questão de base na TRI. Releia as quantidades (20 e 10) antes de somar."
+"dica": "Questão de base na TRI. Releia as quantidades (20 e 10) antes de somar.",
+"direta": "Custos totais: 1 400, 1 300 e **1 200**. O menor é o da **autoescola III**."
 },
 "2025-169": {
 "materia": "Estatística e Probabilidade",
@@ -534,7 +567,8 @@
 "D": "Soma área e produtividade (200 + 40 = 240…): operação sem significado.",
 "E": "Multiplica área por produtividade e divide por 1 000, esquecendo que cada saca tem 50 kg."
 },
-"dica": "Monte a unidade: ha × (sacas/ha) × (kg/saca) = kg."
+"dica": "Monte a unidade: ha × (sacas/ha) × (kg/saca) = kg.",
+"direta": "Produção = área × sacas/ha × 50 kg: 400, 330, 562,5, 562,5 e 500 t, que é o **gráfico A**."
 },
 "2025-170": {
 "materia": "Geometria",
@@ -551,7 +585,8 @@
 "D": "3 garrafas atendem, mas não é o máximo.",
 "E": "2 garrafas atendem, mas não é o máximo."
 },
-"dica": "1 dm³ = 1 L. Objetos submersos reduzem o volume de líquido que cabe no recipiente."
+"dica": "1 dm³ = 1 L. Objetos submersos reduzem o volume de líquido que cabe no recipiente.",
+"direta": "7,5 − 0,3n ≥ 5 dá n ≤ 8,33, então o máximo é **8 garrafas**."
 },
 "2025-171": {
 "materia": "Geometria",
@@ -567,7 +602,8 @@
 "D": "18 cm leva a 32 cm: o diâmetro exato, sem a folga de 1 cm de cada lado.",
 "E": "**Correta.** 34 cm − 14 cm = 20 cm."
 },
-"dica": "Folga «de cada lado» soma duas vezes na largura."
+"dica": "Folga «de cada lado» soma duas vezes na largura.",
+"direta": "Maior torta: 32 cm de diâmetro + 2 cm de folga = 34 cm. Aumento: **20 cm**."
 },
 "2025-172": {
 "materia": "Funções e Álgebra",
@@ -584,7 +620,8 @@
 "D": "Avalia a parábola em t = 10 (onde vale 99) em vez do vértice t = 9.",
 "E": "Valor sem relação com a condição P ≤ 10."
 },
-"dica": "Em restrições do tipo «nunca ultrapasse», trabalhe com o máximo da função no intervalo."
+"dica": "Em restrições do tipo «nunca ultrapasse», trabalhe com o máximo da função no intervalo.",
+"direta": "O máximo da parábola é em t = 9, onde vale 100: log(100K) ≤ 2,5 dá **K ≤ 10^0,5**."
 },
 "2025-173": {
 "materia": "Geometria",
@@ -601,7 +638,8 @@
 "D": "243 m² usa o círculo inteiro no Projeto 2.",
 "E": "As áreas não são iguais: r² não é aditivo."
 },
-"dica": "Áreas crescem com o quadrado das medidas lineares."
+"dica": "Áreas crescem com o quadrado das medidas lineares.",
+"direta": "Semicírculos: o Projeto 1 tem 67,5 m² e o Projeto 2 tem 121,5 m². O menor é o **Projeto 1**."
 },
 "2025-174": {
 "materia": "Funções e Álgebra",
@@ -617,7 +655,8 @@
 "D": "42 não satisfaz a equação.",
 "E": "48 não satisfaz a equação."
 },
-"dica": "Mesmo anulada, o modelo da questão (equação a partir de diferenças de parcelas) é recorrente."
+"dica": "Mesmo anulada, o modelo da questão (equação a partir de diferenças de parcelas) é recorrente.",
+"direta": "**Anulada pelo INEP.** Para estudo: n² + 6n − 720 = 0 dá n = 24."
 },
 "2025-175": {
 "materia": "Análise Combinatória",
@@ -633,7 +672,8 @@
 "D": "360 trata a distribuição como ordenada, contando a ordem dos presentes de algum filho.",
 "E": "560 = C(8, 3) × C(5, 3) ignora a restrição sobre a bicicleta e o celular."
 },
-"dica": "Comece pelo filho que tem a restrição. Distribuir presentes a pessoas = combinações sucessivas."
+"dica": "Comece pelo filho que tem a restrição. Distribuir presentes a pessoas = combinações sucessivas.",
+"direta": "Mais velho: 2 × C(6, 2) = 30. Mais novo: C(5, 3) = 10. Total: **300**."
 },
 "2025-176": {
 "materia": "Aritmética e Proporção",
@@ -650,7 +690,8 @@
 "D": "9,0 km supõe que ele jogou também o primeiro tempo.",
 "E": "12,0 km soma tempos que ele não jogou."
 },
-"dica": "Leia quando o jogador entrou: o enunciado define o intervalo de tempo."
+"dica": "Leia quando o jogador entrou: o enunciado define o intervalo de tempo.",
+"direta": "0,1 km/min × 75 min jogados = **7,5 km**."
 },
 "2025-177": {
 "materia": "Geometria",
@@ -668,7 +709,8 @@
 "D": "990 não converte a espessura de mm para cm corretamente.",
 "E": "1 134 erra a conversão de unidades por um fator de 10."
 },
-"dica": "Quadrado inscrito em círculo: diagonal = diâmetro, área = d²/2."
+"dica": "Quadrado inscrito em círculo: diagonal = diâmetro, área = d²/2.",
+"direta": "Cilindro de 8,37 cm³ menos prisma de 5,4 cm³ = 2,97 cm³ por medalha. Para 100 medalhas: **297 cm³**."
 },
 "2025-178": {
 "materia": "Estatística e Probabilidade",
@@ -684,7 +726,8 @@
 "D": "91/216 é de fato a chance de João, mas ela é menor que a de Artur.",
 "E": "**Correta.** Artur com 125/216."
 },
-"dica": "«Máximo de n dados ≤ k» tem probabilidade (k/6)ⁿ."
+"dica": "«Máximo de n dados ≤ k» tem probabilidade (k/6)ⁿ.",
+"direta": "João vence com Σj²/216 = 91/216, logo **Artur** tem mais chance: **125/216**."
 },
 "2025-179": {
 "materia": "Aritmética e Proporção",
@@ -700,7 +743,8 @@
 "D": "Inverte a razão.",
 "E": "Eleva ao quadrado a grandeza errada."
 },
-"dica": "A unidade de uma grandeza derivada segue a mesma operação da definição."
+"dica": "A unidade de uma grandeza derivada segue a mesma operação da definição.",
+"direta": "Luminância = intensidade ÷ distância², unidade **cd/m²**."
 },
 "2025-180": {
 "materia": "Funções e Álgebra",
@@ -717,6 +761,7 @@
 "D": "**Correta.** 100 + 3n.",
 "E": "99 + 4n desconta a moeda uma única vez, como se não se repetisse a cada rodada."
 },
-"dica": "Teste a fórmula com n = 1: o resultado tem de ser 103."
+"dica": "Teste a fórmula com n = 1: o resultado tem de ser 103.",
+"direta": "Saldo de +3 por rodada partindo de 100: **100 + 3n**."
 }
 }

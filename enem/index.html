@@ -1,14 +1,15 @@
 <title>Rumo ao 800</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#1F3FB8">
+<meta name="theme-color" content="#A8472A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 /* Layout: app de uma coluna (máx. 720px), abas fixas embaixo. Questões são o recorte fiel da prova oficial (caderno azul). */
 :root{
-  --paper:#F4F6FA; --card:#FFFFFF; --ink:#141B2B; --muted:#5B6478; --line:#DDE2EC;
-  --pen:#1F3FB8; --pen-soft:#E6EBFB; --ok:#14804A; --ok-soft:#E3F4EA; --bad:#C2352B; --bad-soft:#FBE7E5; --warn:#A86A00; --warn-soft:#FBF1DC;
-  --L:#C2417A; --H:#B07A12; --N:#1E8A5C; --M:#2F5BD8; --sheet:#FFFFFF;
+  --paper:#F5F1E7; --card:#FFFDF8; --ink:#1F1B16; --muted:#6B6458; --line:#E4DCCB; --gold:#C9AE5A;
+  --pen:#A8472A; --pen-soft:#F6E4DC; --ok:#2F6B4F; --ok-soft:#E1EEE6; --bad:#B4352A; --bad-soft:#F8E1DC; --warn:#946A10; --warn-soft:#F5EBCF;
+  --L:#2A4D80; --H:#A8472A; --N:#2F6B4F; --M:#6A3D8F;
+  --L-soft:#E2E9F4; --H-soft:#F6E4DC; --N-soft:#E1EEE6; --M-soft:#ECE3F3; --sheet:#FFFFFF;
   --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-read:"Source Serif 4",Georgia,"Times New Roman",serif;
@@ -16,13 +17,15 @@
   --r:14px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0E1320; --card:#161D2E; --ink:#E8ECF5; --muted:#98A2B8; --line:#2A3348;
-  --pen:#8FA6FF; --pen-soft:#1E2A52; --ok:#4CC98A; --ok-soft:#123326; --bad:#FF7F73; --bad-soft:#3A1B1A; --warn:#E8B04A; --warn-soft:#3A2E12;
-  --L:#F07AAE; --H:#E3B04A; --N:#4CC98A; --M:#7E9BFF; --sheet:#F3F1EC; color-scheme:dark}}
+  --paper:#15130F; --card:#201D18; --ink:#F1ECE2; --muted:#ABA393; --line:#3A352C; --gold:#B39A4C;
+  --pen:#E8957A; --pen-soft:#3C2219; --ok:#6FC49B; --ok-soft:#173226; --bad:#FF8A7A; --bad-soft:#3D1D19; --warn:#E3B44E; --warn-soft:#3A2E12;
+  --L:#8FB0E8; --H:#E8957A; --N:#6FC49B; --M:#B993DE;
+  --L-soft:#1C2A40; --H-soft:#3C2219; --N-soft:#173226; --M-soft:#2D2140; --sheet:#F3F1EC; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#0E1320; --card:#161D2E; --ink:#E8ECF5; --muted:#98A2B8; --line:#2A3348;
-  --pen:#8FA6FF; --pen-soft:#1E2A52; --ok:#4CC98A; --ok-soft:#123326; --bad:#FF7F73; --bad-soft:#3A1B1A; --warn:#E8B04A; --warn-soft:#3A2E12;
-  --L:#F07AAE; --H:#E3B04A; --N:#4CC98A; --M:#7E9BFF; --sheet:#F3F1EC; color-scheme:dark}
+  --paper:#15130F; --card:#201D18; --ink:#F1ECE2; --muted:#ABA393; --line:#3A352C; --gold:#B39A4C;
+  --pen:#E8957A; --pen-soft:#3C2219; --ok:#6FC49B; --ok-soft:#173226; --bad:#FF8A7A; --bad-soft:#3D1D19; --warn:#E3B44E; --warn-soft:#3A2E12;
+  --L:#8FB0E8; --H:#E8957A; --N:#6FC49B; --M:#B993DE;
+  --L-soft:#1C2A40; --H-soft:#3C2219; --N-soft:#173226; --M-soft:#2D2140; --sheet:#F3F1EC; color-scheme:dark}
 
 *{box-sizing:border-box}
 html,body{background:var(--paper);color:var(--ink)}
@@ -151,9 +154,36 @@ details summary::-webkit-details-marker{display:none}
 details summary::after{content:" +";color:var(--muted)}
 details[open] summary::after{content:" −"}
 
+/* cabeçalho de questão no estilo dos cadernos */
+.qhead{display:flex;align-items:center;gap:10px}
+.qhead b{font:800 1.15rem var(--f-display);color:var(--pen);white-space:nowrap}
+.qhead i{flex:1;height:2px;background:linear-gradient(90deg,var(--gold) 0 70%,var(--pen) 70%)}
+.tag.areatag{background:var(--pen);border-color:var(--pen);color:var(--card)}
+.tag.ap{background:var(--warn-soft);border-color:var(--gold);color:var(--warn)}
+.direct{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--pen-soft);border-radius:12px;padding:12px 14px;border-left:4px solid var(--pen)}
+.direct .mark{width:34px;height:34px;font-size:.95rem;background:var(--pen)}
+.direct p{margin:0}
+.objbox{border-left:4px solid var(--c);background:var(--card)}
+.objbox .eyebrow{color:var(--c)}
+.apseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.apseg button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.apseg button[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:var(--cs)}
+.apseg button b{font:800 1.05rem var(--f-display);color:var(--c)}
+.hero{border-top:4px solid var(--H);background:linear-gradient(180deg,var(--H-soft),var(--card) 70%)}
+/* texto das apostas (montado a partir do caderno) */
+.qtext{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font:17px/1.6 var(--f-read);overflow-wrap:anywhere}
+.qtext p{margin:0 0 .75em;text-align:left}
+.qtext p.src{font:12px/1.45 var(--f-body);color:var(--muted);text-align:right}
+.qtext p.note{font-size:14px}
+.qtext h4{font:700 12px var(--f-body);letter-spacing:.08em;margin:.4em 0 .5em}
+.qtext figure{margin:.4em auto .9em;min-width:min(100%,240px)}
+.qtext figure img{display:block;width:100%;height:auto;border-radius:6px}
+.qtext ol.alts{list-style:none;padding:0;margin:.6em 0 0;display:flex;flex-direction:column;gap:10px}
+.qtext ol.alts li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+.qtext ol.alts li::before{content:attr(data-l);width:24px;height:24px;border-radius:50%;background:var(--pen);color:var(--card);font:700 12px/24px var(--f-body);text-align:center;margin-top:2px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs nav{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;color:var(--muted);text-decoration:none;font-size:.68rem;font-weight:600}
+.tabs nav{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;color:var(--muted);text-decoration:none;font-size:.64rem;font-weight:600}
 .tabs a[aria-current="page"]{color:var(--pen)}
 .loading{min-height:60vh;display:grid;place-items:center;text-align:center}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-size:.9rem;z-index:20;max-width:calc(100% - 32px)}
@@ -167,9 +197,10 @@ input[type=number]{width:90px;border:1px solid var(--line);border-radius:10px;pa
 <div class="tabs" id="tabs" hidden><nav>
   <a href="#inicio" data-tab="inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
   <a href="#treinar" data-tab="treinar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M12 6h8M12 12h8M12 18h8"/></svg>Treinar</a>
+  <a href="#apostas" data-tab="apostas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Apostas</a>
   <a href="#formulas" data-tab="formulas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4H7l6 8-6 8h10"/></svg>Fórmulas</a>
   <a href="#erros" data-tab="erros"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M9 11l6 6M15 11l-6 6"/></svg>Erros</a>
-  <a href="#desempenho" data-tab="desempenho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Desempenho</a>
+  <a href="#desempenho" data-tab="desempenho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</a>
 </nav></div>
 
 <script>
@@ -185,7 +216,7 @@ const AREAS = {
 const LET = "ABCDE";
 const KEY = "rumo800:v1";
 const $app = document.getElementById("app");
-let Q = [], BY = {}, YEARS = [], EXP = {}, FORM = [], FBY = {};
+let Q = [], BY = {}, YEARS = [], EXP = {}, FORM = [], FBY = {}, AP = [], AP_SRC = "";
 
 /* ---------- armazenamento ---------- */
 const blank = () => ({ans:{}, fav:{}, goal:30, meta:800, lang:"ingles", sess:null, filt:null});
@@ -201,10 +232,12 @@ const today = () => dayKey(Date.now());
 const fmtT = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return (h? h+":"+String(m).padStart(2,"0") : m)+":"+String(x).padStart(2,"0"); };
 const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const last = id => { const h = S.ans[id]; return h && h.length ? h[h.length-1] : null; };
+const AP_AREA = {CN:"Ciências da Natureza", CH:"Ciências Humanas"};
+const apLabel = q => `Aposta 2026 · ${q.ar} · Questão ${q.n}`;
 const lgName = q => q.lg==="ingles" ? "Inglês" : q.lg==="espanhol" ? "Espanhol" : "";
-const label = q => `ENEM ${q.y} · Questão ${q.n}` + (q.lg ? ` (${lgName(q)})` : "");
-const fullLabel = q => `ENEM ${q.y} · ${q.d}º dia · Caderno Azul · Questão ${q.n}` + (q.lg ? ` (${lgName(q)})` : "");
-const code = q => `ENEM${q.y}-${AREAS[q.a].sg}-Q${String(q.n).padStart(3,"0")}${q.lg?"-"+q.lg.slice(0,3).toUpperCase():""}`;
+const label = q => q.ap ? apLabel(q) : `ENEM ${q.y} · Questão ${q.n}` + (q.lg ? ` (${lgName(q)})` : "");
+const fullLabel = q => q.ap ? `Apostas ENEM 2026 · ${AP_AREA[q.ar]} · Questão ${q.n}` : `ENEM ${q.y} · ${q.d}º dia · Caderno Azul · Questão ${q.n}` + (q.lg ? ` (${lgName(q)})` : "");
+const code = q => q.ap ? `APOSTA2026-${q.ar}-Q${String(q.n).padStart(3,"0")}` : `ENEM${q.y}-${AREAS[q.a].sg}-Q${String(q.n).padStart(3,"0")}${q.lg?"-"+q.lg.slice(0,3).toUpperCase():""}`;
 const isNull = q => q.g === "X";
 function toast(msg){ const t = document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2400); }
 
@@ -231,7 +264,13 @@ function pack(name){
   return packs[name];
 }
 function qImage(q, el){
-  pack(`${q.y}-d${q.d}`).then(m => {
+  if(q.ap && q.html){
+    el.className = "qtext"; el.innerHTML = q.html;
+    const figs = el.querySelectorAll("figure[data-fig]");
+    if(figs.length) pack(`apostas-${q.ar}-fig`).then(m => figs.forEach(f => { const src = m[f.dataset.fig]; f.innerHTML = src ? `<img alt="Figura da questão" src="${src}" width="${f.dataset.w}" height="${f.dataset.h}">` : `<span class="muted small">Figura não carregou.</span>`; }));
+    return;
+  }
+  pack(q.ap ? `apostas-${q.ar}` : `${q.y}-d${q.d}`).then(m => {
     if(!m[q.id]){ el.textContent = "Não consegui carregar a imagem desta questão. Verifique a conexão."; return; }
     el.classList.remove("loading"); el.innerHTML = `<img alt="${esc(fullLabel(q))}" src="${m[q.id]}" width="${q.w}" height="${q.h}">`;
   });
@@ -315,15 +354,17 @@ function groupStats(key){
 }
 
 /* ---------- rotas ---------- */
-const views = {inicio, treinar, questao, resultado, erros, desempenho, formulas};
+const views = {inicio, treinar, questao, resultado, erros, desempenho, formulas, apostas};
 function route(){
   const v = (location.hash||"#inicio").slice(1);
   const fn = views[v] || inicio;
   if(fn===questao && !S.sess){ location.hash="#treinar"; return; }
   document.getElementById("tabs").hidden = fn===questao;
   document.querySelectorAll("#tabs a").forEach(a => { if(a.dataset.tab===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
-  stopTimer(); fn(); window.scrollTo(0,0);
+  accent(null); stopTimer(); fn(); window.scrollTo(0,0);
 }
+/* cor de destaque da tela = cor da área (como os cadernos) */
+function accent(a){ const st = document.body.style; if(a){ st.setProperty("--pen", `var(--${a})`); st.setProperty("--pen-soft", `var(--${a}-soft)`); } else { st.removeProperty("--pen"); st.removeProperty("--pen-soft"); } }
 const go = h => { if(location.hash===h) route(); else location.hash = h; };
 function logo(){ return `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--pen)" stroke-width="2.2"/><circle cx="12" cy="12" r="5" fill="var(--pen)"/></svg>`; }
 
@@ -335,7 +376,7 @@ function inicio(){
   const h = new Date().getHours(), hi = h<12 ? "Bom dia" : h<18 ? "Boa tarde" : "Boa noite";
   const ids = Object.keys(S.ans);
   const notas = Object.keys(AREAS).map(k => ({k, r: notaEstimada(k, ids)}));
-  const nExp = Object.keys(EXP).length;
+  const nExp = Object.keys(EXP).filter(id=>BY[id] && !BY[id].ap).length;
   $app.innerHTML = `<div class="wrap stack">
     <div class="stack tight"><span class="brand">${logo()} Rumo ao 800</span><h1>${hi}. Bora fazer questão?</h1></div>
     ${sess ? `<button class="card resume row between" id="resume"><div><div class="eyebrow">Continuar de onde parou</div><h3 style="margin-top:4px">${sess.title||"Treino"} · ${Object.keys(sess.pick).length}/${sess.ids.length}</h3></div><span class="btn primary small">Continuar</span></button>` : ""}
@@ -350,6 +391,10 @@ function inicio(){
       <button class="btn" data-quick="prova">Prova real completa</button>
       <a class="btn" href="#formulas">Fórmulas</a>
     </div>
+    ${AP.length?`<a class="card hero stack tight" href="#apostas" style="text-decoration:none;color:inherit">
+      <div class="eyebrow" style="color:var(--H)">Apostas ENEM 2026 · Curso Edcley Teixeira</div>
+      <h2>${AP.length} questões inéditas por objeto de conhecimento</h2>
+      <p class="muted small">Natureza (${AP.filter(q=>q.ar==="CN").length}) e Humanas (${AP.filter(q=>q.ar==="CH").length}), com imagem, gabarito e comentário. ${AP.filter(q=>S.ans[q.id]).length} feitas.</p></a>`:""}
     <section class="stack tight">
       <div class="row between"><h2>Nota TRI estimada</h2><span class="muted small">meta ${S.meta}</span></div>
       <div class="areas">${notas.map(({k,r})=>{ const a = AREAS[k]; const tot = Q.filter(q=>q.a===k).length; const g = groupStats(q=>q.a)[k]||{n:0,ok:0}; return `
@@ -487,15 +532,30 @@ function triCard(q){
 function expCard(q, pick){
   const e = EXP[q.id];
   if(!e) return `<section class="card stack tight"><h3>Explicação</h3><p class="muted small">A explicação comentada desta questão ainda está sendo escrita. Gabarito oficial do INEP: <b>${isNull(q)?"anulada":q.g}</b>.</p></section>`;
-  const alts = LET.split("").map((L,k)=>{ const ok = L===q.g; const mine = pick===k;
-    return `<div class="altexp"><span class="mark ${ok?"ok":"bad"}">${L}</span><div class="exp small">${mine?`<span class="tag" style="margin-bottom:4px">sua resposta</span> `:""}${md(e.alts?.[L]||"")}</div></div>`; }).join("");
+  const direta = e.direta || String(e.alts?.[q.g]||"").replace(/^\*\*Correta\.\*\*\s*/,"");
+  const alts = LET.split("").map((L,k)=>{ const ok = L===q.g; const mine = pick===k; const t = e.alts?.[L];
+    return `<div class="altexp"><span class="mark ${ok?"ok":"bad"}">${L}</span><div class="exp small">${mine?`<span class="tag" style="margin-bottom:4px">sua resposta</span> `:""}${t?md(t):`<span class="muted">${ok?"É a resposta: veja a resolução acima.":"O comentário trata desta alternativa junto com as outras, na resolução acima."}</span>`}</div></div>`; }).join("");
   const fs = (e.formulas||[]).map(id=>FBY[id]).filter(Boolean);
   return `<section class="card stack">
-    <div class="stack tight"><div class="eyebrow">Explicação · ${esc(fullLabel(q))}</div>${e.tema?`<h3>${esc(e.tema)}</h3>`:""}</div>
-    <div class="exp">${md(e.resolucao)}</div>
+    <div class="eyebrow">Explicação · ${esc(fullLabel(q))}</div>
+    ${isNull(q)?"":`<div class="direct"><span class="mark ok">${q.g}</span><div class="exp small"><p><b>Resposta direta.</b> ${md(direta).replace(/^<p>|<\/p>$/g,"")}</p></div></div>`}
+    ${e.tema?`<h3>${esc(e.tema)}</h3>`:""}
+    <div><div class="eyebrow" style="margin-bottom:6px">Resolução completa</div><div class="exp">${md(e.resolucao)}</div></div>
     ${fs.length?`<div class="row">${fs.map(f=>`<a class="chip" href="#formulas" data-fgo="${f.id}">Fórmula: ${esc(f.nome)}</a>`).join("")}</div>`:""}
-    <div><div class="eyebrow" style="margin-bottom:6px">Alternativa por alternativa</div>${alts}</div>
+    <div><div class="eyebrow" style="margin-bottom:6px">Alternativa por alternativa, em detalhe</div>${alts}</div>
     ${e.dica?`<p class="peso small" style="--c:var(--pen)"><b>Para não errar de novo:</b> ${esc(e.dica)}</p>`:""}
+    ${q.ap?`<p class="muted small">Comentário do caderno do ${esc(AP_SRC)}, reorganizado em resposta direta, resolução e alternativas.</p>`:""}
+  </section>`;
+}
+/* aposta: no lugar do peso TRI, mostra como o tema caiu no ENEM real */
+function relCard(q){
+  const rel = (q.rel||[]).map(id=>BY[id]).filter(Boolean);
+  return `<section class="card stack tight">
+    <h3>Peso na TRI</h3>
+    <p class="muted small">Questão inédita do curso: ela nunca foi aplicada, então não existem parâmetros TRI oficiais para ela.${rel.length?" Abaixo, questões reais do ENEM com tema parecido, com o peso TRI de cada uma.":""}</p>
+    ${rel.length?`<div class="list">${rel.map(r=>{ const t = triInfo(r); return `<button class="li" data-rel="${r.id}"><span class="area-dot" style="--c:${AREAS[r.a].c}"></span><span style="min-width:0"><div class="snip">${label(r)} · ${esc(r.s)}</div><div class="snip muted">${t?`TRI ${Math.round(t.dif)} · ${t.peso}`:"sem TRI"}${S.ans[r.id]?" · já feita":""}</div></span><span class="muted">›</span></button>`; }).join("")}</div>
+    <button class="btn block" id="relall">Treinar essas ${rel.length} questões reais</button>
+    <p class="muted small">Semelhança encontrada automaticamente pelo vocabulário do tema.</p>`:""}
   </section>`;
 }
 function questao(){
@@ -503,6 +563,7 @@ function questao(){
   if(!q){ s.ids.splice(s.i,1); if(!s.ids.length){ S.sess=null; save(); return go("#inicio"); } return questao(); }
   const sim = s.mode==="sim", answered = !sim && s.conf[id], pick = s.pick[id], cut = s.cut[id]||[];
   const a = AREAS[q.a], n = s.ids.length, t = triInfo(q);
+  accent(q.a);
   const done = sim ? Object.keys(s.pick).length : Object.keys(s.conf).length;
   const hist = S.ans[id]||[];
   const ansHtml = LET.split("").map((L,k)=>{
@@ -517,20 +578,23 @@ function questao(){
         <span class="row" style="gap:6px"><span class="num" id="clock">0:00</span>${sim?`<button class="btn small" id="grid">Cartão</button>`:""}</span></div>
       <div class="prog"><i style="width:${pct(done,n)}%"></i></div>
     </div>
+    <div class="qhead"><b>QUESTÃO ${q.n}</b><i></i><span class="eyebrow">${q.ap?"Aposta 2026":"ENEM "+q.y}</span></div>
+    ${q.ap?`<div class="card objbox stack tight" style="--c:var(--${q.a})"><div class="eyebrow">Objeto de conhecimento${q.disc&&q.ar==="CN"?" · "+esc(q.disc):""}</div><b>${esc(q.obj)}</b>${q.sub?`<span class="small">Subtópico: ${esc(q.sub)}</span>`:""}${q.eixo?`<span class="muted small">${esc(q.eixo)}</span>`:""}</div>`:""}
     <div class="row">
-      <span class="tag"><span class="area-dot" style="--c:${a.c}"></span>${a.nome}</span>
-      <span class="tag">${esc(q.s)}</span>
+      <span class="tag areatag">${a.nome}</span>
+      ${q.ap?`<span class="tag ap">Inédita · não é questão oficial</span>`:`<span class="tag">${esc(q.s)}</span>`}
       ${t?`<span class="tag" title="Dificuldade TRI">TRI ${Math.round(t.dif)} · ${t.nivel}</span>`:""}
       ${EXP[q.id]?`<span class="tag">com explicação</span>`:""}
       ${isNull(q)?`<span class="tag warn">Anulada pelo INEP</span>`:""}
     </div>
     <div class="code">${esc(fullLabel(q))}${t&&t.h?` · H${t.h}`:""}</div>
     ${hist.length && !answered ? `<div class="muted small">Você já fez esta questão ${hist.length}× · última: ${hist[hist.length-1].ok?"acertou":"errou"}</div>`:""}
-    <div class="sheet-img loading" id="qimg">Carregando a questão da prova…</div>
+    <div class="sheet-img loading" id="qimg">${q.ap?"Carregando a questão…":"Carregando a questão da prova…"}</div>
+    ${q.ap?`<details class="small"><summary class="muted">Ver como está no caderno (imagem original)</summary><div class="sheet-img loading" id="qorig" style="margin-top:8px">Carregando…</div></details>`:""}
     <div class="row between"><span class="eyebrow">Sua resposta</span><button class="chip cutmode" id="cutmode" aria-pressed="${cutMode}">${cutMode?"Riscando: toque para eliminar":"Riscar alternativa"}</button></div>
     <div class="answers">${ansHtml}</div>
     ${answered ? (isNull(q) ? `<div class="verdict null">Questão anulada pelo INEP. Qualquer resposta é desconsiderada.</div>` :
-      `<div class="verdict ${pick===right?"ok":"bad"}">${pick===right?"Certa! Gabarito "+q.g+".":"Você marcou "+LET[pick]+". Gabarito oficial: "+q.g+"."}<span class="muted num" style="margin-left:auto;font-weight:500">${fmtT(s.secs[id]||0)}</span></div>`) + expCard(q,pick) + triCard(q) : ""}
+      `<div class="verdict ${pick===right?"ok":"bad"}">${pick===right?"Certa! Gabarito "+q.g+".":"Você marcou "+LET[pick]+". Gabarito oficial: "+q.g+"."}<span class="muted num" style="margin-left:auto;font-weight:500">${fmtT(s.secs[id]||0)}</span></div>`) + expCard(q,pick) + (q.ap ? relCard(q) : triCard(q)) : ""}
     <div class="code">${code(q)}</div>
     ${sim?`<div class="card stack" id="gridcard" hidden><div class="row between"><h3>Cartão-resposta</h3><button class="btn small" id="finish">Entregar</button></div><div class="sheet">${s.ids.map((x,k)=>`<button data-go="${k}" class="${s.pick[x]!=null?"ans2":""} ${k===s.i?"cur":""}">${BY[x]?BY[x].n:k+1}<small>${s.pick[x]!=null?LET[s.pick[x]]:"·"}</small></button>`).join("")}</div></div>`:""}
   </div>
@@ -545,6 +609,8 @@ function questao(){
     return s.i<n-1 ? `<button class="btn primary" id="next">Próxima questão</button>` : `<button class="btn primary" id="finish2">Ver resultado</button>`;
   }
   qImage(q, $app.querySelector("#qimg"));
+  const orig = $app.querySelector("#qorig");
+  if(orig) orig.closest("details").addEventListener("toggle", () => { if(orig.classList.contains("loading")) pack(`apostas-${q.ar}`).then(m => { orig.classList.remove("loading"); orig.innerHTML = m[q.id] ? `<img alt="${esc(fullLabel(q))}" src="${m[q.id]}" width="${q.w}" height="${q.h}">` : "Não consegui carregar a imagem."; }); }, {once:true});
   const rerender = () => { flushTime(); stopTimer(); const y = window.scrollY; questao(); window.scrollTo(0,y); };
   $app.querySelectorAll(".ans").forEach(b=>b.onclick=()=>{ const k=+b.dataset.k;
     if(cutMode){ const c=s.cut[id]||[]; s.cut[id]= c.includes(k)? c.filter(x=>x!==k) : c.concat(k); if(s.pick[id]===k) delete s.pick[id]; }
@@ -562,6 +628,8 @@ function questao(){
   $app.querySelector("#grid")?.addEventListener("click", () => { const g = $app.querySelector("#gridcard"); g.hidden = !g.hidden; if(!g.hidden) g.scrollIntoView({behavior:"smooth"}); });
   $app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>move(+b.dataset.go));
   $app.querySelectorAll("[data-fgo]").forEach(b=>b.onclick=()=>{ S.fopen=b.dataset.fgo; save(); });
+  $app.querySelectorAll("[data-rel]").forEach(b=>b.onclick=()=>startSess([b.dataset.rel],"treino","ENEM real · tema da aposta"));
+  $app.querySelector("#relall")?.addEventListener("click", ()=>startSess((q.rel||[]).filter(x=>BY[x]),"treino","ENEM real · "+(q.sub||q.obj)));
   if(sim || !answered) startTimer(); else document.getElementById("clock").textContent = fmtT(s.secs[id]||0);
 }
 function record(q, pick, secs){
@@ -619,12 +687,52 @@ function resultado(){
       ${Object.entries(bySub).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).map(([k,g])=>`<div class="hbar"><span class="row" style="gap:8px;min-width:0;flex-wrap:nowrap"><span class="area-dot" style="--c:${AREAS[g.a].c}"></span><span class="snip">${esc(k)}</span></span><span class="bar" style="--c:${AREAS[g.a].c}"><i style="width:${pct(g.ok,g.n)}%"></i></span><span class="num muted" style="text-align:right">${g.ok}/${g.n}</span></div>`).join("")}
     </section>
     <section class="card"><h2 style="margin-bottom:8px">Revisar com explicação</h2><div class="list">
-      ${rows.map((q,k)=>{ const p = s.pick[q.id]; const st = isNull(q)?"blank":p==null?"blank":LET[p]===q.g?"ok":"bad"; const t = triInfo(q); return `<button class="li" data-rev="${k}"><span class="mark ${st}">${p==null?"–":LET[p]}</span><span style="min-width:0"><div class="snip">Questão ${q.n} · ${esc(q.s)}</div><div class="snip muted">ENEM ${q.y}${t?` · TRI ${Math.round(t.dif)}`:""}${EXP[q.id]?" · com explicação":""}</div></span><span class="num muted">${isNull(q)?"anul.":q.g}</span></button>`}).join("")}
+      ${rows.map((q,k)=>{ const p = s.pick[q.id]; const st = isNull(q)?"blank":p==null?"blank":LET[p]===q.g?"ok":"bad"; const t = triInfo(q); return `<button class="li" data-rev="${k}"><span class="mark ${st}">${p==null?"–":LET[p]}</span><span style="min-width:0"><div class="snip">Questão ${q.n} · ${esc(q.s)}</div><div class="snip muted">${q.ap?"Aposta 2026":"ENEM "+q.y}${t?` · TRI ${Math.round(t.dif)}`:""}${EXP[q.id]?" · com explicação":""}</div></span><span class="num muted">${isNull(q)?"anul.":q.g}</span></button>`}).join("")}
     </div></section>
     <div class="quick"><button class="btn primary" id="again">Novo bloco</button><a class="btn" href="#inicio">Início</a></div>
   </div>`;
   $app.querySelectorAll("[data-rev]").forEach(b=>b.onclick=()=>{ s.mode="treino"; s.i=+b.dataset.rev; s.ids.forEach(id=>{ s.conf[id]=1; }); s.fin=false; save(); go("#questao"); });
   $app.querySelector("#again").onclick = () => { const f = Object.assign(defFilt(), S.filt||{}); if(f.mode==="prova") f.mode="treino"; startSess(pickIds(f), f.mode, f.mode==="sim"?"Simulado":"Treino"); };
+}
+
+/* ---------- APOSTAS 2026 ---------- */
+function apostas(){
+  const ar = S.apar || "CN";
+  const disc = ar==="CN" ? (S.apdisc || "") : "";
+  const pool = AP.filter(q=>q.ar===ar && (!disc || q.disc===disc));
+  const area = ar==="CN" ? "N" : "H";
+  const groups = []; const gi = {};
+  pool.forEach(q=>{ const k = q.obj; if(!(k in gi)){ gi[k]=groups.length; groups.push({obj:k, eixo:q.eixo, disc:q.disc, qs:[]}); } groups[gi[k]].qs.push(q); });
+  const st = qs => { const f = qs.filter(q=>S.ans[q.id]); return {f:f.length, ok:f.filter(q=>last(q.id).ok).length}; };
+  const tot = st(pool);
+  const wrong = pool.filter(q=>S.ans[q.id] && !last(q.id).ok);
+  accent(area);
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Apostas ENEM 2026 · ${esc(AP_SRC)}</div><h1>Questões inéditas por objeto de conhecimento</h1>
+      <p class="muted small">Questões escritas pelo curso no estilo do ENEM, organizadas pelos objetos de conhecimento do edital. Não são questões oficiais do INEP. Cada uma tem imagem, gabarito e comentário do caderno, e aponta as questões reais do ENEM com tema parecido.</p></div>
+    <div class="apseg">${[["CN","N","Natureza"],["CH","H","Humanas"]].map(([k,a,nm])=>`<button data-ar="${k}" aria-pressed="${ar===k}" style="--c:var(--${a});--cs:var(--${a}-soft)"><b>${nm}</b><span class="muted small">${AP.filter(q=>q.ar===k).length} questões · ${AP.filter(q=>q.ar===k&&S.ans[q.id]).length} feitas</span></button>`).join("")}</div>
+    ${ar==="CN"?`<div class="row">${["","Física","Química","Biologia"].map(d=>`<button class="chip" data-disc="${d}" aria-pressed="${disc===d}">${d||"Todas"} <span class="muted num">${AP.filter(q=>q.ar==="CN"&&(!d||q.disc===d)).length}</span></button>`).join("")}</div>`:""}
+    <section class="card stack tight">
+      <div class="row between"><span><b class="num">${tot.f}</b><span class="muted">/${pool.length} feitas</span>${tot.f?` · <span class="num">${pct(tot.ok,tot.f)}%</span> de acerto`:""}</span></div>
+      <div class="bar" style="--c:var(--${area})"><i style="width:${pct(tot.f,pool.length)}%"></i></div>
+      <div class="quick"><button class="btn primary" id="aprand">10 inéditas</button><button class="btn" id="apwrong" ${wrong.length?"":"disabled"}>Refazer erradas${wrong.length?` (${wrong.length})`:""}</button></div>
+    </section>
+    <div class="stack tight">${groups.map((g,k)=>{ const x = st(g.qs); const subs = [...new Set(g.qs.map(q=>q.sub).filter(Boolean))];
+      return `<details class="card objbox stack tight" style="--c:var(--${area})">
+        <summary><div class="stack tight"><div class="eyebrow">${ar==="CN"?esc(g.disc):"Objeto de conhecimento"}</div><span>${esc(g.obj)}</span>
+          <div class="row"><span class="muted small num">${g.qs.length} ${g.qs.length===1?"questão":"questões"}</span>${x.f?`<span class="muted small num">· ${x.f} feitas · ${pct(x.ok,x.f)}%</span>`:""}</div></div></summary>
+        ${g.eixo?`<p class="muted small">${esc(g.eixo)}</p>`:""}
+        ${subs.length>1?`<div class="row">${subs.map(sb=>`<button class="chip" data-sub="${k}|${esc(sb)}">${esc(sb)}</button>`).join("")}</div>`:subs.length?`<p class="small">Subtópico: ${esc(subs[0])}</p>`:""}
+        <button class="btn primary block" data-grp="${k}">Treinar ${g.qs.length===1?"esta questão":"as "+g.qs.length+" questões"}</button>
+      </details>`; }).join("")}</div>
+  </div>`;
+  const begin = (qs, title) => { if(!qs.length) return toast("Nada para treinar aqui."); startSess(qs.map(q=>q.id), "treino", title); };
+  $app.querySelectorAll("[data-ar]").forEach(b=>b.onclick=()=>{ S.apar=b.dataset.ar; save(); apostas(); });
+  $app.querySelectorAll("[data-disc]").forEach(b=>b.onclick=()=>{ S.apdisc=b.dataset.disc; save(); apostas(); });
+  $app.querySelector("#aprand").onclick = () => { const nv = pool.filter(q=>!S.ans[q.id]); begin(shuffle(nv.length?nv:pool.slice()).slice(0,10), "Apostas · 10 inéditas"); };
+  $app.querySelector("#apwrong").onclick = () => begin(shuffle(wrong).slice(0,20), "Apostas · erradas");
+  $app.querySelectorAll("[data-grp]").forEach(b=>b.onclick=()=>{ const g = groups[+b.dataset.grp]; begin(g.qs, "Aposta · "+g.obj); });
+  $app.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{ const [k, sb] = b.dataset.sub.split(/\|(.*)/s); const g = groups[+k]; begin(g.qs.filter(q=>q.sub===sb), "Aposta · "+sb); });
 }
 
 /* ---------- FÓRMULAS ---------- */
@@ -740,13 +848,18 @@ async function boot(){
   load();
   const msg = document.getElementById("loadmsg");
   try{
-    const [qs, ex, fo] = await Promise.all([
+    const [qs, ex, fo, ap] = await Promise.all([
       getJSON("data/questoes.json", got => msg.textContent = `Carregando as provas oficiais… ${(got/1e6).toFixed(1)} MB`),
       getJSON("data/explicacoes.json").catch(()=>({})),
-      getJSON("data/formulas.json").catch(()=>[])]);
+      getJSON("data/formulas.json").catch(()=>[]),
+      getJSON("data/apostas.json").catch(()=>({questoes:[]}))]);
     Q = qs.questoes; EXP = ex; FORM = fo;
+    AP_SRC = (ap.fonte||"").split(" · ")[0];
+    AP = ap.questoes.map(x => ({id:x.id, ap:1, ar:x.ar, a:x.a, n:x.n, g:x.g, w:x.w, h:x.h, t:x.t, html:x.html, obj:x.obj, sub:x.sub, eixo:x.eixo, disc:x.disc, rel:x.rel,
+      s:(x.ar==="CN" ? x.disc : "Humanas") + " (aposta)"}));
+    ap.questoes.forEach(x => { if(x.x) EXP[x.id] = Object.assign({tema: x.sub || x.obj}, x.x); });
   }catch(e){ msg.textContent = "Não consegui carregar o banco de questões. Verifique a conexão e recarregue a página."; return; }
-  Q.forEach(q=>{ BY[q.id]=q; }); FORM.forEach(f=>{ FBY[f.id]=f; });
+  Q.forEach(q=>{ BY[q.id]=q; }); AP.forEach(q=>{ BY[q.id]=q; }); FORM.forEach(f=>{ FBY[f.id]=f; });
   YEARS = [...new Set(Q.map(q=>q.y))].sort();
   window.addEventListener("hashchange", route);
   route();

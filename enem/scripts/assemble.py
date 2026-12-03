@@ -67,7 +67,7 @@ def main(extract, imgdir, trifile):
         f["nivel"] = "Altíssima" if f["n"] >= 2.5 * nanos else "Alta" if f["n"] >= 1.2 * nanos else "Média" if f["n"] >= 0.5 * nanos else "Baixa"
 
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
-    for old in glob.glob(os.path.join(ROOT, "data", "img-*.json")): os.remove(old)
+    for old in glob.glob(os.path.join(ROOT, "data", "img-[0-9]*.json")): os.remove(old)
     json.dump({"fonte": "Provas e gabaritos oficiais do ENEM (INEP), caderno azul; parâmetros TRI dos microdados do INEP",
                "total": len(qs), "questoes": qs}, open(os.path.join(ROOT, "data", "questoes.json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
