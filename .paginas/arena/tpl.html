@@ -191,6 +191,28 @@ details.rs .rb2{padding:0 .9rem .9rem} details.rs ul{margin:.3rem 0;padding-left
 .rev .ans{display:none;margin-top:.35rem;font-weight:700;color:var(--ok)} .rev.on .ans{display:block} .rev .qq::before{content:"❓ "}
 .zoomov{position:fixed;inset:0;z-index:70;background:rgba(10,12,16,.9);overflow:auto;padding:12px}
 .zoomov img{display:block;width:200%;max-width:none;height:auto;background:#fff} .zoomov button{position:fixed;top:10px;right:10px;border:0;border-radius:999px;padding:.5rem .9rem;font-weight:800}
+/* gibi */
+.gibibtn{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;border:0;border-radius:18px;padding:1rem;margin:.9rem 0 .2rem;background:linear-gradient(135deg,#ffd166,#ef476f);color:#1b1d24;box-shadow:0 6px 16px #ef476f44}
+.gibibtn b{display:block;font-family:var(--f-d);font-size:1.15rem} .gibibtn .ic{font-size:2.2rem}
+.eplist{display:flex;flex-direction:column;gap:.5rem;margin-top:.6rem}
+.epcard{display:flex;align-items:center;gap:.7rem;text-align:left;border:1.5px solid var(--line);background:var(--panel);border-radius:14px;padding:.7rem .8rem}
+.epcard b{display:block;font-family:var(--f-d)} .epcard span span{font-size:.8rem;color:var(--mute)} .epcard .epn{font-family:var(--f-d);font-weight:800;font-size:1.3rem;color:var(--acc);min-width:1.6rem;text-align:center}
+.epcard .eps{margin-left:auto;font-weight:800;color:var(--acc)} .epcard.done{border-color:var(--ok)} .epcard.done .eps{color:var(--ok)}
+.panel{background:#fffdf5;color:#1b1d24;border:3px solid #1b1d24;border-radius:14px;padding:.7rem;margin-top:.7rem;box-shadow:4px 4px 0 #1b1d24}
+.narr{background:#fff3b0;border:2px solid #1b1d24;border-radius:8px;padding:.45rem .6rem;font-size:.92rem;line-height:1.4;margin-bottom:.5rem}
+.cast{display:flex;justify-content:space-around;align-items:flex-end;gap:.3rem;flex-wrap:wrap}
+.pc{display:flex;flex-direction:column;align-items:center;flex:1;min-width:90px;max-width:180px}
+.chs{width:92px;height:auto;color:#1b1d24}
+.bub{position:relative;background:#fff;border:2px solid #1b1d24;border-radius:14px;padding:.35rem .5rem;font-size:.84rem;line-height:1.3;margin-bottom:.4rem;text-align:center;min-height:1.2rem}
+.bub::after{content:"";position:absolute;bottom:-9px;left:45%;border:8px solid transparent;border-top-color:#1b1d24;border-bottom:0}
+.bub.empty{visibility:hidden}
+.pimg2{display:block;width:100%;border:2px solid #1b1d24;border-radius:8px;margin:.3rem 0 .5rem;background:#fff}
+.panel .atl{margin:.3rem 0 .5rem}
+.progress i.cur{background:var(--acc);opacity:.5}
+.figs{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:.6rem}
+.fig{background:#fffdf5;color:#1b1d24;border:2.5px solid #1b1d24;border-radius:14px;padding:.5rem;text-align:center;box-shadow:3px 3px 0 #1b1d24}
+.fig .chs{width:78px} .fig p{font-size:.8rem;line-height:1.35;margin:.3rem 0 0}
+.fig.lock{opacity:.45;box-shadow:none}
 /* prova antiga */
 .pq{background:color-mix(in srgb,var(--acc) 10%,var(--panel));border-radius:14px;padding:.8rem .9rem;font-size:.98rem;line-height:1.5}
 .pimg{display:block;width:100%;height:auto;border-radius:12px;margin-top:.6rem;background:#fff;border:1px solid var(--line)}
@@ -296,18 +318,22 @@ function render(){const app=$("#app");
   if(view.v==="study")return renderStudy();
   if(view.v==="room"){const a=view.a;
     app.innerHTML=topbar("Mapa")+`<div class="rhead" style="--acc:var(--${a})">${ICON[a]}<div><h2>${AREAS[a].nome}</h2><p>${AREAS[a].sub}</p><p><b>${AREAS[a].prova}</b></p></div></div>
+    ${a==="pat"&&typeof GIBI!=="undefined"?`<button class="gibibtn" id="gibi"><span class="ic">🦠</span><span><b>A Jornada de Zé (gibi)</b><span>Aprenda Patologia como uma história em quadrinhos: decida o que acontece e ganhe figurinhas.</span></span></button>`:""}
     ${topicBlock(a)}
     <button class="simbtn" id="simgo" style="--acc:var(--${a})"><span class="ic">🎯</span><span><b>Simulado da prova</b><span>${esc(SIMFMT[a])}${S.best[a+":sim"]!=null?" · recorde "+S.best[a+":sim"]+"%":""}</span></span></button>
     <div class="games">${GAMES_OF(a).map(g=>[g,GAMES[g]]).map(([g,x])=>{const b=S.best[a+":"+g];
       return `<button class="game" style="--acc:var(--${a})" data-g="${g}"><span class="ic">${x.i}</span><span><b>${x.n}</b><span>${x.d}</span></span><span class="best">${b!=null?"recorde "+b+"%":"novo"}</span></button>`;}).join("")}</div>`;
     $("#bk").onclick=()=>go({v:"home"});
     app.querySelectorAll(".game").forEach(b=>b.onclick=()=>startMission(a,b.dataset.g));
-    $("#simgo").onclick=()=>startSim(a);
+    $("#simgo").onclick=()=>startSim(a);const gb=$("#gibi");if(gb)gb.onclick=()=>go({v:"gibi"});
     app.querySelectorAll(".tcard .qb").forEach(b=>b.onclick=()=>startTopic(a,b.dataset.t));app.querySelectorAll(".tcard .rb").forEach(b=>b.onclick=()=>{go({v:"res",a,t:b.dataset.res});});const fb=$("#facts");if(fb)fb.onclick=()=>go({v:"facts",a});
     return;}
   if(view.v==="sim")return renderSim();
   if(view.v==="facts")return renderFacts();
   if(view.v==="res")return renderRes();
+  if(view.v==="gibi")return renderGibi();
+  if(view.v==="ep")return renderEp();
+  if(view.v==="album")return renderAlbum();
   if(view.v==="play"){app.innerHTML=topbar(run.rol?"Sair da roleta":AREAS[run.a].nome)+`<div class="play" id="play" style="--acc:var(--${run.a})"></div>`;
     $("#bk").onclick=()=>run.rol?endRoulette():go({v:"room",a:run.a});drawStep();}
 }
@@ -454,6 +480,74 @@ function renderRes(){const a=view.a,nm=view.t,R=RES[a][nm],app=$("#app");S.rr=S.
   app.querySelectorAll(".rimg").forEach(im=>im.onclick=()=>zoom(im.src));
   app.querySelectorAll(".atl[data-atl]").forEach(box=>{const A=ATLAS[box.dataset.atl];const cap=box.nextElementSibling.nextElementSibling;
     box.querySelectorAll(".hs").forEach(g=>g.addEventListener("click",()=>{const [n2,ds]=A.hot[g.dataset.h];box.querySelectorAll(".hs").forEach(x=>x.classList.remove("hl-ok"));g.classList.add("hl-ok");cap.innerHTML=`<div class="fb ok"><b>${esc(n2)}.</b> ${esc(ds)}</div>`;}));});}
+
+/* ---------- 🦠 GIBI: A Jornada de Zé (Pato) ---------- */
+const CH={
+ ze:{n:"Zé",c:"#ff9db5",acc:""},zem:{n:"Zé mutado",c:"#c084fc",acc:"",spk:1},
+ dna:{n:"DNA",c:"#ffd6e0",acc:"🧬"},carc:{n:"Carcinógeno",c:"#555b66",acc:"☠️",spk:1},
+ gf:{n:"Fator de crescimento",c:"#9be37a",acc:"✉️"},ras:{n:"RAS",c:"#4fa3ff",acc:"🏎️"},gap:{n:"GAP",c:"#bfc5cf",acc:"🛑"},
+ myc:{n:"MYC",c:"#ffb347",acc:"📢"},her2:{n:"HER2",c:"#7dd3fc",acc:"📡"},
+ p53:{n:"p53",c:"#3d6bd6",acc:"👮"},rb:{n:"RB",c:"#e07b39",acc:"🚪"},apc:{n:"APC",c:"#6bbf59",acc:"🗑️"},bcat:{n:"β-catenina",c:"#ffd34d",acc:"📦"},
+ bcl2:{n:"bcl-2",c:"#9ca3af",acc:"🛡️"},bax:{n:"BAX",c:"#ef4444",acc:"💣"},mito:{n:"Mitocôndria",c:"#fb923c",acc:"🔋"},
+ cd8:{n:"T CD8",c:"#2a9d8f",acc:"🚓"},cd4:{n:"T CD4",c:"#38bdf8",acc:"📣"},nk:{n:"NK",c:"#e76f51",acc:"🔍"},tum:{n:"Tumor",c:"#7b2cbf",acc:"🎭",spk:1},
+ pem:{n:"Pembrolizumabe",c:"#f4a261",acc:"🧤"},tgf:{n:"TGF-β",c:"#64748b",acc:"💤"},
+ plaq:{n:"Plaquetas",c:"#f28482",acc:"🕶️"},ecad:{n:"E-caderina",c:"#a3c4f3",acc:"🧴"},mmp:{n:"MMP-9",c:"#ef476f",acc:"✂️"},cd44:{n:"CD44",c:"#06d6a0",acc:"🧲"},
+ sent:{n:"Linfonodo sentinela",c:"#a7f3d0",acc:"🏰"},pato:{n:"Patologista",c:"#f1f5f9",acc:"🔬"},
+ tnf:{n:"TNF",c:"#d62828",acc:"🔥"},acth:{n:"ACTH ectópico",c:"#facc15",acc:"💊"},pthrp:{n:"PTHrP",c:"#fde68a",acc:"🦴"},
+ uv:{n:"Raio UV",c:"#fde047",acc:"☀️",spk:1},vir:{n:"Vírus",c:"#a3e635",acc:"🦠",spk:1}};
+const MOUTH={happy:"M-12 8 Q0 18 12 8",sad:"M-12 14 Q0 4 12 14",angry:"M-12 12 L12 12",wow:"M-5 10 a5 6 0 1 0 10 0 a5 6 0 1 0 -10 0",sleep:"M-8 11 L8 11",evil:"M-14 6 Q0 20 14 6 Q0 12 -14 6"};
+function charSVG(id,mood){const c=CH[id]||CH.ze;mood=mood||"happy";
+  const body=c.spk?`<polygon points="${Array.from({length:16},(_,i)=>{const r=i%2?34:44,a=i*Math.PI/8;return (r*Math.cos(a)).toFixed(1)+","+(r*Math.sin(a)).toFixed(1);}).join(" ")}" fill="${c.c}" stroke="#0002" stroke-width="2"/>`
+    :`<circle r="40" fill="${c.c}" stroke="#0002" stroke-width="2"/><circle cx="14" cy="-12" r="9" fill="#ffffff55"/>`;
+  const brow=mood==="angry"||mood==="evil"?`<path d="M-20 -18 L-6 -12 M20 -18 L6 -12" stroke="#222" stroke-width="3" stroke-linecap="round"/>`:"";
+  const eyes=mood==="sleep"?`<path d="M-17 -6 h10 M7 -6 h10" stroke="#222" stroke-width="3" stroke-linecap="round"/>`
+    :`<ellipse cx="-12" cy="-6" rx="5" ry="${mood==="wow"?7:6}" fill="#222"/><ellipse cx="12" cy="-6" rx="5" ry="${mood==="wow"?7:6}" fill="#222"/><circle cx="-10" cy="-8" r="1.6" fill="#fff"/><circle cx="14" cy="-8" r="1.6" fill="#fff"/>`;
+  const tear=mood==="sad"?`<path d="M-14 2 q-3 6 0 8 q3 -2 0 -8" fill="#60a5fa"/>`:"";
+  return `<svg viewBox="-60 -62 120 112" class="chs" role="img" aria-label="${esc(c.n)}"><g>${body}${brow}${eyes}${tear}<path d="${MOUTH[mood]||MOUTH.happy}" stroke="#222" stroke-width="3" fill="${mood==="wow"||mood==="evil"?"#7f1d1d":"none"}" stroke-linecap="round"/>
+    ${c.acc?`<text x="0" y="-38" text-anchor="middle" font-size="28">${c.acc}</text>`:""}</g><text x="0" y="48" text-anchor="middle" font-size="${Math.min(11,Math.round(150/Math.max(1,c.n.length)*1.05))}" font-weight="800" fill="currentColor">${esc(c.n)}</text></svg>`;}
+function panelHTML(P){
+  const cast=(P.cast||[]).map(([id,mood,say],k)=>`<div class="pc">${say?`<div class="bub ${k%2?"r":""}">${md(say)}</div>`:`<div class="bub empty"></div>`}${charSVG(id,mood)}</div>`).join("");
+  return `<div class="panel">${P.narr?`<div class="narr">${md(P.narr)}</div>`:""}
+    ${P.img?`<img class="pimg2" src="img/${P.img}" alt="">`:""}${P.atlas&&ATLAS[P.atlas]?`<div class="atl">${atlasPic(P.atlas,false)}</div>`:""}
+    ${cast?`<div class="cast">${cast}</div>`:""}</div>`;}
+function gibiList(){const a="pat";S.ep=S.ep||{};
+  return GIBI.map((E,i)=>{const done=S.ep[E.id];return `<button class="epcard ${done?"done":""}" data-ep="${i}"><span class="epn">${i+1}</span><span><b>${esc(E.t)}</b><span>${esc(E.topic)}</span></span><span class="eps">${done?"✓":"▶"}</span></button>`;}).join("");}
+function renderGibi(){const app=$("#app");S.ep=S.ep||{};S.fig=S.fig||{};
+  const nfig=Object.keys(S.fig).length,tot=GIBI.reduce((s,E)=>s+E.cards.length,0);
+  app.innerHTML=topbar(AREAS.pat.nome)+`<div style="--acc:var(--pat)"><h2 style="margin:.3rem 0 .2rem">🦠 A Jornada de Zé</h2>
+   <p class="hint">Gibi de Patologia: a célula Zé vira câncer, e os genes, as células de defesa e o patologista viram personagens. Toque para passar os quadrinhos, decida o que acontece e ganhe figurinhas com o que cai na prova.</p>
+   <button class="factbtn" id="album">📒 Álbum de figurinhas · ${nfig}/${tot}</button>
+   <div class="eplist">${gibiList()}</div>${GIBI.length<9?`<p class="hint">Novos episódios chegando: imunologia tumoral, metástase, patologista, sintomas e carcinógenos.</p>`:""}</div>`;
+  $("#bk").onclick=()=>go({v:"room",a:"pat"});$("#album").onclick=()=>go({v:"album"});
+  app.querySelectorAll(".epcard").forEach(b=>b.onclick=()=>{view={v:"ep",i:+b.dataset.ep,k:0};render();window.scrollTo({top:0});});}
+function renderEp(){const app=$("#app"),E=GIBI[view.i],P=E.panels[view.k],n=E.panels.length;
+  const last=view.k===n-1;
+  let body="";
+  if(P.choice){body=`<div class="panel"><div class="narr">❓ <b>Você decide:</b> ${md(P.choice)}</div><div class="opts" id="eo">${P.opts.map((o,j)=>`<button data-j="${j}"><span class="L">${"ABCD"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div><div id="eres"></div></div>`;}
+  else body=panelHTML(P);
+  app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--pat)"><div class="ptitle"><h3>Ep. ${view.i+1} · ${esc(E.t)}</h3><span class="k">${view.k+1}/${n}</span></div>
+   <div class="progress">${E.panels.map((_,j)=>`<i class="${j<view.k?"on":j===view.k?"cur":""}"></i>`).join("")}</div>${body}
+   <div class="row" id="enav"><button class="btn ghost" id="eprev" ${view.k?"":"disabled"}>◀ Voltar</button><button class="btn" id="enext" ${P.choice?"disabled":""}>${last?"🏁 Terminar":"Próximo ▶"}</button></div></div>`;
+  $("#bk").onclick=()=>go({v:"gibi"});
+  $("#eprev").onclick=()=>{view.k--;render();};
+  $("#enext").onclick=()=>{if(last)return finishEp();view.k++;render();window.scrollTo({top:0});};
+  if(P.choice)app.querySelectorAll("#eo button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===P.a;
+    app.querySelectorAll("#eo button").forEach(x=>{x.disabled=true;if(+x.dataset.j===P.a)x.classList.add("ok");else if(x===b)x.classList.add("bad");});
+    $("#eres").innerHTML=(ok?panelHTML(P.okp||{narr:"✅ "+P.ok}):panelHTML(P.badp||{narr:"❌ "+P.bad}))+(ok||!P.okp?"":`<div class="fb ok"><b>Certo era:</b> ${md(P.ok)}</div>`);
+    if(ok)gain(5);$("#enext").disabled=false;});}
+function finishEp(){const E=GIBI[view.i];S.ep[E.id]=1;S.fig=S.fig||{};E.cards.forEach(c=>S.fig[c[0]+":"+E.id]=1);gain(15);save();
+  const app=$("#app");
+  app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--pat)"><div class="result"><div class="big">🏁</div><p><b>Episódio ${view.i+1} concluído!</b> Figurinhas novas:</p></div>
+   <div class="figs">${E.cards.map(([id,fact])=>`<div class="fig">${charSVG(id,"happy")}<p>${md(fact)}</p></div>`).join("")}</div>
+   ${view.i+1<GIBI.length?`<div class="row"><button class="btn" id="enx">▶ Próximo episódio</button></div>`:""}
+   <div class="row"><button class="btn ghost" id="eq">▶ Questões de prova: ${esc(E.topic)}</button></div><div class="row"><button class="btn ghost" id="el">Episódios</button></div></div>`;
+  $("#bk").onclick=()=>go({v:"gibi"});const nx=$("#enx");if(nx)nx.onclick=()=>{view={v:"ep",i:view.i+1,k:0};render();window.scrollTo({top:0});};
+  $("#eq").onclick=()=>startTopic("pat",E.topic);$("#el").onclick=()=>go({v:"gibi"});}
+function renderAlbum(){const app=$("#app");S.fig=S.fig||{};
+  app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--pat)"><h2 style="margin:.3rem 0 .2rem">📒 Álbum de figurinhas</h2><p class="hint">Toque numa figurinha para ver o que cai na prova. As cinzas você ganha terminando o episódio.</p>
+   ${GIBI.map((E,i)=>`<h3 style="margin:1rem 0 .3rem">Ep. ${i+1} · ${esc(E.t)}</h3><div class="figs">${E.cards.map(([id,fact])=>{const got=S.fig[id+":"+E.id];
+     return `<button class="fig ${got?"":"lock"}" ${got?"":"disabled"}>${charSVG(id,got?"happy":"sleep")}<p class="back">${got?md(fact):"🔒 Termine o episódio"}</p></button>`;}).join("")}</div>`).join("")}</div>`;
+  $("#bk").onclick=()=>go({v:"gibi"});app.querySelectorAll(".fig:not(.lock)").forEach(f=>f.onclick=()=>f.classList.toggle("flip"));}
 
 /* ---------- 📝 prova antiga ---------- */
 function afHtml(Q){if(!Q.af)return "";return `<div class="afbox"><b class="h">Por que cada afirmativa</b>${Q.af.map(([l,v,r])=>`<div class="ai"><span class="vf ${v[0]==="V"?"v":"f"}">${esc(l)} ${v[0]}${v.includes("*")?"*":""}</span><span>${esc(r)}</span></div>`).join("")}${Q.af.some(z=>z[1].includes("*"))?'<small class="src">* segue o gabarito da professora; veja o aviso.</small>':""}</div>`;}
@@ -625,6 +719,8 @@ function shotTitle(){const v=view.v;
   if(v==="sim")return "Simulado · "+AREAS[view.a].nome;
   if(v==="facts")return "O que mais cai · "+AREAS[view.a].nome;
   if(v==="res")return "Resumo · "+view.t;
+  if(v==="ep")return "Gibi · Ep. "+(view.i+1)+" · "+GIBI[view.i].t;
+  if(v==="gibi"||v==="album")return "A Jornada de Zé";
   if(run&&run.topic)return AREAS[run.a].nome+" · "+run.topic;
   if(run&&run.rol)return "Roleta";
   if(run)return AREAS[run.a].nome+" · "+GAMES[run.g].n;return "Arena M3";}
