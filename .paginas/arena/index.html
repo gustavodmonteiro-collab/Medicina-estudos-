@@ -224,6 +224,11 @@ details.rs .rb2{padding:0 .9rem .9rem} details.rs ul{margin:.3rem 0;padding-left
 .arrowz{font-size:1.8rem;font-weight:800}
 .bossbox{display:flex;align-items:center;gap:.7rem;margin-top:.6rem} .bossch .chs{width:120px} .bossch.down{transform:rotate(90deg);opacity:.6}
 .bossinfo{flex:1} .bossinfo b{font-family:var(--f-d);font-size:1.15rem} .hpbar{height:14px;border-radius:99px;background:var(--chip);overflow:hidden;margin:.35rem 0;border:2px solid #1b1d24} .hpbar span{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f97316);transition:width .4s}
+.epwrap .panel{background:linear-gradient(#fffdf599,#fffdf5aa),var(--bg) center/cover no-repeat;}
+.epwrap .panel .panel{background:#fffdf5e6}
+.epwrap .chs,.epwrap .chimg img{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 3px 3px #0005)}
+.epwrap .chimg span,.epwrap .chs text{text-shadow:0 0 3px #fff}
+.epwrap .opts button{background:#ffffffe8}
 .gcapa{display:block;width:100%;border-radius:16px;border:3px solid #1b1d24;box-shadow:4px 4px 0 #1b1d24;margin:.4rem 0 .6rem}
 .gibibtn b,.gibibtn span{text-shadow:0 1px 3px #000}
 .gibibtn.imu{background:linear-gradient(135deg,#7dd3fc,#818cf8)}
@@ -926,7 +931,7 @@ function renderEp(){const app=$("#app"),L=GL(),E=L[view.i];
   else if(P.act)body=`<div class="panel"><div class="narr">👆 <b>Sua vez:</b> ${tx(P.act)}</div><div class="actz"><div class="drag" id="dtool">${charSVG(P.tool,"angry")}</div><div class="arrowz">➜</div><div class="drop" id="dtgt">${charSVG(P.target,P.tmood||"evil")}</div></div><p class="hint" style="text-align:center">Arraste ou toque nele e depois no alvo.</p><div id="eres"></div></div>`;
   else body=panelHTML(P);
   const needs=view.k===-1||P.choice||P.act;
-  app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--${view.room})"><div class="ptitle"><h3>Ep. ${view.i+1} · ${esc(E.t)}</h3><span class="k">${view.k<0?"⏪":view.k+1+"/"+n}</span></div>
+  app.innerHTML=topbar("Episódios")+`<div class="epwrap" style="--acc:var(--${view.room});--bg:url(img/bg/bg_${E.id}.jpg)"><div class="ptitle"><h3>Ep. ${view.i+1} · ${esc(E.t)}</h3><span class="k">${view.k<0?"⏪":view.k+1+"/"+n}</span></div>
    <div class="progress">${E.panels.map((_,j)=>`<i class="${j<view.k?"on":j===view.k?"cur":""}"></i>`).join("")}</div>${body}
    ${ttsNs?`<div class="row"><button class="btn ghost" id="say">🔊 Ouvir este quadrinho</button></div>`:""}
    <div class="row"><button class="btn ghost" id="eprev" ${view.k>(E.recap?-1:0)?"":"disabled"}>◀ Voltar</button><button class="btn" id="enext" ${needs?"disabled":""}>${last?"🏁 Terminar":"Próximo ▶"}</button></div></div>`;
