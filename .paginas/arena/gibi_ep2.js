@@ -1,9 +1,9 @@
 GIBI.push(
 {id:"e5",t:"A polícia contra a máscara",topic:"Imunologia tumoral",panels:[
- {narr:"O Zé mutado agora mostra **antígenos tumorais**: proteínas mutadas, superexpressas, oncofetais (**AFP, CEA**)...",img:"res/pt_antigenos.jpg",cast:[["zem","wow","Ih, tô com crachá de estranho!"]]},
+ {narr:"O M.Zoi mutado agora mostra **antígenos tumorais**: proteínas mutadas, superexpressas, oncofetais (**AFP, CEA**)...",img:"res/pt_antigenos.jpg",cast:[["zem","wow","Ih, tô com crachá de estranho!"]]},
  {narr:"Quem patrulha é a **T CD8**, a policial: ela lê o antígeno no **MHC classe I** e mata por apoptose.",cast:[["cd8","angry","Documento no MHC I, por favor!"],["zem","sad","Fui pego..."]]},
  {narr:"O **T CD4** é o rádio da polícia: o **IFN-γ** ativa os macrófagos e a **IL-2** ativa a NK.",cast:[["cd4","happy","Reforços a caminho!"],["cd8","happy","Valeu, parceiro!"]]},
- {narr:"Truque do Zé: **esconder o MHC I**. Mas aí chega a **NK**, a fiscal que ataca justamente quem está **sem MHC I** (e não precisa de sensibilização prévia).",cast:[["zem","evil","Sem MHC, a CD8 não me vê!"],["nk","angry","Mas EU vejo quem esconde o MHC!"]]},
+ {narr:"Truque do M.Zoi: **esconder o MHC I**. Mas aí chega a **NK**, a fiscal que ataca justamente quem está **sem MHC I** (e não precisa de sensibilização prévia).",cast:[["zem","evil","Sem MHC, a CD8 não me vê!"],["nk","angry","Mas EU vejo quem esconde o MHC!"]]},
  {choice:"A célula NK reconhece o tumor por...",opts:["Antígenos apresentados no MHC I","Falta do MHC I na célula tumoral","Anticorpos IgE"],a:1,ok:"A NK ataca a célula que **perdeu o MHC I** (AP2 T37 Q4).",bad:"Quem lê antígeno no MHC I é a **CD8**. A NK ataca quem **perdeu** o MHC I."},
  {narr:"Novo truque: a **máscara PD-L1**. Ela encaixa no **PD-1** da CD8 e desliga a policial: **evasão da destruição imune**.",atlas:"pd1",cast:[["tum","evil","Encosta aqui no meu PD-L1..."],["cd8","sleep","Zzz... desligada..."]]},
  {narr:"Outros truques: falta de antígeno, perda de MHC, **TGF-β** e IL-10 que dão sono no sistema imune, **CTLA-4** e células T regulatórias.",cast:[["tgf","sleep","Durmam todos..."],["tum","evil","Hehe."]]},
@@ -11,7 +11,7 @@ GIBI.push(
  {choice:"\"Secreção de proteínas superexpressas ou aberrantes\" é mecanismo de fuga?",opts:["Sim","Não, é uma classe de antígeno tumoral"],a:1,ok:"Pegadinha da AP2 T37 Q3: é **classe de antígeno**, não fuga.",bad:"Cuidado! Isso é uma **classe de antígeno tumoral**, não mecanismo de fuga."}],
  cards:[["cd8","T CD8: principal efetor; reconhece antígeno tumoral no MHC classe I."],["nk","NK: ataca a célula que perdeu o MHC I; ativada por IL-2 e IL-15."],["tum","PD-L1 do tumor + PD-1 do T = evasão imune. Pembrolizumabe e nivolumabe bloqueiam o PD-1."]]},
 {id:"e6",t:"A grande viagem (metástase)",topic:"Metástase",panels:[
- {narr:"O Zé quer viajar. Primeiro precisa se **soltar dos vizinhos**: perde a **E-caderina**, a cola entre as células.",cast:[["ecad","sad","Tô perdendo a cola..."],["zem","happy","Tchau, vizinhos!"]]},
+ {narr:"O M.Zoi quer viajar. Primeiro precisa se **soltar dos vizinhos**: perde a **E-caderina**, a cola entre as células.",cast:[["ecad","sad","Tô perdendo a cola..."],["zem","happy","Tchau, vizinhos!"]]},
  {narr:"Depois **corta a matriz extracelular**: a **MMP-9** cliva o colágeno IV da membrana basal. Então ele se liga a novos componentes e **migra**.",atlas:"inv",cast:[["mmp","evil","Tesoura na membrana basal!"]]},
  {choice:"Qual é o PRIMEIRO passo da invasão da matriz?",opts:["Formar êmbolos com plaquetas","Perder a adesão célula-célula (E-caderina)","Ligar o hialuronato pelo CD44"],a:1,ok:"Primeiro se **solta** (E-caderina); depois corta a MEC, liga-se e migra.",bad:"Isso vem depois! O primeiro passo é **soltar-se** (perda da E-caderina)."},
  {narr:"Na corrente sanguínea é perigoso: **cisalhamento**, perda de adesão e a imunidade inata matam **a maioria** das células. As **plaquetas** viram guarda-costas e formam êmbolos.",cast:[["plaq","angry","Fica no meio da gente!"],["zem","wow","Quase morri!"]]},
@@ -21,7 +21,7 @@ GIBI.push(
  {narr:"Metástase marca a **malignidade** e causa **mais de 90%** das mortes por câncer. Próstata: linfonodos → **osso**. Mama: axila → osso, pulmão, fígado.",img:"res/pm_locais.jpg",cast:[["pato","happy","E sem angiogênese ninguém cresce nem viaja!"]]}],
  cards:[["ecad","Invasão: perde E-caderina → MMP-9 corta colágeno IV → liga novos componentes → migra."],["plaq","Na circulação a maioria morre; plaquetas formam êmbolos protetores."],["sent","Linfonodo sentinela: o primeiro a receber a linfa do tumor. Carcinoma → via linfática."]]},
 {id:"e7",t:"O veredito do patologista",topic:"Graduação e estadiamento",panels:[
- {narr:"Biópsia na mesa. O **patologista** dá duas notas ao tumor do Zé.",cast:[["pato","happy","Primeiro: quão diferente ele é do normal?"]]},
+ {narr:"Biópsia na mesa. O **patologista** dá duas notas ao tumor do M.Zoi.",cast:[["pato","happy","Primeiro: quão diferente ele é do normal?"]]},
  {narr:"**GRADUAÇÃO**: grau de **diferenciação**, **mitoses** e arquitetura. Bem diferenciado parece o tecido normal; pouco diferenciado, não.",img:"res/pg_pouco.jpg",cast:[["zem","wow","Fiquei feio assim?"]]},
  {narr:"**ESTADIAMENTO** = **TNM**: **T**amanho, linfo**N**odos e **M**etástase a distância.",cast:[["pato","angry","Agora: até onde você chegou?"],["zem","sad","Chegou a hora..."]]},
  {choice:"Qual tem MAIOR valor clínico?",opts:["Graduação","Estadiamento","Os dois têm igual valor"],a:1,ok:"**Estadiamento**! Caiu em três formatos (\"igual valor\" é falso).",bad:"Não! O **estadiamento tem maior valor clínico**. Mas quem se correlaciona com o comportamento biológico é a graduação."},
@@ -30,7 +30,7 @@ GIBI.push(
  {choice:"Nódulo de 5 cm sumiu com a quimioterapia neoadjuvante; a peça não tem tumor. Qual T?",opts:["TX","T0","T2"],a:1,ok:"**T0** (resposta completa). TX é só quando não dá para avaliar.",bad:"TX é quando não dá para avaliar; aqui deu, e não havia tumor: **T0**."}],
  cards:[["pato","Estadiamento (TNM) tem MAIOR valor clínico; graduação correlaciona com o comportamento biológico."],["zem","Gástrico: subserosa = T2; 1 a 6 linfonodos = N1; sem dado de metástase = MX. Sem tumor após neoadjuvante = T0."]]},
 {id:"e8",t:"O corpo sente o tumor",topic:"Alterações clínicas",panels:[
- {narr:"O tumor do Zé não fica quieto: o corpo inteiro sente.",cast:[["zem","evil","Vou mexer com tudo!"]]},
+ {narr:"O tumor do M.Zoi não fica quieto: o corpo inteiro sente.",cast:[["zem","evil","Vou mexer com tudo!"]]},
  {narr:"O **TNF** (com IL-1 e IL-6) acelera o metabolismo e consome **gordura e músculo**: é a **caquexia**.",img:"res/pc_caquexia.jpg",cast:[["tnf","evil","Queimando tudo!"]]},
  {choice:"A caquexia é síndrome paraneoplásica?",opts:["Sim, a principal","Não"],a:1,ok:"**Não** é classificada como SPN, e o principal mediador é o **TNF** (AP2 T37 Q9).",bad:"Pegadinha! A caquexia **não** é SPN, e o mediador principal é o **TNF**, não a IL-1."},
  {narr:"**Síndromes paraneoplásicas**: sinais que **não se explicam** pela invasão local nem pela metástase.",cast:[["acth","evil","Sou ACTH, mas quem me fez foi o tumor!"]]},
@@ -39,7 +39,7 @@ GIBI.push(
  {narr:"Outras SPN: **miastenia gravis**, tromboflebite migratória (Trousseau), acantose nigricans e **osteoartropatia hipertrófica**. Hipercalcemia por osteólise metastática **não** é SPN.",img:"res/pc_osteo.jpg",cast:[["pato","happy","Baqueteamento digital!"]]}],
  cards:[["tnf","Caquexia: TNF (com IL-1, IL-6); perde gordura e músculo; NÃO é síndrome paraneoplásica."],["acth","ACTH ectópico → Cushing → pequenas células. PTHrP → hipercalcemia → escamoso."]]},
 {id:"e9",t:"Nomes e vilões de fora",topic:"Epidemiologia e conceitos gerais",panels:[
- {narr:"Como chamar o tumor do Zé? Depende do tecido e do comportamento.",cast:[["pato","happy","Benigno: -oma. Maligno epitelial: carcinoma. Maligno mesenquimal: sarcoma."]]},
+ {narr:"Como chamar o tumor do M.Zoi? Depende do tecido e do comportamento.",cast:[["pato","happy","Benigno: -oma. Maligno epitelial: carcinoma. Maligno mesenquimal: sarcoma."]]},
  {choice:"Tumor MALIGNO de útero com células de músculo liso é...",opts:["Leiomioma","Leiomiossarcoma","Carcinoma"],a:1,ok:"**Leiomiossarcoma** (leio = músculo liso; maligno mesenquimal = sarcoma).",bad:"Leiomioma é o **benigno**; o enunciado disse maligno: **leiomiossarcoma**."},
  {narr:"No microscópio, malignidade = **anaplasia**: **pleomorfismo** (núcleos de tamanhos e formas diferentes), núcleo grande e **hipercromático**, relação N/C alta, muitas **mitoses**.",img:"res/pg_bem.jpg",cast:[["zem","wow","Cada núcleo de um jeito!"]]},
  {narr:"Os vilões que começam tudo: **químicos de ação DIRETA** (alquilantes) já agem sozinhos; os de **ação INDIRETA** (corantes azo) precisam de **ativação metabólica**.",cast:[["carc","evil","Eu ajo direto!"],["carc","sleep","Eu preciso do fígado me ativar..."]]},

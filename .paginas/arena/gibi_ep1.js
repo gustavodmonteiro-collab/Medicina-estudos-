@@ -1,19 +1,19 @@
 const GIBI=[
-{id:"e1",t:"O dia em que o DNA do Zé quebrou",topic:"Bases moleculares",panels:[
- {narr:"Era uma vez o **Zé**, uma célula epitelial comportada. Ele só se divide quando recebe ordem.",cast:[["ze","happy","Oi! Eu sou o Zé. Divido só quando mandam!"]]},
+{id:"e1",t:"O dia em que o DNA do M.Zoi quebrou",topic:"Bases moleculares",panels:[
+ {narr:"Era uma vez o **M.Zoi**, uma célula epitelial comportada. Ele só se divide quando recebe ordem.",cast:[["ze","happy","Oi! Eu sou o M.Zoi. Divido só quando mandam!"]]},
  {narr:"Um dia chega um **carcinógeno** (fumaça, radiação, vírus...).",cast:[["carc","evil","Vou bagunçar seu DNA!"],["ze","wow","Socorro!"]]},
- {narr:"O dano foi **NÃO LETAL**: o Zé não morreu e ficou com a mutação.",cast:[["dna","sad","Tô com um erro, mas sigo funcionando..."],["ze","sad","E vou passar isso para minhas filhas!"]]},
+ {narr:"O dano foi **NÃO LETAL**: o M.Zoi não morreu e ficou com a mutação.",cast:[["dna","sad","Tô com um erro, mas sigo funcionando..."],["ze","sad","E vou passar isso para minhas filhas!"]]},
  {choice:"Por que o dano tem que ser NÃO letal para virar câncer?",opts:["Porque célula morta não deixa descendentes com a mutação","Porque o dano letal é mais grave","Porque só células mortas viram tumor"],a:0,ok:"Se a célula morresse, a mutação morreria junto. O centro da carcinogênese é o **dano genético não letal**.",bad:"Célula morta não divide! Só o dano **não letal** passa adiante."},
- {narr:"Essa é a **INICIAÇÃO**: a mutação no DNA.",atlas:"jor",cast:[["zem","evil","Agora sou o Zé mutado. Hehe."]]},
+ {narr:"Essa é a **INICIAÇÃO**: a mutação no DNA.",atlas:"jor",cast:[["zem","evil","Agora sou o M.Zoi mutado. Hehe."]]},
  {narr:"Depois vem a **PROMOÇÃO**: hormônios ou agentes estimulam a divisão de uma célula **já iniciada**. E então a **PROGRESSÃO**: novas mutações e mais agressividade.",cast:[["gf","happy","Divide, divide!"],["zem","evil","Com prazer!"]]},
- {narr:"Todas as células do tumor vêm do **mesmo Zé**: é a **expansão clonal de UMA única célula**.",cast:[["zem","happy","Família!"],["zem","evil","Somos todos clones!"],["zem","wow","Iguais ao papai!"]]},
+ {narr:"Todas as células do tumor vêm do **mesmo M.Zoi**: é a **expansão clonal de UMA única célula**.",cast:[["zem","happy","Família!"],["zem","evil","Somos todos clones!"],["zem","wow","Iguais ao papai!"]]},
  {choice:"O tumor é formado pela expansão clonal de...",opts:["Várias células que sofreram mutação","Uma única célula","Células inflamatórias"],a:1,ok:"**Uma única célula** (monoclonal). Caiu duas vezes na AP1 T38!",bad:"Pegadinha da prova! É de **UMA única célula** (monoclonal)."},
  {narr:"Moral: o câncer precisa de **várias etapas**. Uma mutação só raramente basta. E a neoplasia é **irreversível**.",cast:[["pato","happy","Anota: dano não letal, clone único, múltiplas etapas!"]]}],
  cards:[["carc","Carcinógeno: causa o dano ao DNA (iniciação). Pode ser químico, físico ou vírus."],["zem","O tumor é a expansão clonal de UMA única célula com dano genético NÃO letal."],["gf","Promoção: estímulo à proliferação de uma célula JÁ iniciada (sem nova mutação)."]]},
 {id:"e2",t:"O acelerador travado",topic:"Bases moleculares",panels:[
- {narr:"Para dividir, o Zé precisa de um **fator de crescimento**, que encaixa no **receptor** e liga a corrente de sinais.",cast:[["gf","happy","Chegou a ordem: pode dividir!"],["ze","happy","Recebido!"]]},
+ {narr:"Para dividir, o M.Zoi precisa de um **fator de crescimento**, que encaixa no **receptor** e liga a corrente de sinais.",cast:[["gf","happy","Chegou a ordem: pode dividir!"],["ze","happy","Recebido!"]]},
  {narr:"Quem passa o sinal para dentro é o **RAS**, o motorista. Com **GTP** ele acelera; a **GAP** desliga.",cast:[["ras","happy","Liguei no GTP! Vrum!"],["gap","happy","Pronto, agora desliga."]]},
- {narr:"Mas o RAS do Zé sofreu **mutação de ponto**...",cast:[["gap","wow","Desliga, RAS!"],["ras","evil","Não consigo, travei LIGADO!"]]},
+ {narr:"Mas o RAS do M.Zoi sofreu **mutação de ponto**...",cast:[["gap","wow","Desliga, RAS!"],["ras","evil","Não consigo, travei LIGADO!"]]},
  {choice:"O RAS é oncogene ou supressor?",opts:["Oncogene (ganho de função)","Supressor (perda de função)"],a:0,ok:"**Oncogene**: ganho de função. É o oncogene **mais mutado** nos tumores humanos.",bad:"Supressor é o p53, o guarda de apito na mão! O RAS é **oncogene**, o mais mutado."},
  {narr:"Oncogene = **proto-oncogene (gene NORMAL) que sofreu mutação**. Basta um alelo alterado.",cast:[["ras","happy","Eu era normal, juro!"],["pato","happy","Proto-oncogene normal + mutação = oncogene."]]},
  {narr:"Outros aceleradores: o **receptor mutado** liga sozinho, **sem o fator** (RET na tireoide). O **HER2** amplificado grita sinal na mama.",cast:[["her2","evil","Tenho mil antenas!"],["gf","sad","Nem precisam de mim..."]]},
@@ -26,19 +26,19 @@ const GIBI=[
  {narr:"O **RB** segura o portão do ciclo. Para quebrá-lo, é preciso perder **os dois alelos**: dois golpes (Knudson).",cast:[["rb","angry","Daqui você não passa para a fase S!"],["zem","angry","Vou quebrar suas duas fechaduras!"]]},
  {choice:"O duplo evento (dois golpes) serve para...",opts:["Ativar um oncogene","Inativar um supressor","Ativar o reparo do DNA"],a:1,ok:"Para **INATIVAR** o supressor (perda dos dois alelos).",bad:"Pegadinha da T37! O duplo evento **inativa** um supressor; oncogene precisa de um golpe só."},
  {narr:"O **p53** vê o dano no DNA e apita: para o ciclo com a **p21** e, se não tiver conserto, chama o **BAX** para a apoptose.",cast:[["p53","angry","PARADO! Ou conserta, ou morre!"],["bax","evil","Me chamou?"]]},
- {narr:"No Zé, o p53 também foi perdido. Ele está alterado na **maioria** dos tumores. Na **Li-Fraumeni**, a pessoa já nasce com um alelo ruim.",cast:[["p53","sleep","..."],["zem","evil","Guarda dormindo!"]]},
+ {narr:"No M.Zoi, o p53 também foi perdido. Ele está alterado na **maioria** dos tumores. Na **Li-Fraumeni**, a pessoa já nasce com um alelo ruim.",cast:[["p53","sleep","..."],["zem","evil","Guarda dormindo!"]]},
  {narr:"O **APC** é o lixeiro: leva embora a **β-catenina**. Sem ele, ela vai ao núcleo e liga **c-MYC e ciclina D1**.",cast:[["apc","happy","Lixo pra fora!"],["bcat","sad","Me deixa ficar..."]]},
- {narr:"No Zé, o APC sumiu...",cast:[["bcat","evil","Agora sou eu que mando: c-MYC e ciclina D1 a mil!"],["zem","happy","Pólipos no cólon, aí vou eu!"]]},
+ {narr:"No M.Zoi, o APC sumiu...",cast:[["bcat","evil","Agora sou eu que mando: c-MYC e ciclina D1 a mil!"],["zem","happy","Pólipos no cólon, aí vou eu!"]]},
  {choice:"Qual opção tem SÓ genes supressores?",opts:["RAS e p53","RB e p53","RAS e RB"],a:1,ok:"**RB e p53**. RAS é oncogene! (Caiu na AP1 T38.)",bad:"RAS é **oncogene**. Só supressores: **RB e p53**."},
- {narr:"Resumo do Zé: ligou o **acelerador** (oncogene) e quebrou os **freios** (supressores). Também perdeu o **reparo do DNA** (como no Lynch), então as mutações se acumulam.",cast:[["pato","happy","Acelerador ligado + freio quebrado + sem mecânico = câncer."]]}],
+ {narr:"Resumo do M.Zoi: ligou o **acelerador** (oncogene) e quebrou os **freios** (supressores). Também perdeu o **reparo do DNA** (como no Lynch), então as mutações se acumulam.",cast:[["pato","happy","Acelerador ligado + freio quebrado + sem mecânico = câncer."]]}],
  cards:[["p53","p53: guardião do genoma; para o ciclo (p21) ou mata (BAX). Alterado na maioria dos tumores; Li-Fraumeni."],["rb","RB: porteiro G1-S; supressor clássico; precisa de dois golpes."],["apc","APC degrada a β-catenina; sem ele, sobem c-MYC e ciclina D1 (polipose colônica)."]]},
-{id:"e4",t:"Zé não quer morrer",topic:"Bases moleculares",panels:[
+{id:"e4",t:"M.Zoi não quer morrer",topic:"Bases moleculares",panels:[
  {narr:"Célula com defeito deveria se matar: é a **apoptose**. A **mitocôndria** solta o **citocromo c** e as **caspases** fazem o trabalho.",cast:[["mito","happy","Tenho o citocromo c aqui."],["bax","evil","Abre aí, que eu solto ele!"]]},
- {narr:"Mas o Zé contratou um **escudo**: o **bcl-2**, que é **ANTIapoptótico**.",cast:[["bcl2","angry","Ninguém abre essa mitocôndria!"],["bax","sad","Ah, não..."]]},
+ {narr:"Mas o M.Zoi contratou um **escudo**: o **bcl-2**, que é **ANTIapoptótico**.",cast:[["bcl2","angry","Ninguém abre essa mitocôndria!"],["bax","sad","Ah, não..."]]},
  {choice:"O bcl-2 é...",opts:["Pró-apoptótico","Antiapoptótico"],a:1,ok:"**Antiapoptótico**: segura o citocromo c. Quem é pró-apoptótico é o BAX.",bad:"Ao contrário! O bcl-2 **protege** da morte; o BAX é que mata."},
- {narr:"Sem apoptose, o Zé mutado não morre: **evasão da apoptose**. As condições para o câncer: **PERDA** de supressores, **PERDA** de reparo e **PERDA** da apoptose.",cast:[["zem","evil","Imortal!"],["pato","angry","E é por isso que vira tumor."]]},
+ {narr:"Sem apoptose, o M.Zoi mutado não morre: **evasão da apoptose**. As condições para o câncer: **PERDA** de supressores, **PERDA** de reparo e **PERDA** da apoptose.",cast:[["zem","evil","Imortal!"],["pato","angry","E é por isso que vira tumor."]]},
  {narr:"Os **freios do ciclo** também falham: **p21, p27 e p57** INIBEM as CDKs. Se somem, o ciclo corre.",cast:[["p53","sad","Minha p21 era o freio de mão..."]]},
  {choice:"São condições para haver câncer:",opts:["Aumento de supressores e de reparo","Perda de supressores e perda de reparo do DNA","Invasão e aumento da apoptose"],a:1,ok:"**Perda de supressores e perda de reparo** (AP1 T38 Q10).",bad:"Tudo ao contrário! O que causa câncer é **PERDER** supressores, reparo e apoptose."},
- {narr:"Fim da 1ª temporada: o Zé tem acelerador travado, freios quebrados, escudo contra a morte e sem mecânico. Agora ele vai enfrentar a **polícia do sistema imune**... (Ep. 5)",cast:[["zem","evil","Ninguém me pega!"],["cd8","angry","Veremos..."]]}],
+ {narr:"Fim da 1ª temporada: o M.Zoi tem acelerador travado, freios quebrados, escudo contra a morte e sem mecânico. Agora ele vai enfrentar a **polícia do sistema imune**... (Ep. 5)",cast:[["zem","evil","Ninguém me pega!"],["cd8","angry","Veremos..."]]}],
  cards:[["bcl2","bcl-2: antiapoptótico; impede a saída do citocromo c. BAX é pró-apoptótico."],["mito","Via intrínseca: mitocôndria → citocromo c → caspases. p21, p27 e p57 inibem as CDKs."]]}
 ];

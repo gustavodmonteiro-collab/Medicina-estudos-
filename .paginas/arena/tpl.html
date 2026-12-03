@@ -339,7 +339,7 @@ function render(){const app=$("#app");
   if(view.v==="study")return renderStudy();
   if(view.v==="room"){const a=view.a;
     app.innerHTML=topbar("Mapa")+`<div class="rhead" style="--acc:var(--${a})">${ICON[a]}<div><h2>${AREAS[a].nome}</h2><p>${AREAS[a].sub}</p><p><b>${AREAS[a].prova}</b></p></div></div>
-    ${typeof GIBIS!=="undefined"&&GIBIS[a]?`<button class="gibibtn ${a}" id="gibi" style="background-image:linear-gradient(90deg,#000a,#0004 70%,#0000),url(img/ch/capa_${a}.jpg);background-size:cover;background-position:center;color:#fff;min-height:110px"><span class="ic">${a==="pat"?"🦠":"🛡️"}</span><span><b>${a==="pat"?"A Jornada de Zé":"Os Guardiões"} (gibi)</b><span>Aprenda como uma história em quadrinhos: decida, arraste, ganhe estrelas e figurinhas.</span></span></button>`:""}
+    ${typeof GIBIS!=="undefined"&&GIBIS[a]?`<button class="gibibtn ${a}" id="gibi" style="background-image:linear-gradient(90deg,#000a,#0004 70%,#0000),url(img/ch/capa_${a}.jpg);background-size:cover;background-position:center;color:#fff;min-height:110px"><span class="ic">${a==="pat"?"🦠":"🛡️"}</span><span><b>${a==="pat"?"A Jornada de M.Zoi":"Os Guardiões"} (gibi)</b><span>Aprenda como uma história em quadrinhos: decida, arraste, ganhe estrelas e figurinhas.</span></span></button>`:""}
     ${topicBlock(a)}
     <button class="simbtn" id="simgo" style="--acc:var(--${a})"><span class="ic">🎯</span><span><b>Simulado da prova</b><span>${esc(SIMFMT[a])}${S.best[a+":sim"]!=null?" · recorde "+S.best[a+":sim"]+"%":""}</span></span></button>
     <div class="games">${GAMES_OF(a).map(g=>[g,GAMES[g]]).map(([g,x])=>{const b=S.best[a+":"+g];
@@ -504,9 +504,9 @@ function renderRes(){const a=view.a,nm=view.t,R=RES[a][nm],app=$("#app");S.rr=S.
   app.querySelectorAll(".atl[data-atl]").forEach(box=>{const A=ATLAS[box.dataset.atl];const cap=box.nextElementSibling.nextElementSibling;
     box.querySelectorAll(".hs").forEach(g=>g.addEventListener("click",()=>{const [n2,ds]=A.hot[g.dataset.h];box.querySelectorAll(".hs").forEach(x=>x.classList.remove("hl-ok"));g.classList.add("hl-ok");cap.innerHTML=`<div class="fb ok"><b>${esc(n2)}.</b> ${esc(ds)}</div>`;}));});}
 
-/* ---------- 🦠 GIBI v2: A Jornada de Zé (Pato) e Os Guardiões (Imuno) ---------- */
+/* ---------- 🦠 GIBI v2: A Jornada de M.Zoi (Pato) e Os Guardiões (Imuno) ---------- */
 const CH={
- ze:{n:"Zé",c:"#ff9db5",b:"Só divido quando mandam!"},zem:{n:"Zé mutado",c:"#c084fc",spk:1,b:"Somos todos clones de uma célula só!"},
+ ze:{n:"M.Zoi",c:"#ff9db5",b:"Só divido quando mandam!"},zem:{n:"M.Zoi mutado",c:"#c084fc",spk:1,b:"Somos todos clones de uma célula só!"},
  dna:{n:"DNA",c:"#ffd6e0",acc:"🧬"},carc:{n:"Carcinógeno",c:"#555b66",acc:"☠️",spk:1,b:"Dano NÃO letal: o pior tipo!"},
  gf:{n:"Fator de crescimento",c:"#9be37a",acc:"✉️",b:"Eu não mudo: só grito mais alto!"},ras:{n:"RAS",c:"#4fa3ff",acc:"🏎️",b:"Tô preso no GTP!"},gap:{n:"GAP",c:"#bfc5cf",acc:"🛑",b:"Desliga, RAS!"},
  myc:{n:"MYC",c:"#ffb347",acc:"📢",b:"Burkitt é comigo!"},her2:{n:"HER2",c:"#7dd3fc",acc:"📡",b:"Amplificado na mama!"},
@@ -557,9 +557,9 @@ function starsOf(E){return (S.epStar||{})[E.id]||0;}
 function gibiHome(room){view={v:"gibi",room};render();window.scrollTo({top:0});}
 function renderGibi(){const room=view.room||"pat",L=GIBIS[room],app=$("#app");S.ep=S.ep||{};S.fig=S.fig||{};
   const tot=L.reduce((s,E)=>s+E.cards.length,0),got=L.reduce((s,E)=>s+E.cards.filter(c=>S.fig[c[0]+":"+E.id]).length,0),shiny=L.reduce((s,E)=>s+E.cards.filter(c=>S.fig[c[0]+":"+E.id]===2).length,0);
-  const T=room==="pat"?"🦠 A Jornada de Zé":"🛡️ Os Guardiões";
+  const T=room==="pat"?"🦠 A Jornada de M.Zoi":"🛡️ Os Guardiões";
   app.innerHTML=topbar(AREAS[room].nome)+`<div style="--acc:var(--${room})"><img class="gcapa" src="img/ch/capa_${room}.jpg" alt=""><h2 style="margin:.3rem 0 .2rem">${T}</h2>
-   <p class="hint">${room==="pat"?"A célula Zé vira câncer; genes, células de defesa e o patologista viram personagens.":"O HIV sequestra o CD4, um rim estrangeiro chega ao corpo e crianças nascem com um poder faltando."} Você é <b>${esc(RNAME())}</b>, o(a) residente que acompanha o caso.</p>
+   <p class="hint">${room==="pat"?"A célula M.Zoi vira câncer; genes, células de defesa e o patologista viram personagens.":"O HIV sequestra o CD4, um rim estrangeiro chega ao corpo e crianças nascem com um poder faltando."} Você é <b>${esc(RNAME())}</b>, o(a) residente que acompanha o caso.</p>
    <div class="namebox"><input id="rname" maxlength="24" placeholder="Seu nome de residente" value="${esc(S.nome||"")}"><button id="rsave">Salvar nome</button></div>
    <div class="gbtns"><button class="factbtn" id="album">📒 Álbum · ${got}/${tot}${shiny?` · ✨${shiny}`:""}</button><button class="factbtn" id="quem">🗣️ Quem disse isso?</button>${typeof BOSS!=="undefined"&&BOSS[room]?`<button class="factbtn boss" id="boss">👑 Chefão: ${esc(BOSS[room].n)}</button>`:""}</div>
    <div class="eplist">${L.map((E,i)=>{const st=starsOf(E);return `<button class="epcard ${S.ep[E.id]?"done":""}" data-ep="${i}"><span class="epn">${i+1}</span><span><b>${esc(E.t)}</b><span>${esc(E.topic)}</span></span><span class="eps">${S.ep[E.id]?"⭐".repeat(st)+"☆".repeat(3-st):"▶"}</span></button>`;}).join("")}</div></div>`;
@@ -826,7 +826,7 @@ function shotTitle(){const v=view.v;
   if(v==="facts")return "O que mais cai · "+AREAS[view.a].nome;
   if(v==="res")return "Resumo · "+view.t;
   if(v==="ep")return "Gibi · Ep. "+(view.i+1)+" · "+GL()[view.i].t;
-  if(v==="gibi"||v==="album")return "A Jornada de Zé";
+  if(v==="gibi"||v==="album")return "A Jornada de M.Zoi";
   if(run&&run.topic)return AREAS[run.a].nome+" · "+run.topic;
   if(run&&run.rol)return "Roleta";
   if(run)return AREAS[run.a].nome+" · "+GAMES[run.g].n;return "Arena M3";}

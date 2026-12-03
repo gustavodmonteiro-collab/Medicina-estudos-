@@ -454,21 +454,21 @@ const RES={imu:{"Imunodeficiência adquirida": {"aula": "Imunodeficiências Cong
 
 /* ---------- 🦠 GIBI episódios ---------- */
 const GIBI=[
-{id:"e1",t:"O dia em que o DNA do Zé quebrou",topic:"Bases moleculares",panels:[
- {narr:"Era uma vez o **Zé**, uma célula epitelial comportada. Ele só se divide quando recebe ordem.",cast:[["ze","happy","Oi! Eu sou o Zé. Divido só quando mandam!"]]},
+{id:"e1",t:"O dia em que o DNA do M.Zoi quebrou",topic:"Bases moleculares",panels:[
+ {narr:"Era uma vez o **M.Zoi**, uma célula epitelial comportada. Ele só se divide quando recebe ordem.",cast:[["ze","happy","Oi! Eu sou o M.Zoi. Divido só quando mandam!"]]},
  {narr:"Um dia chega um **carcinógeno** (fumaça, radiação, vírus...).",cast:[["carc","evil","Vou bagunçar seu DNA!"],["ze","wow","Socorro!"]]},
- {narr:"O dano foi **NÃO LETAL**: o Zé não morreu e ficou com a mutação.",cast:[["dna","sad","Tô com um erro, mas sigo funcionando..."],["ze","sad","E vou passar isso para minhas filhas!"]]},
+ {narr:"O dano foi **NÃO LETAL**: o M.Zoi não morreu e ficou com a mutação.",cast:[["dna","sad","Tô com um erro, mas sigo funcionando..."],["ze","sad","E vou passar isso para minhas filhas!"]]},
  {choice:"Por que o dano tem que ser NÃO letal para virar câncer?",opts:["Porque célula morta não deixa descendentes com a mutação","Porque o dano letal é mais grave","Porque só células mortas viram tumor"],a:0,ok:"Se a célula morresse, a mutação morreria junto. O centro da carcinogênese é o **dano genético não letal**.",bad:"Célula morta não divide! Só o dano **não letal** passa adiante."},
- {narr:"Essa é a **INICIAÇÃO**: a mutação no DNA.",atlas:"jor",cast:[["zem","evil","Agora sou o Zé mutado. Hehe."]]},
+ {narr:"Essa é a **INICIAÇÃO**: a mutação no DNA.",atlas:"jor",cast:[["zem","evil","Agora sou o M.Zoi mutado. Hehe."]]},
  {narr:"Depois vem a **PROMOÇÃO**: hormônios ou agentes estimulam a divisão de uma célula **já iniciada**. E então a **PROGRESSÃO**: novas mutações e mais agressividade.",cast:[["gf","happy","Divide, divide!"],["zem","evil","Com prazer!"]]},
- {narr:"Todas as células do tumor vêm do **mesmo Zé**: é a **expansão clonal de UMA única célula**.",cast:[["zem","happy","Família!"],["zem","evil","Somos todos clones!"],["zem","wow","Iguais ao papai!"]]},
+ {narr:"Todas as células do tumor vêm do **mesmo M.Zoi**: é a **expansão clonal de UMA única célula**.",cast:[["zem","happy","Família!"],["zem","evil","Somos todos clones!"],["zem","wow","Iguais ao papai!"]]},
  {choice:"O tumor é formado pela expansão clonal de...",opts:["Várias células que sofreram mutação","Uma única célula","Células inflamatórias"],a:1,ok:"**Uma única célula** (monoclonal). Caiu duas vezes na AP1 T38!",bad:"Pegadinha da prova! É de **UMA única célula** (monoclonal)."},
  {narr:"Moral: o câncer precisa de **várias etapas**. Uma mutação só raramente basta. E a neoplasia é **irreversível**.",cast:[["pato","happy","Anota: dano não letal, clone único, múltiplas etapas!"]]}],
  cards:[["carc","Carcinógeno: causa o dano ao DNA (iniciação). Pode ser químico, físico ou vírus."],["zem","O tumor é a expansão clonal de UMA única célula com dano genético NÃO letal."],["gf","Promoção: estímulo à proliferação de uma célula JÁ iniciada (sem nova mutação)."]]},
 {id:"e2",t:"O acelerador travado",topic:"Bases moleculares",panels:[
- {narr:"Para dividir, o Zé precisa de um **fator de crescimento**, que encaixa no **receptor** e liga a corrente de sinais.",cast:[["gf","happy","Chegou a ordem: pode dividir!"],["ze","happy","Recebido!"]]},
+ {narr:"Para dividir, o M.Zoi precisa de um **fator de crescimento**, que encaixa no **receptor** e liga a corrente de sinais.",cast:[["gf","happy","Chegou a ordem: pode dividir!"],["ze","happy","Recebido!"]]},
  {narr:"Quem passa o sinal para dentro é o **RAS**, o motorista. Com **GTP** ele acelera; a **GAP** desliga.",cast:[["ras","happy","Liguei no GTP! Vrum!"],["gap","happy","Pronto, agora desliga."]]},
- {narr:"Mas o RAS do Zé sofreu **mutação de ponto**...",cast:[["gap","wow","Desliga, RAS!"],["ras","evil","Não consigo, travei LIGADO!"]]},
+ {narr:"Mas o RAS do M.Zoi sofreu **mutação de ponto**...",cast:[["gap","wow","Desliga, RAS!"],["ras","evil","Não consigo, travei LIGADO!"]]},
  {choice:"O RAS é oncogene ou supressor?",opts:["Oncogene (ganho de função)","Supressor (perda de função)"],a:0,ok:"**Oncogene**: ganho de função. É o oncogene **mais mutado** nos tumores humanos.",bad:"Supressor é o p53, o guarda de apito na mão! O RAS é **oncogene**, o mais mutado."},
  {narr:"Oncogene = **proto-oncogene (gene NORMAL) que sofreu mutação**. Basta um alelo alterado.",cast:[["ras","happy","Eu era normal, juro!"],["pato","happy","Proto-oncogene normal + mutação = oncogene."]]},
  {narr:"Outros aceleradores: o **receptor mutado** liga sozinho, **sem o fator** (RET na tireoide). O **HER2** amplificado grita sinal na mama.",cast:[["her2","evil","Tenho mil antenas!"],["gf","sad","Nem precisam de mim..."]]},
@@ -481,29 +481,29 @@ const GIBI=[
  {narr:"O **RB** segura o portão do ciclo. Para quebrá-lo, é preciso perder **os dois alelos**: dois golpes (Knudson).",cast:[["rb","angry","Daqui você não passa para a fase S!"],["zem","angry","Vou quebrar suas duas fechaduras!"]]},
  {choice:"O duplo evento (dois golpes) serve para...",opts:["Ativar um oncogene","Inativar um supressor","Ativar o reparo do DNA"],a:1,ok:"Para **INATIVAR** o supressor (perda dos dois alelos).",bad:"Pegadinha da T37! O duplo evento **inativa** um supressor; oncogene precisa de um golpe só."},
  {narr:"O **p53** vê o dano no DNA e apita: para o ciclo com a **p21** e, se não tiver conserto, chama o **BAX** para a apoptose.",cast:[["p53","angry","PARADO! Ou conserta, ou morre!"],["bax","evil","Me chamou?"]]},
- {narr:"No Zé, o p53 também foi perdido. Ele está alterado na **maioria** dos tumores. Na **Li-Fraumeni**, a pessoa já nasce com um alelo ruim.",cast:[["p53","sleep","..."],["zem","evil","Guarda dormindo!"]]},
+ {narr:"No M.Zoi, o p53 também foi perdido. Ele está alterado na **maioria** dos tumores. Na **Li-Fraumeni**, a pessoa já nasce com um alelo ruim.",cast:[["p53","sleep","..."],["zem","evil","Guarda dormindo!"]]},
  {narr:"O **APC** é o lixeiro: leva embora a **β-catenina**. Sem ele, ela vai ao núcleo e liga **c-MYC e ciclina D1**.",cast:[["apc","happy","Lixo pra fora!"],["bcat","sad","Me deixa ficar..."]]},
- {narr:"No Zé, o APC sumiu...",cast:[["bcat","evil","Agora sou eu que mando: c-MYC e ciclina D1 a mil!"],["zem","happy","Pólipos no cólon, aí vou eu!"]]},
+ {narr:"No M.Zoi, o APC sumiu...",cast:[["bcat","evil","Agora sou eu que mando: c-MYC e ciclina D1 a mil!"],["zem","happy","Pólipos no cólon, aí vou eu!"]]},
  {choice:"Qual opção tem SÓ genes supressores?",opts:["RAS e p53","RB e p53","RAS e RB"],a:1,ok:"**RB e p53**. RAS é oncogene! (Caiu na AP1 T38.)",bad:"RAS é **oncogene**. Só supressores: **RB e p53**."},
- {narr:"Resumo do Zé: ligou o **acelerador** (oncogene) e quebrou os **freios** (supressores). Também perdeu o **reparo do DNA** (como no Lynch), então as mutações se acumulam.",cast:[["pato","happy","Acelerador ligado + freio quebrado + sem mecânico = câncer."]]}],
+ {narr:"Resumo do M.Zoi: ligou o **acelerador** (oncogene) e quebrou os **freios** (supressores). Também perdeu o **reparo do DNA** (como no Lynch), então as mutações se acumulam.",cast:[["pato","happy","Acelerador ligado + freio quebrado + sem mecânico = câncer."]]}],
  cards:[["p53","p53: guardião do genoma; para o ciclo (p21) ou mata (BAX). Alterado na maioria dos tumores; Li-Fraumeni."],["rb","RB: porteiro G1-S; supressor clássico; precisa de dois golpes."],["apc","APC degrada a β-catenina; sem ele, sobem c-MYC e ciclina D1 (polipose colônica)."]]},
-{id:"e4",t:"Zé não quer morrer",topic:"Bases moleculares",panels:[
+{id:"e4",t:"M.Zoi não quer morrer",topic:"Bases moleculares",panels:[
  {narr:"Célula com defeito deveria se matar: é a **apoptose**. A **mitocôndria** solta o **citocromo c** e as **caspases** fazem o trabalho.",cast:[["mito","happy","Tenho o citocromo c aqui."],["bax","evil","Abre aí, que eu solto ele!"]]},
- {narr:"Mas o Zé contratou um **escudo**: o **bcl-2**, que é **ANTIapoptótico**.",cast:[["bcl2","angry","Ninguém abre essa mitocôndria!"],["bax","sad","Ah, não..."]]},
+ {narr:"Mas o M.Zoi contratou um **escudo**: o **bcl-2**, que é **ANTIapoptótico**.",cast:[["bcl2","angry","Ninguém abre essa mitocôndria!"],["bax","sad","Ah, não..."]]},
  {choice:"O bcl-2 é...",opts:["Pró-apoptótico","Antiapoptótico"],a:1,ok:"**Antiapoptótico**: segura o citocromo c. Quem é pró-apoptótico é o BAX.",bad:"Ao contrário! O bcl-2 **protege** da morte; o BAX é que mata."},
- {narr:"Sem apoptose, o Zé mutado não morre: **evasão da apoptose**. As condições para o câncer: **PERDA** de supressores, **PERDA** de reparo e **PERDA** da apoptose.",cast:[["zem","evil","Imortal!"],["pato","angry","E é por isso que vira tumor."]]},
+ {narr:"Sem apoptose, o M.Zoi mutado não morre: **evasão da apoptose**. As condições para o câncer: **PERDA** de supressores, **PERDA** de reparo e **PERDA** da apoptose.",cast:[["zem","evil","Imortal!"],["pato","angry","E é por isso que vira tumor."]]},
  {narr:"Os **freios do ciclo** também falham: **p21, p27 e p57** INIBEM as CDKs. Se somem, o ciclo corre.",cast:[["p53","sad","Minha p21 era o freio de mão..."]]},
  {choice:"São condições para haver câncer:",opts:["Aumento de supressores e de reparo","Perda de supressores e perda de reparo do DNA","Invasão e aumento da apoptose"],a:1,ok:"**Perda de supressores e perda de reparo** (AP1 T38 Q10).",bad:"Tudo ao contrário! O que causa câncer é **PERDER** supressores, reparo e apoptose."},
- {narr:"Fim da 1ª temporada: o Zé tem acelerador travado, freios quebrados, escudo contra a morte e sem mecânico. Agora ele vai enfrentar a **polícia do sistema imune**... (Ep. 5)",cast:[["zem","evil","Ninguém me pega!"],["cd8","angry","Veremos..."]]}],
+ {narr:"Fim da 1ª temporada: o M.Zoi tem acelerador travado, freios quebrados, escudo contra a morte e sem mecânico. Agora ele vai enfrentar a **polícia do sistema imune**... (Ep. 5)",cast:[["zem","evil","Ninguém me pega!"],["cd8","angry","Veremos..."]]}],
  cards:[["bcl2","bcl-2: antiapoptótico; impede a saída do citocromo c. BAX é pró-apoptótico."],["mito","Via intrínseca: mitocôndria → citocromo c → caspases. p21, p27 e p57 inibem as CDKs."]]}
 ];
 
 GIBI.push(
 {id:"e5",t:"A polícia contra a máscara",topic:"Imunologia tumoral",panels:[
- {narr:"O Zé mutado agora mostra **antígenos tumorais**: proteínas mutadas, superexpressas, oncofetais (**AFP, CEA**)...",img:"res/pt_antigenos.jpg",cast:[["zem","wow","Ih, tô com crachá de estranho!"]]},
+ {narr:"O M.Zoi mutado agora mostra **antígenos tumorais**: proteínas mutadas, superexpressas, oncofetais (**AFP, CEA**)...",img:"res/pt_antigenos.jpg",cast:[["zem","wow","Ih, tô com crachá de estranho!"]]},
  {narr:"Quem patrulha é a **T CD8**, a policial: ela lê o antígeno no **MHC classe I** e mata por apoptose.",cast:[["cd8","angry","Documento no MHC I, por favor!"],["zem","sad","Fui pego..."]]},
  {narr:"O **T CD4** é o rádio da polícia: o **IFN-γ** ativa os macrófagos e a **IL-2** ativa a NK.",cast:[["cd4","happy","Reforços a caminho!"],["cd8","happy","Valeu, parceiro!"]]},
- {narr:"Truque do Zé: **esconder o MHC I**. Mas aí chega a **NK**, a fiscal que ataca justamente quem está **sem MHC I** (e não precisa de sensibilização prévia).",cast:[["zem","evil","Sem MHC, a CD8 não me vê!"],["nk","angry","Mas EU vejo quem esconde o MHC!"]]},
+ {narr:"Truque do M.Zoi: **esconder o MHC I**. Mas aí chega a **NK**, a fiscal que ataca justamente quem está **sem MHC I** (e não precisa de sensibilização prévia).",cast:[["zem","evil","Sem MHC, a CD8 não me vê!"],["nk","angry","Mas EU vejo quem esconde o MHC!"]]},
  {choice:"A célula NK reconhece o tumor por...",opts:["Antígenos apresentados no MHC I","Falta do MHC I na célula tumoral","Anticorpos IgE"],a:1,ok:"A NK ataca a célula que **perdeu o MHC I** (AP2 T37 Q4).",bad:"Quem lê antígeno no MHC I é a **CD8**. A NK ataca quem **perdeu** o MHC I."},
  {narr:"Novo truque: a **máscara PD-L1**. Ela encaixa no **PD-1** da CD8 e desliga a policial: **evasão da destruição imune**.",atlas:"pd1",cast:[["tum","evil","Encosta aqui no meu PD-L1..."],["cd8","sleep","Zzz... desligada..."]]},
  {narr:"Outros truques: falta de antígeno, perda de MHC, **TGF-β** e IL-10 que dão sono no sistema imune, **CTLA-4** e células T regulatórias.",cast:[["tgf","sleep","Durmam todos..."],["tum","evil","Hehe."]]},
@@ -511,7 +511,7 @@ GIBI.push(
  {choice:"\"Secreção de proteínas superexpressas ou aberrantes\" é mecanismo de fuga?",opts:["Sim","Não, é uma classe de antígeno tumoral"],a:1,ok:"Pegadinha da AP2 T37 Q3: é **classe de antígeno**, não fuga.",bad:"Cuidado! Isso é uma **classe de antígeno tumoral**, não mecanismo de fuga."}],
  cards:[["cd8","T CD8: principal efetor; reconhece antígeno tumoral no MHC classe I."],["nk","NK: ataca a célula que perdeu o MHC I; ativada por IL-2 e IL-15."],["tum","PD-L1 do tumor + PD-1 do T = evasão imune. Pembrolizumabe e nivolumabe bloqueiam o PD-1."]]},
 {id:"e6",t:"A grande viagem (metástase)",topic:"Metástase",panels:[
- {narr:"O Zé quer viajar. Primeiro precisa se **soltar dos vizinhos**: perde a **E-caderina**, a cola entre as células.",cast:[["ecad","sad","Tô perdendo a cola..."],["zem","happy","Tchau, vizinhos!"]]},
+ {narr:"O M.Zoi quer viajar. Primeiro precisa se **soltar dos vizinhos**: perde a **E-caderina**, a cola entre as células.",cast:[["ecad","sad","Tô perdendo a cola..."],["zem","happy","Tchau, vizinhos!"]]},
  {narr:"Depois **corta a matriz extracelular**: a **MMP-9** cliva o colágeno IV da membrana basal. Então ele se liga a novos componentes e **migra**.",atlas:"inv",cast:[["mmp","evil","Tesoura na membrana basal!"]]},
  {choice:"Qual é o PRIMEIRO passo da invasão da matriz?",opts:["Formar êmbolos com plaquetas","Perder a adesão célula-célula (E-caderina)","Ligar o hialuronato pelo CD44"],a:1,ok:"Primeiro se **solta** (E-caderina); depois corta a MEC, liga-se e migra.",bad:"Isso vem depois! O primeiro passo é **soltar-se** (perda da E-caderina)."},
  {narr:"Na corrente sanguínea é perigoso: **cisalhamento**, perda de adesão e a imunidade inata matam **a maioria** das células. As **plaquetas** viram guarda-costas e formam êmbolos.",cast:[["plaq","angry","Fica no meio da gente!"],["zem","wow","Quase morri!"]]},
@@ -521,7 +521,7 @@ GIBI.push(
  {narr:"Metástase marca a **malignidade** e causa **mais de 90%** das mortes por câncer. Próstata: linfonodos → **osso**. Mama: axila → osso, pulmão, fígado.",img:"res/pm_locais.jpg",cast:[["pato","happy","E sem angiogênese ninguém cresce nem viaja!"]]}],
  cards:[["ecad","Invasão: perde E-caderina → MMP-9 corta colágeno IV → liga novos componentes → migra."],["plaq","Na circulação a maioria morre; plaquetas formam êmbolos protetores."],["sent","Linfonodo sentinela: o primeiro a receber a linfa do tumor. Carcinoma → via linfática."]]},
 {id:"e7",t:"O veredito do patologista",topic:"Graduação e estadiamento",panels:[
- {narr:"Biópsia na mesa. O **patologista** dá duas notas ao tumor do Zé.",cast:[["pato","happy","Primeiro: quão diferente ele é do normal?"]]},
+ {narr:"Biópsia na mesa. O **patologista** dá duas notas ao tumor do M.Zoi.",cast:[["pato","happy","Primeiro: quão diferente ele é do normal?"]]},
  {narr:"**GRADUAÇÃO**: grau de **diferenciação**, **mitoses** e arquitetura. Bem diferenciado parece o tecido normal; pouco diferenciado, não.",img:"res/pg_pouco.jpg",cast:[["zem","wow","Fiquei feio assim?"]]},
  {narr:"**ESTADIAMENTO** = **TNM**: **T**amanho, linfo**N**odos e **M**etástase a distância.",cast:[["pato","angry","Agora: até onde você chegou?"],["zem","sad","Chegou a hora..."]]},
  {choice:"Qual tem MAIOR valor clínico?",opts:["Graduação","Estadiamento","Os dois têm igual valor"],a:1,ok:"**Estadiamento**! Caiu em três formatos (\"igual valor\" é falso).",bad:"Não! O **estadiamento tem maior valor clínico**. Mas quem se correlaciona com o comportamento biológico é a graduação."},
@@ -530,7 +530,7 @@ GIBI.push(
  {choice:"Nódulo de 5 cm sumiu com a quimioterapia neoadjuvante; a peça não tem tumor. Qual T?",opts:["TX","T0","T2"],a:1,ok:"**T0** (resposta completa). TX é só quando não dá para avaliar.",bad:"TX é quando não dá para avaliar; aqui deu, e não havia tumor: **T0**."}],
  cards:[["pato","Estadiamento (TNM) tem MAIOR valor clínico; graduação correlaciona com o comportamento biológico."],["zem","Gástrico: subserosa = T2; 1 a 6 linfonodos = N1; sem dado de metástase = MX. Sem tumor após neoadjuvante = T0."]]},
 {id:"e8",t:"O corpo sente o tumor",topic:"Alterações clínicas",panels:[
- {narr:"O tumor do Zé não fica quieto: o corpo inteiro sente.",cast:[["zem","evil","Vou mexer com tudo!"]]},
+ {narr:"O tumor do M.Zoi não fica quieto: o corpo inteiro sente.",cast:[["zem","evil","Vou mexer com tudo!"]]},
  {narr:"O **TNF** (com IL-1 e IL-6) acelera o metabolismo e consome **gordura e músculo**: é a **caquexia**.",img:"res/pc_caquexia.jpg",cast:[["tnf","evil","Queimando tudo!"]]},
  {choice:"A caquexia é síndrome paraneoplásica?",opts:["Sim, a principal","Não"],a:1,ok:"**Não** é classificada como SPN, e o principal mediador é o **TNF** (AP2 T37 Q9).",bad:"Pegadinha! A caquexia **não** é SPN, e o mediador principal é o **TNF**, não a IL-1."},
  {narr:"**Síndromes paraneoplásicas**: sinais que **não se explicam** pela invasão local nem pela metástase.",cast:[["acth","evil","Sou ACTH, mas quem me fez foi o tumor!"]]},
@@ -539,7 +539,7 @@ GIBI.push(
  {narr:"Outras SPN: **miastenia gravis**, tromboflebite migratória (Trousseau), acantose nigricans e **osteoartropatia hipertrófica**. Hipercalcemia por osteólise metastática **não** é SPN.",img:"res/pc_osteo.jpg",cast:[["pato","happy","Baqueteamento digital!"]]}],
  cards:[["tnf","Caquexia: TNF (com IL-1, IL-6); perde gordura e músculo; NÃO é síndrome paraneoplásica."],["acth","ACTH ectópico → Cushing → pequenas células. PTHrP → hipercalcemia → escamoso."]]},
 {id:"e9",t:"Nomes e vilões de fora",topic:"Epidemiologia e conceitos gerais",panels:[
- {narr:"Como chamar o tumor do Zé? Depende do tecido e do comportamento.",cast:[["pato","happy","Benigno: -oma. Maligno epitelial: carcinoma. Maligno mesenquimal: sarcoma."]]},
+ {narr:"Como chamar o tumor do M.Zoi? Depende do tecido e do comportamento.",cast:[["pato","happy","Benigno: -oma. Maligno epitelial: carcinoma. Maligno mesenquimal: sarcoma."]]},
  {choice:"Tumor MALIGNO de útero com células de músculo liso é...",opts:["Leiomioma","Leiomiossarcoma","Carcinoma"],a:1,ok:"**Leiomiossarcoma** (leio = músculo liso; maligno mesenquimal = sarcoma).",bad:"Leiomioma é o **benigno**; o enunciado disse maligno: **leiomiossarcoma**."},
  {narr:"No microscópio, malignidade = **anaplasia**: **pleomorfismo** (núcleos de tamanhos e formas diferentes), núcleo grande e **hipercromático**, relação N/C alta, muitas **mitoses**.",img:"res/pg_bem.jpg",cast:[["zem","wow","Cada núcleo de um jeito!"]]},
  {narr:"Os vilões que começam tudo: **químicos de ação DIRETA** (alquilantes) já agem sozinhos; os de **ação INDIRETA** (corantes azo) precisam de **ativação metabólica**.",cast:[["carc","evil","Eu ajo direto!"],["carc","sleep","Eu preciso do fígado me ativar..."]]},
@@ -554,20 +554,20 @@ GIBI.push(
 (()=>{const G=Object.fromEntries(GIBI.map(E=>[E.id,E]));
  const add=(id,o)=>Object.assign(G[id],o);
  const ins=(id,pos,P)=>G[id].panels.splice(pos,0,P);
- ins("e1",0,{narr:"Plantão de Patologia. Chega uma biópsia com o nome **Zé** na etiqueta. Você, **{R}**, vai acompanhar a história dessa célula desde o começo.",cast:[["stud","happy","Vamos ver o que aconteceu com você, Zé."],["ze","wow","Eu nem sabia que era famoso!"]]});
- add("e1",{hook:"O Zé mutado quer acelerar... e conhece um motorista que não sabe frear."});
+ ins("e1",0,{narr:"Plantão de Patologia. Chega uma biópsia com o nome **M.Zoi** na etiqueta. Você, **{R}**, vai acompanhar a história dessa célula desde o começo.",cast:[["stud","happy","Vamos ver o que aconteceu com você, M.Zoi."],["ze","wow","Eu nem sabia que era famoso!"]]});
+ add("e1",{hook:"O M.Zoi mutado quer acelerar... e conhece um motorista que não sabe frear."});
  add("e2",{recap:{q:"O tumor vem da expansão clonal de quantas células?",opts:["Várias células","Uma única célula"],a:1,ok:"De **uma única célula** com dano não letal."},hook:"Acelerador ligado... mas e os freios da célula? O p53 está de plantão."});
- ins("e2",3,{act:"A GAP desliga o RAS normal. Arraste a **GAP** até o **RAS** e veja o que acontece.",tool:"gap",target:"ras",tmood:"happy",done:"Esse era o RAS **normal**: desligou. O RAS **mutado** do Zé não obedece à GAP; fica preso no GTP.",after:[["ras","evil","Comigo mutado não funciona!"]]});
- add("e3",{recap:{q:"O RAS é oncogene ou supressor?",opts:["Oncogene","Supressor"],a:0,ok:"**Oncogene**, o mais mutado nos tumores humanos."},hook:"Sem freios, o Zé deveria se autodestruir... a não ser que arrume um escudo."});
- ins("e3",6,{act:"Ajude o **APC** a levar a **β-catenina** embora: arraste o lixeiro até ela.",tool:"apc",target:"bcat",done:"Com o APC funcionando, a β-catenina é degradada e c-MYC e ciclina D1 ficam baixos. No Zé, o APC sumiu...",after:[["bcat","sad","Fui pro lixo..."]]});
- add("e4",{recap:{q:"Para INATIVAR um supressor como o RB, são precisos quantos golpes?",opts:["Um","Dois (os dois alelos)"],a:1,ok:"**Dois golpes** (Knudson)."},hook:"O Zé virou um tumor imortal. Mas a polícia do sistema imune está de olho..."});
+ ins("e2",3,{act:"A GAP desliga o RAS normal. Arraste a **GAP** até o **RAS** e veja o que acontece.",tool:"gap",target:"ras",tmood:"happy",done:"Esse era o RAS **normal**: desligou. O RAS **mutado** do M.Zoi não obedece à GAP; fica preso no GTP.",after:[["ras","evil","Comigo mutado não funciona!"]]});
+ add("e3",{recap:{q:"O RAS é oncogene ou supressor?",opts:["Oncogene","Supressor"],a:0,ok:"**Oncogene**, o mais mutado nos tumores humanos."},hook:"Sem freios, o M.Zoi deveria se autodestruir... a não ser que arrume um escudo."});
+ ins("e3",6,{act:"Ajude o **APC** a levar a **β-catenina** embora: arraste o lixeiro até ela.",tool:"apc",target:"bcat",done:"Com o APC funcionando, a β-catenina é degradada e c-MYC e ciclina D1 ficam baixos. No M.Zoi, o APC sumiu...",after:[["bcat","sad","Fui pro lixo..."]]});
+ add("e4",{recap:{q:"Para INATIVAR um supressor como o RB, são precisos quantos golpes?",opts:["Um","Dois (os dois alelos)"],a:1,ok:"**Dois golpes** (Knudson)."},hook:"O M.Zoi virou um tumor imortal. Mas a polícia do sistema imune está de olho..."});
  ins("e4",5,{narr:"{R}, no laudo você escreve: **evasão da apoptose** por excesso de bcl-2.",cast:[["stud","happy","Anotado no prontuário!"],["bcl2","angry","Não adianta anotar!"]]});
- add("e5",{recap:{q:"O bcl-2 é pró ou antiapoptótico?",opts:["Pró-apoptótico","Antiapoptótico"],a:1,ok:"**Antiapoptótico**; o BAX é que mata."},hook:"Preso na barreira da polícia, o Zé decide fugir para longe do primário..."});
+ add("e5",{recap:{q:"O bcl-2 é pró ou antiapoptótico?",opts:["Pró-apoptótico","Antiapoptótico"],a:1,ok:"**Antiapoptótico**; o BAX é que mata."},hook:"Preso na barreira da polícia, o M.Zoi decide fugir para longe do primário..."});
  ins("e5",8,{act:"Arranque a máscara! Arraste o **pembrolizumabe** até o **tumor**.",tool:"pem",target:"tum",done:"Sem o PD-1 livre para o PD-L1, a CD8 acorda e volta a matar o tumor.",after:[["cd8","angry","Agora te pego!"],["tum","sad","Minha máscara!"]]});
- add("e6",{recap:{q:"Qual célula ataca o tumor que esconde o MHC I?",opts:["T CD8","NK"],a:1,ok:"A **NK** (\"Sem MHC I? Te pego!\")."},hook:"Uma biópsia do Zé chega à mesa do patologista. Hora do veredito."});
- ins("e6",2,{act:"Use a **MMP-9** para cortar a **membrana basal**: arraste a tesoura até a parede.",tool:"mmp",target:"mb",tmood:"wow",done:"Colágeno IV cortado! Agora o Zé consegue invadir a matriz.",after:[["mb","sad","Furaram minha parede!"]]});
+ add("e6",{recap:{q:"Qual célula ataca o tumor que esconde o MHC I?",opts:["T CD8","NK"],a:1,ok:"A **NK** (\"Sem MHC I? Te pego!\")."},hook:"Uma biópsia do M.Zoi chega à mesa do patologista. Hora do veredito."});
+ ins("e6",2,{act:"Use a **MMP-9** para cortar a **membrana basal**: arraste a tesoura até a parede.",tool:"mmp",target:"mb",tmood:"wow",done:"Colágeno IV cortado! Agora o M.Zoi consegue invadir a matriz.",after:[["mb","sad","Furaram minha parede!"]]});
  add("e7",{recap:{q:"Carcinomas se espalham mais por qual via?",opts:["Linfática","Hematogênica"],a:0,ok:"**Linfática** (sarcomas: hematogênica)."},hook:"O corpo do paciente começa a sentir o tumor... e nem tudo é pela metástase."});
- ins("e7",1,{act:"{R}, coloque a lâmina no microscópio: arraste o **patologista** até o **Zé mutado**.",tool:"pato",target:"zem",done:"Laudo: carcinoma **pouco diferenciado**, com mitoses frequentes. Agora o TNM.",after:[["pato","happy","Estádio manda mais que grau!"]]});
+ ins("e7",1,{act:"{R}, coloque a lâmina no microscópio: arraste o **patologista** até o **M.Zoi mutado**.",tool:"pato",target:"zem",done:"Laudo: carcinoma **pouco diferenciado**, com mitoses frequentes. Agora o TNM.",after:[["pato","happy","Estádio manda mais que grau!"]]});
  add("e8",{recap:{q:"Qual tem maior valor clínico?",opts:["Graduação","Estadiamento"],a:1,ok:"**Estadiamento** (estádio manda mais que grau)."},hook:"Último caso: como se chama esse tumor... e quem começou tudo?"});
  add("e9",{recap:{q:"ACTH ectópico (Cushing) é típico de qual carcinoma do pulmão?",opts:["Pequenas células","Escamoso"],a:0,ok:"**Pequenas células**; o escamoso faz PTHrP."},hook:"Fim da temporada! Agora enfrente o chefão: o **Tumor Rei**."});
 })();
@@ -694,7 +694,7 @@ function render(){const app=$("#app");
   if(view.v==="study")return renderStudy();
   if(view.v==="room"){const a=view.a;
     app.innerHTML=topbar("Mapa")+`<div class="rhead" style="--acc:var(--${a})">${ICON[a]}<div><h2>${AREAS[a].nome}</h2><p>${AREAS[a].sub}</p><p><b>${AREAS[a].prova}</b></p></div></div>
-    ${typeof GIBIS!=="undefined"&&GIBIS[a]?`<button class="gibibtn ${a}" id="gibi" style="background-image:linear-gradient(90deg,#000a,#0004 70%,#0000),url(img/ch/capa_${a}.jpg);background-size:cover;background-position:center;color:#fff;min-height:110px"><span class="ic">${a==="pat"?"🦠":"🛡️"}</span><span><b>${a==="pat"?"A Jornada de Zé":"Os Guardiões"} (gibi)</b><span>Aprenda como uma história em quadrinhos: decida, arraste, ganhe estrelas e figurinhas.</span></span></button>`:""}
+    ${typeof GIBIS!=="undefined"&&GIBIS[a]?`<button class="gibibtn ${a}" id="gibi" style="background-image:linear-gradient(90deg,#000a,#0004 70%,#0000),url(img/ch/capa_${a}.jpg);background-size:cover;background-position:center;color:#fff;min-height:110px"><span class="ic">${a==="pat"?"🦠":"🛡️"}</span><span><b>${a==="pat"?"A Jornada de M.Zoi":"Os Guardiões"} (gibi)</b><span>Aprenda como uma história em quadrinhos: decida, arraste, ganhe estrelas e figurinhas.</span></span></button>`:""}
     ${topicBlock(a)}
     <button class="simbtn" id="simgo" style="--acc:var(--${a})"><span class="ic">🎯</span><span><b>Simulado da prova</b><span>${esc(SIMFMT[a])}${S.best[a+":sim"]!=null?" · recorde "+S.best[a+":sim"]+"%":""}</span></span></button>
     <div class="games">${GAMES_OF(a).map(g=>[g,GAMES[g]]).map(([g,x])=>{const b=S.best[a+":"+g];
@@ -859,9 +859,9 @@ function renderRes(){const a=view.a,nm=view.t,R=RES[a][nm],app=$("#app");S.rr=S.
   app.querySelectorAll(".atl[data-atl]").forEach(box=>{const A=ATLAS[box.dataset.atl];const cap=box.nextElementSibling.nextElementSibling;
     box.querySelectorAll(".hs").forEach(g=>g.addEventListener("click",()=>{const [n2,ds]=A.hot[g.dataset.h];box.querySelectorAll(".hs").forEach(x=>x.classList.remove("hl-ok"));g.classList.add("hl-ok");cap.innerHTML=`<div class="fb ok"><b>${esc(n2)}.</b> ${esc(ds)}</div>`;}));});}
 
-/* ---------- 🦠 GIBI v2: A Jornada de Zé (Pato) e Os Guardiões (Imuno) ---------- */
+/* ---------- 🦠 GIBI v2: A Jornada de M.Zoi (Pato) e Os Guardiões (Imuno) ---------- */
 const CH={
- ze:{n:"Zé",c:"#ff9db5",b:"Só divido quando mandam!"},zem:{n:"Zé mutado",c:"#c084fc",spk:1,b:"Somos todos clones de uma célula só!"},
+ ze:{n:"M.Zoi",c:"#ff9db5",b:"Só divido quando mandam!"},zem:{n:"M.Zoi mutado",c:"#c084fc",spk:1,b:"Somos todos clones de uma célula só!"},
  dna:{n:"DNA",c:"#ffd6e0",acc:"🧬"},carc:{n:"Carcinógeno",c:"#555b66",acc:"☠️",spk:1,b:"Dano NÃO letal: o pior tipo!"},
  gf:{n:"Fator de crescimento",c:"#9be37a",acc:"✉️",b:"Eu não mudo: só grito mais alto!"},ras:{n:"RAS",c:"#4fa3ff",acc:"🏎️",b:"Tô preso no GTP!"},gap:{n:"GAP",c:"#bfc5cf",acc:"🛑",b:"Desliga, RAS!"},
  myc:{n:"MYC",c:"#ffb347",acc:"📢",b:"Burkitt é comigo!"},her2:{n:"HER2",c:"#7dd3fc",acc:"📡",b:"Amplificado na mama!"},
@@ -912,9 +912,9 @@ function starsOf(E){return (S.epStar||{})[E.id]||0;}
 function gibiHome(room){view={v:"gibi",room};render();window.scrollTo({top:0});}
 function renderGibi(){const room=view.room||"pat",L=GIBIS[room],app=$("#app");S.ep=S.ep||{};S.fig=S.fig||{};
   const tot=L.reduce((s,E)=>s+E.cards.length,0),got=L.reduce((s,E)=>s+E.cards.filter(c=>S.fig[c[0]+":"+E.id]).length,0),shiny=L.reduce((s,E)=>s+E.cards.filter(c=>S.fig[c[0]+":"+E.id]===2).length,0);
-  const T=room==="pat"?"🦠 A Jornada de Zé":"🛡️ Os Guardiões";
+  const T=room==="pat"?"🦠 A Jornada de M.Zoi":"🛡️ Os Guardiões";
   app.innerHTML=topbar(AREAS[room].nome)+`<div style="--acc:var(--${room})"><img class="gcapa" src="img/ch/capa_${room}.jpg" alt=""><h2 style="margin:.3rem 0 .2rem">${T}</h2>
-   <p class="hint">${room==="pat"?"A célula Zé vira câncer; genes, células de defesa e o patologista viram personagens.":"O HIV sequestra o CD4, um rim estrangeiro chega ao corpo e crianças nascem com um poder faltando."} Você é <b>${esc(RNAME())}</b>, o(a) residente que acompanha o caso.</p>
+   <p class="hint">${room==="pat"?"A célula M.Zoi vira câncer; genes, células de defesa e o patologista viram personagens.":"O HIV sequestra o CD4, um rim estrangeiro chega ao corpo e crianças nascem com um poder faltando."} Você é <b>${esc(RNAME())}</b>, o(a) residente que acompanha o caso.</p>
    <div class="namebox"><input id="rname" maxlength="24" placeholder="Seu nome de residente" value="${esc(S.nome||"")}"><button id="rsave">Salvar nome</button></div>
    <div class="gbtns"><button class="factbtn" id="album">📒 Álbum · ${got}/${tot}${shiny?` · ✨${shiny}`:""}</button><button class="factbtn" id="quem">🗣️ Quem disse isso?</button>${typeof BOSS!=="undefined"&&BOSS[room]?`<button class="factbtn boss" id="boss">👑 Chefão: ${esc(BOSS[room].n)}</button>`:""}</div>
    <div class="eplist">${L.map((E,i)=>{const st=starsOf(E);return `<button class="epcard ${S.ep[E.id]?"done":""}" data-ep="${i}"><span class="epn">${i+1}</span><span><b>${esc(E.t)}</b><span>${esc(E.topic)}</span></span><span class="eps">${S.ep[E.id]?"⭐".repeat(st)+"☆".repeat(3-st):"▶"}</span></button>`;}).join("")}</div></div>`;
@@ -1181,7 +1181,7 @@ function shotTitle(){const v=view.v;
   if(v==="facts")return "O que mais cai · "+AREAS[view.a].nome;
   if(v==="res")return "Resumo · "+view.t;
   if(v==="ep")return "Gibi · Ep. "+(view.i+1)+" · "+GL()[view.i].t;
-  if(v==="gibi"||v==="album")return "A Jornada de Zé";
+  if(v==="gibi"||v==="album")return "A Jornada de M.Zoi";
   if(run&&run.topic)return AREAS[run.a].nome+" · "+run.topic;
   if(run&&run.rol)return "Roleta";
   if(run)return AREAS[run.a].nome+" · "+GAMES[run.g].n;return "Arena M3";}

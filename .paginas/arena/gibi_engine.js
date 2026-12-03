@@ -1,6 +1,6 @@
-/* ---------- 🦠 GIBI v2: A Jornada de Zé (Pato) e Os Guardiões (Imuno) ---------- */
+/* ---------- 🦠 GIBI v2: A Jornada de M.Zoi (Pato) e Os Guardiões (Imuno) ---------- */
 const CH={
- ze:{n:"Zé",c:"#ff9db5",b:"Só divido quando mandam!"},zem:{n:"Zé mutado",c:"#c084fc",spk:1,b:"Somos todos clones de uma célula só!"},
+ ze:{n:"M.Zoi",c:"#ff9db5",b:"Só divido quando mandam!"},zem:{n:"M.Zoi mutado",c:"#c084fc",spk:1,b:"Somos todos clones de uma célula só!"},
  dna:{n:"DNA",c:"#ffd6e0",acc:"🧬"},carc:{n:"Carcinógeno",c:"#555b66",acc:"☠️",spk:1,b:"Dano NÃO letal: o pior tipo!"},
  gf:{n:"Fator de crescimento",c:"#9be37a",acc:"✉️",b:"Eu não mudo: só grito mais alto!"},ras:{n:"RAS",c:"#4fa3ff",acc:"🏎️",b:"Tô preso no GTP!"},gap:{n:"GAP",c:"#bfc5cf",acc:"🛑",b:"Desliga, RAS!"},
  myc:{n:"MYC",c:"#ffb347",acc:"📢",b:"Burkitt é comigo!"},her2:{n:"HER2",c:"#7dd3fc",acc:"📡",b:"Amplificado na mama!"},
@@ -50,9 +50,9 @@ function starsOf(E){return (S.epStar||{})[E.id]||0;}
 function gibiHome(room){view={v:"gibi",room};render();window.scrollTo({top:0});}
 function renderGibi(){const room=view.room||"pat",L=GIBIS[room],app=$("#app");S.ep=S.ep||{};S.fig=S.fig||{};
   const tot=L.reduce((s,E)=>s+E.cards.length,0),got=L.reduce((s,E)=>s+E.cards.filter(c=>S.fig[c[0]+":"+E.id]).length,0),shiny=L.reduce((s,E)=>s+E.cards.filter(c=>S.fig[c[0]+":"+E.id]===2).length,0);
-  const T=room==="pat"?"🦠 A Jornada de Zé":"🛡️ Os Guardiões";
+  const T=room==="pat"?"🦠 A Jornada de M.Zoi":"🛡️ Os Guardiões";
   app.innerHTML=topbar(AREAS[room].nome)+`<div style="--acc:var(--${room})"><h2 style="margin:.3rem 0 .2rem">${T}</h2>
-   <p class="hint">${room==="pat"?"A célula Zé vira câncer; genes, células de defesa e o patologista viram personagens.":"O HIV sequestra o CD4, um rim estrangeiro chega ao corpo e crianças nascem com um poder faltando."} Você é <b>${esc(RNAME())}</b>, o(a) residente que acompanha o caso.</p>
+   <p class="hint">${room==="pat"?"A célula M.Zoi vira câncer; genes, células de defesa e o patologista viram personagens.":"O HIV sequestra o CD4, um rim estrangeiro chega ao corpo e crianças nascem com um poder faltando."} Você é <b>${esc(RNAME())}</b>, o(a) residente que acompanha o caso.</p>
    <div class="namebox"><input id="rname" maxlength="24" placeholder="Seu nome de residente" value="${esc(S.nome||"")}"><button id="rsave">Salvar nome</button></div>
    <div class="gbtns"><button class="factbtn" id="album">📒 Álbum · ${got}/${tot}${shiny?` · ✨${shiny}`:""}</button><button class="factbtn" id="quem">🗣️ Quem disse isso?</button>${typeof BOSS!=="undefined"&&BOSS[room]?`<button class="factbtn boss" id="boss">👑 Chefão: ${esc(BOSS[room].n)}</button>`:""}</div>
    <div class="eplist">${L.map((E,i)=>{const st=starsOf(E);return `<button class="epcard ${S.ep[E.id]?"done":""}" data-ep="${i}"><span class="epn">${i+1}</span><span><b>${esc(E.t)}</b><span>${esc(E.topic)}</span></span><span class="eps">${S.ep[E.id]?"⭐".repeat(st)+"☆".repeat(3-st):"▶"}</span></button>`;}).join("")}</div></div>`;
