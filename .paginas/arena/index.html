@@ -224,6 +224,8 @@ details.rs .rb2{padding:0 .9rem .9rem} details.rs ul{margin:.3rem 0;padding-left
 .arrowz{font-size:1.8rem;font-weight:800}
 .bossbox{display:flex;align-items:center;gap:.7rem;margin-top:.6rem} .bossch .chs{width:120px} .bossch.down{transform:rotate(90deg);opacity:.6}
 .bossinfo{flex:1} .bossinfo b{font-family:var(--f-d);font-size:1.15rem} .hpbar{height:14px;border-radius:99px;background:var(--chip);overflow:hidden;margin:.35rem 0;border:2px solid #1b1d24} .hpbar span{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f97316);transition:width .4s}
+.gcapa{display:block;width:100%;border-radius:16px;border:3px solid #1b1d24;box-shadow:4px 4px 0 #1b1d24;margin:.4rem 0 .6rem}
+.gibibtn b,.gibibtn span{text-shadow:0 1px 3px #000}
 .gibibtn.imu{background:linear-gradient(135deg,#7dd3fc,#818cf8)}
 .chimg{display:flex;flex-direction:column;align-items:center;width:100px;color:#1b1d24} .chimg img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 2px 2px #0003)} .chimg span{font-size:.72rem;font-weight:800;text-align:center;line-height:1.1;margin-top:.1rem}
 .fig .chimg{margin:0 auto} .fig.lock .chimg img{filter:grayscale(1)} .bossch .chimg,.bossch .chimg img{width:120px;height:120px}
@@ -687,7 +689,7 @@ function render(){const app=$("#app");
   if(view.v==="study")return renderStudy();
   if(view.v==="room"){const a=view.a;
     app.innerHTML=topbar("Mapa")+`<div class="rhead" style="--acc:var(--${a})">${ICON[a]}<div><h2>${AREAS[a].nome}</h2><p>${AREAS[a].sub}</p><p><b>${AREAS[a].prova}</b></p></div></div>
-    ${typeof GIBIS!=="undefined"&&GIBIS[a]?`<button class="gibibtn ${a}" id="gibi"><span class="ic">${a==="pat"?"🦠":"🛡️"}</span><span><b>${a==="pat"?"A Jornada de Zé":"Os Guardiões"} (gibi)</b><span>Aprenda como uma história em quadrinhos: decida, arraste, ganhe estrelas e figurinhas.</span></span></button>`:""}
+    ${typeof GIBIS!=="undefined"&&GIBIS[a]?`<button class="gibibtn ${a}" id="gibi" style="background-image:linear-gradient(90deg,#000a,#0004 70%,#0000),url(img/ch/capa_${a}.jpg);background-size:cover;background-position:center;color:#fff;min-height:110px"><span class="ic">${a==="pat"?"🦠":"🛡️"}</span><span><b>${a==="pat"?"A Jornada de Zé":"Os Guardiões"} (gibi)</b><span>Aprenda como uma história em quadrinhos: decida, arraste, ganhe estrelas e figurinhas.</span></span></button>`:""}
     ${topicBlock(a)}
     <button class="simbtn" id="simgo" style="--acc:var(--${a})"><span class="ic">🎯</span><span><b>Simulado da prova</b><span>${esc(SIMFMT[a])}${S.best[a+":sim"]!=null?" · recorde "+S.best[a+":sim"]+"%":""}</span></span></button>
     <div class="games">${GAMES_OF(a).map(g=>[g,GAMES[g]]).map(([g,x])=>{const b=S.best[a+":"+g];
@@ -906,7 +908,7 @@ function gibiHome(room){view={v:"gibi",room};render();window.scrollTo({top:0});}
 function renderGibi(){const room=view.room||"pat",L=GIBIS[room],app=$("#app");S.ep=S.ep||{};S.fig=S.fig||{};
   const tot=L.reduce((s,E)=>s+E.cards.length,0),got=L.reduce((s,E)=>s+E.cards.filter(c=>S.fig[c[0]+":"+E.id]).length,0),shiny=L.reduce((s,E)=>s+E.cards.filter(c=>S.fig[c[0]+":"+E.id]===2).length,0);
   const T=room==="pat"?"🦠 A Jornada de Zé":"🛡️ Os Guardiões";
-  app.innerHTML=topbar(AREAS[room].nome)+`<div style="--acc:var(--${room})"><h2 style="margin:.3rem 0 .2rem">${T}</h2>
+  app.innerHTML=topbar(AREAS[room].nome)+`<div style="--acc:var(--${room})"><img class="gcapa" src="img/ch/capa_${room}.jpg" alt=""><h2 style="margin:.3rem 0 .2rem">${T}</h2>
    <p class="hint">${room==="pat"?"A célula Zé vira câncer; genes, células de defesa e o patologista viram personagens.":"O HIV sequestra o CD4, um rim estrangeiro chega ao corpo e crianças nascem com um poder faltando."} Você é <b>${esc(RNAME())}</b>, o(a) residente que acompanha o caso.</p>
    <div class="namebox"><input id="rname" maxlength="24" placeholder="Seu nome de residente" value="${esc(S.nome||"")}"><button id="rsave">Salvar nome</button></div>
    <div class="gbtns"><button class="factbtn" id="album">📒 Álbum · ${got}/${tot}${shiny?` · ✨${shiny}`:""}</button><button class="factbtn" id="quem">🗣️ Quem disse isso?</button>${typeof BOSS!=="undefined"&&BOSS[room]?`<button class="factbtn boss" id="boss">👑 Chefão: ${esc(BOSS[room].n)}</button>`:""}</div>
