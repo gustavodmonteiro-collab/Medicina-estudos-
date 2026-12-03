@@ -213,6 +213,18 @@ details.rs .rb2{padding:0 .9rem .9rem} details.rs ul{margin:.3rem 0;padding-left
 .fig{background:#fffdf5;color:#1b1d24;border:2.5px solid #1b1d24;border-radius:14px;padding:.5rem;text-align:center;box-shadow:3px 3px 0 #1b1d24}
 .fig .chs{width:78px} .fig p{font-size:.8rem;line-height:1.35;margin:.3rem 0 0}
 .fig.lock{opacity:.45;box-shadow:none}
+.fig.shiny{background:linear-gradient(135deg,#fff7c2,#ffd6f5,#c7f0ff);box-shadow:3px 3px 0 #1b1d24,0 0 14px #ffd166}
+.fig .bord{font-weight:800;font-style:italic} .fig.pick{cursor:pointer} .fig.pick.ok{border-color:var(--ok);background:var(--okbg)} .fig.pick.bad{border-color:var(--bad);background:var(--badbg)}
+.bub.big{font-size:1.05rem;padding:.7rem;font-weight:700}
+.namebox{display:flex;gap:.4rem;margin:.5rem 0} .namebox input{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:.5rem .6rem;font:inherit;background:var(--panel);color:var(--ink)} .namebox button{border:0;border-radius:10px;padding:.5rem .7rem;font-weight:700;background:var(--chip);color:var(--ink)}
+.gbtns{display:grid;gap:.1rem} .factbtn.boss{border-style:solid;background:color-mix(in srgb,#ffd166 30%,var(--panel));color:var(--ink)}
+.actz{display:flex;align-items:center;justify-content:space-around;gap:.5rem;padding:.6rem 0;touch-action:none}
+.drag{cursor:grab;touch-action:none;transition:transform .05s;border-radius:16px;padding:.2rem} .drag.armed{outline:3px dashed var(--acc)} .drag.used{opacity:.35}
+.drop{border:3px dashed #1b1d2455;border-radius:16px;padding:.2rem} .drop.hit{border-color:var(--ok);background:#d1fae5}
+.arrowz{font-size:1.8rem;font-weight:800}
+.bossbox{display:flex;align-items:center;gap:.7rem;margin-top:.6rem} .bossch .chs{width:120px} .bossch.down{transform:rotate(90deg);opacity:.6}
+.bossinfo{flex:1} .bossinfo b{font-family:var(--f-d);font-size:1.15rem} .hpbar{height:14px;border-radius:99px;background:var(--chip);overflow:hidden;margin:.35rem 0;border:2px solid #1b1d24} .hpbar span{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f97316);transition:width .4s}
+.gibibtn.imu{background:linear-gradient(135deg,#7dd3fc,#818cf8)}
 /* prova antiga */
 .pq{background:color-mix(in srgb,var(--acc) 10%,var(--panel));border-radius:14px;padding:.8rem .9rem;font-size:.98rem;line-height:1.5}
 .pimg{display:block;width:100%;height:auto;border-radius:12px;margin-top:.6rem;background:#fff;border:1px solid var(--line)}
@@ -529,6 +541,99 @@ GIBI.push(
  cards:[["carc","Ação direta (alquilantes) não precisa de conversão; ação indireta (corantes azo) precisa."],["uv","UV → dímeros de pirimidina → escamoso, basocelular e melanoma."],["vir","HTLV-1 (RNA) → leucemia T; HPV 16/18 → colo; EBV (DNA) → Burkitt; HBV/HCV → hepatocarcinoma."]]}
 );
 
+/* Pato: recap, gancho, ações e o(a) residente */
+(()=>{const G=Object.fromEntries(GIBI.map(E=>[E.id,E]));
+ const add=(id,o)=>Object.assign(G[id],o);
+ const ins=(id,pos,P)=>G[id].panels.splice(pos,0,P);
+ ins("e1",0,{narr:"Plantão de Patologia. Chega uma biópsia com o nome **Zé** na etiqueta. Você, **{R}**, vai acompanhar a história dessa célula desde o começo.",cast:[["stud","happy","Vamos ver o que aconteceu com você, Zé."],["ze","wow","Eu nem sabia que era famoso!"]]});
+ add("e1",{hook:"O Zé mutado quer acelerar... e conhece um motorista que não sabe frear."});
+ add("e2",{recap:{q:"O tumor vem da expansão clonal de quantas células?",opts:["Várias células","Uma única célula"],a:1,ok:"De **uma única célula** com dano não letal."},hook:"Acelerador ligado... mas e os freios da célula? O p53 está de plantão."});
+ ins("e2",3,{act:"A GAP desliga o RAS normal. Arraste a **GAP** até o **RAS** e veja o que acontece.",tool:"gap",target:"ras",tmood:"happy",done:"Esse era o RAS **normal**: desligou. O RAS **mutado** do Zé não obedece à GAP; fica preso no GTP.",after:[["ras","evil","Comigo mutado não funciona!"]]});
+ add("e3",{recap:{q:"O RAS é oncogene ou supressor?",opts:["Oncogene","Supressor"],a:0,ok:"**Oncogene**, o mais mutado nos tumores humanos."},hook:"Sem freios, o Zé deveria se autodestruir... a não ser que arrume um escudo."});
+ ins("e3",6,{act:"Ajude o **APC** a levar a **β-catenina** embora: arraste o lixeiro até ela.",tool:"apc",target:"bcat",done:"Com o APC funcionando, a β-catenina é degradada e c-MYC e ciclina D1 ficam baixos. No Zé, o APC sumiu...",after:[["bcat","sad","Fui pro lixo..."]]});
+ add("e4",{recap:{q:"Para INATIVAR um supressor como o RB, são precisos quantos golpes?",opts:["Um","Dois (os dois alelos)"],a:1,ok:"**Dois golpes** (Knudson)."},hook:"O Zé virou um tumor imortal. Mas a polícia do sistema imune está de olho..."});
+ ins("e4",5,{narr:"{R}, no laudo você escreve: **evasão da apoptose** por excesso de bcl-2.",cast:[["stud","happy","Anotado no prontuário!"],["bcl2","angry","Não adianta anotar!"]]});
+ add("e5",{recap:{q:"O bcl-2 é pró ou antiapoptótico?",opts:["Pró-apoptótico","Antiapoptótico"],a:1,ok:"**Antiapoptótico**; o BAX é que mata."},hook:"Preso na barreira da polícia, o Zé decide fugir para longe do primário..."});
+ ins("e5",8,{act:"Arranque a máscara! Arraste o **pembrolizumabe** até o **tumor**.",tool:"pem",target:"tum",done:"Sem o PD-1 livre para o PD-L1, a CD8 acorda e volta a matar o tumor.",after:[["cd8","angry","Agora te pego!"],["tum","sad","Minha máscara!"]]});
+ add("e6",{recap:{q:"Qual célula ataca o tumor que esconde o MHC I?",opts:["T CD8","NK"],a:1,ok:"A **NK** (\"Sem MHC I? Te pego!\")."},hook:"Uma biópsia do Zé chega à mesa do patologista. Hora do veredito."});
+ ins("e6",2,{act:"Use a **MMP-9** para cortar a **membrana basal**: arraste a tesoura até a parede.",tool:"mmp",target:"mb",tmood:"wow",done:"Colágeno IV cortado! Agora o Zé consegue invadir a matriz.",after:[["mb","sad","Furaram minha parede!"]]});
+ add("e7",{recap:{q:"Carcinomas se espalham mais por qual via?",opts:["Linfática","Hematogênica"],a:0,ok:"**Linfática** (sarcomas: hematogênica)."},hook:"O corpo do paciente começa a sentir o tumor... e nem tudo é pela metástase."});
+ ins("e7",1,{act:"{R}, coloque a lâmina no microscópio: arraste o **patologista** até o **Zé mutado**.",tool:"pato",target:"zem",done:"Laudo: carcinoma **pouco diferenciado**, com mitoses frequentes. Agora o TNM.",after:[["pato","happy","Estádio manda mais que grau!"]]});
+ add("e8",{recap:{q:"Qual tem maior valor clínico?",opts:["Graduação","Estadiamento"],a:1,ok:"**Estadiamento** (estádio manda mais que grau)."},hook:"Último caso: como se chama esse tumor... e quem começou tudo?"});
+ add("e9",{recap:{q:"ACTH ectópico (Cushing) é típico de qual carcinoma do pulmão?",opts:["Pequenas células","Escamoso"],a:0,ok:"**Pequenas células**; o escamoso faz PTHrP."},hook:"Fim da temporada! Agora enfrente o chefão: o **Tumor Rei**."});
+})();
+
+const GIBI_IMU=[
+{id:"i1",t:"O sequestrador do CD4",topic:"Imunodeficiência adquirida",panels:[
+ {narr:"Ambulatório de Imuno. Você, **{R}**, recebe um paciente recém-infectado. Vamos ver como o **HIV** entrou.",cast:[["stud","happy","Me conta tudo, vírus."],["hiv","evil","Eu sou um retrovírus. Meu RNA vira DNA!"]]},
+ {narr:"Na mucosa, a **célula dendrítica** prende o HIV pelo **DC-SIGN** e o leva de táxi até o linfonodo, onde estão os **T CD4+**.",cast:[["dc","happy","Pega o táxi, levo ao linfonodo!"],["hiv","evil","Obrigado, motorista!"]]},
+ {narr:"A chave do HIV é a **gp120**: encaixa no **CD4**, muda de forma e procura o **correceptor**.",atlas:"hiv",cast:[["gp120","evil","Encaixo no CD4!"],["cd4","wow","Quem é você?"]]},
+ {narr:"No início usa o **CCR5** (macrófagos, cepas R5); na fase avançada, o **CXCR4** (linfócitos T). Depois a **gp41** funde as membranas.",cast:[["ccr5","sad","Sem mim ele não entra..."],["hiv","happy","Porta aberta!"]]},
+ {act:"Tranque a porta! Arraste a mutação **Δ32** até o **CCR5**.",tool:"d32",target:"ccr5",tmood:"wow",done:"Com **duas cópias** da Δ32 (homozigose), não há CCR5 na superfície: o HIV R5 não entra = **MAIOR resistência**.",after:[["hiv","sad","Cadê a porta?!"]]},
+ {choice:"Humanos sem CCR5 têm ______ resistência ao HIV.",opts:["Menor","Maior"],a:1,ok:"**Maior**. É a pegadinha: a prova escreveu \"menor\" (AP2 2016, 2017 e Socrative 2021).",bad:"Caiu 3× exatamente assim! Sem CCR5 = **MAIOR** resistência."},
+ {narr:"Lá dentro, o HIV mata o CD4 por **efeito citopático** e **apoptose**. Com menos CD4, caem **IL-12, TNF-α e IFN-γ**.",cast:[["cd4","sad","Estão derrubando a gente..."],["stud","angry","Sem CD4, a orquestra fica sem maestro."]]},
+ {choice:"Qual afirmativa é INCORRETA?",opts:["A gp120 liga o CD4 e CCR5/CXCR4","Sem CCR5 há menor resistência","O HIV mata o CD4 por efeito citopático e apoptose"],a:1,ok:"Sem CCR5 = **maior** resistência.",bad:"Essa é verdadeira. A incorreta é \"sem CCR5, menor resistência\"."}],
+ cards:[["gp120","gp120 liga o CD4 e o correceptor (CCR5 no início, CXCR4 na fase avançada); gp41 faz a fusão."],["d32","Δ32 em homozigose: sem CCR5 = MAIOR resistência ao HIV."],["dc","A dendrítica leva o HIV ao linfonodo pelo DC-SIGN."]],hook:"Dentro do CD4, o HIV monta uma fábrica clandestina..."},
+{id:"i2",t:"A fábrica clandestina",topic:"Imunodeficiência adquirida",recap:{q:"Sem CCR5, a resistência ao HIV é...",opts:["Maior","Menor"],a:0,ok:"**Maior**."},panels:[
+ {narr:"Dentro do CD4, a **transcriptase reversa** copia o RNA em DNA... e **erra muito**.",atlas:"hivc",cast:[["tr","happy","Copiando... ops, errei de novo!"]]},
+ {narr:"A **integrase** cola esse DNA no DNA da célula: é o **provírus**. Depois o vírus brota levando a membrana da célula (o **envelope**).",cast:[["int","happy","Colado: provírus!"],["hiv","evil","Agora moro aqui."]]},
+ {narr:"O vírion que brota é **imaturo**. Só fica infeccioso quando a **protease** corta as poliproteínas.",cast:[["prot","happy","Sem mim, ele nasce imaturo!"]]},
+ {choice:"O envelope do HIV (lipídio + proteínas) é dispensável para entrar na célula?",opts:["Sim, dispensável","Não, é indispensável"],a:1,ok:"**Indispensável**: nele estão a gp120 e a gp41 (AP2 2017 Q7).",bad:"Sem envelope não há gp120 nem gp41: ele é **indispensável**."},
+ {act:"Pare a fábrica: arraste a **TARV** até a **transcriptase reversa**.",tool:"tarv",target:"tr",tmood:"wow",done:"Esquema inicial: **2 inibidores de transcriptase reversa** (tenofovir + lamivudina) + **1 de integrase** (dolutegravir). Foi a TARV combinada que derrubou a mortalidade nos anos 1990.",after:[["tr","sleep","Fui bloqueada..."]]},
+ {narr:"E a vacina? A transcriptase reversa erra tanto que o envelope muda o tempo todo: **mutações constantes**.",cast:[["hiv","evil","Cada dia uma roupa nova!"],["stud","sad","Por isso não há vacina."]]},
+ {choice:"A dificuldade para criar vacina contra o HIV é que ele...",opts:["Não tem transcriptase reversa","Alterna DNA e RNA","Tem material genético em constantes mutações"],a:2,ok:"**Mutações constantes** (AP2 2017 Q6 e Socrative).",bad:"Ele tem transcriptase reversa, e ela erra muito: **mutações constantes**."}],
+ cards:[["tr","Transcriptase reversa: RNA → DNA, erra muito (alvo do AZT, tenofovir, lamivudina)."],["prot","Protease: amadurece o vírion; sem ela, ele não infecta."],["tarv","TARV inicial: tenofovir + lamivudina + dolutegravir, logo após o diagnóstico."]],hook:"Anos de guerra fria entre o HIV e o sistema imune..."},
+{id:"i3",t:"Anos de guerra fria",topic:"Imunodeficiência adquirida",recap:{q:"O vírion recém-brotado já é infeccioso?",opts:["Sim","Não, precisa da protease"],a:1,ok:"Precisa da **protease** para amadurecer."},panels:[
+ {narr:"**Fase aguda**: pico viral e quadro tipo mononucleose. Os **CTL CD8** derrubam a carga viral.",atlas:"cd4",cast:[["cd8","angry","Recua, vírus!"],["hiv","sad","Por enquanto..."]]},
+ {narr:"**Fase assintomática** por anos: o vírus continua replicando nos linfonodos e no baço, e o paciente **transmite**.",cast:[["hiv","sleep","Só fingindo que durmo..."]]},
+ {narr:"O curso é **cíclico**: pico, resposta, o vírus muta e escapa, novo pico. A **Nef** esconde o MHC I dos CTL.",cast:[["hiv","evil","Nova mutação, nova fuga!"],["cd8","wow","Não te reconheço mais!"]]},
+ {narr:"Em **6 a 8 anos** sem tratamento o CD4 despenca e surgem as **oportunistas e neoplasias**: isso **define a AIDS**.",img:"res/ia_sida.jpg",cast:[["tb","evil","HIV é meu maior aliado!"]]},
+ {choice:"As infecções oportunistas aparecem em qual fase?",opts:["Aguda","Fase de AIDS"],a:1,ok:"Na **fase de AIDS** (AP2 2016 Q4).",bad:"Na aguda há soroconversão. As oportunistas definem a **AIDS**."},
+ {narr:"Diagnóstico: **ELISA** faz a triagem e o **Western blot** confirma. Na **janela imunológica** ainda não há anticorpos.",cast:[["elisa","happy","Eu sou a triagem!"],["wb","happy","Eu confirmo!"]]},
+ {choice:"Teste feito durante a janela imunológica pode dar...",opts:["Falso positivo","Falso negativo"],a:1,ok:"**Falso negativo** (Socrative 2021).",bad:"Sem anticorpo ainda, o risco é de falso **NEGATIVO**."},
+ {narr:"Confirmado o HIV, {R} encaminha ao **Centro de Referência**: CD4/CD8, carga viral, PPD e sorologias. E a TB latente? O HIV é o **maior** fator de risco para ela reativar.",cast:[["stud","happy","Encaminhado!"]]}],
+ cards:[["cd8","Fase aguda: os CTL CD8 derrubam a carga viral (set point)."],["tb","HIV é o MAIOR fator de risco para a TB latente virar ativa."],["elisa","ELISA = triagem; Western blot = confirmação; na janela, falso NEGATIVO."]],hook:"Por onde o HIV passa de uma pessoa para outra?"},
+{id:"i4",t:"Caminhos do vírus",topic:"Imunodeficiência adquirida",recap:{q:"Quem define a AIDS?",opts:["O pico viral da fase aguda","As oportunistas e neoplasias"],a:1,ok:"**Oportunistas e neoplasias** (ou CD4 < 200)."},panels:[
+ {narr:"Vias: **sexual (a mais comum)**, **sangue** (transfusão transmite!), **vertical** e **ocupacional**. Insetos e abraço, não.",cast:[["hiv","evil","Gosto de sangue, sêmen, secreção vaginal e leite."]]},
+ {narr:"Transmissão vertical: o **parto** é o momento de maior risco. Ruptura prolongada de membranas, via de parto e hemorragia aumentam o risco.",cast:[["mae","wow","E meu bebê?"],["stud","happy","Com TARV e pré-natal, menos de 1%!"]]},
+ {choice:"A mãe HIV+ pode amamentar?",opts:["Sim, o leite protege","Não, substituir por fórmula"],a:1,ok:"**Não**: o HIV passa pelo leite (Micro T37 e AP2 2017).",bad:"O HIV passa pelo leite: **fórmula infantil**."},
+ {narr:"Fluidos **sem risco** (se sem sangue): suor, lágrima, fezes, urina, vômito, secreção nasal e saliva. Serosas, amniótico, líquor e articular **são** potencialmente infectantes.",cast:[["bebe","happy","Fórmula pra mim!"]]},
+ {narr:"Vulnerabilidade (MS): sexo **sem** preservativo, perfurocortante compartilhado e transmissão vertical. **Não** é pela orientação sexual.",cast:[["stud","angry","É a prática, não quem a pessoa é."]]},
+ {choice:"Acidente com agulha: até quando começar a PEP?",opts:["Até 72 horas","Até 7 dias"],a:0,ok:"**Até 72 h** (ideal nas 2 primeiras horas), por 28 dias.",bad:"Passou de 72 h, não se indica PEP. O ideal é nas 2 primeiras horas."}],
+ cards:[["mae","Parto = maior risco de transmissão vertical; com TARV, menos de 1%."],["bebe","Mãe HIV+ não amamenta: fórmula infantil."],["hiv","Via sexual é a MAIS comum; transfusão transmite; saliva sem sangue não."]],hook:"Agora outro tipo de invasor chega ao corpo: um rim estrangeiro."},
+{id:"i5",t:"O estrangeiro",topic:"Imunologia dos transplantes",recap:{q:"PEP deve começar em até...",opts:["72 horas","7 dias"],a:0,ok:"**72 horas**."},panels:[
+ {narr:"Um **rim** chega de outro corpo. Será aceito?",cast:[["enx","wow","Sou estrangeiro neste corpo!"],["stud","happy","Depende de quem você é, rim."]]},
+ {narr:"**Auto**: do próprio corpo. **Iso**: de **gêmeo idêntico** (zero rejeição). **Alo**: mesma espécie, genes diferentes (o mais comum). **Xeno**: outra espécie.",img:"res/tx_base1.jpg",cast:[["gem","happy","Iso: rejeição zero!"]]},
+ {choice:"Rim da irmã gêmea idêntica: precisa de imunossupressão?",opts:["Sim, sempre","Não: é isotransplante, não há aloantígenos"],a:1,ok:"**Não**: geneticamente idênticos não rejeitam.",bad:"Gêmeos idênticos são **isogênicos**: não rejeitam."},
+ {narr:"O grande alvo é o **MHC (HLA)**, muito polimórfico: é a **principal barreira**. Quem rejeita é o sistema imune do **receptor**; a estratégia é **minimizar** as diferenças (ABO e HLA).",cast:[["mhc","angry","Polimórfico: a maior barreira!"]]},
+ {narr:"**Via DIRETA**: a APC do **doador** vai ao linfonodo do receptor com o **MHC intacto**. Resposta forte, gera os **CTL** que matam o enxerto.",atlas:"alo",cast:[["apcd","evil","Levo o MHC INTACTO!"]]},
+ {act:"Leve a APC do doador ao linfonodo: arraste-a até lá.",tool:"apcd",target:"ln",tmood:"wow",done:"Via direta ativada: os T do receptor veem o MHC intacto do doador e viram CTL contra o enxerto.",after:[["cd8","angry","Alvo: o rim estrangeiro!"]]},
+ {narr:"**Via INDIRETA**: a APC do **receptor** captura e **processa** o MHC do doador e o mostra como peptídeo no **MHC II próprio** → CD4, anticorpos, rejeição **crônica**.",cast:[["apcr","happy","Eu processo o MHC: via indireta!"]]},
+ {choice:"Na via direta, de quem é a APC e como está o MHC?",opts:["Do receptor; processado","Do doador; intacto"],a:1,ok:"**Do doador, MHC intacto** (discursiva de 2016 e 2017).",bad:"Trocou! Direta = APC do **doador**, MHC **intacto**."}],
+ cards:[["gem","Isotransplante (gêmeo idêntico): sem rejeição. Alo = mesma espécie; xeno = outra espécie."],["apcd","Via direta: APC do DOADOR, MHC intacto, resposta forte, CTL."],["apcr","Via indireta: APC do RECEPTOR processa o MHC → CD4, anticorpos, crônica."]],hook:"O rim pode ser rejeitado de três jeitos..."},
+{id:"i6",t:"Três jeitos de rejeitar",topic:"Imunologia dos transplantes",recap:{q:"Via indireta: a APC é de quem?",opts:["Do doador","Do receptor"],a:1,ok:"**Do receptor**."},panels:[
+ {narr:"**Hiperaguda** (minutos a 48 h): **anticorpos pré-formados** (ABO, anti-HLA por transfusão ou gestação) ligam o endotélio, ativam o complemento → **trombose**.",img:"res/tx_hiper.jpg",cast:[["acp","evil","Trombose em minutos!"],["enx","sad","Fiquei roxo e flácido..."]]},
+ {choice:"Rim fica cianótico minutos após a anastomose. Mecanismo?",opts:["CTL do receptor","Anticorpos pré-formados"],a:1,ok:"**Anticorpos pré-formados**: hiperaguda.",bad:"CTL demora dias. Em minutos são **anticorpos pré-formados**."},
+ {narr:"**Aguda** (após a 1ª semana): **células T** (CD8 e CD4) e anticorpos; tubulite e endotelite.",img:"res/tx_aguda.jpg",cast:[["cd8","angry","Invadindo o enxerto!"]]},
+ {narr:"**Crônica** (meses a anos): fibrose e **vasculopatia**: a íntima prolifera e o lúmen arterial **DIMINUI**. É a principal causa de perda tardia.",img:"res/tx_cronica.jpg",cast:[["enx","sad","Minhas artérias estão fechando..."]]},
+ {choice:"Na rejeição crônica, o lúmen arterial...",opts:["Aumenta","Diminui"],a:1,ok:"**Diminui** (Compilado da AP2 Q16).",bad:"A prova escreveu \"aumento\". O certo é **diminuição** do lúmen."},
+ {narr:"No transplante de **medula** pode acontecer o contrário: a **DECH**, em que os linfócitos do **doador** atacam pele, fígado e intestino do receptor.",cast:[["dech","evil","DECH: eu ataco o receptor!"]]},
+ {narr:"Imunossupressão é **pouco específica**: mais **infecções e tumores**. E no Brasil **não** é preciso parentesco para doar.",cast:[["stud","happy","Doe órgãos, doe vida!"]]}],
+ cards:[["acp","Hiperaguda: anticorpos pré-formados, trombose em minutos."],["enx","Crônica: fibrose e DIMINUIÇÃO do lúmen arterial; principal perda tardia."],["dech","DECH: linfócitos do doador atacam pele, fígado e intestino (medula)."]],hook:"Agora, crianças que nasceram com um poder faltando..."},
+{id:"i7",t:"Heróis com um poder faltando",topic:"Imunodeficiência congênita",recap:{q:"Na crônica, o lúmen arterial...",opts:["Diminui","Aumenta"],a:0,ok:"**Diminui**."},panels:[
+ {narr:"Imunodeficiência **primária**: genética, na infância. **Secundária**: adquirida (HIV, desnutrição, quimio, esplenectomia).",cast:[["stud","happy","Hoje o ambulatório é de crianças."]]},
+ {narr:"Um menino com **Staphylococcus** e **Aspergillus**: o neutrófilo engole, mas **não mata**. Falta **NADPH oxidase**: **doença granulomatosa crônica**, a maioria ligada ao X.",img:"res/ic_dgc.jpg",cast:[["neut","sad","Engulo, mas não mato!"]]},
+ {choice:"Defeito molecular da doença granulomatosa crônica?",opts:["CD18","NADPH oxidase","Sialil-Lewis X"],a:1,ok:"**NADPH oxidase** (AP2 2016 Q10). CD18 = LAD-1; sialil-Lewis X = LAD-2.",bad:"CD18 e sialil-Lewis X são das LAD. DGC = **NADPH oxidase**."},
+ {narr:"Lactente sem pus e com queda tardia do coto umbilical: falta **CD18** (LAD-1). O neutrófilo nem sai do vaso.",cast:[["lad","sad","Não saio do vaso: sem pus!"]]},
+ {narr:"Cabelo prateado, albinismo parcial, **grânulos gigantes**: **Chédiak-Higashi** (LYST). É primária, nada a ver com a AIDS.",img:"res/ic_chediak.jpg",cast:[["ched","happy","Grânulos gigantes!"]]},
+ {narr:"**SCID**: sem B e sem T (causa comum: **ADA**); vacina viva pode causar doença. **DiGeorge**: sem **timo** e sem **paratireoide** → hipocalcemia e cardiopatia.",img:"res/ic_digeorge.jpg",cast:[["bolha","sad","SCID: vivo na bolha."],["timo","wow","Cadê o timo?"]]},
+ {narr:"**Hiper-IgM**: falta **CD40L** no T → o B não troca de isotipo. **Complemento**: C5–C9 → **Neisseria**; **C1-inibidor** é a exceção **dominante**.",cast:[["linb","sad","Fico só no IgM!"],["comp","angry","Sem C5–C9, a Neisseria volta!"]]},
+ {choice:"Qual déficit de complemento é autossômico DOMINANTE?",opts:["C5–C9","C1-inibidor","Properdina"],a:1,ok:"**C1-inibidor** (angioedema hereditário). Properdina é ligada ao X.",bad:"Os outros são recessivos (properdina: ligada ao X). O dominante é o **C1-inibidor**."}],
+ cards:[["neut","DGC: falta NADPH oxidase; Staphylococcus e Aspergillus; maioria ligada ao X."],["lad","LAD-1: falta CD18; sem pus. LAD-2: sialil-Lewis X."],["timo","DiGeorge: sem timo e paratireoide; hipocalcemia, cardiopatia."],["comp","C5–C9 → Neisseria; C1-inibidor = dominante (angioedema)."]],hook:"Fim da temporada! Enfrente o chefão: o **Vírus Mestre**."}
+];
+
+const GIBIS={pat:GIBI,imu:GIBI_IMU};
+
 const ICON={
 par:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M24 20c0-5 3-8 6-8M24 20c0-5-3-8-6-8"/><ellipse cx="24" cy="26" rx="4" ry="9" fill="currentColor" fill-opacity=".18"/><path d="M20 22 7 14M28 22l13-8M20 27 8 30M28 27l12 3M21 32l-8 8M27 32l8 8M24 35v9"/><path d="M14 10c3 3 6 4 10 4s7-1 10-4" opacity=".55"/></svg>',
 mic:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="11" fill="currentColor" fill-opacity=".18"/><path d="M24 13V6M24 42v-7M13 24H6M42 24h-7M16 16l-5-5M37 37l-5-5M32 16l5-5M11 37l5-5"/><circle cx="24" cy="5" r="2.2" fill="currentColor"/><circle cx="24" cy="43" r="2.2" fill="currentColor"/><circle cx="5" cy="24" r="2.2" fill="currentColor"/><circle cx="43" cy="24" r="2.2" fill="currentColor"/><circle cx="20" cy="22" r="2" fill="currentColor"/><circle cx="27" cy="27" r="2.5" fill="currentColor"/></svg>',
@@ -580,14 +685,14 @@ function render(){const app=$("#app");
   if(view.v==="study")return renderStudy();
   if(view.v==="room"){const a=view.a;
     app.innerHTML=topbar("Mapa")+`<div class="rhead" style="--acc:var(--${a})">${ICON[a]}<div><h2>${AREAS[a].nome}</h2><p>${AREAS[a].sub}</p><p><b>${AREAS[a].prova}</b></p></div></div>
-    ${a==="pat"&&typeof GIBI!=="undefined"?`<button class="gibibtn" id="gibi"><span class="ic">🦠</span><span><b>A Jornada de Zé (gibi)</b><span>Aprenda Patologia como uma história em quadrinhos: decida o que acontece e ganhe figurinhas.</span></span></button>`:""}
+    ${typeof GIBIS!=="undefined"&&GIBIS[a]?`<button class="gibibtn ${a}" id="gibi"><span class="ic">${a==="pat"?"🦠":"🛡️"}</span><span><b>${a==="pat"?"A Jornada de Zé":"Os Guardiões"} (gibi)</b><span>Aprenda como uma história em quadrinhos: decida, arraste, ganhe estrelas e figurinhas.</span></span></button>`:""}
     ${topicBlock(a)}
     <button class="simbtn" id="simgo" style="--acc:var(--${a})"><span class="ic">🎯</span><span><b>Simulado da prova</b><span>${esc(SIMFMT[a])}${S.best[a+":sim"]!=null?" · recorde "+S.best[a+":sim"]+"%":""}</span></span></button>
     <div class="games">${GAMES_OF(a).map(g=>[g,GAMES[g]]).map(([g,x])=>{const b=S.best[a+":"+g];
       return `<button class="game" style="--acc:var(--${a})" data-g="${g}"><span class="ic">${x.i}</span><span><b>${x.n}</b><span>${x.d}</span></span><span class="best">${b!=null?"recorde "+b+"%":"novo"}</span></button>`;}).join("")}</div>`;
     $("#bk").onclick=()=>go({v:"home"});
     app.querySelectorAll(".game").forEach(b=>b.onclick=()=>startMission(a,b.dataset.g));
-    $("#simgo").onclick=()=>startSim(a);const gb=$("#gibi");if(gb)gb.onclick=()=>go({v:"gibi"});
+    $("#simgo").onclick=()=>startSim(a);const gb=$("#gibi");if(gb)gb.onclick=()=>gibiHome(a);
     app.querySelectorAll(".tcard .qb").forEach(b=>b.onclick=()=>startTopic(a,b.dataset.t));app.querySelectorAll(".tcard .rb").forEach(b=>b.onclick=()=>{go({v:"res",a,t:b.dataset.res});});const fb=$("#facts");if(fb)fb.onclick=()=>go({v:"facts",a});
     return;}
   if(view.v==="sim")return renderSim();
@@ -596,6 +701,8 @@ function render(){const app=$("#app");
   if(view.v==="gibi")return renderGibi();
   if(view.v==="ep")return renderEp();
   if(view.v==="album")return renderAlbum();
+  if(view.v==="quem")return renderQuem();
+  if(view.v==="boss"&&typeof renderBoss!=="undefined")return renderBoss();
   if(view.v==="play"){app.innerHTML=topbar(run.rol?"Sair da roleta":AREAS[run.a].nome)+`<div class="play" id="play" style="--acc:var(--${run.a})"></div>`;
     $("#bk").onclick=()=>run.rol?endRoulette():go({v:"room",a:run.a});drawStep();}
 }
@@ -743,73 +850,155 @@ function renderRes(){const a=view.a,nm=view.t,R=RES[a][nm],app=$("#app");S.rr=S.
   app.querySelectorAll(".atl[data-atl]").forEach(box=>{const A=ATLAS[box.dataset.atl];const cap=box.nextElementSibling.nextElementSibling;
     box.querySelectorAll(".hs").forEach(g=>g.addEventListener("click",()=>{const [n2,ds]=A.hot[g.dataset.h];box.querySelectorAll(".hs").forEach(x=>x.classList.remove("hl-ok"));g.classList.add("hl-ok");cap.innerHTML=`<div class="fb ok"><b>${esc(n2)}.</b> ${esc(ds)}</div>`;}));});}
 
-/* ---------- 🦠 GIBI: A Jornada de Zé (Pato) ---------- */
+/* ---------- 🦠 GIBI v2: A Jornada de Zé (Pato) e Os Guardiões (Imuno) ---------- */
 const CH={
- ze:{n:"Zé",c:"#ff9db5",acc:""},zem:{n:"Zé mutado",c:"#c084fc",acc:"",spk:1},
- dna:{n:"DNA",c:"#ffd6e0",acc:"🧬"},carc:{n:"Carcinógeno",c:"#555b66",acc:"☠️",spk:1},
- gf:{n:"Fator de crescimento",c:"#9be37a",acc:"✉️"},ras:{n:"RAS",c:"#4fa3ff",acc:"🏎️"},gap:{n:"GAP",c:"#bfc5cf",acc:"🛑"},
- myc:{n:"MYC",c:"#ffb347",acc:"📢"},her2:{n:"HER2",c:"#7dd3fc",acc:"📡"},
- p53:{n:"p53",c:"#3d6bd6",acc:"👮"},rb:{n:"RB",c:"#e07b39",acc:"🚪"},apc:{n:"APC",c:"#6bbf59",acc:"🗑️"},bcat:{n:"β-catenina",c:"#ffd34d",acc:"📦"},
- bcl2:{n:"bcl-2",c:"#9ca3af",acc:"🛡️"},bax:{n:"BAX",c:"#ef4444",acc:"💣"},mito:{n:"Mitocôndria",c:"#fb923c",acc:"🔋"},
- cd8:{n:"T CD8",c:"#2a9d8f",acc:"🚓"},cd4:{n:"T CD4",c:"#38bdf8",acc:"📣"},nk:{n:"NK",c:"#e76f51",acc:"🔍"},tum:{n:"Tumor",c:"#7b2cbf",acc:"🎭",spk:1},
- pem:{n:"Pembrolizumabe",c:"#f4a261",acc:"🧤"},tgf:{n:"TGF-β",c:"#64748b",acc:"💤"},
- plaq:{n:"Plaquetas",c:"#f28482",acc:"🕶️"},ecad:{n:"E-caderina",c:"#a3c4f3",acc:"🧴"},mmp:{n:"MMP-9",c:"#ef476f",acc:"✂️"},cd44:{n:"CD44",c:"#06d6a0",acc:"🧲"},
- sent:{n:"Linfonodo sentinela",c:"#a7f3d0",acc:"🏰"},pato:{n:"Patologista",c:"#f1f5f9",acc:"🔬"},
- tnf:{n:"TNF",c:"#d62828",acc:"🔥"},acth:{n:"ACTH ectópico",c:"#facc15",acc:"💊"},pthrp:{n:"PTHrP",c:"#fde68a",acc:"🦴"},
- uv:{n:"Raio UV",c:"#fde047",acc:"☀️",spk:1},vir:{n:"Vírus",c:"#a3e635",acc:"🦠",spk:1}};
+ ze:{n:"Zé",c:"#ff9db5",b:"Só divido quando mandam!"},zem:{n:"Zé mutado",c:"#c084fc",spk:1,b:"Somos todos clones de uma célula só!"},
+ dna:{n:"DNA",c:"#ffd6e0",acc:"🧬"},carc:{n:"Carcinógeno",c:"#555b66",acc:"☠️",spk:1,b:"Dano NÃO letal: o pior tipo!"},
+ gf:{n:"Fator de crescimento",c:"#9be37a",acc:"✉️",b:"Eu não mudo: só grito mais alto!"},ras:{n:"RAS",c:"#4fa3ff",acc:"🏎️",b:"Tô preso no GTP!"},gap:{n:"GAP",c:"#bfc5cf",acc:"🛑",b:"Desliga, RAS!"},
+ myc:{n:"MYC",c:"#ffb347",acc:"📢",b:"Burkitt é comigo!"},her2:{n:"HER2",c:"#7dd3fc",acc:"📡",b:"Amplificado na mama!"},
+ p53:{n:"p53",c:"#3d6bd6",acc:"👮",b:"Ou conserta, ou morre!"},rb:{n:"RB",c:"#e07b39",acc:"🚪",b:"Daqui pra fase S você não passa!"},apc:{n:"APC",c:"#6bbf59",acc:"🗑️",b:"Lixo pra fora, β-catenina!"},bcat:{n:"β-catenina",c:"#ffd34d",acc:"📦",b:"Sem APC eu ligo c-MYC e ciclina D1!"},
+ bcl2:{n:"bcl-2",c:"#9ca3af",acc:"🛡️",b:"Ninguém morre no meu turno!"},bax:{n:"BAX",c:"#ef4444",acc:"💣",b:"Eu abro a mitocôndria!"},mito:{n:"Mitocôndria",c:"#fb923c",acc:"🔋",b:"Citocromo c guardado aqui!"},
+ cd8:{n:"T CD8",c:"#2a9d8f",acc:"🚓",b:"Documento no MHC I, por favor!"},cd4:{n:"T CD4",c:"#38bdf8",acc:"📣",b:"IFN-γ pro macrófago, IL-2 pra NK!"},nk:{n:"NK",c:"#e76f51",acc:"🔍",b:"Sem MHC I? Te pego!"},tum:{n:"Tumor",c:"#7b2cbf",acc:"🎭",spk:1,b:"Meu PD-L1 te desliga!"},
+ pem:{n:"Pembrolizumabe",c:"#f4a261",acc:"🧤",b:"Anti-PD-1: tira a máscara!"},tgf:{n:"TGF-β",c:"#64748b",acc:"💤",b:"Durmam todos!"},
+ plaq:{n:"Plaquetas",c:"#f28482",acc:"🕶️",b:"Fica no meio da gente!"},ecad:{n:"E-caderina",c:"#a3c4f3",acc:"🧴",b:"Sem mim, ninguém fica grudado!"},mmp:{n:"MMP-9",c:"#ef476f",acc:"✂️",b:"Corto o colágeno IV!"},cd44:{n:"CD44",c:"#06d6a0",acc:"🧲",b:"Grudo no hialuronato!"},
+ mb:{n:"Membrana basal",c:"#fde68a",acc:"🧱"},sent:{n:"Linfonodo sentinela",c:"#a7f3d0",acc:"🏰",b:"Sou o primeiro da fila da linfa!"},pato:{n:"Patologista",c:"#f1f5f9",acc:"🔬",b:"Estádio manda mais que grau!"},
+ tnf:{n:"TNF",c:"#d62828",acc:"🔥",b:"Caquexia NÃO é paraneoplásica!"},acth:{n:"ACTH ectópico",c:"#facc15",acc:"💊",b:"Pequenas células me fabricam!"},pthrp:{n:"PTHrP",c:"#fde68a",acc:"🦴",b:"O escamoso me fabrica!"},
+ uv:{n:"Raio UV",c:"#fde047",acc:"☀️",spk:1,b:"Dímero de pirimidina!"},vir:{n:"Vírus",c:"#a3e635",acc:"🦠",spk:1,b:"EBV é de DNA, viu?"},
+ /* Imuno */
+ hiv:{n:"HIV",c:"#dc2626",acc:"👑",spk:1,b:"Meu RNA vira DNA!"},gp120:{n:"gp120",c:"#f59e0b",acc:"🔑",b:"Encaixo no CD4!"},ccr5:{n:"CCR5",c:"#a78bfa",acc:"🚪",b:"Sem mim, ele não entra (no começo)!"},
+ d32:{n:"Δ32",c:"#94a3b8",acc:"🔒",b:"Dois de mim = MAIOR resistência!"},dc:{n:"Dendrítica",c:"#f9a8d4",acc:"🚕",b:"Levo o vírus ao linfonodo pelo DC-SIGN!"},
+ tr:{n:"Transcriptase reversa",c:"#60a5fa",acc:"✏️",b:"Copio RNA em DNA... e erro muito!"},int:{n:"Integrase",c:"#34d399",acc:"🧩",b:"Colo o DNA viral: provírus!"},prot:{n:"Protease",c:"#f472b6",acc:"✂️",b:"Sem mim, o vírion nasce imaturo!"},
+ tarv:{n:"TARV",c:"#22c55e",acc:"💊",b:"Dois anti-TR + um anti-integrase!"},elisa:{n:"ELISA",c:"#e879f9",acc:"🧪",b:"Eu sou a triagem!"},wb:{n:"Western blot",c:"#c4b5fd",acc:"📊",b:"Eu confirmo!"},
+ mae:{n:"Mãe",c:"#fecdd3",acc:"🤰",b:"No parto o risco é maior!"},bebe:{n:"Bebê",c:"#fde2e4",acc:"🍼",b:"Leite materno não: fórmula!"},tb:{n:"Tuberculose",c:"#a16207",acc:"🫁",spk:1,b:"HIV é meu maior aliado!"},
+ enx:{n:"Rim do doador",c:"#fca5a5",acc:"🫘",b:"Sou estrangeiro neste corpo!"},apcd:{n:"APC do doador",c:"#86efac",acc:"🧳",b:"Levo o MHC INTACTO: via direta!"},apcr:{n:"APC do receptor",c:"#fdba74",acc:"🏠",b:"Eu processo o MHC: via indireta!"},
+ ln:{n:"Linfonodo",c:"#bbf7d0",acc:"🏰"},mhc:{n:"MHC (HLA)",c:"#fef08a",acc:"🪪",b:"Polimórfico: a maior barreira!"},acp:{n:"Anticorpo pré-formado",c:"#fb7185",acc:"🔱",b:"Hiperaguda: trombose em minutos!"},
+ gem:{n:"Gêmeo idêntico",c:"#ff9db5",acc:"👯",b:"Iso: rejeição zero!"},dech:{n:"Linfócito do doador",c:"#0ea5e9",acc:"⚔️",b:"DECH: eu ataco o receptor!"},
+ neut:{n:"Neutrófilo sem NADPH",c:"#e2e8f0",acc:"🧯",b:"Engulo, mas não mato!"},lad:{n:"Neutrófilo sem CD18",c:"#cbd5e1",acc:"🧲",b:"Não saio do vaso: sem pus!"},ched:{n:"Chédiak",c:"#f8fafc",acc:"⚪",b:"Grânulos gigantes e cabelo prateado!"},
+ bolha:{n:"Menino da bolha",c:"#bae6fd",acc:"🫧",b:"SCID: sem B e sem T!"},timo:{n:"Timo ausente",c:"#fde68a",acc:"❓",b:"DiGeorge: sem timo, sem paratireoide!"},linb:{n:"Linfócito B",c:"#93c5fd",acc:"🔁",b:"Sem CD40L, fico só no IgM!"},
+ comp:{n:"Complemento",c:"#fda4af",acc:"💥",b:"Sem C5–C9, a Neisseria volta!"},stud:{n:"Residente",c:"#fcd34d",acc:"🩺"}};
 const MOUTH={happy:"M-12 8 Q0 18 12 8",sad:"M-12 14 Q0 4 12 14",angry:"M-12 12 L12 12",wow:"M-5 10 a5 6 0 1 0 10 0 a5 6 0 1 0 -10 0",sleep:"M-8 11 L8 11",evil:"M-14 6 Q0 20 14 6 Q0 12 -14 6"};
-function charSVG(id,mood){const c=CH[id]||CH.ze;mood=mood||"happy";
+const RNAME=()=>S.nome?"Dr(a). "+S.nome:"Residente";
+const tx=s=>md(String(s||"").replace(/\{R\}/g,RNAME()));
+function charSVG(id,mood,cls){const c=CH[id]||CH.ze;mood=mood||"happy";
+  if(c.img)return `<div class="chimg ${cls||""}"><img src="img/${c.img}" alt="${esc(c.n)}"><span>${esc(c.n)}</span></div>`;
   const body=c.spk?`<polygon points="${Array.from({length:16},(_,i)=>{const r=i%2?34:44,a=i*Math.PI/8;return (r*Math.cos(a)).toFixed(1)+","+(r*Math.sin(a)).toFixed(1);}).join(" ")}" fill="${c.c}" stroke="#0002" stroke-width="2"/>`
     :`<circle r="40" fill="${c.c}" stroke="#0002" stroke-width="2"/><circle cx="14" cy="-12" r="9" fill="#ffffff55"/>`;
   const brow=mood==="angry"||mood==="evil"?`<path d="M-20 -18 L-6 -12 M20 -18 L6 -12" stroke="#222" stroke-width="3" stroke-linecap="round"/>`:"";
   const eyes=mood==="sleep"?`<path d="M-17 -6 h10 M7 -6 h10" stroke="#222" stroke-width="3" stroke-linecap="round"/>`
     :`<ellipse cx="-12" cy="-6" rx="5" ry="${mood==="wow"?7:6}" fill="#222"/><ellipse cx="12" cy="-6" rx="5" ry="${mood==="wow"?7:6}" fill="#222"/><circle cx="-10" cy="-8" r="1.6" fill="#fff"/><circle cx="14" cy="-8" r="1.6" fill="#fff"/>`;
   const tear=mood==="sad"?`<path d="M-14 2 q-3 6 0 8 q3 -2 0 -8" fill="#60a5fa"/>`:"";
-  return `<svg viewBox="-60 -62 120 112" class="chs" role="img" aria-label="${esc(c.n)}"><g>${body}${brow}${eyes}${tear}<path d="${MOUTH[mood]||MOUTH.happy}" stroke="#222" stroke-width="3" fill="${mood==="wow"||mood==="evil"?"#7f1d1d":"none"}" stroke-linecap="round"/>
+  return `<svg viewBox="-60 -62 120 112" class="chs ${cls||""}" role="img" aria-label="${esc(c.n)}"><g>${body}${brow}${eyes}${tear}<path d="${MOUTH[mood]||MOUTH.happy}" stroke="#222" stroke-width="3" fill="${mood==="wow"||mood==="evil"?"#7f1d1d":"none"}" stroke-linecap="round"/>
     ${c.acc?`<text x="0" y="-38" text-anchor="middle" font-size="28">${c.acc}</text>`:""}</g><text x="0" y="48" text-anchor="middle" font-size="${Math.min(11,Math.round(150/Math.max(1,c.n.length)*1.05))}" font-weight="800" fill="currentColor">${esc(c.n)}</text></svg>`;}
 function panelHTML(P){
-  const cast=(P.cast||[]).map(([id,mood,say],k)=>`<div class="pc">${say?`<div class="bub ${k%2?"r":""}">${md(say)}</div>`:`<div class="bub empty"></div>`}${charSVG(id,mood)}</div>`).join("");
-  return `<div class="panel">${P.narr?`<div class="narr">${md(P.narr)}</div>`:""}
+  const cast=(P.cast||[]).map(([id,mood,say],k)=>`<div class="pc">${say?`<div class="bub ${k%2?"r":""}">${tx(say)}</div>`:`<div class="bub empty"></div>`}${charSVG(id,mood)}</div>`).join("");
+  return `<div class="panel">${P.narr?`<div class="narr">${tx(P.narr)}</div>`:""}
     ${P.img?`<img class="pimg2" src="img/${P.img}" alt="">`:""}${P.atlas&&ATLAS[P.atlas]?`<div class="atl">${atlasPic(P.atlas,false)}</div>`:""}
     ${cast?`<div class="cast">${cast}</div>`:""}</div>`;}
-function gibiList(){const a="pat";S.ep=S.ep||{};
-  return GIBI.map((E,i)=>{const done=S.ep[E.id];return `<button class="epcard ${done?"done":""}" data-ep="${i}"><span class="epn">${i+1}</span><span><b>${esc(E.t)}</b><span>${esc(E.topic)}</span></span><span class="eps">${done?"✓":"▶"}</span></button>`;}).join("");}
-function renderGibi(){const app=$("#app");S.ep=S.ep||{};S.fig=S.fig||{};
-  const nfig=Object.keys(S.fig).length,tot=GIBI.reduce((s,E)=>s+E.cards.length,0);
-  app.innerHTML=topbar(AREAS.pat.nome)+`<div style="--acc:var(--pat)"><h2 style="margin:.3rem 0 .2rem">🦠 A Jornada de Zé</h2>
-   <p class="hint">Gibi de Patologia: a célula Zé vira câncer, e os genes, as células de defesa e o patologista viram personagens. Toque para passar os quadrinhos, decida o que acontece e ganhe figurinhas com o que cai na prova.</p>
-   <button class="factbtn" id="album">📒 Álbum de figurinhas · ${nfig}/${tot}</button>
-   <div class="eplist">${gibiList()}</div>${GIBI.length<9?`<p class="hint">Novos episódios chegando: imunologia tumoral, metástase, patologista, sintomas e carcinógenos.</p>`:""}</div>`;
-  $("#bk").onclick=()=>go({v:"room",a:"pat"});$("#album").onclick=()=>go({v:"album"});
-  app.querySelectorAll(".epcard").forEach(b=>b.onclick=()=>{view={v:"ep",i:+b.dataset.ep,k:0};render();window.scrollTo({top:0});});}
-function renderEp(){const app=$("#app"),E=GIBI[view.i],P=E.panels[view.k],n=E.panels.length;
-  const last=view.k===n-1;
+function speakText(P){if(!P)return "";const parts=[];if(P.recap)parts.push(P.recap.q);if(P.narr)parts.push(P.narr);if(P.choice)parts.push(P.choice);if(P.act)parts.push(P.act);
+  (P.cast||[]).forEach(([id,,say])=>{if(say)parts.push((CH[id]||{}).n+": "+say);});return parts.join(". ").replace(/\{R\}/g,RNAME()).replace(/\*\*/g,"");}
+let ttsNs=null;(async()=>{try{const u=window.claude?.use;if(u)ttsNs=await u("tts");}catch(e){}})();
+function GL(){return GIBIS[view.room||"pat"];}
+function starsOf(E){return (S.epStar||{})[E.id]||0;}
+function gibiHome(room){view={v:"gibi",room};render();window.scrollTo({top:0});}
+function renderGibi(){const room=view.room||"pat",L=GIBIS[room],app=$("#app");S.ep=S.ep||{};S.fig=S.fig||{};
+  const tot=L.reduce((s,E)=>s+E.cards.length,0),got=L.reduce((s,E)=>s+E.cards.filter(c=>S.fig[c[0]+":"+E.id]).length,0),shiny=L.reduce((s,E)=>s+E.cards.filter(c=>S.fig[c[0]+":"+E.id]===2).length,0);
+  const T=room==="pat"?"🦠 A Jornada de Zé":"🛡️ Os Guardiões";
+  app.innerHTML=topbar(AREAS[room].nome)+`<div style="--acc:var(--${room})"><h2 style="margin:.3rem 0 .2rem">${T}</h2>
+   <p class="hint">${room==="pat"?"A célula Zé vira câncer; genes, células de defesa e o patologista viram personagens.":"O HIV sequestra o CD4, um rim estrangeiro chega ao corpo e crianças nascem com um poder faltando."} Você é <b>${esc(RNAME())}</b>, o(a) residente que acompanha o caso.</p>
+   <div class="namebox"><input id="rname" maxlength="24" placeholder="Seu nome de residente" value="${esc(S.nome||"")}"><button id="rsave">Salvar nome</button></div>
+   <div class="gbtns"><button class="factbtn" id="album">📒 Álbum · ${got}/${tot}${shiny?` · ✨${shiny}`:""}</button><button class="factbtn" id="quem">🗣️ Quem disse isso?</button>${typeof BOSS!=="undefined"&&BOSS[room]?`<button class="factbtn boss" id="boss">👑 Chefão: ${esc(BOSS[room].n)}</button>`:""}</div>
+   <div class="eplist">${L.map((E,i)=>{const st=starsOf(E);return `<button class="epcard ${S.ep[E.id]?"done":""}" data-ep="${i}"><span class="epn">${i+1}</span><span><b>${esc(E.t)}</b><span>${esc(E.topic)}</span></span><span class="eps">${S.ep[E.id]?"⭐".repeat(st)+"☆".repeat(3-st):"▶"}</span></button>`;}).join("")}</div></div>`;
+  $("#bk").onclick=()=>go({v:"room",a:room});$("#album").onclick=()=>{view={v:"album",room};render();};$("#quem").onclick=()=>{view={v:"quem",room};render();};
+  const bb=$("#boss");if(bb)bb.onclick=()=>{view={v:"boss",room};render();window.scrollTo({top:0});};
+  $("#rsave").onclick=()=>{S.nome=$("#rname").value.trim().slice(0,24);save();render();};
+  app.querySelectorAll(".epcard").forEach(b=>b.onclick=()=>{view={v:"ep",room,i:+b.dataset.ep,k:-1,first:{}};render();window.scrollTo({top:0});});}
+function renderEp(){const app=$("#app"),L=GL(),E=L[view.i];
+  if(view.k===-1&&!E.recap)view.k=0;
+  const P=view.k===-1?{recapP:1,...E.recap}:E.panels[view.k],n=E.panels.length;const last=view.k===n-1;
   let body="";
-  if(P.choice){body=`<div class="panel"><div class="narr">❓ <b>Você decide:</b> ${md(P.choice)}</div><div class="opts" id="eo">${P.opts.map((o,j)=>`<button data-j="${j}"><span class="L">${"ABCD"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div><div id="eres"></div></div>`;}
+  if(view.k===-1)body=`<div class="panel"><div class="narr">⏪ <b>No episódio anterior...</b> ${tx(E.recap.q)}</div><div class="opts" id="eo">${E.recap.opts.map((o,j)=>`<button data-j="${j}"><span class="L">${"ABCD"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div><div id="eres"></div></div>`;
+  else if(P.choice)body=`<div class="panel"><div class="narr">❓ <b>Você decide:</b> ${tx(P.choice)}</div><div class="opts" id="eo">${P.opts.map((o,j)=>`<button data-j="${j}"><span class="L">${"ABCD"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div><div id="eres"></div></div>`;
+  else if(P.act)body=`<div class="panel"><div class="narr">👆 <b>Sua vez:</b> ${tx(P.act)}</div><div class="actz"><div class="drag" id="dtool">${charSVG(P.tool,"angry")}</div><div class="arrowz">➜</div><div class="drop" id="dtgt">${charSVG(P.target,P.tmood||"evil")}</div></div><p class="hint" style="text-align:center">Arraste ou toque nele e depois no alvo.</p><div id="eres"></div></div>`;
   else body=panelHTML(P);
-  app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--pat)"><div class="ptitle"><h3>Ep. ${view.i+1} · ${esc(E.t)}</h3><span class="k">${view.k+1}/${n}</span></div>
+  const needs=view.k===-1||P.choice||P.act;
+  app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--${view.room})"><div class="ptitle"><h3>Ep. ${view.i+1} · ${esc(E.t)}</h3><span class="k">${view.k<0?"⏪":view.k+1+"/"+n}</span></div>
    <div class="progress">${E.panels.map((_,j)=>`<i class="${j<view.k?"on":j===view.k?"cur":""}"></i>`).join("")}</div>${body}
-   <div class="row" id="enav"><button class="btn ghost" id="eprev" ${view.k?"":"disabled"}>◀ Voltar</button><button class="btn" id="enext" ${P.choice?"disabled":""}>${last?"🏁 Terminar":"Próximo ▶"}</button></div></div>`;
-  $("#bk").onclick=()=>go({v:"gibi"});
+   ${ttsNs?`<div class="row"><button class="btn ghost" id="say">🔊 Ouvir este quadrinho</button></div>`:""}
+   <div class="row"><button class="btn ghost" id="eprev" ${view.k>(E.recap?-1:0)?"":"disabled"}>◀ Voltar</button><button class="btn" id="enext" ${needs?"disabled":""}>${last?"🏁 Terminar":"Próximo ▶"}</button></div></div>`;
+  $("#bk").onclick=()=>gibiHome(view.room);
   $("#eprev").onclick=()=>{view.k--;render();};
   $("#enext").onclick=()=>{if(last)return finishEp();view.k++;render();window.scrollTo({top:0});};
-  if(P.choice)app.querySelectorAll("#eo button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===P.a;
-    app.querySelectorAll("#eo button").forEach(x=>{x.disabled=true;if(+x.dataset.j===P.a)x.classList.add("ok");else if(x===b)x.classList.add("bad");});
-    $("#eres").innerHTML=(ok?panelHTML(P.okp||{narr:"✅ "+P.ok}):panelHTML(P.badp||{narr:"❌ "+P.bad}))+(ok||!P.okp?"":`<div class="fb ok"><b>Certo era:</b> ${md(P.ok)}</div>`);
-    if(ok)gain(5);$("#enext").disabled=false;});}
-function finishEp(){const E=GIBI[view.i];S.ep[E.id]=1;S.fig=S.fig||{};E.cards.forEach(c=>S.fig[c[0]+":"+E.id]=1);gain(15);save();
+  const sb=$("#say");if(sb)sb.onclick=()=>{ttsNs.speak(speakText(view.k===-1?{recap:E.recap}:P),{language:"pt-BR"}).catch(()=>{});};
+  const opts=view.k===-1?E.recap:P;
+  if(view.k===-1||P.choice)app.querySelectorAll("#eo button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===opts.a;
+    app.querySelectorAll("#eo button").forEach(x=>{x.disabled=true;if(+x.dataset.j===opts.a)x.classList.add("ok");else if(x===b)x.classList.add("bad");});
+    if(view.k>=0&&!(view.k in view.first))view.first[view.k]=ok;
+    $("#eres").innerHTML=ok?panelHTML(opts.okp||{narr:"✅ "+opts.ok}):panelHTML(opts.badp||{narr:"❌ "+(opts.bad||opts.ok)});
+    if(ok)gain(5);$("#enext").disabled=false;});
+  if(P&&P.act){const tool=$("#dtool"),tgt=$("#dtgt");let armed=false,ox=0,oy=0,drag=false;
+    const success=()=>{tool.style.transform="";tool.classList.add("used");tgt.classList.add("hit");$("#eres").innerHTML=panelHTML({narr:"✅ "+P.done,cast:P.after||[]});gain(5);$("#enext").disabled=false;};
+    tool.onclick=()=>{armed=true;tool.classList.add("armed");};
+    tgt.onclick=()=>{if(armed&&!tgt.classList.contains("hit"))success();};
+    tool.addEventListener("pointerdown",e=>{drag=true;ox=e.clientX;oy=e.clientY;tool.setPointerCapture(e.pointerId);});
+    tool.addEventListener("pointermove",e=>{if(!drag)return;tool.style.transform=`translate(${e.clientX-ox}px,${e.clientY-oy}px)`;});
+    tool.addEventListener("pointerup",e=>{if(!drag)return;drag=false;const r=tgt.getBoundingClientRect();
+      if(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom&&!tgt.classList.contains("hit"))success();else tool.style.transform="";});}}
+function finishEp(){const L=GL(),E=L[view.i];const ks=Object.keys(view.first||{});const right=ks.filter(k=>view.first[k]).length;
+  const st=!ks.length?3:right===ks.length?3:right*2>=ks.length?2:1;
+  S.ep=S.ep||{};S.ep[E.id]=1;S.epStar=S.epStar||{};S.epStar[E.id]=Math.max(S.epStar[E.id]||0,st);S.fig=S.fig||{};
+  E.cards.forEach(c=>{const k=c[0]+":"+E.id;S.fig[k]=Math.max(S.fig[k]||0,st===3?2:1);});gain(10+st*5);save();
   const app=$("#app");
-  app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--pat)"><div class="result"><div class="big">🏁</div><p><b>Episódio ${view.i+1} concluído!</b> Figurinhas novas:</p></div>
-   <div class="figs">${E.cards.map(([id,fact])=>`<div class="fig">${charSVG(id,"happy")}<p>${md(fact)}</p></div>`).join("")}</div>
-   ${view.i+1<GIBI.length?`<div class="row"><button class="btn" id="enx">▶ Próximo episódio</button></div>`:""}
-   <div class="row"><button class="btn ghost" id="eq">▶ Questões de prova: ${esc(E.topic)}</button></div><div class="row"><button class="btn ghost" id="el">Episódios</button></div></div>`;
-  $("#bk").onclick=()=>go({v:"gibi"});const nx=$("#enx");if(nx)nx.onclick=()=>{view={v:"ep",i:view.i+1,k:0};render();window.scrollTo({top:0});};
-  $("#eq").onclick=()=>startTopic("pat",E.topic);$("#el").onclick=()=>go({v:"gibi"});}
-function renderAlbum(){const app=$("#app");S.fig=S.fig||{};
-  app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--pat)"><h2 style="margin:.3rem 0 .2rem">📒 Álbum de figurinhas</h2><p class="hint">Toque numa figurinha para ver o que cai na prova. As cinzas você ganha terminando o episódio.</p>
-   ${GIBI.map((E,i)=>`<h3 style="margin:1rem 0 .3rem">Ep. ${i+1} · ${esc(E.t)}</h3><div class="figs">${E.cards.map(([id,fact])=>{const got=S.fig[id+":"+E.id];
-     return `<button class="fig ${got?"":"lock"}" ${got?"":"disabled"}>${charSVG(id,got?"happy":"sleep")}<p class="back">${got?md(fact):"🔒 Termine o episódio"}</p></button>`;}).join("")}</div>`).join("")}</div>`;
-  $("#bk").onclick=()=>go({v:"gibi"});app.querySelectorAll(".fig:not(.lock)").forEach(f=>f.onclick=()=>f.classList.toggle("flip"));}
+  app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--${view.room})"><div class="result"><div class="big">${"⭐".repeat(st)}${"☆".repeat(3-st)}</div><p><b>Episódio ${view.i+1} concluído!</b> ${st===3?"Tudo de primeira: figurinhas ✨ brilhantes!":"Refaça acertando tudo de primeira para ganhar as figurinhas ✨ brilhantes."}</p></div>
+   <div class="figs">${E.cards.map(([id,fact])=>`<div class="fig ${st===3?"shiny":""}">${charSVG(id,"happy")}${CH[id]&&CH[id].b?`<p class="bord">“${esc(CH[id].b)}”</p>`:""}<p>${md(fact)}</p></div>`).join("")}</div>
+   ${E.hook?`<div class="panel"><div class="narr">⏩ <b>No próximo episódio...</b> ${tx(E.hook)}</div></div>`:""}
+   ${view.i+1<L.length?`<div class="row"><button class="btn" id="enx">▶ Próximo episódio</button></div>`:`<div class="row"><button class="btn" id="eboss">👑 Enfrentar o chefão</button></div>`}
+   <div class="row"><button class="btn ghost" id="eq">▶ Questões de prova: ${esc(E.topic)}</button></div><div class="row"><button class="btn ghost" id="er">🔁 Refazer episódio</button><button class="btn ghost" id="el">Episódios</button></div></div>`;
+  $("#bk").onclick=()=>gibiHome(view.room);const nx=$("#enx");if(nx)nx.onclick=()=>{view={v:"ep",room:view.room,i:view.i+1,k:-1,first:{}};render();window.scrollTo({top:0});};
+  const eb=$("#eboss");if(eb)eb.onclick=()=>{view={v:"boss",room:view.room};render();window.scrollTo({top:0});};
+  $("#eq").onclick=()=>startTopic(view.room,E.topic);$("#el").onclick=()=>gibiHome(view.room);$("#er").onclick=()=>{view={v:"ep",room:view.room,i:view.i,k:-1,first:{}};render();window.scrollTo({top:0});};}
+function renderAlbum(){const app=$("#app"),L=GL();S.fig=S.fig||{};
+  app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--${view.room})"><h2 style="margin:.3rem 0 .2rem">📒 Álbum de figurinhas</h2><p class="hint">Cada figurinha traz o bordão do personagem e o fato que cai na prova. ✨ = episódio feito com tudo certo de primeira.</p>
+   ${L.map((E,i)=>`<h3 style="margin:1rem 0 .3rem">Ep. ${i+1} · ${esc(E.t)} ${"⭐".repeat(starsOf(E))}</h3><div class="figs">${E.cards.map(([id,fact])=>{const got=S.fig[id+":"+E.id];
+     return `<div class="fig ${got?"":"lock"} ${got===2?"shiny":""}">${charSVG(id,got?"happy":"sleep")}${got&&CH[id]&&CH[id].b?`<p class="bord">“${esc(CH[id].b)}”</p>`:""}<p>${got?md(fact):"🔒 Termine o episódio"}</p></div>`;}).join("")}</div>`).join("")}</div>`;
+  $("#bk").onclick=()=>gibiHome(view.room);}
+/* 🗣️ Quem disse isso? */
+function renderQuem(){const app=$("#app"),L=GL();const ids=[...new Set(L.flatMap(E=>E.panels.flatMap(P=>(P.cast||[]).map(c=>c[0])).concat(E.cards.map(c=>c[0]))))].filter(id=>CH[id]&&CH[id].b);
+  if(!view.q){view.q={k:0,ok:0,list:shuffle(ids).slice(0,10)};}
+  const Q=view.q;if(Q.k>=Q.list.length){app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--${view.room})"><div class="result"><div class="big">${Q.ok}/${Q.list.length}</div><p>Quem disse isso?</p><div class="row"><button class="btn" id="qa">Jogar de novo</button></div><div class="row"><button class="btn ghost" id="qb">Episódios</button></div></div></div>`;
+    $("#bk").onclick=()=>gibiHome(view.room);$("#qa").onclick=()=>{view.q=null;render();};$("#qb").onclick=()=>gibiHome(view.room);if(Q.ok>=8)gain(20);return;}
+  const right=Q.list[Q.k];const opts=shuffle([right,...shuffle(ids.filter(x=>x!==right)).slice(0,3)]);
+  app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--${view.room})"><div class="ptitle"><h3>🗣️ Quem disse isso?</h3><span class="k">${Q.k+1}/${Q.list.length}</span></div>
+   <div class="panel"><div class="bub big">“${esc(CH[right].b)}”</div></div><div class="figs" id="qo">${opts.map(id=>`<button class="fig pick" data-id="${id}">${charSVG(id,"happy")}</button>`).join("")}</div><div id="qr"></div></div>`;
+  $("#bk").onclick=()=>gibiHome(view.room);
+  app.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{if($("#qr").innerHTML)return;const ok=b.dataset.id===right;if(ok){Q.ok++;gain(3);}
+    app.querySelectorAll(".pick").forEach(x=>{x.disabled=true;if(x.dataset.id===right)x.classList.add("ok");else if(x===b)x.classList.add("bad");});
+    $("#qr").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Isso!":"Era: "+esc(CH[right].n)+"."}</b></div>${nextBtn()}`;$("#nx").onclick=()=>{Q.k++;render();};});}
+/* 👑 Chefão: questões de prova com barra de vida */
+const BOSS={pat:{n:"Tumor Rei",ch:"tum",fases:[["Fase 1 · Os genes",["Bases moleculares"]],["Fase 2 · Defesa e viagem",["Imunologia tumoral","Metástase"]],["Fase 3 · O laudo e o corpo",["Graduação e estadiamento","Epidemiologia e conceitos gerais","Alterações clínicas"]]],
+  hit:["Ai! Meu RAS!","Nãããão, meu PD-L1!","Você leu o laudo?!","Isso doeu no meu clone!"],miss:["Hahaha, metastatizei!","Meu bcl-2 me protege!","Recuperei vida com angiogênese!"]},
+ imu:{n:"Vírus Mestre",ch:"hiv",fases:[["Fase 1 · O sequestro do CD4",["Imunodeficiência adquirida"]],["Fase 2 · O estrangeiro",["Imunologia dos transplantes"]],["Fase 3 · Os heróis",["Imunodeficiência congênita"]]],
+  hit:["Ai! Minha gp120!","Bloquearam minha transcriptase!","Esse residente estudou!","Fechou meu CCR5!"],miss:["Hahaha, mutei de novo!","Escapei da sua resposta!","Mais um CD4 pra mim!"]}};
+function bossStart(room){const B=BOSS[room],T=TOP[room];const qs=[];
+  B.fases.forEach(([nm,tops],f)=>{const pool=T.map.map((k,i)=>i).filter(i=>tops.includes(T.concepts[T.map[i]][0])&&!PROVA[room][i].d&&(!PROVA[room][i].aula||f===2));shuffle(pool).slice(0,4).forEach(i=>qs.push([f,i]));});
+  return {qs,k:0,hp:100,hearts:3,dmg:Math.ceil(100/qs.length),said:"",mood:"evil",ans:null};}
+function renderBoss(){const room=view.room,B=BOSS[room],app=$("#app");if(!view.b)view.b=bossStart(room);const st=view.b;
+  const over=st.hearts<=0||st.k>=st.qs.length,win=st.hp<=0||(st.k>=st.qs.length&&st.hearts>0&&st.hp<=st.dmg);
+  const head=`<div class="bossbox"><div class="bossch ${over&&win?"down":""}">${charSVG(B.ch,over?(win?"sad":"evil"):st.mood)}</div><div class="bossinfo"><b>👑 ${esc(B.n)}</b><div class="hpbar"><span style="width:${Math.max(0,st.hp)}%"></span></div><div>${"❤️".repeat(Math.max(0,st.hearts))}${"🤍".repeat(3-Math.max(0,st.hearts))}</div></div></div>${st.said?`<div class="bub big">${esc(st.said)}</div>`:""}`;
+  if(over){if(win){S.bossWin=S.bossWin||{};S.bossWin[room]=1;gain(50);save();}
+    app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--${room})">${head}<div class="result"><div class="big">${win?"🏆":"💀"}</div><p><b>${win?"Você derrotou o "+esc(B.n)+"!":"O "+esc(B.n)+" venceu desta vez."}</b></p><p>${win?"Revise no álbum as figurinhas e vá para a prova!":"Leia as explicações das que errou e tente de novo."}</p>
+      <div class="row"><button class="btn" id="bagain">${win?"Jogar de novo":"Revanche"}</button></div><div class="row"><button class="btn ghost" id="bback">Episódios</button></div></div></div>`;
+    $("#bk").onclick=()=>gibiHome(room);$("#bagain").onclick=()=>{view.b=null;render();window.scrollTo({top:0});};$("#bback").onclick=()=>gibiHome(room);return;}
+  const [f,i]=st.qs[st.k],Q=PROVA[room][i];
+  app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--${room})">${head}<div class="ptitle"><h3>${esc(B.fases[f][0])}</h3><span class="k">${st.k+1}/${st.qs.length}</span></div>
+    <div class="pq">${esc(Q.q).replace(/\n/g,"<br>")}</div>${Q.img?`<img class="pimg" src="img/${Q.img}" alt="">`:""}<div class="opts" id="opts">${Q.o.map((o,j)=>`<button data-j="${j}"><span class="L">${"ABCDE"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div><div id="after"></div></div>`;
+  $("#bk").onclick=()=>gibiHome(room);
+  app.querySelectorAll("#opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===Q.a;
+    app.querySelectorAll("#opts button").forEach(x=>{const k=+x.dataset.j;x.disabled=true;if(k===Q.a)x.classList.add("ok");else if(x===b)x.classList.add("bad");
+      if(Q.x&&Q.x[k])x.insertAdjacentHTML("afterend",`<div class="ox ${k===Q.a?"ok":""}${x===b&&k!==Q.a?" mine":""}">${k===Q.a?"✓":x===b?"✗":"•"} ${esc(Q.x[k])}</div>`);});
+    if(ok){st.hp-=st.dmg;st.mood="sad";st.said=rnd(B.hit);gain(8);}else{st.hp=Math.min(100,st.hp+5);st.hearts--;st.mood="evil";st.said=rnd(B.miss);}
+    const hb=app.querySelector(".hpbar span");if(hb)hb.style.width=Math.max(0,st.hp)+"%";
+    $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"💥 Acertou! −"+st.dmg+" de vida":"🩸 Errou! Ele recuperou vida e você perdeu um coração."}</b> ${esc(Q.e||"")}<small>${esc(Q.s||"")}</small></div>`+nextBtn(st.hearts<=0?"Ver resultado":"Próximo golpe ▶");
+    $("#nx").onclick=()=>{st.k++;if(st.hp<=0)st.k=st.qs.length;render();window.scrollTo({top:0});};});}
 
 /* ---------- 📝 prova antiga ---------- */
 function afHtml(Q){if(!Q.af)return "";return `<div class="afbox"><b class="h">Por que cada afirmativa</b>${Q.af.map(([l,v,r])=>`<div class="ai"><span class="vf ${v[0]==="V"?"v":"f"}">${esc(l)} ${v[0]}${v.includes("*")?"*":""}</span><span>${esc(r)}</span></div>`).join("")}${Q.af.some(z=>z[1].includes("*"))?'<small class="src">* segue o gabarito da professora; veja o aviso.</small>':""}</div>`;}
@@ -981,7 +1170,7 @@ function shotTitle(){const v=view.v;
   if(v==="sim")return "Simulado · "+AREAS[view.a].nome;
   if(v==="facts")return "O que mais cai · "+AREAS[view.a].nome;
   if(v==="res")return "Resumo · "+view.t;
-  if(v==="ep")return "Gibi · Ep. "+(view.i+1)+" · "+GIBI[view.i].t;
+  if(v==="ep")return "Gibi · Ep. "+(view.i+1)+" · "+GL()[view.i].t;
   if(v==="gibi"||v==="album")return "A Jornada de Zé";
   if(run&&run.topic)return AREAS[run.a].nome+" · "+run.topic;
   if(run&&run.rol)return "Roleta";

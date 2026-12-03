@@ -1,0 +1,21 @@
+/* Pato: recap, gancho, ações e o(a) residente */
+(()=>{const G=Object.fromEntries(GIBI.map(E=>[E.id,E]));
+ const add=(id,o)=>Object.assign(G[id],o);
+ const ins=(id,pos,P)=>G[id].panels.splice(pos,0,P);
+ ins("e1",0,{narr:"Plantão de Patologia. Chega uma biópsia com o nome **Zé** na etiqueta. Você, **{R}**, vai acompanhar a história dessa célula desde o começo.",cast:[["stud","happy","Vamos ver o que aconteceu com você, Zé."],["ze","wow","Eu nem sabia que era famoso!"]]});
+ add("e1",{hook:"O Zé mutado quer acelerar... e conhece um motorista que não sabe frear."});
+ add("e2",{recap:{q:"O tumor vem da expansão clonal de quantas células?",opts:["Várias células","Uma única célula"],a:1,ok:"De **uma única célula** com dano não letal."},hook:"Acelerador ligado... mas e os freios da célula? O p53 está de plantão."});
+ ins("e2",3,{act:"A GAP desliga o RAS normal. Arraste a **GAP** até o **RAS** e veja o que acontece.",tool:"gap",target:"ras",tmood:"happy",done:"Esse era o RAS **normal**: desligou. O RAS **mutado** do Zé não obedece à GAP; fica preso no GTP.",after:[["ras","evil","Comigo mutado não funciona!"]]});
+ add("e3",{recap:{q:"O RAS é oncogene ou supressor?",opts:["Oncogene","Supressor"],a:0,ok:"**Oncogene**, o mais mutado nos tumores humanos."},hook:"Sem freios, o Zé deveria se autodestruir... a não ser que arrume um escudo."});
+ ins("e3",6,{act:"Ajude o **APC** a levar a **β-catenina** embora: arraste o lixeiro até ela.",tool:"apc",target:"bcat",done:"Com o APC funcionando, a β-catenina é degradada e c-MYC e ciclina D1 ficam baixos. No Zé, o APC sumiu...",after:[["bcat","sad","Fui pro lixo..."]]});
+ add("e4",{recap:{q:"Para INATIVAR um supressor como o RB, são precisos quantos golpes?",opts:["Um","Dois (os dois alelos)"],a:1,ok:"**Dois golpes** (Knudson)."},hook:"O Zé virou um tumor imortal. Mas a polícia do sistema imune está de olho..."});
+ ins("e4",5,{narr:"{R}, no laudo você escreve: **evasão da apoptose** por excesso de bcl-2.",cast:[["stud","happy","Anotado no prontuário!"],["bcl2","angry","Não adianta anotar!"]]});
+ add("e5",{recap:{q:"O bcl-2 é pró ou antiapoptótico?",opts:["Pró-apoptótico","Antiapoptótico"],a:1,ok:"**Antiapoptótico**; o BAX é que mata."},hook:"Preso na barreira da polícia, o Zé decide fugir para longe do primário..."});
+ ins("e5",8,{act:"Arranque a máscara! Arraste o **pembrolizumabe** até o **tumor**.",tool:"pem",target:"tum",done:"Sem o PD-1 livre para o PD-L1, a CD8 acorda e volta a matar o tumor.",after:[["cd8","angry","Agora te pego!"],["tum","sad","Minha máscara!"]]});
+ add("e6",{recap:{q:"Qual célula ataca o tumor que esconde o MHC I?",opts:["T CD8","NK"],a:1,ok:"A **NK** (\"Sem MHC I? Te pego!\")."},hook:"Uma biópsia do Zé chega à mesa do patologista. Hora do veredito."});
+ ins("e6",2,{act:"Use a **MMP-9** para cortar a **membrana basal**: arraste a tesoura até a parede.",tool:"mmp",target:"mb",tmood:"wow",done:"Colágeno IV cortado! Agora o Zé consegue invadir a matriz.",after:[["mb","sad","Furaram minha parede!"]]});
+ add("e7",{recap:{q:"Carcinomas se espalham mais por qual via?",opts:["Linfática","Hematogênica"],a:0,ok:"**Linfática** (sarcomas: hematogênica)."},hook:"O corpo do paciente começa a sentir o tumor... e nem tudo é pela metástase."});
+ ins("e7",1,{act:"{R}, coloque a lâmina no microscópio: arraste o **patologista** até o **Zé mutado**.",tool:"pato",target:"zem",done:"Laudo: carcinoma **pouco diferenciado**, com mitoses frequentes. Agora o TNM.",after:[["pato","happy","Estádio manda mais que grau!"]]});
+ add("e8",{recap:{q:"Qual tem maior valor clínico?",opts:["Graduação","Estadiamento"],a:1,ok:"**Estadiamento** (estádio manda mais que grau)."},hook:"Último caso: como se chama esse tumor... e quem começou tudo?"});
+ add("e9",{recap:{q:"ACTH ectópico (Cushing) é típico de qual carcinoma do pulmão?",opts:["Pequenas células","Escamoso"],a:0,ok:"**Pequenas células**; o escamoso faz PTHrP."},hook:"Fim da temporada! Agora enfrente o chefão: o **Tumor Rei**."});
+})();
