@@ -395,7 +395,7 @@ function gSeq(i){const [tit,items,src]=SEQ[run.a][i];const pool=shuffle(items.ma
 /* ---------- 📚 assuntos, frequência e progresso ---------- */
 const srcN=s=>{const m=String(s||"").match(/(AP[12] ?20\d\d|Socrative 20\d\d|Compilado da AP2|AP[12]M3 T3\d|AP[12] T3\d)/g);return Math.max(1,new Set(m||[]).size);};
 const topicOf=(a,i)=>TOP[a]?TOP[a].concepts[TOP[a].map[i]]:null;
-function conceptFreq(a,c){const T=TOP[a];let n=0;T.map.forEach((k,i)=>{if(k===c&&!PROVA[a][i].aula)n+=srcN(PROVA[a][i].s);});return n;}
+function conceptFreq(a,c){const T=TOP[a];const seen=new Set();let n=0;T.map.forEach((k,i)=>{const q=PROVA[a][i];if(k!==c||q.aula)return;const base=String(q.s).replace(/ \(item \d+\)$/,"");if(seen.has(base))return;seen.add(base);n+=srcN(base);});return n;}
 function topicItems(a,name){const T=TOP[a];const ix=T.map.map((k,i)=>i).filter(i=>T.concepts[T.map[i]][0]===name);
   const ex=ix.filter(i=>!PROVA[a][i].aula).sort((x,y)=>conceptFreq(a,T.map[y])-conceptFreq(a,T.map[x])||srcN(PROVA[a][y].s)-srcN(PROVA[a][x].s));
   return [...ex,...ix.filter(i=>PROVA[a][i].aula)];}
