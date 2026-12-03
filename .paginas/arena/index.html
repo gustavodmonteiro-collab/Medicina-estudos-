@@ -878,7 +878,7 @@ const CH={
  neut:{n:"Neutrófilo sem NADPH",c:"#e2e8f0",acc:"🧯",b:"Engulo, mas não mato!"},lad:{n:"Neutrófilo sem CD18",c:"#cbd5e1",acc:"🧲",b:"Não saio do vaso: sem pus!"},ched:{n:"Chédiak",c:"#f8fafc",acc:"⚪",b:"Grânulos gigantes e cabelo prateado!"},
  bolha:{n:"Menino da bolha",c:"#bae6fd",acc:"🫧",b:"SCID: sem B e sem T!"},timo:{n:"Timo ausente",c:"#fde68a",acc:"❓",b:"DiGeorge: sem timo, sem paratireoide!"},linb:{n:"Linfócito B",c:"#93c5fd",acc:"🔁",b:"Sem CD40L, fico só no IgM!"},
  comp:{n:"Complemento",c:"#fda4af",acc:"💥",b:"Sem C5–C9, a Neisseria volta!"},stud:{n:"Residente",c:"#fcd34d",acc:"🩺"}};
-const CHIMG=["carc", "dna", "ze", "zem"];for(const k of CHIMG)if(CH[k])CH[k].img="ch/ch_"+k+".png";
+const CHIMG=["carc", "dna", "gap", "gf", "myc", "ras", "ze", "zem"];for(const k of CHIMG)if(CH[k])CH[k].img="ch/ch_"+k+".png";
 const MOUTH={happy:"M-12 8 Q0 18 12 8",sad:"M-12 14 Q0 4 12 14",angry:"M-12 12 L12 12",wow:"M-5 10 a5 6 0 1 0 10 0 a5 6 0 1 0 -10 0",sleep:"M-8 11 L8 11",evil:"M-14 6 Q0 20 14 6 Q0 12 -14 6"};
 const RNAME=()=>S.nome?"Dr(a). "+S.nome:"Residente";
 const tx=s=>md(String(s||"").replace(/\{R\}/g,RNAME()));
