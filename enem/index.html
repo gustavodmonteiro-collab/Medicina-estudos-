@@ -1237,8 +1237,12 @@ function anki(){
   $app.querySelector("#npd").onchange = e => { A.npd = Math.max(0, Math.min(200, +e.target.value||0)); save(); anki(); };
   $app.querySelectorAll("[data-exd]").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")!=="true"));
   const exText = () => ankiExport([...$app.querySelectorAll('[data-exd][aria-pressed="true"]')].map(b=>b.dataset.exd));
-  $app.querySelector("#exdl").onclick = () => { const t = exText(); if(!t) return toast("Escolha ao menos um baralho.");
-    try{ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], {type:"text/plain;charset=utf-8"})); a.download = "rumo-ao-800-anki.txt"; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast("Arquivo gerado. Se não baixar, use Copiar o texto."); }catch(e){ toast("Seu navegador bloqueou o download: use Copiar o texto."); } };
+  $app.querySelector("#exdl").onclick = async () => { const t = exText(); if(!t) return toast("Escolha ao menos um baralho.");
+    const blob = new Blob([t], {type:"text/plain;charset=utf-8"}), fn = "rumo-ao-800-anki.txt";
+    const dl = window.claude && window.claude.use ? await Promise.race([window.claude.use("downloads"), new Promise(r => setTimeout(() => r(null), 1500))]).catch(() => null) : null;
+    if(dl){ try{ await dl.save({filename: fn, data: blob}); toast("Arquivo salvo."); }
+      catch(e){ toast(e && e.code === "declined" ? "Download cancelado." : "Não deu para salvar aqui: use Copiar o texto."); } return; }
+    try{ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast("Arquivo gerado. Se não baixar, use Copiar o texto."); }catch(e){ toast("Seu navegador bloqueou o download: use Copiar o texto."); } };
   $app.querySelector("#excp").onclick = () => { const t = exText(); if(!t) return toast("Escolha ao menos um baralho."); const ta = $app.querySelector("#extxt"); ta.hidden = false; ta.value = t; ta.select();
     (navigator.clipboard ? navigator.clipboard.writeText(t).then(()=>toast("Copiado. Cole num arquivo .txt e importe no Anki."), ()=>toast("Texto selecionado: copie manualmente.")) : toast("Texto selecionado: copie manualmente.")); };
 }
