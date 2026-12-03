@@ -1,0 +1,723 @@
+{
+"2025-91": {
+"materia": "Química",
+"tema": "Adsorção: o que importa é a área de superfície",
+"formulas": [],
+"direta": "Adsorção é fenômeno de **superfície**: os poros do carvão ativado multiplicam a área de contato e retêm mais contaminantes.",
+"resolucao": "**Adsorção ≠ absorção.** Na adsorção, as moléculas do contaminante ficam presas na **superfície** do sólido (por interações intermoleculares), sem penetrar no volume do material.\n\nA ativação do carvão (tratamento térmico ou químico) abre uma rede de micro e mesoporos. Um grama de carvão ativado chega a ter **500 a 1 500 m²** de área superficial. A figura mostra exatamente isso: o carvão comum é compacto, o ativado é cheio de canais.\n\nMais superfície disponível → mais sítios de adsorção → maior remoção de matéria orgânica, cloro e outros contaminantes.",
+"alts": {
+"A": "A massa não determina a eficiência: dois carvões de mesma massa podem ter áreas superficiais completamente diferentes. É justamente o que a figura contrasta.",
+"B": "Dureza é resistência ao risco. Não tem relação com a capacidade de reter moléculas na superfície.",
+"C": "A densidade até **diminui** com a porosidade, mas ela não é a causa da eficiência. O que retém o contaminante é a área exposta dos poros, não a relação massa/volume.",
+"D": "**Correta.** A estrutura porosa aumenta enormemente a área superficial, e a adsorção é proporcional à superfície disponível.",
+"E": "Condutividade (elétrica ou térmica) não participa da adsorção. Distrator sem relação com o fenômeno descrito."
+},
+"dica": "Viu «adsorção», pense em **área de superfície**. O mesmo raciocínio vale para catalisadores sólidos e velocidade de reação com sólidos pulverizados."
+},
+"2025-92": {
+"materia": "Biologia",
+"tema": "Transgenia: o organismo recebe genes, não perde os seus",
+"formulas": [],
+"direta": "A *E. coli* transgênica mantém **todo o seu genoma** (incluindo o metabolismo) e ganha os genes do **ciclo circadiano de *S. elongatus***.",
+"resolucao": "Em um organismo geneticamente modificado por transgenia, genes de uma espécie doadora são **inseridos** no genoma da receptora. Nada é retirado da receptora.\n\n- Receptora: *Escherichia coli*, que o texto descreve como **não circadiana**, ou seja, **não tem** genes de ciclo circadiano próprios.\n- Doadora: a cianobactéria *Synechococcus elongatus*, que forneceu os genes do relógio circadiano.\n\nResultado: o OGM tem os genes do **metabolismo de *E. coli*** (os dela, que continuam lá) + os genes do **ciclo circadiano de *S. elongatus*** (os transferidos).",
+"alts": {
+"A": "Ignora a transferência: se só houvesse genes de *E. coli*, não haveria OGM.",
+"B": "*E. coli* é **não circadiana**: não existem genes de ciclo circadiano de *E. coli* para estarem presentes.",
+"C": "Inverte as origens: os genes de metabolismo transferidos não foram de *S. elongatus*, e *E. coli* não tem ciclo circadiano.",
+"D": "**Correta.** Genes próprios de metabolismo de *E. coli* + genes circadianos transferidos de *S. elongatus*.",
+"E": "Erra ao atribuir genes circadianos à *E. coli* e esquece que a bactéria mantém seus genes metabólicos."
+},
+"dica": "Em transgenia, pergunte: quem é o doador, quem é o receptor e o que foi transferido. O receptor **mantém** o próprio genoma."
+},
+"2025-93": {
+"materia": "Biologia",
+"tema": "Impermeabilização das penas: glândula uropigial",
+"formulas": [],
+"direta": "A glândula **uropigial** secreta óleo que as aves espalham nas penas, tornando-as impermeáveis. Menos secreção → penas encharcadas → afogamento.",
+"resolucao": "A glândula uropigial fica na base da cauda das aves. Com o bico, a ave espalha essa secreção oleosa pelas penas. O óleo é **hidrofóbico**: impede que a água penetre entre as barbas das penas e preserva o ar aprisionado, que ajuda na **flutuação** e no isolamento térmico.\n\nSe a secreção diminui, a água encharca a plumagem, a ave fica mais pesada e perde o colchão de ar: é exatamente a dificuldade de flutuação observada pelos biólogos.",
+"alts": {
+"A": "O papo armazena alimento antes da digestão. Não tem relação com flutuação ou com penas encharcadas.",
+"B": "Reposição de penas (muda) não explicaria o **encharcamento**: penas novas sem óleo também se encharcariam.",
+"C": "**Correta.** Menos óleo uropigial → penas sem impermeabilização → encharcamento → afogamento.",
+"D": "A membrana natatória ajuda a nadar (propulsão), mas o problema descrito é das **penas**, não das patas.",
+"E": "Ossos pneumáticos reduzem a densidade, mas o texto aponta o encharcamento das penas como causa."
+},
+"dica": "Leia a pista do enunciado: «encharcamento das penas». A resposta tem de explicar **por que a água entrou** nas penas."
+},
+"2025-94": {
+"materia": "Física",
+"tema": "Potência, corrente e fusível: P = U·i",
+"formulas": [
+"potencia-eletrica"
+],
+"direta": "A régua suporta 20 A × 110 V = **2 200 W**. Com 1 350 W fixos, a impressora passa (2 010 W), mas a cafeteira estoura (2 250 W): **1 atividade**.",
+"resolucao": "**Limite da régua:** P_máx = U · i_máx = 110 × 20 = **2 200 W**.\n\n**Carga permanente:** computador (250 W) + condicionador (1 100 W) = **1 350 W**. Sobram 850 W.\n\nTentativas, uma de cada vez:\n1. Impressora 660 W → total 2 010 W ≤ 2 200 W ✔ (i ≈ 18,3 A).\n2. Cafeteira 900 W → total 2 250 W > 2 200 W ✘ (i ≈ 20,5 A). **O fusível rompe.**\n\nCom o fusível queimado, a régua fica inutilizada: a luminária e o secador nem chegam a ser testados. Ela realizou **1 atividade**.\n\nObservação: em paralelo (como numa régua), as potências **se somam**, porque todos os aparelhos ficam sob 110 V.",
+"alts": {
+"A": "Supõe que todas cabem. Ignora que a cafeteira leva o total a 2 250 W.",
+"B": "Contaria a luminária (5 W) após a cafeteira, como se o fusível não tivesse rompido. Depois do rompimento, nada mais funciona.",
+"C": "Considera que a cafeteira coube. Ela não cabe: 1 350 + 900 = 2 250 W > 2 200 W.",
+"D": "**Correta.** Só a impressão é realizada; na cafeteira o fusível rompe e a régua para.",
+"E": "A impressora cabe (2 010 W < 2 200 W). Quem marca 0 geralmente soma a impressora às demais ou erra o limite (usa 20 A × 100 V)."
+},
+"dica": "Fusível em régua: some potências e compare com U × i_máx. Atenção à ordem: depois que rompe, acabou."
+},
+"2025-95": {
+"materia": "Física",
+"tema": "Processos de transferência de calor",
+"formulas": [
+"calorimetria"
+],
+"direta": "O único processo de calor que **não precisa de meio material** é a **irradiação** (ondas eletromagnéticas).",
+"resolucao": "Há três processos de transferência de calor:\n- **Condução**: contato entre partículas; exige meio material.\n- **Convecção**: movimento do próprio fluido aquecido; exige **fluido**.\n- **Irradiação**: emissão de ondas eletromagnéticas (sobretudo infravermelho); **dispensa meio**, funciona até no vácuo (é assim que o Sol aquece a Terra).\n\nA lâmpada incandescente emite muito infravermelho; a mariposa que gira em volta dela é aquecida por irradiação.",
+"alts": {
+"A": "Reflexão é um fenômeno ondulatório (mudança de sentido da onda), não um processo de transferência de calor.",
+"B": "Refração é mudança de velocidade/direção da onda ao mudar de meio. Também não é processo de calor.",
+"C": "**Correta.** Irradiação térmica dispensa meio material.",
+"D": "Dispersão é a separação da luz em cores por refração. Não é processo de calor.",
+"E": "Convecção **depende** de fluido: é o oposto do que o enunciado pede."
+},
+"dica": "Os três processos de calor são condução, convecção e irradiação. Os outros termos (reflexão, refração, dispersão) são de óptica."
+},
+"2025-96": {
+"materia": "Biologia",
+"tema": "Toxina adquirida pela dieta",
+"formulas": [],
+"direta": "O veneno vem da **dieta** (formigas e cupins que comem plantas tóxicas). Em cativeiro, sem esse alimento, o sapo não acumula toxina.",
+"resolucao": "O texto afirma que os venenos **são obtidos pelo consumo** de formigas e cupins que se alimentam de plantas com essas substâncias. O sapo **não sintetiza** a toxina: ele a **sequestra** da cadeia alimentar.\n\nEm cativeiro, a alimentação é artificial (sem essas presas), portanto não há fonte de toxina. A característica é **adquirida**, não genética.",
+"alts": {
+"A": "Umidade não é mencionada como fonte do veneno.",
+"B": "**Correta.** Sem as presas naturais, falta a fonte da toxina.",
+"C": "«Adaptação ao novo ambiente» sugere mudança evolutiva, que não ocorre em uma geração e não explica a perda imediata.",
+"D": "Mudança de comportamento não elimina a toxina; o que falta é o alimento.",
+"E": "Não houve mudança genética: os nascidos em cativeiro têm os mesmos genes. A toxina depende da dieta."
+},
+"dica": "Quando o texto diz «obtidos por meio do consumo», a característica é ambiental (dieta), não genética."
+},
+"2025-97": {
+"materia": "Biologia",
+"tema": "Vacina: antígeno induz anticorpos",
+"formulas": [],
+"direta": "O antígeno da vacina **estimula o sistema imune** a produzir anticorpos (**proteínas neutralizadoras**) e células de memória.",
+"resolucao": "Na vacina tradicional, o vírus é inativado ou atenuado e usado como **antígeno**. Ao ser aplicado, ele é reconhecido pelos linfócitos, que respondem com:\n- **anticorpos** (imunoglobulinas, que são proteínas) capazes de neutralizar o vírus;\n- **células de memória**, que garantem resposta rápida num contato futuro.\n\nÉ imunização **ativa**: o próprio organismo produz a defesa. A vacina não contém anticorpos prontos (isso seria soro).",
+"alts": {
+"A": "O antígeno não mata o vírus: ele é parte do próprio vírus (inativado). Quem neutraliza são os anticorpos produzidos depois.",
+"B": "Aglutinação é uma ação dos **anticorpos**, não do antígeno.",
+"C": "Imunoglobulinas prontas caracterizam o **soro** (imunização passiva), não a vacina.",
+"D": "**Correta.** O antígeno induz a produção de anticorpos, proteínas que neutralizam o vírus.",
+"E": "A vacina **gera** anticorpos novos; não se limita a manter os preexistentes."
+},
+"dica": "Vacina = antígeno → imunidade ativa e memória. Soro = anticorpos prontos → imunidade passiva e imediata."
+},
+"2025-98": {
+"materia": "Biologia",
+"tema": "Espécies exóticas invasoras",
+"formulas": [],
+"direta": "Uma exótica agressiva e competitiva (capim-gordura) **desloca espécies nativas**, reduzindo a biodiversidade do Cerrado.",
+"resolucao": "O capim-gordura é africano, **sem inimigos naturais** no Cerrado, e o texto destaca sua **agressividade e poder competitivo**. Ele ocupa espaço, luz e nutrientes que seriam das plantas nativas e as exclui por competição.\n\nAlém disso, gramíneas exóticas acumulam biomassa seca e **aumentam** a intensidade das queimadas, o que favorece ainda mais o invasor. A consequência de longo prazo é a **perda de espécies nativas**.",
+"alts": {
+"A": "Invasoras **homogeneízam** o ambiente; não diversificam nichos.",
+"B": "Assoreamento está ligado à remoção da vegetação e erosão, não ao plantio de uma gramínea que cobre o solo.",
+"C": "O texto não trata de infiltração de água; a cobertura de capim não é o problema descrito.",
+"D": "**Correta.** A competição com a exótica reduz as espécies nativas.",
+"E": "É o contrário: capins exóticos aumentam o material combustível e a intensidade do fogo."
+},
+"dica": "Espécie exótica + «agressiva» + «competitiva» = perda de biodiversidade nativa."
+},
+"2025-99": {
+"materia": "Biologia",
+"tema": "Biomas brasileiros: semiárido",
+"formulas": [],
+"direta": "O monstro de gila vive em **deserto** (seco, escassez de alimento). O ambiente brasileiro mais parecido é a **Caatinga**, semiárida.",
+"resolucao": "O enunciado dá a chave: animais do mesmo grupo tendem a ter adaptações semelhantes em **ambientes semelhantes**. A adaptação descrita (controlar a glicemia em períodos longos sem alimento) é típica de ambiente árido.\n\nA **Caatinga** é o bioma semiárido brasileiro: chuvas escassas e irregulares, longas estiagens e oferta de alimento sazonal. É onde seria mais provável encontrar lagartos com estratégias parecidas.",
+"alts": {
+"A": "O Cerrado tem estação seca, mas é savana com chuva anual bem maior que a de um deserto.",
+"B": "Os Pampas são campos temperados e úmidos, sem semiaridez.",
+"C": "**Correta.** Caatinga: clima semiárido, o análogo brasileiro mais próximo de um deserto.",
+"D": "Restinga é vegetação litorânea sobre areia, com umidade marinha.",
+"E": "O Pantanal é a maior planície alagável do mundo: o oposto da escassez."
+},
+"dica": "«Ambientes similares» é o comando: associe deserto a semiárido."
+},
+"2025-100": {
+"materia": "Química",
+"tema": "Água destilada",
+"formulas": [],
+"direta": "Água sem sais dissolvidos, usada em laboratório e baterias e imprópria para beber, é a **água destilada**.",
+"resolucao": "Na **destilação**, a água é evaporada e o vapor é condensado; os sais (não voláteis) ficam no recipiente. O resultado é água praticamente sem íons, ideal como solvente em laboratório e em baterias (os íons interfeririam nas reações).\n\nPara consumo, a falta de íons é um problema: o consumo contínuo pode desequilibrar eletrólitos do organismo.",
+"alts": {
+"A": "Água **dura** é o oposto: rica em íons Ca²⁺ e Mg²⁺.",
+"B": "Água **pesada** é D₂O (com deutério), usada em reatores nucleares. O critério não são sais.",
+"C": "Água sanitária é solução de hipoclorito de sódio, usada como desinfetante.",
+"D": "**Correta.** A destilação remove os sais dissolvidos.",
+"E": "Água oxigenada é solução de peróxido de hidrogênio (H₂O₂)."
+},
+"dica": "Questão de base na TRI: memorize os nomes de águas (dura, pesada, destilada, sanitária, oxigenada)."
+},
+"2025-101": {
+"materia": "Física",
+"tema": "Óptica da visão: pupila e olhos vermelhos",
+"formulas": [
+"optica"
+],
+"direta": "No escuro, a pupila está **dilatada**: mais luz do flash entra, chega à retina e é refletida pelos vasos sanguíneos.",
+"resolucao": "A pupila funciona como o diafragma de uma câmera: **dilata** no escuro (para captar mais luz) e **contrai** no claro.\n\nNo escuro, o flash dispara antes que a pupila tenha tempo de se contrair. Pela abertura grande, muita luz entra, atinge o fundo do olho (rico em vasos sanguíneos da coroide e retina) e volta para a câmera com tom vermelho.\n\nNum ambiente claro, a pupila já está contraída: entra pouca luz e o efeito quase não aparece.",
+"alts": {
+"A": "**Correta.** Pupila dilatada deixa entrar mais luz, que é refletida pelo fundo vascularizado do olho.",
+"B": "No escuro a pupila está **dilatada**, não retraída. E não há «mais luz vermelha» entrando: o vermelho vem da reflexão.",
+"C": "Mesmo erro da pupila retraída; e o efeito não depende de bastonetes.",
+"D": "Pupila retraída é a situação de ambiente claro, quando o efeito é **menor**.",
+"E": "Pupila dilatada está certo, mas a explicação de cores nos bastonetes não tem relação com o efeito de reflexão."
+},
+"dica": "Pupila = diafragma: escuro → dilatada; claro → contraída."
+},
+"2025-102": {
+"materia": "Biologia",
+"tema": "Toxina termoestável: prevenção",
+"formulas": [],
+"direta": "A tetrodotoxina está nas **gônadas e vísceras** e **resiste ao calor**. A prevenção é não romper esses órgãos ao preparar o peixe.",
+"resolucao": "Dois dados do texto decidem a questão:\n1. A toxina é **termoestável**: cozinhar ou fritar **não** a destrói.\n2. Ela fica **armazenada nas gônadas e vísceras**.\n\nLogo, o que evita a intoxicação é preparar o peixe sem romper esses órgãos, para que a toxina não contamine o filé. No Japão, só cozinheiros licenciados podem preparar o baiacu por isso.",
+"alts": {
+"A": "Criar em cativeiro não está associado no texto à ausência de toxina (essa é a lógica do sapo da Q96, não deste caso).",
+"B": "O método de pesca não altera a toxina que já está no peixe.",
+"C": "A toxina é **termoestável**: calor não resolve. É o distrator mais comum.",
+"D": "Higiene evita microrganismos, mas a toxina é do próprio peixe.",
+"E": "**Correta.** Sem rompimento das vísceras e gônadas, a toxina não contamina a carne."
+},
+"dica": "Se o texto diz «termoestável», descarte de imediato qualquer alternativa com cozimento."
+},
+"2025-103": {
+"materia": "Biologia",
+"tema": "Organelas: lisossomo e digestão intracelular",
+"formulas": [],
+"direta": "A **lipase ácida** é uma enzima lisossômica (funciona em pH ácido). Sem ela, o **lisossomo** não degrada lipídios, que se acumulam.",
+"resolucao": "Os **lisossomos** são vesículas com enzimas hidrolíticas que atuam em **pH ácido** (≈ 4,5–5). Eles fazem a digestão intracelular de macromoléculas, incluindo ésteres de colesterol e triglicerídeos.\n\nO nome da enzima entrega a pista: lipase **ácida**. A doença descrita é uma **doença de depósito lisossômico**: sem a enzima, os lipídios não são digeridos e se acumulam, principalmente no fígado.",
+"alts": {
+"A": "**Correta.** A lipase ácida é enzima lisossômica.",
+"B": "Ribossomos sintetizam proteínas; não degradam lipídios.",
+"C": "Mitocôndrias oxidam ácidos graxos para gerar ATP, mas a hidrólise de colesterol esterificado ocorre no lisossomo.",
+"D": "Peroxissomos fazem β-oxidação de ácidos graxos muito longos e degradam H₂O₂, mas não usam lipase ácida.",
+"E": "O REL **sintetiza** lipídios; o problema descrito é de **degradação**."
+},
+"dica": "Enzima «ácida» + degradação + acúmulo = lisossomo."
+},
+"2025-104": {
+"materia": "Ecologia e Meio Ambiente",
+"tema": "Sequestro de carbono",
+"formulas": [],
+"direta": "Só **plantar árvores** **remove** CO₂ já presente na atmosfera (fotossíntese). As outras ações apenas reduzem novas emissões.",
+"resolucao": "O comando pede uma ação que **remova** o gás da atmosfera, e não que evite emitir mais.\n\nNa fotossíntese, as plantas captam CO₂ e o incorporam em matéria orgânica (madeira, folhas, raízes, solo). Florestas em crescimento são **sumidouros de carbono**.\n\nEnergia eólica, solar, deixar combustíveis fósseis no solo e reduzir resíduos são ações importantes, mas de **redução de emissões**: não retiram o CO₂ que já está lá.",
+"alts": {
+"A": "**Correta.** A fotossíntese retira CO₂ do ar e o fixa em biomassa.",
+"B": "Eólica substitui fontes fósseis: **evita** emissão, não remove CO₂.",
+"C": "Solar também apenas evita emissão.",
+"D": "Não queimar combustíveis fósseis evita novas emissões, mas não retira CO₂ existente.",
+"E": "Menos resíduos reduzem metano e CO₂ futuros; não removem os atuais."
+},
+"dica": "Diferencie **mitigar emissões** (não emitir) de **sequestrar carbono** (remover o que já foi emitido)."
+},
+"2025-105": {
+"materia": "Química",
+"tema": "Poluição térmica e solubilidade de gases",
+"formulas": [
+"gases"
+],
+"direta": "Água mais quente dissolve **menos O₂**. A poluição térmica reduz o oxigênio dissolvido e asfixia a vida aquática.",
+"resolucao": "A solubilidade de **gases** em líquidos **diminui** com o aumento da temperatura (o inverso da maioria dos sólidos). Com mais energia cinética, as moléculas de O₂ escapam mais facilmente da água.\n\nSe o sistema de refrigeração devolve água aquecida ao rio ou ao mar, a temperatura local sobe, a concentração de O₂ dissolvido cai e peixes e outros organismos aeróbios morrem. Ao mesmo tempo, o metabolismo deles acelera com o calor, aumentando a demanda por O₂.",
+"alts": {
+"A": "Aquecimento não altera significativamente o pH. O efeito marcante é sobre os gases dissolvidos.",
+"B": "A água de refrigeração não entra em contato com combustível: não libera gases poluentes.",
+"C": "Os circuitos são separados justamente para que não haja contato entre água de refrigeração e combustível.",
+"D": "O sistema de refrigeração não tem contato com o material radioativo (circuito primário).",
+"E": "**Correta.** Mais temperatura → menor solubilidade do O₂."
+},
+"dica": "Gás + temperatura alta = menos solúvel. Por isso refrigerante quente «perde o gás»."
+},
+"2025-106": {
+"materia": "Química",
+"tema": "Fórmulas e nomenclatura inorgânica por analogia",
+"formulas": [],
+"direta": "Basta trocar N por Az: ácido nítrico HNO₃ → **HAzO₃**. Cloreto de cálcio não tem nitrogênio: **CaCl₂**.",
+"resolucao": "O texto dá o padrão: o símbolo do nitrogênio era **Az** e o resto da fórmula seguia a lógica atual (NO → AzO, NO₂ → AzO₂, NaNO₃ → NaAzO₃).\n\n- **Ácido nítrico**: HNO₃ hoje → **HAzO₃** em 1909.\n- **Cloreto de cálcio**: Ca²⁺ e Cl⁻ → **CaCl₂** (não há nitrogênio, a fórmula não muda).",
+"alts": {
+"A": "**Correta.** HAzO₃ e CaCl₂.",
+"B": "Troca os índices de lugar (Az₃, Ca₂Cl): ignora a proporção dos átomos.",
+"C": "H₃AzO₄ seguiria o padrão do ácido **fosfórico**; e CaCl ignora a carga 2+ do cálcio.",
+"D": "KCl₂ usa potássio (K) em vez de cálcio (Ca) e erra a carga.",
+"E": "HAzO₂ é o ácido **nitroso** (HNO₂); KCl é cloreto de potássio."
+},
+"dica": "Ca é cálcio, K é potássio. Cálcio forma Ca²⁺, então precisa de dois Cl⁻."
+},
+"2025-107": {
+"materia": "Biologia",
+"tema": "Codominância: F2 na proporção 1 : 2 : 1",
+"formulas": [
+"genetica"
+],
+"direta": "A F1 mostra **as duas características ao mesmo tempo** (pintas e faixa): codominância. F1 × F1 dá **1 pintas : 2 pintas+faixa : 1 faixa**.",
+"resolucao": "Parentais: macho com **4 pintas** × fêmea com **faixa central**. F1: todos com **pintas e faixa** juntos. Quando o heterozigoto expressa os dois fenótipos parentais simultaneamente, é **codominância**.\n\nNotação: P (pintas) e F (faixa). Parentais PP × FF → F1 **PF** (pintas + faixa).\n\nF1 × F1: PF × PF\n- 1/4 PP → pintas\n- 2/4 PF → pintas + faixa\n- 1/4 FF → faixa\n\nNa alternativa E: 1 pintas, 1 faixa, 2 pintas+faixa. ✔",
+"alts": {
+"A": "Só pintas: seria o caso de PP × PP, ou de dominância completa de pintas sem segregação.",
+"B": "Só faixa: ignora que metade dos alelos da F1 é P.",
+"C": "Todos iguais à F1: ignora a segregação dos alelos (1ª lei de Mendel) na F2.",
+"D": "1 : 1 pintas e faixa: esquece os heterozigotos, que são a metade da prole.",
+"E": "**Correta.** 1 : 2 : 1, com o heterozigoto expressando as duas características."
+},
+"dica": "Na codominância e na dominância incompleta, a F2 tem **3 fenótipos** na razão 1 : 2 : 1."
+},
+"2025-108": {
+"materia": "Física",
+"tema": "Atrito cinético não depende da força aplicada",
+"formulas": [
+"newton"
+],
+"direta": "Atrito **cinético** = μ·N. No plano inclinado, N = m·g·cos θ é constante; logo, o atrito é **constante**, seja qual for a força do trabalhador.",
+"resolucao": "A caixa está **em movimento** o tempo todo: o atrito é **cinético**, dado por\nF_at = μ_c · N.\n\nNo plano inclinado, a força aplicada é **paralela** ao deslocamento, então não altera a força normal. A normal equilibra só a componente perpendicular do peso:\nN = m · g · cos θ (constante ao longo do plano).\n\nComo μ_c (mesma rugosidade) e N são constantes, **F_at é constante**. Reduzir a força aplicada altera a aceleração (a caixa desacelera até subir lentamente), mas não o atrito.\n\nA armadilha é confundir com o atrito **estático**, que acompanha a força aplicada até o limite.",
+"alts": {
+"A": "Atrito que cai e depois sobe trataria o atrito como dependente da força aplicada.",
+"B": "Atrito que cresce e depois cai também liga o atrito à força do trabalhador.",
+"C": "**Correta.** μ e N constantes no plano → atrito cinético constante.",
+"D": "Decréscimo final repete a confusão: reduzir a força não reduz o atrito cinético.",
+"E": "Mistura aumento e queda acompanhando a força aplicada: comportamento de atrito estático, não cinético."
+},
+"dica": "Corpo deslizando: F_at = μ_c·N, ponto. Só muda se mudar μ ou a normal."
+},
+"2025-109": {
+"materia": "Química",
+"tema": "Reações orgânicas: descarboxilação",
+"formulas": [],
+"direta": "O ácido anacárdico **perde o grupo –COOH como CO₂** sob aquecimento e vira cardanol: **descarboxilação**.",
+"resolucao": "O ácido anacárdico é um derivado do ácido salicílico: anel aromático com –OH, –COOH e uma longa cadeia lateral. O cardanol tem o anel, o –OH e a cadeia, mas **não tem o –COOH**.\n\nSob calor, ácidos com –OH em posição orto ao carboxila perdem CO₂ com facilidade:\nR–COOH → R–H + CO₂\n\nEssa perda do grupo carboxila é a **descarboxilação**.",
+"alts": {
+"A": "Hidrólise é a quebra de uma ligação com entrada de água; aqui sai CO₂.",
+"B": "«Fenilação» seria adição de grupo fenila; o anel já existia.",
+"C": "Esterificação é ácido + álcool → éster + água; não há álcool reagindo.",
+"D": "Hidrogenação é adição de H₂ a ligações duplas; o que muda é a saída do –COOH.",
+"E": "**Correta.** Saída do CO₂: descarboxilação."
+},
+"dica": "Compare reagente e produto: o grupo que **sumiu** dá o nome da reação."
+},
+"2025-110": {
+"materia": "Física",
+"tema": "Meia-vida",
+"formulas": [
+"meia-vida"
+],
+"direta": "26,5 ÷ 5,3 = **5 meias-vidas**. 2,00 mg ÷ 2⁵ = 2,00 ÷ 32 ≈ **0,06 mg**.",
+"resolucao": "Número de meias-vidas: n = 26,5 / 5,3 = **5**.\n\nA cada meia-vida, a massa cai à metade:\n2,00 → 1,00 → 0,50 → 0,25 → 0,125 → **0,0625 mg**.\n\nFórmula: m = m₀ / 2ⁿ = 2,00 / 32 = 0,0625 mg ≈ **0,06 mg**.",
+"alts": {
+"A": "2,00 mg é a massa inicial: ignora o decaimento.",
+"B": "1,00 mg é o que resta após **uma** meia-vida (5,3 anos).",
+"C": "0,40 mg divide 2,00 por 5 (decaimento linear). O decaimento é **exponencial**.",
+"D": "0,13 mg (≈ 0,125) corresponde a **4** meias-vidas: erro de contagem.",
+"E": "**Correta.** 5 meias-vidas: 2,00 / 32 ≈ 0,06 mg."
+},
+"dica": "Meia-vida divide por 2 a cada período. Nunca divida pelo número de períodos."
+},
+"2025-111": {
+"materia": "Ecologia e Meio Ambiente",
+"tema": "Biodigestão e eutrofização",
+"formulas": [],
+"direta": "Sobras ricas em **nitrogênio e fósforo**, se lançadas em rios, causam **eutrofização**. Dar destino sustentável a elas evita isso.",
+"resolucao": "Excrementos e restos de comida são muito ricos em **matéria orgânica e nutrientes (N e P)**. Despejados em corpos de água, provocam:\n1. proliferação de algas (excesso de nutrientes);\n2. bloqueio da luz e morte das algas;\n3. decomposição aeróbia intensa, que consome o O₂ dissolvido;\n4. mortandade de peixes.\n\nEssa sequência é a **eutrofização**. No biodigestor, o resíduo vira biogás e biofertilizante, aproveitados no campo em vez de chegarem aos rios.",
+"alts": {
+"A": "Bioacumulação envolve substâncias não degradáveis (metais, pesticidas) que se acumulam ao longo da cadeia; não é o caso de excrementos.",
+"B": "**Correta.** Excesso de nutrientes orgânicos na água leva à eutrofização.",
+"C": "A camada de ozônio é destruída por CFCs, não por resíduos orgânicos.",
+"D": "Inversão térmica é fenômeno atmosférico, ligado à poluição do ar em dias frios.",
+"E": "Chuva ácida vem de óxidos de enxofre e nitrogênio emitidos por combustão."
+},
+"dica": "Esgoto, esterco e fertilizante na água → eutrofização."
+},
+"2025-112": {
+"materia": "Biologia",
+"tema": "Vitaminas e doenças carenciais",
+"formulas": [],
+"direta": "Betacaroteno → **vitamina A**, cuja falta causa **cegueira noturna** (xeroftalmia).",
+"resolucao": "A vitamina A forma o **retinal**, parte da **rodopsina**, pigmento dos **bastonetes** da retina, responsáveis pela visão em pouca luz. Sem vitamina A, há dificuldade de enxergar no escuro (**nictalopia** ou cegueira noturna) e, em casos graves, xeroftalmia.\n\nO arroz dourado fornece betacaroteno, convertido em vitamina A no organismo.",
+"alts": {
+"A": "Hemofilia é doença genética ligada ao X, de coagulação; não é carencial.",
+"B": "Escorbuto é falta de **vitamina C**.",
+"C": "Raquitismo é falta de **vitamina D** (e de cálcio).",
+"D": "**Correta.** Falta de vitamina A → cegueira noturna.",
+"E": "Anemia perniciosa é falta de **vitamina B12** (absorção deficiente)."
+},
+"dica": "A → visão; C → escorbuto; D → raquitismo; K → coagulação; B12 → anemia perniciosa."
+},
+"2025-113": {
+"materia": "Física",
+"tema": "Força elétrica sobre o elétron",
+"formulas": [
+"newton"
+],
+"direta": "Elétron tem carga **negativa**: a força é **oposta ao campo**. Campo para cima → força para baixo → ponto **2**.",
+"resolucao": "A força elétrica é F = q · E.\n- Carga positiva: força **no sentido** de E.\n- Carga negativa (elétron): força **contrária** a E.\n\nNa Figura 2, o campo aponta **para cima**. O elétron sofre força **para baixo** e é desviado verticalmente para baixo enquanto atravessa a região B (trajetória parabólica, como num lançamento horizontal).\n\nNa tela, o ponto abaixo do centro é o **2**.",
+"alts": {
+"A": "Ponto 1 é o desvio **para cima**: seria o caso de uma carga positiva (força no sentido do campo).",
+"B": "**Correta.** Força oposta ao campo: desvio para baixo, ponto 2.",
+"C": "Ponto 3 seria desvio horizontal, que exigiria campo na horizontal.",
+"D": "Ponto 4 é desvio horizontal para o outro lado; o campo é vertical.",
+"E": "Ponto 5 é o centro: só sem campo, ou com força nula, o feixe iria reto."
+},
+"dica": "Antes de qualquer conta, olhe o **sinal da carga**: negativo inverte o sentido em relação ao campo."
+},
+"2025-114": {
+"materia": "Física",
+"tema": "Ressonância",
+"formulas": [
+"ondas"
+],
+"direta": "A taça quebra por **ressonância**, quando a voz tem a mesma **frequência** natural de vibração da taça.",
+"resolucao": "Todo objeto tem **frequências naturais** de vibração. Quando uma fonte externa vibra exatamente numa delas, a energia é transferida de forma muito eficiente e a amplitude da vibração do objeto cresce a cada ciclo: é a **ressonância**.\n\nSe a amplitude ultrapassar o limite de resistência do cristal, a taça quebra. O enunciado avisa que **não é a intensidade** (volume) que importa: é a **frequência** coincidir com a natural da taça.",
+"alts": {
+"A": "Reflexão não transfere energia acumulativamente para a taça; comprimento de onda não é a característica pedida.",
+"B": "**Correta.** Ressonância, por coincidência de frequências.",
+"C": "Interferência é superposição de ondas; velocidade do som não depende da voz.",
+"D": "Ressonância está certo, mas timbre é o «formato» da onda (harmônicos), não a frequência que precisa coincidir.",
+"E": "Amplitude é a intensidade, que o enunciado explicitamente descarta."
+},
+"dica": "Ressonância ↔ frequência igual à natural. Amplitude é intensidade; timbre é qualidade do som."
+},
+"2025-115": {
+"materia": "Química",
+"tema": "Oxidação de álcool secundário a cetona",
+"formulas": [],
+"direta": "Borneol (C₁₀H₁₈O), álcool secundário, perde **2 H** ao oxidar: cânfora = **C₁₀H₁₆O**.",
+"resolucao": "Na oxidação de um **álcool secundário**:\nR₂CH–OH → R₂C=O + 2 H (na forma de H₂O com o oxidante)\n\nO carbono do álcool perde **um H** e o oxigênio perde **o H da hidroxila**. O esqueleto de carbonos e o número de oxigênios não mudam.\n\nO borneol é **C₁₀H₁₈O** (monoterpeno: 10 carbonos). A cânfora fica **C₁₀H₁₆O**.",
+"alts": {
+"A": "C₉: perderia um carbono, o que não ocorre numa oxidação de álcool.",
+"B": "C₉H₁₇O nem é fórmula possível de molécula neutra estável (número ímpar de H com O e C).",
+"C": "**Correta.** C₁₀H₁₈O − 2 H = C₁₀H₁₆O.",
+"D": "C₁₀H₁₆O₂ adiciona um oxigênio: seria oxidação a ácido, que não ocorre com álcool secundário.",
+"E": "C₁₀H₁₈O₂ mantém os H e soma um O: não corresponde à formação da cetona."
+},
+"dica": "Álcool 1º → aldeído → ácido; álcool 2º → cetona (para aí); álcool 3º não oxida em condições brandas."
+},
+"2025-116": {
+"materia": "Biologia",
+"tema": "Ambientes extremos favorecem endemismo",
+"formulas": [],
+"direta": "Condições extremas e restritas (solo ácido, raso, pobre, 70 °C) selecionam espécies muito especializadas e de **distribuição restrita**: **endêmicas**.",
+"resolucao": "As cangas são «ilhas» de ambiente extremo cercadas por paisagens diferentes. Só sobrevivem nelas espécies com adaptações muito específicas. Essas espécies, por sua vez, não sobrevivem bem fora dali.\n\nResultado: alta diversidade de espécies que **só existem naquele local**, ou seja, **endêmicas**. O próprio texto fala em «distribuição restrita».",
+"alts": {
+"A": "Exóticas vêm de fora e raramente se estabelecem em ambientes tão extremos.",
+"B": "Migratórias se deslocam entre ambientes; a seleção ali favorece fixação e especialização.",
+"C": "**Correta.** Ambiente restrito e extremo → espécies endêmicas.",
+"D": "«Dominantes» não descreve a distribuição restrita que o texto destaca.",
+"E": "Generalistas toleram condições variadas e se espalham; o texto fala de distribuição **restrita**."
+},
+"dica": "«Distribuição restrita» é sinônimo de endemismo."
+},
+"2025-117": {
+"materia": "Química",
+"tema": "Deslocamento de equilíbrio (Le Chatelier)",
+"formulas": [],
+"direta": "Aumentar a pressão parcial de um **reagente gasoso** (Cl₂) desloca o equilíbrio para os produtos e favorece TiCl₄.",
+"resolucao": "TiO₂(s) + 2 Cl₂(g) ⇌ TiCl₄(g) + O₂(g)   ΔH = +175 kJ/mol\n\nAnalise cada perturbação pelo princípio de Le Chatelier:\n- **Pressão total:** 2 mol de gás de cada lado → **não desloca**.\n- **Temperatura:** reação **endotérmica** → aquecer favorece os produtos; **resfriar desfavorece**.\n- **p(O₂)↑:** O₂ é produto → desloca para os **reagentes**.\n- **p(Cl₂)↑:** Cl₂ é reagente → desloca para os **produtos**. ✔\n- **TiO₂:** sólido, atividade constante → **não desloca**.",
+"alts": {
+"A": "Há 2 mol de gás em cada lado: a pressão total não muda o equilíbrio.",
+"B": "A reação é endotérmica: diminuir a temperatura desloca para os **reagentes**.",
+"C": "O₂ é produto: aumentar sua pressão parcial **consome** TiCl₄.",
+"D": "**Correta.** Mais reagente gasoso → equilíbrio para a direita.",
+"E": "Sólidos não entram na expressão de K: mudar a quantidade de TiO₂ não desloca o equilíbrio."
+},
+"dica": "Antes de responder sobre pressão, conte os mols **gasosos** de cada lado. Sólidos não contam."
+},
+"2025-118": {
+"materia": "Física",
+"tema": "Pressão de uma coluna: p = ρ·g·h",
+"formulas": [
+"hidrostatica"
+],
+"direta": "p = ρ·g·h ⇒ h = 10⁴ / (1 250 × 10) = **0,80 m**. A área não interfere.",
+"resolucao": "Uma pilha uniforme de altura h exerce sobre a base:\np = Peso / Área = (ρ · A · h · g) / A = **ρ · g · h**\n\nA área **se cancela**: o limite depende só da altura.\n\nh_máx = p_máx / (ρ · g) = 10⁴ / (1 250 × 10) = 10⁴ / 12 500 = **0,80 m**.",
+"alts": {
+"A": "0,16 m divide o resultado correto pelos 5 (de 50 m²/10): usa a área de forma indevida.",
+"B": "0,50 m não sai da relação p = ρgh com os dados.",
+"C": "**Correta.** 0,80 m.",
+"D": "1,60 m é o dobro: típico de usar g = 5 ou dividir a densidade por 2.",
+"E": "8,00 m esquece a gravidade: 10⁴ / 1 250."
+},
+"dica": "Pressão de coluna (líquido ou sólido empilhado uniforme) = ρgh, independentemente da área."
+},
+"2025-119": {
+"materia": "Física",
+"tema": "Associação de geradores não ideais em série",
+"formulas": [
+"ohm",
+"potencia-eletrica"
+],
+"direta": "Cada placa: ε = 40 V e r = (40 − 34)/7,5 = 0,8 Ω. **3 em série** dão 102 V em operação (dentro de 100 ± 5 V): equivalente de **120 V e 2,4 Ω**.",
+"resolucao": "**1. Resistência interna de uma placa.** Gerador real: U = ε − r·i.\n34 = 40 − r · 7,5 ⇒ r = 6/7,5 = **0,8 Ω**.\n\n**2. Quantas placas.** A bomba precisa de 95 a 105 V. Em série, as tensões de operação se somam:\n- 2 placas: 68 V ✘\n- **3 placas: 102 V ✔** (menor número possível)\n- 4 placas: 136 V ✘ (acima de 105 V)\n\n**3. Gerador equivalente (série):** ε_eq = 3 × 40 = **120 V**; r_eq = 3 × 0,8 = **2,4 Ω**.\n\nConferência: com i = 7,5 A, U = 120 − 2,4 × 7,5 = 102 V ✔.",
+"alts": {
+"A": "136 V e 3,2 Ω são 4 placas: não é o menor número e ainda passaria de 105 V.",
+"B": "**Correta.** 3 placas em série: 120 V de fem e 2,4 Ω.",
+"C": "5,3 Ω vem de ε/i = 40/7,5, tratando a fem toda como queda interna. A resistência interna usa só a **diferença** 40 − 34.",
+"D": "102 V é a tensão de **operação** (nos terminais), não a fem. O diagrama pede o gerador equivalente: ε e r.",
+"E": "Junta os dois erros: usa a tensão de operação como fem e r = 40/7,5."
+},
+"dica": "Gerador real: U = ε − r·i. Em série: fems e resistências internas se somam."
+},
+"2025-120": {
+"materia": "Física",
+"tema": "Cinemática: tempo para atravessar um feixe",
+"formulas": [
+"velocidade-media",
+"notacao-unidades"
+],
+"direta": "Atravessar **completamente** o feixe exige percorrer 15 + 20 = **35 cm**. O caso crítico é o mais rápido (5 m/s): t = 0,35/5 = **70 ms**.",
+"resolucao": "Para o corpo atravessar completamente o feixe, a frente do corpo entra no feixe e só termina quando as costas saem: distância = **d + espessura** = 15 cm + 20 cm = **0,35 m**.\n\nO sistema precisa detectar **todos** os movimentos, então é dimensionado pelo **mais rápido** (o que passa em menos tempo), que é 5,0 m/s:\nt = 0,35 / 5,0 = 0,07 s = **70 ms**.\n\nSe o tempo de resposta fosse maior que 70 ms, um invasor correndo atravessaria o feixe sem ser detectado.",
+"alts": {
+"A": "30 ms usa só o diâmetro do feixe (0,15/5). Esquece a espessura do corpo.",
+"B": "**Correta.** 0,35 m ÷ 5 m/s = 70 ms.",
+"C": "300 ms usa o feixe (0,15 m) e o movimento **mais lento** (0,5 m/s).",
+"D": "400 ms usa só a espessura (0,20 m) e o movimento mais lento.",
+"E": "700 ms usa a distância certa (0,35 m), mas o movimento **mais lento**: o invasor correndo passaria sem ser detectado."
+},
+"dica": "Atravessar «completamente» = comprimento do obstáculo + comprimento do corpo (como trem atravessando ponte)."
+},
+"2025-121": {
+"materia": "Química",
+"tema": "Aminas são bases: neutralização",
+"formulas": [],
+"direta": "A dimetilamina é uma **base**. O vinagre (ácido acético) a transforma em **sal**, que não evapora.",
+"resolucao": "Aminas têm par de elétrons livre no nitrogênio e são **bases de Lewis/Brønsted**:\n(CH₃)₂NH + CH₃COOH → (CH₃)₂NH₂⁺ CH₃COO⁻\n\nO produto é um **sal** (composto iônico), com forças de atração muito mais fortes que as intermoleculares da amina. Ele é **não volátil**: a substância tóxica deixa de evaporar quando a temperatura sobe ao longo do dia.",
+"alts": {
+"A": "A amina é solúvel em água, mas continua volátil na solução: diluir não impede a evaporação.",
+"B": "**Correta.** Reação ácido-base forma um sal iônico não volátil.",
+"C": "Óleo de soja é apolar e não reage com a amina; não evita a evaporação.",
+"D": "NaCl é sal neutro: não reage com a amina.",
+"E": "Bicarbonato é **básico** (em água): não neutraliza outra base."
+},
+"dica": "Para «prender» uma substância volátil, transforme-a em composto iônico (sal)."
+},
+"2025-122": {
+"materia": "Física",
+"tema": "Indução eletromagnética e efeito Joule",
+"formulas": [
+"potencia-eletrica"
+],
+"direta": "O campo magnético **variável** induz **correntes elétricas** (de Foucault) no fundo metálico da panela, que esquenta por **efeito Joule**.",
+"resolucao": "Pela **lei de Faraday**, um fluxo magnético variável induz força eletromotriz em um condutor. No fundo metálico da panela surgem **correntes parasitas** (de Foucault).\n\nEssas correntes circulam no metal, que tem resistência elétrica, e dissipam energia: P = R·i² (**efeito Joule**). Por isso só a panela esquenta; o vidro cerâmico (isolante) não conduz essas correntes e só aquece por contato com a panela.\n\nEsse é o motivo de panelas de vidro ou alumínio comum não funcionarem bem em fogões de indução.",
+"alts": {
+"A": "Imantar a panela não gera calor. O aquecimento vem das correntes induzidas.",
+"B": "O campo não «movimenta átomos de ferro concentrados no fundo»: induz correntes de elétrons livres.",
+"C": "Não é radiação atravessando o vidro: o aquecimento ocorre **dentro** do metal, por corrente.",
+"D": "**Correta.** Corrente induzida + resistência do metal → efeito Joule.",
+"E": "Não há convecção relevante entre a bobina e o vidro; o calor nasce na panela."
+},
+"dica": "Campo magnético variável + condutor = corrente induzida (Faraday). Corrente + resistência = calor (Joule)."
+},
+"2025-123": {
+"materia": "Biologia",
+"tema": "Questão anulada: doador de elétrons na fotossíntese",
+"formulas": [],
+"direta": "**Anulada pelo INEP.** Para estudo: o H₂S é o **doador de elétrons**; na fotossíntese oxigênica esse papel é da **água**.",
+"resolucao": "**Questão anulada pelo INEP: não conta na nota.**\n\nPara estudo: na fotossíntese anoxigênica, as bactérias usam **H₂S como doador de elétrons** e liberam enxofre, não O₂:\nCO₂ + 2 H₂S → (CH₂O) + H₂O + 2 S\n\nNa fotossíntese oxigênica, o doador é a **água**, cuja quebra (fotólise) libera O₂:\nCO₂ + 2 H₂O → (CH₂O) + H₂O + O₂\n\nFoi esse experimento comparativo (van Niel) que mostrou que o O₂ liberado pelas plantas vem da água, e não do CO₂.",
+"alts": {
+"A": "ATP é fonte de energia, produzida na fase clara; não é doador de elétrons.",
+"B": "NADPH é o **aceptor reduzido** que carrega elétrons para o ciclo de Calvin; não o doador original.",
+"C": "O oxigênio é produto da fotólise, análogo ao enxofre na anoxigênica.",
+"D": "A clorofila absorve luz; equivale à bacterioclorofila, não ao H₂S.",
+"E": "Água: o doador de elétrons, papel análogo ao H₂S."
+},
+"dica": "Mesmo anulada, a analogia H₂S ↔ H₂O é recorrente: o O₂ da fotossíntese vem da água."
+},
+"2025-124": {
+"materia": "Química",
+"tema": "Pilhas: ΔE = E(redução) − E(oxidação)",
+"formulas": [
+"eletroquimica"
+],
+"direta": "Escurecer: O₂ reduz e Ag oxida: 1,23 − (−0,69) = **+1,92 V**. Clarear: Ag₂S reduz e Al oxida: −0,69 − (−1,68) = **+0,99 V**.",
+"resolucao": "ΔE° = E°(espécie que **reduz**) − E°(espécie que **oxida**). Reação espontânea tem ΔE° > 0.\n\n**Escurecimento:** a prata metálica é oxidada a Ag₂S (inverso da 1ª semirreação), e o O₂ do ar é reduzido:\nΔE° = (+1,23) − (−0,69) = **+1,92 V**.\n\n**Clareamento:** o Ag₂S é reduzido de volta a Ag, e o **alumínio** (mais redutor, E° mais negativo) é oxidado:\nΔE° = (−0,69) − (−1,68) = **+0,99 V**.\n\nO NaCl da solução serve de eletrólito, permitindo o fluxo de íons entre a prata e o papel alumínio.",
+"alts": {
+"A": "+0,54 V soma 1,23 + (−0,69): somou em vez de subtrair. +2,37 V viria de outra combinação errada.",
+"B": "**Correta.** +1,92 V e +0,99 V.",
+"C": "Sinais trocados: uma pilha espontânea não pode ter ΔE° negativo.",
+"D": "+2,61 V e +1,29 V vêm de combinar os potenciais com sinal errado (por exemplo, multiplicar pelos coeficientes, o que não se faz).",
+"E": "Sinais negativos indicariam processos não espontâneos, mas ambos ocorrem sozinhos."
+},
+"dica": "Potencial-padrão **não** se multiplica pelo coeficiente da equação. ΔE° = E°red(cátodo) − E°red(ânodo)."
+},
+"2025-125": {
+"materia": "Química",
+"tema": "Gases ideais + estequiometria + rendimento",
+"formulas": [
+"gases",
+"estequiometria"
+],
+"direta": "PV = nRT dá 0,108 mol de gás. Cada NH₄HCO₃ gera **3 mol** de gás: 0,036 mol; com 80%: 0,045 mol × 79 ≈ **3,5 g**.",
+"resolucao": "**1. Mols de gás necessários** (T em kelvin!):\nn = PV / RT = (1,00 × 4,00) / (0,082 × 453) ≈ **0,1077 mol** de gases.\n\n**2. Estequiometria:** 1 NH₄HCO₃ → 3 gases (NH₃ + CO₂ + H₂O). Mols de sal = 0,1077 / 3 ≈ **0,0359 mol**.\n\n**3. Rendimento de 80%:** é preciso usar **mais** reagente:\nn_real = 0,0359 / 0,80 ≈ **0,0449 mol**.\n\n**4. Massa:** 0,0449 × 79 ≈ **3,5 g**.",
+"alts": {
+"A": "2,3 g **multiplica** por 0,80 em vez de dividir: com rendimento menor, precisa-se de mais reagente, não menos.",
+"B": "**Correta.** ≈ 3,5 g.",
+"C": "5,9 g usa T = 273 K (condições normais) em vez de 453 K.",
+"D": "6,8 g esquece que são **3** mols de gás por mol de sal (usa 0,1077 mol) e multiplica por 0,8.",
+"E": "8,9 g usa a temperatura em **Celsius** (180) na equação dos gases."
+},
+"dica": "Equação dos gases: **sempre em kelvin**. Rendimento < 100% → divida pela fração para saber quanto usar."
+},
+"2025-126": {
+"materia": "Física",
+"tema": "Composição de velocidades (vetores)",
+"formulas": [
+"velocidade-media"
+],
+"direta": "Velocidade desejada (em relação ao solo): 200 E, 200 N, 10 ↑ km/h. Subtraindo o vento: **170 E, 220 N, 11 ↑**.",
+"resolucao": "**1. Velocidade em relação ao solo** (6 min = 0,1 h):\n- Leste: 20 / 0,1 = 200 km/h\n- Norte: 20 / 0,1 = 200 km/h\n- Vertical: 1 / 0,1 = 10 km/h para cima\n\n**2. Composição:** v_solo = v_avião/ar + v_vento ⇒ v_avião/ar = v_solo − v_vento.\nVento: +30 Leste, −20 Norte (20 para Sul), −1 vertical (para baixo).\n- Leste: 200 − 30 = **170 km/h**\n- Norte: 200 − (−20) = **220 km/h**\n- Vertical: 10 − (−1) = **11 km/h para cima**\n\nIntuição: o vento empurra para leste, então o piloto faz menos esforço nessa direção; empurra para sul e para baixo, então o piloto compensa com mais para norte e para cima.",
+"alts": {
+"A": "Soma o vento em vez de compensá-lo, e ainda inverte os sentidos.",
+"B": "Soma o vento: 200 + 30 = 230. O piloto deve **descontar** o que o vento já faz.",
+"C": "Ignora o vento e ainda erra o sentido (Oeste).",
+"D": "**Correta.** 170 E, 220 N, 11 para cima.",
+"E": "Componente Norte errada: 200 − 20 = 180 trata o vento como se soprasse para Norte."
+},
+"dica": "Velocidade relativa ao ar = velocidade desejada (solo) − velocidade do vento, componente por componente."
+},
+"2025-127": {
+"materia": "Química",
+"tema": "Catalisador: abaixa a energia de ativação",
+"formulas": [],
+"direta": "A enzima (catalisador) **abaixa o pico** (energia de ativação) e **não muda** as energias de A e B nem o ΔH: gráfico **C**.",
+"resolucao": "Um catalisador oferece um **caminho alternativo** com menor energia de ativação. Ele **não altera**:\n- a energia dos reagentes (A);\n- a energia dos produtos (B);\n- portanto, o ΔH da reação.\n\nNo gráfico correto, as duas curvas partem do mesmo nível A, chegam ao mesmo nível B e a pontilhada (com enzima) tem o **pico mais baixo**. É o **C**.",
+"alts": {
+"A": "Altera a energia dos reagentes. O catalisador não muda A.",
+"B": "Altera a energia do produto (muda o ΔH). Catalisador não muda o ΔH.",
+"C": "**Correta.** Mesmo início, mesmo fim, pico menor com enzima.",
+"D": "Pico **maior** com a enzima: seria um inibidor, não um catalisador.",
+"E": "Muda os níveis de A e B: altera o ΔH, o que um catalisador não faz."
+},
+"dica": "Catalisador: só o «morro» diminui. Pontos de partida e chegada ficam iguais."
+},
+"2025-128": {
+"materia": "Física",
+"tema": "Sensibilidade = inclinação da reta R(T)",
+"formulas": [
+"funcao-afim"
+],
+"direta": "Em R = A + BT, a **sensibilidade** é B (quanto R varia por grau). As retas **mais inclinadas** são as dos sensores **2 e 5**.",
+"resolucao": "Um sensor é tanto mais **sensível** quanto maior a variação da resistência para uma mesma variação de temperatura:\nsensibilidade = ΔR / ΔT = **B** (coeficiente angular da reta).\n\nLendo o gráfico entre −50 °C e ≈ 320 °C (ΔT ≈ 370 °C):\n- Sensor 1: 225 → 229 Ω ⇒ ≈ 0,01 Ω/°C\n- Sensor 2: 75 → 225 Ω ⇒ ≈ **0,40 Ω/°C**\n- Sensor 3: 145 → 168 Ω ⇒ ≈ 0,06 Ω/°C\n- Sensor 4: 90 → 148 Ω ⇒ ≈ 0,16 Ω/°C\n- Sensor 5: 65 → 145 Ω ⇒ ≈ **0,22 Ω/°C**\n\nAs maiores inclinações são as dos sensores **2 e 5**. O valor da resistência (onde a reta está) não importa: importa o quanto ela **sobe**.",
+"alts": {
+"A": "O sensor 1 tem a **maior resistência**, mas a reta é quase horizontal (≈ 0,01 Ω/°C): é o **menos** sensível. Confunde valor com variação.",
+"B": "Sensores 1 e 3 são justamente os de menor inclinação: as retas mais altas, não as mais íngremes.",
+"C": "O 3 varia só ≈ 0,06 Ω/°C; o 5 (≈ 0,22 Ω/°C) é mais sensível.",
+"D": "O 4 (≈ 0,16 Ω/°C) fica atrás do 5 (≈ 0,22 Ω/°C). As retas 4 e 5 parecem paralelas, mas a 5 começa mais baixo e termina quase no mesmo ponto: é mais inclinada.",
+"E": "**Correta.** Sensores 2 (≈ 0,40 Ω/°C) e 5 (≈ 0,22 Ω/°C): as maiores inclinações."
+},
+"dica": "Sensibilidade = inclinação, não valor. Uma reta alta e plana é **pouco** sensível."
+},
+"2025-129": {
+"materia": "Biologia",
+"tema": "Controle de vetores: o caramujo da esquistossomose",
+"formulas": [],
+"direta": "O ácido úsnico é **muito eficiente contra moluscos aquáticos**, e o caramujo *Biomphalaria* é hospedeiro intermediário da **esquistossomose**.",
+"resolucao": "Associe cada teste a uma doença e à eficiência:\n- Moluscos aquáticos (adultos): **alta** → caramujo *Biomphalaria*, hospedeiro do *Schistosoma mansoni* → **esquistossomose**.\n- *Aedes aegypti* (larvas): baixa → dengue e febre amarela urbana.\n- Bacilo de Koch: média → tuberculose.\n- Pernilongo (larvas): média.\n- Platelmintos: ineficiente.\n\nAtenção à pegadinha: o *Schistosoma* é um platelminto e o ácido é **ineficiente** contra ele. Mas o controle se faz pelo **caramujo**, interrompendo o ciclo, e é aí que o composto é mais eficaz.",
+"alts": {
+"A": "**Correta.** Alta eficiência contra o caramujo hospedeiro.",
+"B": "Febre amarela é transmitida pelo *Aedes*, contra o qual a eficiência é **baixa**.",
+"C": "Coqueluche é causada pela bactéria *Bordetella pertussis*, não testada.",
+"D": "Tuberculose (bacilo de Koch) teve só **média** eficiência.",
+"E": "Dengue: *Aedes*, eficiência **baixa**."
+},
+"dica": "Esquistossomose = caramujo (*Biomphalaria*) + água doce. Controlar o hospedeiro interrompe o ciclo."
+},
+"2025-130": {
+"materia": "Física",
+"tema": "Resistor de proteção em série (divisor de tensão)",
+"formulas": [
+"ohm"
+],
+"direta": "Em **série**, a corrente é a mesma e a tensão se divide na proporção das resistências. Para R_C ficar com U, R_P deve ficar com 0,2U: **R_P = 0,2 R_C**.",
+"resolucao": "A fonte fornece **1,2 U** (20% acima da tensão U do aparelho). É preciso que **0,2 U** fique em outro resistor.\n\n- Em **paralelo**, R_C ficaria com a tensão total da fonte (1,2 U): não resolve.\n- Em **série**, a corrente i é única e as tensões se somam:\nU_C = R_C · i = U\nU_P = R_P · i = 0,2 U\n\nDividindo: R_P / R_C = 0,2 / 1 ⇒ **R_P = 0,2 R_C**.",
+"alts": {
+"A": "Em paralelo, o equipamento continua submetido a 1,2 U. Não protege.",
+"B": "Paralelo de novo: não reduz a tensão sobre R_C.",
+"C": "Série está certo, mas R_P = 1,2 R_C ficaria com mais tensão que o aparelho: R_C receberia menos da metade da fonte.",
+"D": "R_P = 2,2 R_C deixaria R_C com só 1,2U/3,2 ≈ 0,375U.",
+"E": "**Correta.** Série com R_P = 0,2 R_C."
+},
+"dica": "Para «tirar» tensão de um aparelho, use resistor em **série**. Paralelo mantém a mesma tensão."
+},
+"2025-131": {
+"materia": "Química",
+"tema": "Estequiometria com excesso de reagente",
+"formulas": [
+"estequiometria"
+],
+"direta": "9,3 kg de Nb = 100 mol. Al : Nb = 10 : 6 ⇒ 166,7 mol de Al = 4,5 kg. Com **10% de excesso**: 4,5 × 1,1 ≈ **5,0 kg**.",
+"resolucao": "**1. Mols de Nb:** 9 300 g / 93 g/mol = **100 mol**.\n\n**2. Proporção da equação:** 10 Al : 6 Nb.\nn(Al) = 100 × 10/6 ≈ **166,7 mol**.\n\n**3. Massa estequiométrica:** 166,7 × 27 ≈ **4 500 g = 4,5 kg**.\n\n**4. Excesso de 10%:** 4,5 × 1,10 = **4,95 kg ≈ 5,0 kg**.",
+"alts": {
+"A": "2,7 kg usa 100 mol de Al (proporção 1 : 1), ignorando os coeficientes 10 : 6.",
+"B": "3,0 kg aplica o excesso de 10% sobre o valor errado de 2,7 kg.",
+"C": "4,1 kg **desconta** 10% (4,5 × 0,9) em vez de acrescentar.",
+"D": "4,5 kg é a massa estequiométrica: esquece o excesso de 10%.",
+"E": "**Correta.** 4,5 kg + 10% ≈ 5,0 kg."
+},
+"dica": "Excesso de x% de um reagente: calcule o estequiométrico e multiplique por (1 + x/100)."
+},
+"2025-132": {
+"materia": "Física",
+"tema": "Questão anulada: nível sonoro (escala logarítmica)",
+"formulas": [
+"exponencial-log",
+"ondas"
+],
+"direta": "**Anulada pelo INEP.** Para estudo: 10 000 fontes iguais multiplicam a intensidade por 10⁴, o que soma **40 dB**: 100 + 40 = 140 dB.",
+"resolucao": "**Questão anulada pelo INEP: não conta na nota.**\n\nPara estudo: N = 10 · log(I/I₀). Fontes independentes somam **intensidades**, não decibéis:\nI_total = 10 000 · I ⇒ N_total = 10 · log(10⁴ · I/I₀) = 10 · 4 + 10 · log(I/I₀) = **40 + 100 = 140 dB**.\n\nRegra prática: multiplicar a intensidade por 10 soma 10 dB; por 10ⁿ soma 10n dB.",
+"alts": {
+"A": "60 dB é o nível de conversa normal; ignora a soma das fontes.",
+"B": "104 dB soma só 4 dB (log de 10⁴ sem o fator 10).",
+"C": "140 dB: resultado do modelo logarítmico.",
+"D": "400 dB soma ou multiplica decibéis de forma linear.",
+"E": "800 dB idem: decibel não se soma linearmente."
+},
+"dica": "Mesmo anulada, a ideia cai muito: decibéis não se somam; intensidades sim."
+},
+"2025-133": {
+"materia": "Química",
+"tema": "Superfícies oleofóbicas e hidrofílicas",
+"formulas": [],
+"direta": "A camada mais externa (**surfactante**) repele óleo e deixa a água passar: o óleo fica retido **no surfactante**.",
+"resolucao": "O dispositivo é uma membrana **seletiva**: a camada que entra em contato com a mistura é o **surfactante**, com uma parte que repele o óleo (**superoleofóbica**) e uma parte que interage com a água (**hidrofílica**).\n\nAssim, a água molha a superfície e atravessa as camadas e a malha; o óleo **não molha** a camada de surfactante e fica retido sobre ela.\n\nAs camadas de polímero e sílica dão rugosidade e sustentação (aumentam o efeito de repulsão), mas o contato seletivo com o óleo acontece na camada externa.",
+"alts": {
+"A": "**Correta.** O surfactante, na superfície, repele o óleo e o retém.",
+"B": "O polímero superior serve de ancoragem para o surfactante; o óleo não chega a ele.",
+"C": "A sílica cria rugosidade em escala nanométrica, que intensifica a repulsão, mas não é onde o óleo fica.",
+"D": "A camada inferior está mais distante da mistura; a água chega lá, o óleo não.",
+"E": "A malha é só o suporte mecânico; a água a atravessa."
+},
+"dica": "Em separação por membrana, a seletividade está na camada que **toca primeiro** a mistura."
+},
+"2025-134": {
+"materia": "Química",
+"tema": "Solubilidade em água: ligações de hidrogênio",
+"formulas": [],
+"direta": "O **estriol** tem **3 grupos –OH**, mais que os outros: faz mais ligações de hidrogênio com a água e é o mais solúvel.",
+"resolucao": "Todos têm o mesmo esqueleto esteroide (grande e **apolar**). O que diferencia a solubilidade em água são os **grupos polares** capazes de formar **ligações de hidrogênio**:\n- **Estriol**: 3 –OH ✔ (o maior número)\n- Estradiol: 2 –OH\n- Novestrol: 2 –OH (mais a tripla C≡CH, apolar)\n- Estrona: 1 –OH + 1 C=O (cetona só **aceita** ligação de H)\n- Noretindrona: 1 –OH + 1 C=O\n\nMais –OH → mais interações com a água → **maior solubilidade**.",
+"alts": {
+"A": "Estradiol tem 2 –OH: menos que o estriol.",
+"B": "**Correta.** 3 –OH: o máximo de ligações de hidrogênio.",
+"C": "Estrona tem 1 –OH e 1 C=O; a carbonila só recebe ligação de H.",
+"D": "Novestrol tem 2 –OH e um grupo etinila apolar.",
+"E": "Noretindrona tem 1 –OH e 1 C=O, sem anel aromático com fenol."
+},
+"dica": "Mesmo esqueleto: ganha quem tiver mais grupos que fazem ligação de hidrogênio (–OH, –NH, –COOH)."
+},
+"2025-135": {
+"materia": "Física",
+"tema": "Espectro: frequência maior → comprimento de onda menor",
+"formulas": [
+"ondas"
+],
+"direta": "A frequência emitida **aumenta** (vermelho → verde), então o comprimento de onda **diminui**: o pico se desloca para a **esquerda** (~550 nm). Gráfico **A**.",
+"resolucao": "Para a luz: c = λ · f, com c constante. Frequência maior ⇒ **comprimento de onda menor**.\n\nA Figura 2 mostra a cor do sensor indo de vermelho-laranja (~600 nm) para **verde** (~500–560 nm) com o tempo: a frequência aumenta.\n\nNo espectro de fotoluminescência (eixo x em comprimento de onda), o pico deve **se deslocar para valores menores**: de ~600 nm para ~550 nm. É o gráfico **A**.",
+"alts": {
+"A": "**Correta.** Pico final em ~550 nm: comprimento de onda menor, frequência maior.",
+"B": "Desloca o pico para **maiores** λ (~640 nm): frequência menor, cor mais vermelha. Oposto do observado.",
+"C": "Só reduz a intensidade, mantendo 600 nm: a cor não mudaria.",
+"D": "Só aumenta a intensidade em 600 nm: a cor também não mudaria.",
+"E": "Espectros iguais: nenhuma mudança, contradiz a Figura 2."
+},
+"dica": "Cor ↔ comprimento de onda. Vermelho (λ grande, f pequena) → violeta (λ pequeno, f grande)."
+}
+}

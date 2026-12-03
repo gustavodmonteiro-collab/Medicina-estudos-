@@ -552,7 +552,7 @@ function expCard(q, pick){
     <div><div class="eyebrow" style="margin-bottom:6px">Resolução completa</div><div class="exp">${md(e.resolucao)}</div></div>
     ${fs.length?`<div class="row">${fs.map(f=>`<a class="chip" href="#formulas" data-fgo="${f.id}">Fórmula: ${esc(f.nome)}</a>`).join("")}</div>`:""}
     <div><div class="eyebrow" style="margin-bottom:6px">Alternativa por alternativa, em detalhe</div>${alts}</div>
-    ${e.dica?`<p class="peso small" style="--c:var(--pen)"><b>Para não errar de novo:</b> ${esc(e.dica)}</p>`:""}
+    ${e.dica?`<p class="peso small" style="--c:var(--pen)"><b>Para não errar de novo:</b> ${md(e.dica).replace(/^<p>|<\/p>$/g,"")}</p>`:""}
     ${q.ap?`<p class="muted small">Comentário do caderno do ${esc(AP_SRC)}, reorganizado em resposta direta, resolução e alternativas.</p>`:""}
   </section>`;
 }
