@@ -182,7 +182,7 @@ details[open] summary::after{content:" −"}
 .qtext ol.alts li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
 .qtext ol.alts li::before{content:attr(data-l);width:24px;height:24px;border-radius:50%;background:var(--pen);color:var(--card);font:700 12px/24px var(--f-body);text-align:center;margin-top:2px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs nav{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabs nav{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;color:var(--muted);text-decoration:none;font-size:.64rem;font-weight:600}
 .tabs a[aria-current="page"]{color:var(--pen)}
 .loading{min-height:60vh;display:grid;place-items:center;text-align:center}
@@ -190,6 +190,19 @@ details[open] summary::after{content:" −"}
 textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:10px;font:12px/1.4 var(--f-mono)}
 input[type=number]{width:90px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card)}
 @media (max-width:420px){.hbar{grid-template-columns:minmax(0,1fr) 70px 46px}.ans .bub{width:34px;height:34px}.tri .k b{font-size:1rem}}
+.search{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:4px 6px 4px 12px;color:var(--muted)}
+.search:focus-within{border-color:var(--pen);color:var(--pen)}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;padding:10px 0;outline:none}
+.search input::-webkit-search-cancel-button{display:none}
+.sfil select{border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:var(--card);color:inherit;font:inherit;font-size:.88rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sr-item{align-items:start}
+.ssnip{font-size:.84rem;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ssnip mark{background:var(--pen-soft);color:var(--ink);border-radius:3px;padding:0 2px;font-weight:600}
+.sr-item .area-dot{margin-top:6px}
+details.man summary{font-size:1.02rem;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.manico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--pen-soft);color:var(--pen);flex:none}
+.tabs a{font-size:.6rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -197,6 +210,7 @@ input[type=number]{width:90px;border:1px solid var(--line);border-radius:10px;pa
 <div class="tabs" id="tabs" hidden><nav>
   <a href="#inicio" data-tab="inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
   <a href="#treinar" data-tab="treinar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M12 6h8M12 12h8M12 18h8"/></svg>Treinar</a>
+  <a href="#buscar" data-tab="buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</a>
   <a href="#apostas" data-tab="apostas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Apostas</a>
   <a href="#formulas" data-tab="formulas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4H7l6 8-6 8h10"/></svg>Fórmulas</a>
   <a href="#erros" data-tab="erros"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M9 11l6 6M15 11l-6 6"/></svg>Erros</a>
@@ -354,7 +368,7 @@ function groupStats(key){
 }
 
 /* ---------- rotas ---------- */
-const views = {inicio, treinar, questao, resultado, erros, desempenho, formulas, apostas};
+const views = {inicio, treinar, questao, resultado, erros, desempenho, formulas, apostas, buscar, manual};
 function route(){
   const v = (location.hash||"#inicio").slice(1);
   const fn = views[v] || inicio;
@@ -378,7 +392,8 @@ function inicio(){
   const notas = Object.keys(AREAS).map(k => ({k, r: notaEstimada(k, ids)}));
   const nExp = Object.keys(EXP).filter(id=>BY[id] && !BY[id].ap).length;
   $app.innerHTML = `<div class="wrap stack">
-    <div class="stack tight"><span class="brand">${logo()} Rumo ao 800</span><h1>${hi}. Bora fazer questão?</h1></div>
+    <div class="stack tight"><div class="row between"><span class="brand">${logo()} Rumo ao 800</span><a class="chip" href="#manual" aria-label="Manual de instruções"><b>?</b> Manual</a></div><h1>${hi}. Bora fazer questão?</h1></div>
+    ${!Object.keys(S.ans).length?`<a class="card hero stack tight" href="#manual" style="text-decoration:none;color:inherit"><div class="eyebrow">Primeira vez aqui?</div><h3>Leia o manual em 5 minutos</h3><p class="muted small">O que cada tela faz, como ler o peso TRI e como montar a rotina para os 800.</p></a>`:""}
     ${sess ? `<button class="card resume row between" id="resume"><div><div class="eyebrow">Continuar de onde parou</div><h3 style="margin-top:4px">${sess.title||"Treino"} · ${Object.keys(sess.pick).length}/${sess.ids.length}</h3></div><span class="btn primary small">Continuar</span></button>` : ""}
     <section class="card goal" aria-label="Meta do dia">
       <svg class="ring" viewBox="0 0 100 100" role="img" aria-label="${done} de ${goal} questões hoje"><circle class="bg" cx="50" cy="50" r="38"/><circle class="fg" cx="50" cy="50" r="38" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,done/goal))}" transform="rotate(-90 50 50)"/><text x="50" y="50">${done}</text></svg>
@@ -389,7 +404,7 @@ function inicio(){
       <button class="btn primary" data-quick="10">Bloco rápido · 10</button>
       <button class="btn" data-quick="erros">Refazer erradas</button>
       <button class="btn" data-quick="prova">Prova real completa</button>
-      <a class="btn" href="#formulas">Fórmulas</a>
+      <a class="btn" href="#buscar">Buscar questão</a>
     </div>
     ${AP.length?`<a class="card hero stack tight" href="#apostas" style="text-decoration:none;color:inherit">
       <div class="eyebrow" style="color:var(--H)">Apostas ENEM 2026 · Curso Edcley Teixeira</div>
@@ -816,6 +831,7 @@ function desempenho(){
     <section class="card stack"><h2>Por matéria</h2>
       ${gs.length? Object.keys(AREAS).map(a=>{ const l = gs.filter(g=>g.a===a).sort((x,y)=>x.ok/x.n-y.ok/y.n); if(!l.length) return ""; return `<div class="stack tight"><div class="eyebrow" style="color:${AREAS[a].c}">${AREAS[a].nome}</div>${l.map(g=>`<div class="hbar"><span class="snip">${esc(g.s)}</span><span class="bar" style="--c:${AREAS[a].c}"><i style="width:${pct(g.ok,g.n)}%"></i></span><span class="num muted" style="text-align:right">${pct(g.ok,g.n)}%</span></div>`).join("")}</div>`; }).join("") : `<p class="muted">Sem dados ainda.</p>`}
     </section>
+    <a class="btn block" href="#manual">? Manual de instruções</a>
     <section class="card stack"><h2>Configurações</h2>
       <label class="row between" for="meta"><span>Meta de nota (usada no peso TRI)</span><input id="meta" type="number" min="500" max="950" step="10" value="${S.meta}"></label>
       <label class="row between" for="goal"><span>Meta diária de questões</span><input id="goal" type="number" min="5" max="300" step="5" value="${S.goal}"></label>
@@ -834,6 +850,224 @@ function desempenho(){
   const bk = $app.querySelector("#bk");
   $app.querySelector("#copy").onclick = () => { bk.value = JSON.stringify({ans:S.ans, fav:S.fav, goal:S.goal, meta:S.meta, lang:S.lang}); bk.select(); (navigator.clipboard ? navigator.clipboard.writeText(bk.value).then(()=>toast("Copiado."), ()=>toast("Texto selecionado: copie manualmente.")) : toast("Texto selecionado: copie manualmente.")); };
   $app.querySelector("#imp").onclick = () => { try{ const d = JSON.parse(bk.value); if(!d.ans) throw 0; for(const id in d.ans){ const mine = S.ans[id]||[]; const ts = new Set(mine.map(a=>a.t)); S.ans[id] = mine.concat(d.ans[id].filter(a=>!ts.has(a.t))).sort((a,b)=>a.t-b.t); } Object.assign(S.fav, d.fav||{}); save(); toast("Progresso importado."); desempenho(); }catch(e){ toast("Código inválido. Cole o texto inteiro do backup."); } };
+}
+
+/* ---------- BUSCAR ---------- */
+let FULL = null, IDX = null, FULL_P = null;
+/* minúsculas e sem acento, preservando a posição de cada caractere (para destacar o trecho achado) */
+const nrm = s => { s = String(s||""); let o = ""; for(let i=0;i<s.length;i++){ const c = s[i].normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(); o += c.length===1 ? c : s[i]; } return o; };
+const stripTags = h => String(h||"").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&#?\w+;/g," ").replace(/\s+/g," ").trim();
+function buildIdx(){
+  IDX = Q.concat(AP).map(q => {
+    const e = EXP[q.id] || {};
+    const body = q.ap ? stripTags(q.html) || q.t : (FULL && FULL[q.id]) || q.t || "";
+    const meta = [label(q), fullLabel(q), code(q), q.s, e.tema, (e.direta||"").replace(/\*/g,""), q.obj, q.sub, q.eixo,
+      (e.formulas||[]).map(f=>FBY[f] ? FBY[f].nome : "").join(" "), AREAS[q.a] ? AREAS[q.a].nome : ""].join(" · ");
+    return {q, body, nb: nrm(body), nm: nrm(meta), nt: nrm(e.tema||"")};
+  });
+}
+function parseQuery(s){
+  const out = {terms:[], y:null, n:null};
+  s = String(s||"").replace(/"([^"]+)"/g, (_, p) => { const t = nrm(p).trim(); if(t) out.terms.push(t); return " "; });
+  for(const tk of nrm(s).split(/[\s,;]+/).filter(Boolean)){
+    const yy = /^(20\d\d)$/.exec(tk), qn = /^(?:q|questao|n)?(\d{1,3})$/.exec(tk);
+    if(yy && +yy[1] >= 2009 && +yy[1] <= 2030) out.y = +yy[1];
+    else if(qn && (/^\D/.test(tk) || out.y)) out.n = +qn[1];
+    else out.terms.push(tk);
+  }
+  return out;
+}
+const busDef = () => ({q:"", areas:[], y:"", st:"todas", exp:false});
+function searchIds(b){
+  if(!IDX) buildIdx();
+  const p = parseQuery(b.q), res = [];
+  for(const it of IDX){
+    const q = it.q;
+    if(q.lg && q.lg !== S.lang) continue;
+    if(b.areas.length && !b.areas.includes(q.ap ? "AP" : q.a)) continue;
+    if(b.y && (b.y === "ap" ? !q.ap : q.ap || q.y !== +b.y)) continue;
+    if(p.y && (q.ap || q.y !== p.y)) continue;
+    if(p.n && q.n !== p.n) continue;
+    if(b.exp && !EXP[q.id]) continue;
+    const l = last(q.id);
+    if(b.st === "novas" && l) continue;
+    if(b.st === "erradas" && !(l && !l.ok)) continue;
+    if(b.st === "certas" && !(l && l.ok)) continue;
+    if(b.st === "favoritas" && !S.fav[q.id]) continue;
+    let score = 0, ok = true;
+    for(const t of p.terms){
+      const inM = it.nm.includes(t), inB = it.nb.includes(t);
+      if(!inM && !inB){ ok = false; break; }
+      score += (it.nt.includes(t) ? 6 : 0) + (inM ? 3 : 0) + (inB ? 1 + Math.min(4, it.nb.split(t).length - 2) : 0);
+    }
+    if(!ok) continue;
+    res.push({it, score});
+  }
+  res.sort((x,z) => z.score - x.score || (z.it.q.ap ? 0 : z.it.q.y) - (x.it.q.ap ? 0 : x.it.q.y) || x.it.q.n - z.it.q.n);
+  return {res, p};
+}
+function snippet(it, terms){
+  const src = it.body; if(!src) return "";
+  let pos = -1; for(const t of terms){ const i = it.nb.indexOf(t); if(i >= 0 && (pos < 0 || i < pos)) pos = i; }
+  const W = 210, st = pos < 0 ? 0 : Math.max(0, pos - 70), en = Math.min(src.length, st + W);
+  const seg = src.slice(st, en), ns = it.nb.slice(st, en);
+  const rg = [];
+  for(const t of terms){ let i = 0; while((i = ns.indexOf(t, i)) >= 0){ rg.push([i, i + t.length]); i += t.length; } }
+  rg.sort((a,b)=>a[0]-b[0]);
+  let h = "", cur = 0;
+  for(const [a,z] of rg){ if(a < cur) continue; h += esc(seg.slice(cur, a)) + "<mark>" + esc(seg.slice(a, z)) + "</mark>"; cur = z; }
+  h += esc(seg.slice(cur));
+  return (st > 0 ? "… " : "") + h + (en < src.length ? " …" : "");
+}
+function buscar(){
+  const b = S.bus = Object.assign(busDef(), S.bus || {});
+  const chip = (attr,val,on,txt) => `<button class="chip" data-${attr}="${esc(val)}" aria-pressed="${on}">${txt}</button>`;
+  const ex = ["Foucault", "estequiometria", "porcentagem", "Revolução Francesa", "variação linguística", "genética", "2025 q65", "\"função social\""];
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Buscar questões</div><h1>Ache qualquer questão do banco</h1>
+    <p class="muted small">Procura no enunciado completo, nas alternativas, no tema da explicação, na matéria e nas fórmulas. Acentos e maiúsculas não importam.</p></div>
+    <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Palavra, assunto, autor, ano…" value="${esc(b.q)}" aria-label="Buscar questões">
+      <button class="iconbtn" id="sclr" aria-label="Limpar busca" ${b.q?"":"hidden"}>✕</button></div>
+    <div class="row">${chip("sa","",!b.areas.length,"Todas")}${Object.entries(AREAS).map(([k,a])=>chip("sa",k,b.areas.includes(k),`<span class="area-dot" style="--c:${a.c}"></span> ${a.nome}`)).join("")}${AP.length?chip("sa","AP",b.areas.includes("AP"),"Apostas 2026"):""}</div>
+    <div class="row sfil">
+      <label><span class="sr">Ano</span><select id="sy"><option value="">Todos os anos</option>${YEARS.slice().reverse().map(y=>`<option value="${y}" ${String(b.y)===String(y)?"selected":""}>ENEM ${y}</option>`).join("")}${AP.length?`<option value="ap" ${b.y==="ap"?"selected":""}>Apostas 2026</option>`:""}</select></label>
+      <label><span class="sr">Situação</span><select id="sst">${[["todas","Todas as questões"],["novas","Só inéditas"],["erradas","Que errei"],["certas","Que acertei"],["favoritas","Favoritas"]].map(([k,t])=>`<option value="${k}" ${b.st===k?"selected":""}>${t}</option>`).join("")}</select></label>
+      ${chip("sexp","1",b.exp,"Com explicação")}
+    </div>
+    <div id="sres" class="stack" aria-live="polite"></div>
+  </div>`;
+  const inp = $app.querySelector("#sq"), clr = $app.querySelector("#sclr");
+  let tm = 0, lim = 30;
+  const run = () => {
+    const box = $app.querySelector("#sres"); if(!box) return;
+    const filtered = b.areas.length || b.y || b.st !== "todas" || b.exp;
+    if(!b.q.trim() && !filtered){
+      box.innerHTML = `<section class="card stack tight"><div class="eyebrow">Experimente</div><div class="row">${ex.map(t=>`<button class="chip" data-ex="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+        <p class="muted small">Dicas: use aspas para buscar uma expressão exata (<i>"efeito estufa"</i>). Escreva o ano e o número para ir direto a uma questão (<i>2023 q45</i>). Os filtros acima também funcionam sem digitar nada: por exemplo, todas as questões que você errou em Humanas.</p>
+        <p class="muted small"><a href="#manual" data-man="buscar">Como usar a busca</a></p></section>`;
+      box.querySelector("[data-man]").onclick = () => { S.manJump = "buscar"; save(); };
+      box.querySelectorAll("[data-ex]").forEach(c=>c.onclick=()=>{ inp.value = b.q = c.dataset.ex; clr.hidden = false; save(); lim = 30; run(); });
+      return;
+    }
+    const {res, p} = searchIds(b);
+    const ids = res.map(r=>r.it.q.id).filter(id=>!isNull(BY[id]));
+    const terms = p.terms;
+    box.innerHTML = `<div class="row between"><span><b class="num">${res.length}</b> ${res.length===1?"questão encontrada":"questões encontradas"}${!FULL?` <span class="muted small">· carregando o texto completo…</span>`:""}</span>
+      ${ids.length?`<button class="btn primary small" id="strain">Treinar ${Math.min(ids.length,60)}</button>`:""}</div>
+      ${res.length?`<section class="card"><div class="list">${res.slice(0,lim).map(({it})=>{ const q = it.q, l = last(q.id), t = triInfo(q), e = EXP[q.id], ar = AREAS[q.a];
+        return `<button class="li sr-item" data-id="${q.id}">
+          <span class="area-dot" style="--c:${ar?ar.c:"var(--gold)"}"></span>
+          <span class="stack tight" style="min-width:0;gap:4px">
+            <span class="small"><b>${esc(label(q))}</b> <span class="muted">· ${esc(q.s)}</span></span>
+            ${e&&e.tema?`<span class="small" style="color:${ar?ar.c:"var(--pen)"};font-weight:600">${esc(e.tema)}</span>`:""}
+            <span class="ssnip">${snippet(it, terms)}</span>
+            <span class="row" style="gap:6px">${t?`<span class="tag">TRI ${Math.round(t.dif)} · ${t.nivel}</span>`:""}${e?`<span class="tag">com explicação</span>`:""}${S.fav[q.id]?`<span class="tag">★ favorita</span>`:""}${isNull(q)?`<span class="tag warn">anulada</span>`:""}</span>
+          </span>
+          <span class="mark ${l?(l.ok?"ok":"bad"):"blank"}" title="${l?(l.ok?"Você acertou":"Você errou"):"Ainda não fez"}">${l?(l.ok?"✓":"✗"):"·"}</span>
+        </button>`; }).join("")}</div></section>
+        ${res.length>lim?`<button class="btn block" id="smore">Mostrar mais ${Math.min(30,res.length-lim)}</button>`:""}`
+      : `<section class="card stack tight"><h3>Nada encontrado</h3><p class="muted small">Tente uma palavra mais curta ou um sinônimo, tire algum filtro, ou procure pelo tema (ex.: <i>ecologia</i> em vez do nome de um animal).</p></section>`}`;
+    box.querySelectorAll("[data-id]").forEach(x=>x.onclick=()=>startSess([x.dataset.id], "treino", "Busca"));
+    box.querySelector("#strain")?.addEventListener("click", ()=>startSess(ids.slice(0,60), "treino", b.q.trim() ? `Busca: ${b.q.trim()}` : "Busca"));
+    box.querySelector("#smore")?.addEventListener("click", ()=>{ lim += 30; run(); });
+  };
+  inp.addEventListener("input", ()=>{ clearTimeout(tm); tm = setTimeout(()=>{ b.q = inp.value; clr.hidden = !b.q; save(); lim = 30; run(); }, 160); });
+  inp.addEventListener("keydown", e=>{ if(e.key==="Enter") inp.blur(); });
+  clr.onclick = () => { inp.value = b.q = ""; clr.hidden = true; save(); run(); inp.focus(); };
+  const toggle = (arr,v) => arr.includes(v) ? arr.filter(x=>x!==v) : arr.concat(v);
+  $app.querySelectorAll("[data-sa]").forEach(c=>c.onclick=()=>{ const v = c.dataset.sa; b.areas = v ? toggle(b.areas, v) : []; save();
+    $app.querySelectorAll("[data-sa]").forEach(x=>x.setAttribute("aria-pressed", x.dataset.sa ? b.areas.includes(x.dataset.sa) : !b.areas.length)); lim = 30; run(); });
+  $app.querySelector("#sy").onchange = e => { b.y = e.target.value; save(); lim = 30; run(); };
+  $app.querySelector("#sst").onchange = e => { b.st = e.target.value; save(); lim = 30; run(); };
+  $app.querySelector("[data-sexp]").onclick = e => { b.exp = !b.exp; e.currentTarget.setAttribute("aria-pressed", b.exp); save(); lim = 30; run(); };
+  run();
+  if(!FULL){
+    FULL_P = FULL_P || getJSON("data/busca.json").catch(()=>({}));
+    FULL_P.then(d => { FULL = d; IDX = null; if((location.hash||"") === "#buscar") run(); });
+  }
+}
+
+/* ---------- MANUAL ---------- */
+const MANUAL = [
+  {id:"comecar", t:"Primeiros passos", ico:"M5 12l5 5 9-11", items:[
+    ["1. Ajuste suas metas", "No **Painel → Configurações**, escolha a língua estrangeira (inglês ou espanhol), a meta de nota (padrão: 800) e quantas questões quer fazer por dia. A meta de nota muda como o peso de cada questão é explicado."],
+    ["2. Faça o primeiro bloco", "No **Início**, toque em **Bloco rápido · 10**. São 10 questões oficiais sorteadas de todas as áreas. Responda sem pressa: cada resposta alimenta a sua nota estimada."],
+    ["3. Use as explicações", "Errou? Leia primeiro a **resposta direta** e, depois, a **alternativa por alternativa** para entender por que a sua escolha parecia certa."],
+    ["4. Crie uma rotina", "Todo dia: a meta diária. Toda semana: o **Caderno de erros** e uma **Prova real** de uma área. Use o **Painel** para ver onde estão os pontos que faltam."]]},
+  {id:"inicio", t:"Início", href:"#inicio", ico:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", items:[
+    ["Meta de hoje", "O anel conta as questões respondidas hoje. Ao lado aparecem o acerto do dia e quantos **dias seguidos** você estudou (a sequência zera se passar um dia inteiro sem responder nada)."],
+    ["Continuar de onde parou", "Se você saiu no meio de um treino, aparece um cartão para voltar exatamente à questão em que estava. Nada se perde ao fechar o navegador."],
+    ["Atalhos", "- **Bloco rápido · 10**: 10 questões inéditas de todas as áreas.\n- **Refazer erradas**: até 20 questões que você errou.\n- **Prova real completa**: abre o simulado de um ano inteiro.\n- **Fórmulas**: vai para a lista de fórmulas."],
+    ["Apostas ENEM 2026", "Cartão de atalho para as questões inéditas do curso, com quantas você já fez."],
+    ["Nota TRI estimada", "Uma nota por área, calculada como o INEP calcula. Aparece depois de **10 questões** daquela área com parâmetros TRI. O número **±** é a margem de erro: quanto mais questões, menor. Toque numa área para treinar só ela."]]},
+  {id:"treinar", t:"Treinar", href:"#treinar", ico:"M12 6h8M12 12h8M12 18h8M4 6h2M4 12h2M4 18h2", items:[
+    ["Três modos", "- **Treino**: corrige na hora e abre a explicação logo depois de cada resposta. Ideal para aprender.\n- **Simulado**: cronômetro ligado e correção só no fim, como no dia da prova.\n- **Prova real**: as 45 questões de uma área de um ano, na ordem do caderno azul, com 3 minutos por questão. No fim você recebe a **nota TRI** daquela prova."],
+    ["Filtros", "- **Área** e **Matéria** (pode marcar várias).\n- **Dificuldade na TRI**: Fácil (< 600), Média (600–700), Difícil (700–800), Muito difícil (≥ 800).\n- **Ano da prova**: 2018 a 2026.\n- **Quais questões**: só inéditas, todas, as que errou ou as favoritas.\n- **Só com explicação**: limita às questões já comentadas.\n- **Quantidade**: 10 a 90."],
+    ["Contador", "A barra de baixo mostra quantas questões vão entrar e quantas existem com aqueles filtros. Os filtros ficam salvos para a próxima vez."],
+    ["Língua estrangeira", "As questões 1 a 5 de Linguagens aparecem só na língua que você escolheu (troque no Painel ou na Prova real)."]]},
+  {id:"questao", t:"Tela da questão", ico:"M4 4h16v16H4zM8 9h8M8 13h8M8 17h5", items:[
+    ["Cabeçalho", "A tela assume a **cor da área** (como os cadernos). As etiquetas mostram área, matéria, dificuldade TRI e se a questão tem explicação. Abaixo vem a identificação: ano, dia, caderno, número e a habilidade (H) da Matriz de Referência."],
+    ["A questão", "É a imagem oficial do caderno azul do INEP, com textos, gráficos e figuras. Nas Apostas, o texto aparece digitado (mais legível no celular) e a página original fica em **Ver como está no caderno**."],
+    ["Responder", "Toque na letra e depois em **Responder** (no Simulado, em **Próxima**). O tempo de cada questão é registrado."],
+    ["Riscar alternativa", "Ative **Riscar alternativa** e toque nas letras que quer eliminar, como se riscasse no papel. Toque de novo para desfazer."],
+    ["Explicação (sempre nesta ordem)", "1. **Resposta direta**: a alternativa certa e o porquê em uma ou duas frases.\n2. **Tema** e **Resolução completa**: o raciocínio, com contexto teórico, autores, fórmulas e contas.\n3. **Alternativa por alternativa**: o erro de cada distrator; a sua resposta vem marcada.\n4. **Para não errar de novo**: o macete daquele tipo de questão.\n\nQuando a questão usa fórmulas, elas aparecem com link para a página de Fórmulas."],
+    ["Peso na TRI", "Mostra os três parâmetros oficiais da questão: **dificuldade** (na escala de notas do ENEM), **discriminação** (o quanto ela separa quem sabe de quem não sabe) e **chance de acerto no chute**. A curva mostra a chance de acerto para cada nota, com destaque na sua meta. A etiqueta resume a importância:\n- **Base obrigatória**: muito abaixo da sua meta; errar derruba a nota.\n- **Peso alto para a sua meta**: um pouco abaixo da meta; é aqui que a nota se sustenta.\n- **Diferencial da sua meta**: perto da meta; acertar empurra a nota para cima.\n- **Teto**: acima da meta; bom bônus, mas não é prioridade."],
+    ["Botões de baixo", "Setas para voltar e avançar, **estrela** para favoritar (as favoritas vão para o Caderno de erros e para o filtro Favoritas) e **✕ Sair** no topo. Sair salva tudo."],
+    ["Código da questão", "No rodapé fica um código como **ENEM2025-CH-Q065**. Ele também funciona na busca."]]},
+  {id:"buscar", t:"Buscar", href:"#buscar", ico:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4", items:[
+    ["O que a busca procura", "O **texto completo** do enunciado, as **alternativas**, o **tema** e a resposta direta da explicação, a **matéria**, os **nomes das fórmulas** e, nas Apostas, o objeto de conhecimento. Acentos e maiúsculas não fazem diferença."],
+    ["Como escrever", "- Várias palavras: aparecem só as questões que têm **todas** elas (ex.: *Vargas suicídio*).\n- Expressão exata: use aspas (ex.: *\"função social\"*).\n- Ano e número: *2023 q45* vai direto à questão 45 de 2023. Só o ano (*2021*) mostra a prova inteira.\n- Código: *ENEM2025-CH-Q065*."],
+    ["Filtros", "Área (incluindo Apostas 2026), ano, situação (inéditas, que errei, que acertei, favoritas) e **com explicação**. Funcionam também sem digitar nada."],
+    ["Resultados", "Os mais relevantes vêm primeiro (tema da explicação vale mais que uma palavra solta no texto). Cada resultado mostra o trecho com a palavra destacada, a dificuldade TRI e o seu histórico: **✓** acertou, **✗** errou, **·** ainda não fez. Toque para abrir a questão, ou em **Treinar** para fazer até 60 resultados em sequência."]]},
+  {id:"apostas", t:"Apostas 2026", href:"#apostas", ico:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z", items:[
+    ["O que são", "Questões **inéditas** do Curso Edcley Teixeira (Natureza e Humanas), organizadas por **objeto de conhecimento**, com gabarito e comentário do curso no mesmo formato das explicações."],
+    ["Navegar", "Escolha **Natureza** ou **Humanas** e, se quiser, uma disciplina. Cada objeto de conhecimento abre e mostra os subtópicos: toque num subtópico para treinar só ele. A barra mostra o seu progresso."],
+    ["Atalhos", "**10 inéditas** sorteia questões que você ainda não fez; **Refazer erradas** traz as que errou nas Apostas."],
+    ["Questões reais relacionadas", "Como as apostas nunca foram aplicadas, não têm TRI. No lugar do peso TRI aparecem as **questões reais do ENEM com tema parecido**, cada uma com o seu peso, e o botão para treiná-las."],
+    ["Na nota", "As Apostas contam na meta do dia e no Caderno de erros, mas **não entram na nota TRI estimada**."]]},
+  {id:"formulas", t:"Fórmulas", href:"#formulas", ico:"M17 4H7l6 8-6 8h10", items:[
+    ["Recorrência", "Cada fórmula mostra em quantas questões e em quantas provas (2018–2026) ela foi usada, com um selo de recorrência (Altíssima, Alta, Média, Baixa). Ordene por **Mais recorrentes** ou **A–Z**."],
+    ["Dentro de cada fórmula", "A expressão, a explicação, **quando usar** e as **pegadinhas do ENEM**. Abaixo, as questões reais em que caiu (✓ = já tem explicação)."],
+    ["Treinar a fórmula", "Toque numa questão para abri-la, ou em **Treinar as N questões desta fórmula** para fazer todas."]]},
+  {id:"erros", t:"Caderno de erros", href:"#erros", ico:"M4 4h12l4 4v12H4zM9 11l6 6M15 11l-6 6", items:[
+    ["Como funciona", "Toda questão que você erra entra aqui automaticamente. Quando você a acerta numa nova tentativa, ela sai."],
+    ["Revisar", "- **Refazer erradas**: até 20 em ordem aleatória.\n- Etiquetas por matéria: refaz só os erros daquela matéria.\n- Lista: toque numa questão para revê-la com a explicação.\n- **Treinar favoritas**: as questões marcadas com estrela."]]},
+  {id:"painel", t:"Painel", href:"#desempenho", ico:"M4 20V10M10 20V4M16 20v-7M22 20H2", items:[
+    ["Nota TRI por área", "As mesmas notas do Início, lado a lado, usando a última tentativa de cada questão."],
+    ["Números gerais", "Questões resolvidas, porcentagem de acerto e tempo médio por questão (na prova real você tem cerca de 3 minutos)."],
+    ["Erros de incoerência", "Questões fáceis para o seu nível (mais de 100 pontos abaixo da sua nota) que você errou. São os erros que **mais derrubam a nota** na TRI: refaça-os primeiro."],
+    ["Prioridade de estudo", "As três matérias com menor acerto (mínimo de 5 questões). Toque para montar um treino só dela."],
+    ["Gráficos", "Acerto por dificuldade TRI, questões por dia nos últimos 14 dias e acerto por matéria."],
+    ["Configurações e backup", "Meta de nota, meta diária e língua estrangeira. O progresso fica salvo **neste aparelho e navegador**: para levar para outro, toque em **Copiar meu progresso**, cole o código no outro aparelho e toque em **Importar**. A importação soma os históricos, não apaga nada."]]},
+  {id:"tri", t:"Como a nota TRI funciona", ico:"M3 18c4 0 5-12 9-12s5 12 9 12", items:[
+    ["Não é só contar acertos", "O ENEM usa a **Teoria de Resposta ao Item**. Cada questão tem três parâmetros, calculados pelo INEP com as respostas de milhões de candidatos: dificuldade, discriminação e chance de chute."],
+    ["Coerência", "A TRI espera que quem acerta questões difíceis também acerte as fáceis. Acertar difíceis e errar fáceis é lido como **chute**, e a nota sobe menos. Por isso as questões de **Base obrigatória** importam tanto."],
+    ["Como a plataforma calcula", "Com os parâmetros oficiais dos microdados do INEP e o mesmo método de estimativa (EAP). A escala de cada área foi conferida com notas reais: a diferença é menor que 0,1 ponto."],
+    ["Estratégia para 800", "1. Não errar Base obrigatória (refaça os erros de incoerência).\n2. Dominar as questões de **Peso alto**.\n3. Só depois investir nas de **Teto**."]]},
+  {id:"cores", t:"Cores e dúvidas", ico:"M12 3a9 9 0 1 0 0 18c1 0 2-1 2-2s-1-2 0-3 3 0 4 0 3-2 3-4c0-5-4-9-9-9z", items:[
+    ["Cores das áreas", "As mesmas dos cadernos: **Linguagens** azul, **Humanas** terracota, **Natureza** verde e **Matemática** roxo. A tela da questão e a explicação assumem a cor da área."],
+    ["De onde vêm as questões", "Provas e gabaritos **oficiais do INEP** (caderno azul), de 2018 a 2026. Questões **anuladas** pelo INEP não entram nos treinos nem na nota."],
+    ["ENEM 2026", "As questões e o gabarito já estão aqui. Os parâmetros TRI só saem com os microdados, normalmente no ano seguinte; até lá, elas aparecem sem peso TRI."],
+    ["Explicações", "Todas as questões de 2025 têm explicação completa. Os outros anos estão sendo comentados; use o filtro **Só com explicação** para treinar apenas as comentadas."],
+    ["Preciso de internet?", "Para abrir a plataforma e carregar as imagens das provas, sim. Depois de carregado, o progresso é salvo no aparelho a cada resposta."]]}
+];
+function manual(){
+  const ico = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const open = S.manOpen || "comecar";
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Manual</div><h1>Como usar o Rumo ao 800</h1>
+    <p class="muted">Cada recurso da plataforma, explicado. Toque num tópico para abrir.</p></div>
+    <nav class="row" aria-label="Tópicos do manual">${MANUAL.map(s=>`<button class="chip" data-mj="${s.id}">${esc(s.t)}</button>`).join("")}</nav>
+    ${MANUAL.map(s=>`<details class="card man" id="m-${s.id}" ${open===s.id?"open":""}>
+      <summary><span class="row" style="flex-wrap:nowrap;gap:12px"><span class="manico">${ico(s.ico)}</span><span>${esc(s.t)}</span></span></summary>
+      <div class="stack" style="margin-top:12px">${s.items.map(([h,tx])=>`<div class="stack tight"><h3>${esc(h)}</h3><div class="exp small">${md(tx)}</div></div>`).join("")}
+      ${s.href?`<a class="btn block" href="${s.href}">Abrir ${esc(s.t)}</a>`:""}</div>
+    </details>`).join("")}
+  </div>`;
+  $app.querySelectorAll("details.man").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open){ S.manOpen = d.id.slice(2); save(); } }));
+  $app.querySelectorAll("[data-mj]").forEach(c=>c.onclick=()=>{ const d = document.getElementById("m-"+c.dataset.mj); d.open = true; d.scrollIntoView({behavior:"smooth", block:"start"}); });
+  if(S.manJump){ const d = document.getElementById("m-"+S.manJump); S.manJump = null; save(); if(d){ d.open = true; setTimeout(()=>d.scrollIntoView({block:"start"}), 30); } }
 }
 
 /* ---------- carga ---------- */

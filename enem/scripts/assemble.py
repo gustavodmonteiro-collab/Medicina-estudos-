@@ -3,6 +3,7 @@
   extract.json  (recortes + texto das provas oficiais)
   tri.json      (gabarito oficial + parâmetros TRI dos microdados)
   content/explicacoes/*.json  (explicações escritas para cada questão)
+Gera também data/busca.json (texto completo + alternativas, para a aba Buscar).
   content/formulas.json       (ala de fórmulas)
 Gera: data/questoes.json, data/img-<ano>-d<dia>.json, data/formulas.json
 
@@ -29,7 +30,7 @@ def main(extract, imgdir, trifile):
         exp.update(json.load(open(f, encoding="utf-8")))
     forms = json.load(open(os.path.join(ROOT, "content", "formulas.json"), encoding="utf-8"))
 
-    qs, packs = [], defaultdict(dict)
+    qs, packs, busca = [], defaultdict(dict), {}
     for q in ext:
         k = q["id"]; t = tri.get(k, {}); a = AREA(q["n"])
         lg = {"ing": "ingles", "esp": "espanhol"}.get(q.get("lg"))
@@ -43,6 +44,7 @@ def main(extract, imgdir, trifile):
         if t.get("b") is not None:
             item["tri"] = [t["a"], t["b"], t["c"], t.get("h")]
         if e: item["x"] = 1
+        busca[k] = re.sub(r"\s+", " ", full).strip()
         qs.append(item)
         packs[f"{q['y']}-d{q['d']}"][k] = "data:image/webp;base64," + base64.b64encode(open(os.path.join(imgdir, k + ".webp"), "rb").read()).decode()
 
@@ -73,6 +75,7 @@ def main(extract, imgdir, trifile):
               ensure_ascii=False, separators=(",", ":"))
     for k, m in packs.items():
         json.dump(m, open(os.path.join(ROOT, "data", f"img-{k}.json"), "w"), separators=(",", ":"))
+    json.dump(busca, open(os.path.join(ROOT, "data", "busca.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(exp, open(os.path.join(ROOT, "data", "explicacoes.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(forms, open(os.path.join(ROOT, "data", "formulas.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(len(qs), "questões;", sum(1 for q in qs if "tri" in q), "com TRI;", len(exp), "explicadas;", len(forms), "fórmulas")
