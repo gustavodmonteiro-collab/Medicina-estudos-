@@ -87,9 +87,8 @@ p{margin:0}
 
 fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
 legend{padding:0;margin-bottom:8px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
-.seg button{border:0;background:transparent;padding:12px 8px;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0}
-.seg button + button{border-left:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--line)}
+.seg button{border:0;background:var(--card);padding:12px 8px;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0}
 .seg button[aria-pressed="true"]{background:var(--pen-soft);color:var(--pen)}
 .seg button small{color:var(--muted);font-size:.74rem;line-height:1.3}
 .count-line{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:3}
@@ -212,6 +211,21 @@ input[type=number]{width:90px;border:1px solid var(--line);border-radius:10px;pa
 details.man summary{font-size:1.02rem;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .manico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--pen-soft);color:var(--pen);flex:none}
 .tabs a{font-size:.6rem}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.pace i{display:block;height:100%;width:0;background:var(--ok);transition:width 1s linear,background .3s}
+.confbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.confbtns .btn{padding-inline:4px}
+.conf-sim{gap:6px}
+.refl{border-color:var(--bad)}
+.refl textarea{font:inherit;font-size:.95rem;min-height:60px}
+.prevthought{border-left:4px solid var(--warn);padding:10px 12px}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.medal{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px;opacity:.85}
+.medal.on{border-color:var(--gold);background:var(--warn-soft);opacity:1}
+.medal .mico{font-size:1.3rem;line-height:1;color:var(--gold)}
+.medal .bar{height:5px;margin-top:4px}
+.medal>.stack{flex:1}
+.medal .bar{width:100%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -242,7 +256,7 @@ const $app = document.getElementById("app");
 let Q = [], BY = {}, YEARS = [], EXP = {}, FORM = [], FBY = {}, AP = [], AP_SRC = "";
 
 /* ---------- armazenamento ---------- */
-const blank = () => ({ans:{}, fav:{}, goal:30, meta:800, lang:"ingles", sess:null, filt:null});
+const blank = () => ({ans:{}, fav:{}, goal:30, meta:800, lang:"ingles", sess:null, filt:null, rev:{}, stats:{revs:0, provas:0}, escBest:{}, medals:{}});
 let S = blank();
 function load(){ try{ const r = localStorage.getItem(KEY); if(r) S = Object.assign(blank(), JSON.parse(r)); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
@@ -409,11 +423,12 @@ function inicio(){
       <div class="stack tight"><div class="eyebrow">Meta de hoje</div><h2>${done>=goal ? "Meta batida. Respeito." : `Faltam ${goal-done} de ${goal} questões`}</h2>
       <div class="muted small">${done? `${pct(tdOk,done)}% de acerto hoje` : "Um bloco de 10 leva uns 30 minutos."} · <span class="num">${s.streak}</span> dia${s.streak===1?"":"s"} seguido${s.streak===1?"":"s"}</div></div>
     </section>
+    ${(()=>{ const d = dueIds(); return d.length ? `<button class="card resume row between" id="revtoday" style="--c:var(--warn)"><div><div class="eyebrow">Revisão espaçada</div><h3 style="margin-top:4px">${d.length} ${d.length===1?"questão volta":"questões voltam"} hoje</h3><div class="muted small">Erros e acertos no chute, no dia certo de rever.</div></div><span class="btn primary small">Revisar</span></button>` : ""; })()}
     <div class="quick">
       <button class="btn primary" data-quick="10">Bloco rápido · 10</button>
-      <button class="btn" data-quick="erros">Refazer erradas</button>
+      <button class="btn" data-quick="esc">Escalada TRI</button>
       <button class="btn" data-quick="prova">Prova real completa</button>
-      <a class="btn" href="#buscar">Buscar questão</a>
+      <button class="btn" data-quick="erros">Refazer erradas</button>
     </div>
     ${AP.length?`<a class="card hero stack tight" href="#apostas" style="text-decoration:none;color:inherit">
       <div class="eyebrow" style="color:var(--H)">Apostas ENEM 2026 · Curso Edcley Teixeira</div>
@@ -433,17 +448,19 @@ function inicio(){
     <p class="muted small">${Q.length} questões oficiais do ENEM ${YEARS[0]}–${YEARS[YEARS.length-1]} (caderno azul, gabarito do INEP) · ${nExp} com explicação completa.</p>
   </div>`;
   $app.querySelector("#resume")?.addEventListener("click", ()=>go("#questao"));
+  $app.querySelector("#revtoday")?.addEventListener("click", ()=>startSess(mixPick(dueIds(), 40), "treino", "Revisão espaçada"));
   $app.querySelectorAll("[data-area]").forEach(b => b.onclick = () => { S.filt = Object.assign(defFilt(), {areas:[b.dataset.area]}); save(); go("#treinar"); });
   $app.querySelectorAll("[data-quick]").forEach(b => b.onclick = () => {
     const k = b.dataset.quick;
     if(k==="10") startSess(pickIds(Object.assign(defFilt(), {status:"novas", n:10})), "treino", "Bloco rápido");
     if(k==="erros"){ const ids = wrongIds(); if(!ids.length) return toast("Nenhuma questão errada ainda."); startSess(shuffle(ids).slice(0,20), "treino", "Refazendo erradas"); }
     if(k==="prova"){ S.filt = Object.assign(defFilt(), S.filt||{}, {mode:"prova"}); save(); go("#treinar"); }
+    if(k==="esc"){ S.filt = Object.assign(defFilt(), S.filt||{}, {mode:"escalada"}); save(); go("#treinar"); }
   });
 }
 
 /* ---------- TREINAR ---------- */
-function defFilt(){ return {areas:[], subj:[], years:[], niv:[], status:"novas", n:20, mode:"treino", comExp:false, pa:"M", py:2025}; }
+function defFilt(){ return {areas:[], subj:[], years:[], niv:[], status:"novas", n:20, mode:"treino", comExp:false, pa:"M", py:2025, mix:true, ea:"M", el:15}; }
 function pickIds(f, all){
   let pool = Q.filter(q => !isNull(q) &&
     (!f.areas.length || f.areas.includes(q.a)) &&
@@ -455,8 +472,11 @@ function pickIds(f, all){
   if(f.status==="novas") pool = pool.filter(q=>!S.ans[q.id]);
   if(f.status==="erradas") pool = pool.filter(q=>{ const l = last(q.id); return l && !l.ok; });
   if(f.status==="favoritas") pool = pool.filter(q=>S.fav[q.id]);
+  if(f.status==="revisao"){ const d = new Set(dueIds()); pool = pool.filter(q=>d.has(q.id)); }
   pool = shuffle(pool).map(q=>q.id);
-  return all ? pool : pool.slice(0, f.n);
+  if(all) return pool;
+  if(f.mix!==false && !f.subj.length && f.status!=="favoritas") return mixPick(pool, f.n);
+  return pool.slice(0, f.n);
 }
 function provaIds(y, a){ return Q.filter(q=>q.y===y && q.a===a && (!q.lg || q.lg===S.lang)).sort((x,z)=>x.n-z.n).map(q=>q.id); }
 const wrongIds = () => Object.keys(S.ans).filter(id => BY[id] && !last(id).ok);
@@ -466,7 +486,30 @@ function treinar(){
   const seg = `<div class="seg" role="group" aria-label="Modo">
       <button data-mode="treino" aria-pressed="${f.mode==="treino"}"><b>Treino</b><small>Corrige na hora, com explicação</small></button>
       <button data-mode="sim" aria-pressed="${f.mode==="sim"}"><b>Simulado</b><small>Cronômetro, corrige no fim</small></button>
-      <button data-mode="prova" aria-pressed="${f.mode==="prova"}"><b>Prova real</b><small>45 questões de um ano, nota TRI</small></button></div>`;
+      <button data-mode="prova" aria-pressed="${f.mode==="prova"}"><b>Prova real</b><small>45 questões de um ano, nota TRI</small></button>
+      <button data-mode="escalada" aria-pressed="${f.mode==="escalada"}"><b>Escalada TRI</b><small>A dificuldade acompanha você</small></button></div>`;
+  if(f.mode==="escalada"){
+    const ea = f.ea||"M", el = f.el||15, best = (S.escBest||{})[ea];
+    const est = notaEstimada(ea, Object.keys(S.ans));
+    const L0 = est && est.n>=10 ? Math.round(Math.max(400, Math.min(750, est.nota-60))/10)*10 : 500;
+    $app.innerHTML = `<div class="wrap stack">
+      <div class="stack tight"><div class="eyebrow">Escalada TRI</div><h1>Treine sempre perto do seu limite</h1></div>
+      ${seg}
+      <fieldset><legend class="eyebrow">Área</legend><div class="row">${Object.entries(AREAS).map(([k,a])=>chip("ea",k,ea===k,`<span class="area-dot" style="--c:${a.c}"></span> ${a.nome}`)).join("")}</div></fieldset>
+      <fieldset><legend class="eyebrow">Tamanho</legend><div class="row">${[10,15,25].map(n=>chip("el",n,el===n,n+" questões")).join("")}</div></fieldset>
+      <section class="card stack tight">
+        <h3>Como funciona</h3>
+        <p class="muted small">Começa em questões de nível <b>${L0}</b>${est&&est.n>=10?" (um pouco abaixo da sua nota estimada)":""}. Cada acerto puxa a próxima questão para cima; cada erro, para baixo. Os saltos começam grandes e vão diminuindo, então o fim da escalada mostra o nível que você consegue sustentar. A escolha usa a dificuldade oficial (TRI) de cada questão.</p>
+        ${best?`<p class="small">Seu melhor em ${AREAS[ea].nome}: <b class="num">${best}</b></p>`:""}
+      </section>
+      <div class="card count-line row between"><span><b class="num">${el}</b> questões · ${AREAS[ea].nome}</span><button class="btn primary" id="start">Começar</button></div>
+    </div>`;
+    bindSeg(f);
+    $app.querySelectorAll("[data-ea]").forEach(b=>b.onclick=()=>{ f.ea=b.dataset.ea; save(); treinar(); });
+    $app.querySelectorAll("[data-el]").forEach(b=>b.onclick=()=>{ f.el=+b.dataset.el; save(); treinar(); });
+    $app.querySelector("#start").onclick = () => startEscalada(ea, el, L0);
+    return;
+  }
   if(f.mode==="prova"){
     const ys = YEARS.slice().reverse();
     const ids = provaIds(+f.py, f.pa);
@@ -502,7 +545,9 @@ function treinar(){
     <fieldset><legend class="eyebrow">Dificuldade na TRI</legend><div class="row">${chip("niv","",!f.niv.length,"Todas")}${["Fácil","Média","Difícil","Muito difícil"].map(n=>chip("niv",n,f.niv.includes(n),n)).join("")}</div>
       <p class="muted small">Nível da questão na escala do ENEM, pelos parâmetros oficiais. Fácil &lt; 600, Média 600–700, Difícil 700–800, Muito difícil ≥ 800. Questões de 2026 ainda não têm TRI.</p></fieldset>
     <fieldset><legend class="eyebrow">Ano da prova</legend><div class="row">${chip("year","",!f.years.length,"Todos")}${YEARS.slice().reverse().map(y=>chip("year",y,f.years.includes(y),y)).join("")}</div></fieldset>
-    <fieldset><legend class="eyebrow">Quais questões</legend><div class="row">${[["novas","Só inéditas"],["todas","Todas"],["erradas","Que errei"],["favoritas","Favoritas"]].map(([k,t])=>chip("status",k,f.status===k,t)).join("")}${chip("exp","1",f.comExp,"Só com explicação")}</div></fieldset>
+    <fieldset><legend class="eyebrow">Quais questões</legend><div class="row">${[["novas","Só inéditas"],["todas","Todas"],["revisao",`Revisões de hoje (${dueIds().length})`],["erradas","Que errei"],["favoritas","Favoritas"]].map(([k,t])=>chip("status",k,f.status===k,t)).join("")}${chip("exp","1",f.comExp,"Só com explicação")}</div></fieldset>
+    <fieldset><legend class="eyebrow">Ordem</legend><div class="row">${chip("mix","1",f.mix!==false,"Mistura inteligente")}</div>
+      <p class="muted small">${f.mix!==false?"Mistura as matérias (nunca duas seguidas da mesma) e puxa mais as que você mais erra. Misturar é mais difícil na hora, mas ensina a reconhecer o tipo de problema, como na prova.":"Sorteio simples, sem priorizar matérias."} Quando você escolhe uma matéria específica, a mistura não se aplica.</p></fieldset>
     <fieldset><legend class="eyebrow">Quantidade</legend><div class="row">${[10,20,30,45,90].map(n=>chip("n",n,f.n===n,n)).join("")}</div></fieldset>
     <div class="card count-line row between"><span><b class="num">${Math.min(f.n,avail)}</b> questões <span class="muted">· ${avail} disponíveis</span></span><button class="btn primary" id="start" ${avail?"":"disabled"}>Começar</button></div>
   </div>`;
@@ -514,6 +559,7 @@ function treinar(){
   $app.querySelectorAll("[data-year]").forEach(b=>b.onclick=()=>{ const v=b.dataset.year; f.years = v? toggle(f.years,+v):[]; save(); treinar(); });
   $app.querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{ f.status=b.dataset.status; save(); treinar(); });
   $app.querySelector("[data-exp]").onclick=()=>{ f.comExp=!f.comExp; save(); treinar(); };
+  $app.querySelector("[data-mix]").onclick=()=>{ f.mix = f.mix===false; save(); treinar(); };
   $app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{ f.n=+b.dataset.n; save(); treinar(); });
   $app.querySelector("#start").onclick = () => startSess(pickIds(f), f.mode, f.mode==="sim"?"Simulado":"Treino");
 }
@@ -522,7 +568,7 @@ function bindSeg(f){ $app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=(
 /* ---------- SESSÃO ---------- */
 function startSess(ids, mode, title, extra){
   if(!ids.length) return toast("Nenhuma questão com esses filtros.");
-  S.sess = Object.assign({mode: mode==="sim"?"sim":"treino", title, ids, i:0, pick:{}, cut:{}, conf:{}, secs:{}, t0:Date.now(), fin:false}, extra||{});
+  S.sess = Object.assign({mode: mode==="sim"?"sim":"treino", title, ids, i:0, pick:{}, cut:{}, conf:{}, cf:{}, refl:{}, secs:{}, t0:Date.now(), fin:false}, extra||{});
   save(); go("#questao");
 }
 let timer = null, tickStart = 0, cutMode = false;
@@ -536,6 +582,7 @@ function startTimer(){
     const cur = (s.secs[s.ids[s.i]]||0) + (Date.now()-tickStart)/1000;
     el.textContent = s.mode==="sim" ? fmtT(tot) : fmtT(cur);
     el.style.color = (s.mode==="sim" ? tot > s.ids.length*180 : cur > 180) ? "var(--bad)" : "";
+    const pb = document.querySelector("#pace i"); if(pb){ pb.style.width = Math.min(100, cur/240*100)+"%"; pb.style.background = cur<=180 ? "var(--ok)" : cur<=240 ? "var(--warn)" : "var(--bad)"; }
   }, 1000);
 }
 function triCard(q){
@@ -585,8 +632,10 @@ function relCard(q){
 function questao(){
   const s = S.sess, id = s.ids[s.i], q = BY[id];
   if(!q){ s.ids.splice(s.i,1); if(!s.ids.length){ S.sess=null; save(); return go("#inicio"); } return questao(); }
+  s.cf = s.cf||{}; s.refl = s.refl||{};
   const sim = s.mode==="sim", answered = !sim && s.conf[id], pick = s.pick[id], cut = s.cut[id]||[];
-  const a = AREAS[q.a], n = s.ids.length, t = triInfo(q);
+  const a = AREAS[q.a], n = s.esc ? s.esc.n : s.ids.length, t = triInfo(q);
+  const wrongNow = answered && !isNull(q) && LET[pick]!==q.g, needRefl = wrongNow && !s.refl[id];
   accent(q.a);
   const done = sim ? Object.keys(s.pick).length : Object.keys(s.conf).length;
   const hist = S.ans[id]||[];
@@ -599,8 +648,10 @@ function questao(){
   $app.innerHTML = `<div class="wrap stack" style="padding-top:0">
     <div class="qbar">
       <div class="row between"><button class="btn ghost small" id="exit">✕ Sair</button><span class="num" style="font-weight:600">${s.i+1}<span class="muted">/${n}</span></span>
-        <span class="row" style="gap:6px"><span class="num" id="clock">0:00</span>${sim?`<button class="btn small" id="grid">Cartão</button>`:""}</span></div>
+        <span class="row" style="gap:6px">${!answered && !s.esc && s.i<s.ids.length-1?`<button class="btn ghost small" id="skip" title="Manda esta questão para o fim da lista">Pular ↷</button>`:""}<span class="num" id="clock">0:00</span>${sim?`<button class="btn small" id="grid">Cartão</button>`:""}</span></div>
       <div class="prog"><i style="width:${pct(done,n)}%"></i></div>
+      ${sim || !answered ? `<div class="pace" id="pace" title="Ritmo: verde até 3 min, amarelo até 4 min"><i></i></div>` : ""}
+      ${s.esc?`<div class="row between small"><span class="muted">Escalada TRI · nível atual</span><b class="num" style="color:var(--pen)">${Math.round(s.esc.L)}</b></div>`:""}
     </div>
     <div class="qhead"><b>QUESTÃO ${q.n}</b><i></i><span class="eyebrow">${q.ap?"Aposta 2026":"ENEM "+q.y}</span></div>
     ${q.ap?`<div class="card objbox stack tight" style="--c:var(--${q.a})"><div class="eyebrow">Objeto de conhecimento${q.disc&&q.ar==="CN"?" · "+esc(q.disc):""}</div><b>${esc(q.obj)}</b>${q.sub?`<span class="small">Subtópico: ${esc(q.sub)}</span>`:""}${q.eixo?`<span class="muted small">${esc(q.eixo)}</span>`:""}</div>`:""}
@@ -617,8 +668,13 @@ function questao(){
     ${q.ap?`<details class="small"><summary class="muted">Ver como está no caderno (imagem original)</summary><div class="sheet-img loading" id="qorig" style="margin-top:8px">Carregando…</div></details>`:""}
     <div class="row between"><span class="eyebrow">Sua resposta</span><button class="chip cutmode" id="cutmode" aria-pressed="${cutMode}">${cutMode?"Riscando: toque para eliminar":"Riscar alternativa"}</button></div>
     <div class="answers">${ansHtml}</div>
+    ${sim ? `<div class="row conf-sim" role="group" aria-label="Sua certeza"><span class="muted small">Certeza:</span>${CONF.map((t,k)=>`<button class="chip" data-scf="${k}" aria-pressed="${s.cf[id]===k}">${t}</button>`).join("")}</div>` : ""}
+    ${!sim && !answered && pick!=null ? `<p class="muted small conf-hint">Responda dizendo o quanto tem certeza. O que você acerta no chute também volta para revisão.</p>` : ""}
     ${answered ? (isNull(q) ? `<div class="verdict null">Questão anulada pelo INEP. Qualquer resposta é desconsiderada.</div>` :
-      `<div class="verdict ${pick===right?"ok":"bad"}">${pick===right?"Certa! Gabarito "+q.g+".":"Você marcou "+LET[pick]+". Gabarito oficial: "+q.g+"."}<span class="muted num" style="margin-left:auto;font-weight:500">${fmtT(s.secs[id]||0)}</span></div>`) + expCard(q,pick) + (q.ap ? relCard(q) : triCard(q)) : ""}
+      `<div class="verdict ${pick===right?"ok":"bad"}">${pick===right?"Certa! Gabarito "+q.g+".":"Você marcou "+LET[pick]+". Gabarito oficial: "+q.g+"."}${s.cf[id]!=null?`<span class="tag" style="margin-left:6px">${CONF[s.cf[id]]}</span>`:""}<span class="muted num" style="margin-left:auto;font-weight:500">${fmtT(s.secs[id]||0)}</span></div>`
+      + (pick===right && s.cf[id]===2 ? `<p class="muted small">Acertou no chute: ela volta para revisão em 1 dia, para virar conhecimento de verdade.</p>` : "")
+      + (wrongNow && s.cf[id]===0 ? `<p class="small" style="color:var(--bad);font-weight:600">Errou com certeza. É o erro mais valioso de corrigir: preste atenção no que te convenceu.</p>` : ""))
+      + (needRefl ? reflCard(q,pick) : prevThought(hist) + expCard(q,pick) + (q.ap ? relCard(q) : triCard(q))) : ""}
     <div class="code">${code(q)}</div>
     ${sim?`<div class="card stack" id="gridcard" hidden><div class="row between"><h3>Cartão-resposta</h3><button class="btn small" id="finish">Entregar</button></div><div class="sheet">${s.ids.map((x,k)=>`<button data-go="${k}" class="${s.pick[x]!=null?"ans2":""} ${k===s.i?"cur":""}">${BY[x]?BY[x].n:k+1}<small>${s.pick[x]!=null?LET[s.pick[x]]:"·"}</small></button>`).join("")}</div></div>`:""}
   </div>
@@ -629,7 +685,8 @@ function questao(){
   </div></div>`;
   function mainBtn(){
     if(sim) return s.i<n-1 ? `<button class="btn primary" id="next">Próxima</button>` : `<button class="btn primary" id="finish2">Entregar</button>`;
-    if(!answered) return `<button class="btn primary" id="confirm" ${pick==null?"disabled":""}>Responder</button>`;
+    if(!answered) return pick==null ? `<button class="btn primary" disabled>Escolha uma alternativa</button>`
+      : `<div class="confbtns" role="group" aria-label="Responder com qual certeza?">${CONF.map((t,k)=>`<button class="btn ${k===0?"primary":""}" data-cf="${k}">${t}</button>`).join("")}</div>`;
     return s.i<n-1 ? `<button class="btn primary" id="next">Próxima questão</button>` : `<button class="btn primary" id="finish2">Ver resultado</button>`;
   }
   qImage(q, $app.querySelector("#qimg"));
@@ -646,7 +703,19 @@ function questao(){
   const move = i => { flushTime(); s.i=i; save(); stopTimer(); questao(); window.scrollTo(0,0); };
   $app.querySelector("#prev").onclick = () => move(s.i-1);
   $app.querySelector("#next")?.addEventListener("click", () => move(s.i+1));
-  $app.querySelector("#confirm")?.addEventListener("click", () => { flushTime(); record(q, s.pick[id], s.secs[id]); s.conf[id]=1; save(); stopTimer(); rerender(); });
+  $app.querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>{ const c = +b.dataset.cf; flushTime(); s.cf[id]=c; record(q, s.pick[id], s.secs[id], c); s.conf[id]=1;
+    if(s.esc) escAdvance(s, q, LET[s.pick[id]]===q.g);
+    save(); stopTimer(); checkMedals(); rerender();
+    if(LET[s.pick[id]]!==q.g && !isNull(q)) setTimeout(()=>document.getElementById("refl")?.scrollIntoView({behavior:"smooth", block:"center"}), 60); });
+  $app.querySelectorAll("[data-scf]").forEach(b=>b.onclick=()=>{ const c = +b.dataset.scf; if(s.cf[id]===c) delete s.cf[id]; else s.cf[id]=c; save(); rerender(); });
+  $app.querySelectorAll("[data-ec]").forEach(b=>b.onclick=()=>{ const on = b.getAttribute("aria-pressed")!=="true"; $app.querySelectorAll("[data-ec]").forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed", on); });
+  $app.querySelector("#seeexp")?.addEventListener("click", () => {
+    const h = S.ans[id]; const at = h && h[h.length-1];
+    const ec = $app.querySelector('[data-ec][aria-pressed="true"]'), why = ($app.querySelector("#why").value||"").trim();
+    if(at){ if(ec) at.ec = ec.dataset.ec; if(why) at.why = why.slice(0,280); }
+    s.refl[id] = 1; save(); checkMedals(); rerender();
+    setTimeout(()=>document.querySelector(".verdict")?.scrollIntoView({behavior:"smooth", block:"start"}), 60); });
+  $app.querySelector("#skip")?.addEventListener("click", () => { flushTime(); stopTimer(); const [x] = s.ids.splice(s.i,1); s.ids.push(x); s.skip = (s.skip||0)+1; save(); toast("Ela volta no fim da lista."); questao(); window.scrollTo(0,0); });
   $app.querySelector("#finish2")?.addEventListener("click", finish);
   $app.querySelector("#finish")?.addEventListener("click", finish);
   $app.querySelector("#grid")?.addEventListener("click", () => { const g = $app.querySelector("#gridcard"); g.hidden = !g.hidden; if(!g.hidden) g.scrollIntoView({behavior:"smooth"}); });
@@ -656,25 +725,31 @@ function questao(){
   $app.querySelector("#relall")?.addEventListener("click", ()=>startSess((q.rel||[]).filter(x=>BY[x]),"treino","ENEM real · "+(q.sub||q.obj)));
   if(sim || !answered) startTimer(); else document.getElementById("clock").textContent = fmtT(s.secs[id]||0);
 }
-function record(q, pick, secs){
+function record(q, pick, secs, c){
   if(isNull(q)) return;
-  (S.ans[q.id] = S.ans[q.id]||[]).push({t:Date.now(), p:pick, ok:LET[pick]===q.g, sec:Math.round(secs||0)});
+  const ok = LET[pick]===q.g, r = S.rev[q.id];
+  if(r && r.due <= endOfToday()){ S.stats = S.stats||{}; S.stats.revs = (S.stats.revs||0)+1; }
+  const at = {t:Date.now(), p:pick, ok, sec:Math.round(secs||0)}; if(c!=null) at.c = c;
+  (S.ans[q.id] = S.ans[q.id]||[]).push(at);
+  schedule(q.id, ok, c);
 }
 function finish(){
   const s = S.sess; flushTime(); stopTimer();
   if(s.mode==="sim"){
     const blank = s.ids.filter(id=>s.pick[id]==null).length;
     if(blank && !s.warned){ s.warned = true; save(); return toast(`${blank} em branco. Toque de novo em Entregar para confirmar.`); }
-    for(const id of s.ids) if(s.pick[id]!=null) record(BY[id], s.pick[id], s.secs[id]);
-    else if(BY[id] && !isNull(BY[id])) (S.ans[id] = S.ans[id]||[]).push({t:Date.now(), p:null, ok:false, sec:Math.round(s.secs[id]||0)});
+    for(const id of s.ids) if(s.pick[id]!=null) record(BY[id], s.pick[id], s.secs[id], (s.cf||{})[id]);
+    else if(BY[id] && !isNull(BY[id])){ (S.ans[id] = S.ans[id]||[]).push({t:Date.now(), p:null, ok:false, sec:Math.round(s.secs[id]||0)}); schedule(id, false); }
   }
-  s.fin = true; save(); go("#resultado");
+  if(s.prova && !s.counted){ s.counted = 1; S.stats = S.stats||{}; S.stats.provas = (S.stats.provas||0)+1; }
+  s.fin = true; save(); checkMedals(); go("#resultado");
 }
 document.addEventListener("keydown", e => {
   if(location.hash!=="#questao" || e.target.matches("input,textarea")) return;
   const k = e.key.toUpperCase();
   if(k.length===1 && LET.includes(k)) $app.querySelector(`.ans[data-k="${LET.indexOf(k)}"]`)?.click();
-  else if(e.key==="Enter") ($app.querySelector("#confirm:not(:disabled)")||$app.querySelector("#next")||$app.querySelector("#finish2"))?.click();
+  else if(["1","2","3"].includes(e.key)) $app.querySelector(`[data-cf="${+e.key-1}"]`)?.click();
+  else if(e.key==="Enter") ($app.querySelector("#seeexp")||$app.querySelector("#next")||$app.querySelector("#finish2"))?.click();
   else if(e.key==="ArrowRight") $app.querySelector("#next")?.click();
   else if(e.key==="ArrowLeft") $app.querySelector("#prev:not(:disabled)")?.click();
 });
@@ -697,6 +772,18 @@ function resultado(){
       if(coer.length) notaHtml += `<section class="card stack tight"><h3>Erros que mais custaram (incoerência)</h3><p class="muted small">Questões bem abaixo do seu nível que você errou. Na TRI elas pesam contra: revise primeiro estas.</p><div class="list">${coer.map(q=>`<button class="li" data-rev="${s.ids.indexOf(q.id)}"><span class="mark bad">${s.pick[q.id]!=null?LET[s.pick[q.id]]:"–"}</span><span style="min-width:0"><div class="snip">Questão ${q.n} · ${esc(q.s)}</div><div class="snip muted">nível ${Math.round(triInfo(q).dif)}</div></span><span class="num muted">${q.g}</span></button>`).join("")}</div></section>`;
     }
   }
+  if(s.esc){ const nota = escResult(s); if(nota!=null){ const c = AREAS[s.esc.a].c; checkMedals();
+    notaHtml = `<section class="card stack tight" style="border-color:${c}"><div class="eyebrow">Escalada TRI · ${AREAS[s.esc.a].nome}</div>
+      <div class="big num" style="color:${c}">${Math.round(nota)}</div>
+      <p class="muted small">Nível que você sustentou, calculado pela TRI com as ${valid.length} questões da escalada. Seu melhor nesta área: <b>${S.escBest[s.esc.a]}</b>.</p>
+      ${pathSvg(s.esc.path, c)}<p class="muted small">O caminho mostra a dificuldade das questões ao longo da escalada.</p></section>` + notaHtml; } }
+  const tSub = {}; rows.forEach(q=>{ const g = tSub[q.s] = tSub[q.s]||{t:0,n:0,a:q.a}; g.t += s.secs[q.id]||0; g.n++; });
+  const slow = rows.filter(q=>s.secs[q.id]).sort((a,b)=>s.secs[b.id]-s.secs[a.id]).slice(0,3);
+  const timeHtml = rows.length>1 && tot ? `<section class="card stack"><h2>Onde foi o tempo</h2>
+      ${Object.entries(tSub).sort((a,b)=>b[1].t/b[1].n-a[1].t/a[1].n).map(([k,g])=>{ const m = g.t/g.n; return `<div class="hbar"><span class="row" style="gap:8px;min-width:0;flex-wrap:nowrap"><span class="area-dot" style="--c:${AREAS[g.a].c}"></span><span class="snip">${esc(k)}</span></span><span class="bar" style="--c:${m>240?"var(--bad)":m>180?"var(--warn)":"var(--ok)"}"><i style="width:${Math.min(100,m/300*100)}%"></i></span><span class="num muted" style="text-align:right">${fmtT(m)}</span></div>`; }).join("")}
+      <div class="eyebrow">As mais demoradas</div>
+      <div class="list">${slow.map(q=>`<button class="li" data-rev="${s.ids.indexOf(q.id)}"><span class="mark ${LET[s.pick[q.id]]===q.g?"ok":"bad"}">${s.pick[q.id]!=null?LET[s.pick[q.id]]:"–"}</span><span style="min-width:0"><div class="snip">Questão ${q.n} · ${esc(q.s)}</div></span><span class="num">${fmtT(s.secs[q.id])}</span></button>`).join("")}</div>
+      <p class="muted small">Média por matéria: verde até 3 min, amarelo até 4, vermelho acima.${s.skip?` Você usou o Pular ${s.skip} ${s.skip===1?"vez":"vezes"}.`:""}</p></section>` : "";
   $app.innerHTML = `<div class="wrap stack">
     <div class="eyebrow">${esc(s.title||"Treino")} · concluído</div>
     ${notaHtml}
@@ -707,6 +794,7 @@ function resultado(){
       </div>
       <p class="muted small">Na prova, o tempo médio é de 3 min por questão (menos no 1º dia, por causa da redação). ${rows.length && tot/rows.length>180 ? "Seu ritmo está acima disso: vale treinar velocidade." : "Seu ritmo está dentro do tempo da prova."}</p>
     </section>
+    ${timeHtml}
     <section class="card stack"><h2>Por matéria</h2>
       ${Object.entries(bySub).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).map(([k,g])=>`<div class="hbar"><span class="row" style="gap:8px;min-width:0;flex-wrap:nowrap"><span class="area-dot" style="--c:${AREAS[g.a].c}"></span><span class="snip">${esc(k)}</span></span><span class="bar" style="--c:${AREAS[g.a].c}"><i style="width:${pct(g.ok,g.n)}%"></i></span><span class="num muted" style="text-align:right">${g.ok}/${g.n}</span></div>`).join("")}
     </section>
@@ -716,7 +804,7 @@ function resultado(){
     <div class="quick"><button class="btn primary" id="again">Novo bloco</button><a class="btn" href="#inicio">Início</a></div>
   </div>`;
   $app.querySelectorAll("[data-rev]").forEach(b=>b.onclick=()=>{ s.mode="treino"; s.i=+b.dataset.rev; s.ids.forEach(id=>{ s.conf[id]=1; }); s.fin=false; save(); go("#questao"); });
-  $app.querySelector("#again").onclick = () => { const f = Object.assign(defFilt(), S.filt||{}); if(f.mode==="prova") f.mode="treino"; startSess(pickIds(f), f.mode, f.mode==="sim"?"Simulado":"Treino"); };
+  $app.querySelector("#again").onclick = () => { if(s.esc) return startEscalada(s.esc.a, s.esc.n, Math.round(s.esc.path[0])); const f = Object.assign(defFilt(), S.filt||{}); if(f.mode==="prova"||f.mode==="escalada") f.mode="treino"; startSess(pickIds(f), f.mode, f.mode==="sim"?"Simulado":"Treino"); };
 }
 
 /* ---------- APOSTAS 2026 ---------- */
@@ -800,7 +888,7 @@ function erros(){
     ${ids.length?`<div class="row">${Object.entries(bySub).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<button class="chip" data-sub="${esc(k)}">${esc(k)} <span class="num muted">${n}</span></button>`).join("")}</div>
     <button class="btn primary block" id="redo">Refazer ${Math.min(20,ids.length)} erradas</button>`:""}
     ${favs.length?`<button class="btn block" id="favs">Treinar favoritas (${favs.length})</button>`:""}
-    ${ids.length?`<section class="card"><div class="list">${ids.slice(0,80).map(id=>{ const q=BY[id], l=last(id), t=triInfo(q); return `<button class="li" data-id="${id}"><span class="mark bad">${l.p!=null?LET[l.p]:"–"}</span><span style="min-width:0"><div class="snip">${esc(q.s)} · ${label(q)}</div><div class="snip muted">${t?`TRI ${Math.round(t.dif)} · ${t.peso}`:"sem TRI"}</div></span><span class="num muted small">${new Date(l.t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}</span></button>`}).join("")}</div></section>`:""}
+    ${ids.length?`<section class="card"><div class="list">${ids.slice(0,80).map(id=>{ const q=BY[id], l=last(id), t=triInfo(q); return `<button class="li" data-id="${id}"><span class="mark bad">${l.p!=null?LET[l.p]:"–"}</span><span style="min-width:0"><div class="snip">${esc(q.s)} · ${label(q)}</div><div class="snip muted">${t?`TRI ${Math.round(t.dif)} · ${t.peso}`:"sem TRI"}${l.ec?` · ${CAUSE_N[l.ec]}`:""}${l.c===0?" · com certeza":""}</div>${l.why?`<div class="snip small"><i>“${esc(l.why)}”</i></div>`:""}</span><span class="num muted small">${new Date(l.t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}</span></button>`}).join("")}</div></section>`:""}
   </div>`;
   $app.querySelector("#redo")?.addEventListener("click", ()=>startSess(shuffle(ids.slice()).slice(0,20),"treino","Refazendo erradas"));
   $app.querySelector("#favs")?.addEventListener("click", ()=>startSess(shuffle(favs.slice()).slice(0,30),"treino","Favoritas"));
@@ -830,6 +918,25 @@ function desempenho(){
       <div class="stack tight"><span class="eyebrow">Tempo médio</span><b class="num" style="font-size:1.3rem">${fmtT(avg)}</b></div>
     </section>
     ${coer.length?`<section class="card stack tight"><h2>Erros de incoerência</h2><p class="muted small">${coer.length} questões mais de 100 pontos abaixo do seu nível estimado que você errou. São os erros que mais tiram nota na TRI.</p><button class="btn primary" id="coer">Refazer essas ${Math.min(coer.length,20)}</button></section>`:""}
+    ${(()=>{ const d = dueIds(), tot = Object.keys(S.rev).filter(id=>BY[id]).length; return `<section class="card stack tight"><h2>Revisão espaçada</h2>
+      <p class="muted small">${tot} ${tot===1?"questão agendada":"questões agendadas"}. Errou: volta em 1 dia. Acertou com certeza: o intervalo sobe para 3, 7, 15 e 30 dias, e depois ela sai. Acertou no "acho" ou no chute: volta sem subir.</p>
+      ${d.length?`<button class="btn primary" id="revp">Revisar as ${d.length} de hoje</button>`:`<p class="small">Nada para hoje.</p>`}</section>`; })()}
+    ${(()=>{ const at = s.at, rowsC = [0,1,2].map(k=>{ const x = at.filter(a=>a.c===k); return {k, n:x.length, ok:x.filter(a=>a.ok).length}; });
+      if(!rowsC.some(r=>r.n)) return "";
+      const confW = ids.filter(id=>{ const l = last(id); return BY[id] && l.c===0 && !l.ok; });
+      const ideal = ["perto de 100%","entre 50% e 80%","perto de 20% (o chute)"];
+      return `<section class="card stack tight"><h2>Calibração da certeza</h2>
+        <p class="muted small">Acerto conforme o que você disse antes de ver o gabarito. Ideal: certeza ${ideal[0]}, acho ${ideal[1]}, chute ${ideal[2]}.</p>
+        ${rowsC.map(r=>`<div class="hbar"><span>${CONF[r.k]}</span><span class="bar" style="--c:${r.k===0?"var(--ok)":r.k===1?"var(--warn)":"var(--muted)"}"><i style="width:${pct(r.ok,r.n)}%"></i></span><span class="num" style="text-align:right">${r.n?pct(r.ok,r.n)+"%":"–"}</span></div>`).join("")}
+        ${rowsC[0].n>=10 && rowsC[0].ok/rowsC[0].n<.85 ? `<p class="small" style="color:var(--bad)">Sua certeza está alta demais: ${100-pct(rowsC[0].ok,rowsC[0].n)}% das respostas com certeza estavam erradas. Releia o comando antes de marcar.</p>`:""}
+        ${confW.length?`<button class="btn" id="confw">Refazer ${Math.min(confW.length,20)} que errei com certeza</button>`:""}</section>`; })()}
+    ${(()=>{ const ec = {}; let nE = 0; s.at.forEach(a=>{ if(a.ec){ ec[a.ec]=(ec[a.ec]||0)+1; nE++; } });
+      if(!nE) return "";
+      const top = Object.entries(ec).sort((a,b)=>b[1]-a[1])[0][0];
+      return `<section class="card stack tight"><h2>Por que você erra</h2>
+        ${CAUSES.filter(([k])=>ec[k]).sort((a,b)=>ec[b[0]]-ec[a[0]]).map(([k,t])=>`<div class="hbar"><span class="snip">${t}</span><span class="bar" style="--c:var(--bad)"><i style="width:${pct(ec[k],nE)}%"></i></span><span class="num" style="text-align:right">${pct(ec[k],nE)}%</span></div>`).join("")}
+        <p class="peso small"><b>${CAUSE_N[top]}:</b> ${CAUSE_TIP[top]}</p>
+        <p class="muted small">${nE} ${nE===1?"erro classificado":"erros classificados"}. Você marca a causa depois de errar, antes de abrir a explicação.</p></section>`; })()}
     ${weak.length?`<section class="card stack tight"><h2>Prioridade de estudo</h2><p class="muted small">Matérias com menor acerto (mínimo de 5 questões).</p>
       ${weak.map(g=>`<button class="li" data-weak="${esc(g.s)}"><span class="area-dot" style="--c:${AREAS[g.a].c}"></span><span>${esc(g.s)} <span class="muted">· ${AREAS[g.a].nome}</span></span><span class="num">${pct(g.ok,g.n)}%</span></button>`).join("")}</section>`:""}
     <section class="card stack"><h2>Acerto por dificuldade TRI</h2>
@@ -840,6 +947,9 @@ function desempenho(){
     <section class="card stack"><h2>Por matéria</h2>
       ${gs.length? Object.keys(AREAS).map(a=>{ const l = gs.filter(g=>g.a===a).sort((x,y)=>x.ok/x.n-y.ok/y.n); if(!l.length) return ""; return `<div class="stack tight"><div class="eyebrow" style="color:${AREAS[a].c}">${AREAS[a].nome}</div>${l.map(g=>`<div class="hbar"><span class="snip">${esc(g.s)}</span><span class="bar" style="--c:${AREAS[a].c}"><i style="width:${pct(g.ok,g.n)}%"></i></span><span class="num muted" style="text-align:right">${pct(g.ok,g.n)}%</span></div>`).join("")}</div>`; }).join("") : `<p class="muted">Sem dados ainda.</p>`}
     </section>
+    <section class="card stack"><div class="row between"><h2>Conquistas</h2><span class="muted small num">${medals().filter(m=>m.v>=m.m).length}/${medals().length}</span></div>
+      <p class="muted small">Elas premiam constância e método, não velocidade.</p>
+      <div class="medals">${medals().map(m=>{ const done = m.v>=m.m; return `<div class="medal ${done?"on":""}"><span class="mico" aria-hidden="true">${done?"★":"☆"}</span><span class="stack tight" style="gap:2px;min-width:0"><b>${m.t}</b><span class="muted small">${m.d}</span>${done?"":`<span class="bar"><i style="width:${m.num? Math.max(0,Math.min(100,(m.v-400)/(m.m-400)*100)) : Math.min(100,100*m.v/m.m)}%"></i></span><span class="muted small num">${m.num?(m.v?`melhor: ${m.v}`:"ainda não tentou"):`${Math.min(m.v,m.m)}/${m.m}`}</span>`}</span></div>`; }).join("")}</div></section>
     <a class="btn block" href="#manual">? Manual de instruções</a>
     <section class="card stack"><h2>Configurações</h2>
       <label class="row between" for="meta"><span>Meta de nota (usada no peso TRI)</span><input id="meta" type="number" min="500" max="950" step="10" value="${S.meta}"></label>
@@ -852,13 +962,150 @@ function desempenho(){
     </section>
   </div>`;
   $app.querySelector("#coer")?.addEventListener("click", ()=>startSess(shuffle(coer).slice(0,20),"treino","Erros de incoerência"));
+  $app.querySelector("#revp")?.addEventListener("click", ()=>startSess(mixPick(dueIds(), 40),"treino","Revisão espaçada"));
+  $app.querySelector("#confw")?.addEventListener("click", ()=>startSess(shuffle(ids.filter(id=>{ const l = last(id); return BY[id] && l.c===0 && !l.ok; })).slice(0,20),"treino","Errei com certeza"));
   $app.querySelectorAll("[data-weak]").forEach(b=>b.onclick=()=>{ S.filt = Object.assign(defFilt(), {subj:[b.dataset.weak], status:"todas"}); save(); go("#treinar"); });
   $app.querySelector("#meta").onchange = e => { S.meta = Math.max(500, Math.min(950, Math.round((+e.target.value||800)/10)*10)); save(); toast("Meta salva."); };
   $app.querySelector("#goal").onchange = e => { S.goal = Math.max(5, Math.min(300, +e.target.value||30)); save(); toast("Meta diária salva."); };
   $app.querySelector("#lang").onchange = e => { S.lang = e.target.value; save(); toast("Língua salva."); };
   const bk = $app.querySelector("#bk");
-  $app.querySelector("#copy").onclick = () => { bk.value = JSON.stringify({ans:S.ans, fav:S.fav, goal:S.goal, meta:S.meta, lang:S.lang}); bk.select(); (navigator.clipboard ? navigator.clipboard.writeText(bk.value).then(()=>toast("Copiado."), ()=>toast("Texto selecionado: copie manualmente.")) : toast("Texto selecionado: copie manualmente.")); };
-  $app.querySelector("#imp").onclick = () => { try{ const d = JSON.parse(bk.value); if(!d.ans) throw 0; for(const id in d.ans){ const mine = S.ans[id]||[]; const ts = new Set(mine.map(a=>a.t)); S.ans[id] = mine.concat(d.ans[id].filter(a=>!ts.has(a.t))).sort((a,b)=>a.t-b.t); } Object.assign(S.fav, d.fav||{}); save(); toast("Progresso importado."); desempenho(); }catch(e){ toast("Código inválido. Cole o texto inteiro do backup."); } };
+  $app.querySelector("#copy").onclick = () => { bk.value = JSON.stringify({ans:S.ans, fav:S.fav, goal:S.goal, meta:S.meta, lang:S.lang, rev:S.rev, stats:S.stats, escBest:S.escBest, medals:S.medals}); bk.select(); (navigator.clipboard ? navigator.clipboard.writeText(bk.value).then(()=>toast("Copiado."), ()=>toast("Texto selecionado: copie manualmente.")) : toast("Texto selecionado: copie manualmente.")); };
+  $app.querySelector("#imp").onclick = () => { try{ const d = JSON.parse(bk.value); if(!d.ans) throw 0; for(const id in d.ans){ const mine = S.ans[id]||[]; const ts = new Set(mine.map(a=>a.t)); S.ans[id] = mine.concat(d.ans[id].filter(a=>!ts.has(a.t))).sort((a,b)=>a.t-b.t); } Object.assign(S.fav, d.fav||{}); for(const id in (d.rev||{})) if(!S.rev[id] || d.rev[id].due < S.rev[id].due) S.rev[id] = d.rev[id]; for(const a in (d.escBest||{})) S.escBest[a] = Math.max(S.escBest[a]||0, d.escBest[a]); S.stats = {revs: Math.max(S.stats.revs||0, (d.stats||{}).revs||0), provas: Math.max(S.stats.provas||0, (d.stats||{}).provas||0)}; Object.assign(S.medals, d.medals||{}); save(); toast("Progresso importado."); desempenho(); }catch(e){ toast("Código inválido. Cole o texto inteiro do backup."); } };
+}
+
+/* ---------- MÉTODO: revisão espaçada, certeza, causa do erro, mistura, escalada, conquistas ---------- */
+const DAY = 864e5, INT = [1, 3, 7, 15, 30];
+const CONF = ["Certeza", "Acho", "Chutei"];
+const CAUSES = [["conteudo","Não sabia o conteúdo"],["leitura","Interpretei errado"],["conta","Errei conta"],["distrator","Caí no distrator"],["tempo","Faltou tempo"]];
+const CAUSE_N = Object.fromEntries(CAUSES);
+const CAUSE_TIP = {
+  conteudo: "O problema é teoria. Antes de fazer mais questões do tema, revise o conteúdo (a explicação e a página de fórmulas ajudam) e use a busca para treinar só aquele assunto.",
+  leitura: "O problema é leitura. Leia o comando antes do texto, circule o que ele pede (a causa? a consequência? a incorreta?) e confira se a alternativa responde exatamente a isso.",
+  conta: "O problema é execução. Escreva as unidades, faça a conta no rascunho em vez de de cabeça e estime a ordem de grandeza antes de marcar.",
+  distrator: "O problema é eliminação. Antes de marcar, diga por que cada outra alternativa está errada. Use o Riscar alternativa e desconfie das que são verdadeiras, mas não respondem ao comando.",
+  tempo: "O problema é ritmo. Use a barra de ritmo e o botão Pular: questão longa demais vai para o fim, como na prova."
+};
+const endOfToday = () => { const d = new Date(); d.setHours(23,59,59,999); return d.getTime(); };
+function dueIds(){
+  const e = endOfToday();
+  return Object.keys(S.rev).filter(id => BY[id] && !isNull(BY[id]) && S.rev[id].due <= e && (!BY[id].lg || BY[id].lg === S.lang))
+    .sort((a,b) => S.rev[a].due - S.rev[b].due);
+}
+/* errou → volta amanhã; acertou com certeza → sobe um degrau (1, 3, 7, 15, 30 dias) e sai no fim;
+   acertou no "acho" ou no chute → volta mesmo assim, sem subir */
+function schedule(id, ok, c){
+  const r = S.rev[id], now = Date.now();
+  if(!ok){ S.rev[id] = {st:0, due: now + INT[0]*DAY}; return; }
+  if(c == null || c === 0){
+    if(!r) return;
+    const st = r.st + 1;
+    if(st >= INT.length) delete S.rev[id]; else S.rev[id] = {st, due: now + INT[st]*DAY};
+    return;
+  }
+  const st = r ? r.st : (c === 2 ? 0 : 1);
+  S.rev[id] = {st, due: now + INT[st]*DAY};
+}
+/* mistura inteligente: sorteio ponderado pela fraqueza da matéria e sem duas seguidas da mesma matéria */
+function mixPick(ids, n){
+  const gs = groupStats(q => q.a + "|" + q.s);
+  const w = id => { const q = BY[id], g = gs[q.a + "|" + q.s]; const acc = g && g.n >= 5 ? g.ok/g.n : .6; return .4 + (1 - acc)*1.6; };
+  const pick = ids.map(id => [Math.pow(Math.random(), 1/w(id)), id]).sort((a,b) => b[0]-a[0]).slice(0, n).map(x => x[1]);
+  const out = [], rest = pick.slice();
+  while(rest.length){
+    const prev = out.length ? BY[out[out.length-1]].s : null;
+    let i = rest.findIndex(id => BY[id].s !== prev); if(i < 0) i = 0;
+    out.push(rest.splice(i,1)[0]);
+  }
+  return out;
+}
+/* escalada TRI: a próxima questão é a de dificuldade mais próxima do nível atual */
+function escPick(a, L, used){
+  const u = new Set(used), now = Date.now();
+  let c = Q.filter(q => q.a === a && q.tri && !isNull(q) && !u.has(q.id) && (!q.lg || q.lg === S.lang));
+  const fresh = c.filter(q => { const l = last(q.id); return !l || now - l.t > 30*DAY; });
+  if(fresh.length >= 8) c = fresh;
+  c.sort((x,z) => Math.abs(triInfo(x).dif - L) - Math.abs(triInfo(z).dif - L));
+  const top = c.slice(0, 6);
+  return top.length ? top[Math.floor(Math.random()*top.length)].id : null;
+}
+function startEscalada(a, n, L0){
+  const first = escPick(a, L0, []);
+  if(!first) return toast("Sem questões com TRI nesta área.");
+  startSess([first], "treino", `Escalada TRI · ${AREAS[a].nome}`, {esc:{a, n, L:L0, step:60, path:[L0]}});
+}
+function escAdvance(s, q, ok){
+  const e = s.esc;
+  e.L = Math.max(300, Math.min(950, e.L + (ok ? 1 : -1)*e.step));
+  e.step = Math.max(25, Math.round(e.step*.85));
+  e.path.push(e.L);
+  if(s.ids.length < e.n){ const nx = escPick(e.a, e.L, s.ids); if(nx) s.ids.push(nx); else e.n = s.ids.length; }
+}
+function escResult(s){
+  const e = s.esc;
+  const items = s.ids.map(id => BY[id]).filter(q => q && q.tri && s.conf[q.id]).map(q => [q.tri[0], q.tri[1], q.tri[2], LET[s.pick[q.id]] === q.g]);
+  if(!items.length) return null;
+  const nota = toNota(e.a, eap(items).th);
+  S.escBest = S.escBest || {};
+  if(!S.escBest[e.a] || nota > S.escBest[e.a]) S.escBest[e.a] = Math.round(nota);
+  return nota;
+}
+function pathSvg(path, c){
+  const W = 300, H = 90, lo = 300, hi = 950, x = i => 6 + i*(W-12)/Math.max(1, path.length-1), y = v => H - 6 - (v-lo)*(H-12)/(hi-lo);
+  const pts = path.map((v,i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const g = [500,700,800].map(v => `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${W}" y="${y(v)-3}" text-anchor="end" font-size="9" fill="var(--muted)">${v}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Caminho do nível na escalada">${g}<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>${path.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="2.6" fill="${c}"/>`).join("")}</svg>`;
+}
+/* conquistas: só premiam constância e método, nunca velocidade sozinha */
+function maxStreak(){
+  const days = [...new Set(allAttempts().map(a => dayKey(a.t)))].sort();
+  let best = 0, cur = 0, prev = null;
+  for(const d of days){ const t = new Date(d + "T12:00").getTime(); cur = prev && Math.round((t-prev)/DAY) === 1 ? cur+1 : 1; best = Math.max(best, cur); prev = t; }
+  return best;
+}
+function medals(){
+  const at = allAttempts().sort((a,b) => a.t - b.t);
+  let base = 0, baseBest = 0, pace = 0, paceBest = 0;
+  for(const a of at){
+    const t = triInfo(a.q);
+    if(t && t.peso === "Base obrigatória"){ base = a.ok ? base+1 : 0; baseBest = Math.max(baseBest, base); }
+    if(a.sec && a.ok){ pace = a.sec <= 180 ? pace+1 : 0; paceBest = Math.max(paceBest, pace); } else if(a.sec) pace = 0;
+  }
+  const cert = at.filter(a => a.c === 0), certOk = cert.filter(a => a.ok).length, certPct = cert.length ? certOk/cert.length : 0;
+  const causes = at.filter(a => a.ec).length, st = S.stats || {}, ms = maxStreak();
+  const esc = Math.max(0, ...Object.values(S.escBest || {}));
+  return [
+    {k:"d7", t:"Uma semana firme", d:"7 dias seguidos estudando", v:ms, m:7},
+    {k:"d30", t:"Mês de foco", d:"30 dias seguidos estudando", v:ms, m:30},
+    {k:"base20", t:"Base sólida", d:"20 questões de Base obrigatória seguidas sem errar", v:baseBest, m:20},
+    {k:"calib", t:"Calibrada", d:`50 respostas com “Certeza” e 90% de acerto nelas (agora: ${Math.round(certPct*100)}%)`, v: certPct >= .9 ? Math.min(50, cert.length) : Math.min(49, cert.length), m:50},
+    {k:"rev50", t:"Revisão em dia", d:"50 revisões espaçadas feitas no dia certo", v:st.revs||0, m:50},
+    {k:"auto30", t:"Autocrítica", d:"30 erros com a causa registrada", v:causes, m:30},
+    {k:"ritmo20", t:"No ritmo do ENEM", d:"20 acertos seguidos em até 3 minutos cada", v:paceBest, m:20},
+    {k:"prova", t:"Prova inteira", d:"Terminar uma prova real de 45 questões", v:st.provas||0, m:1},
+    {k:"esc700", t:"Acima de 700", d:"Sustentar nível 700 numa Escalada TRI", v:esc, m:700, num:1},
+    {k:"esc800", t:"Rumo ao 800", d:"Sustentar nível 800 numa Escalada TRI", v:esc, m:800, num:1}
+  ];
+}
+function checkMedals(){
+  S.medals = S.medals || {};
+  for(const m of medals()) if(m.v >= m.m && !S.medals[m.k]){ S.medals[m.k] = Date.now(); toast("Conquista: " + m.t); }
+  save();
+}
+function reflCard(q, pick){
+  return `<section class="card stack refl" id="refl">
+    <div class="eyebrow">Antes de ver a explicação</div>
+    <h3>O que aconteceu nesta questão?</h3>
+    <div class="row" role="group" aria-label="Causa do erro">${CAUSES.map(([k,t]) => `<button class="chip" data-ec="${k}" aria-pressed="false">${t}</button>`).join("")}</div>
+    <label class="stack tight" for="why"><span class="small">Por que você achou que era a <b>${pick!=null?LET[pick]:"–"}</b>? <span class="muted">(opcional, uma linha)</span></span></label>
+    <textarea id="why" rows="2" maxlength="280" placeholder="Ex.: confundi intemperismo físico com químico"></textarea>
+    <button class="btn primary block" id="seeexp">Ver explicação</button>
+    <p class="muted small">Tentar explicar o próprio erro antes de ler a resolução faz a correção fixar melhor. A causa vai para o Painel, e o que você escrever volta para você quando refizer a questão.</p>
+  </section>`;
+}
+function prevThought(hist){
+  const p = hist.slice(0, -1).reverse().find(a => a.why || a.ec);
+  if(!p) return "";
+  return `<div class="card prevthought small"><b>Da última vez</b> (${new Date(p.t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}) você marcou ${p.p!=null?LET[p.p]:"em branco"}${p.ec?` · ${CAUSE_N[p.ec]}`:""}${p.why?`: <i>“${esc(p.why)}”</i>`:""}</div>`;
 }
 
 /* ---------- BUSCAR ---------- */
@@ -1004,21 +1251,35 @@ const MANUAL = [
     ["2. Faça o primeiro bloco", "No **Início**, toque em **Bloco rápido · 10**. São 10 questões oficiais sorteadas de todas as áreas. Responda sem pressa: cada resposta alimenta a sua nota estimada."],
     ["3. Use as explicações", "Errou? Leia primeiro a **resposta direta** e, depois, a **alternativa por alternativa** para entender por que a sua escolha parecia certa."],
     ["4. Crie uma rotina", "Todo dia: a meta diária. Toda semana: o **Caderno de erros** e uma **Prova real** de uma área. Use o **Painel** para ver onde estão os pontos que faltam."]]},
+  {id:"metodo", t:"Método de estudo", ico:"M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z", items:[
+    ["Por que a plataforma funciona assim", "Cada recurso abaixo vem de técnicas com boa evidência em pesquisa sobre aprendizagem. Elas deixam o treino um pouco mais difícil na hora e muito mais eficaz no dia da prova."],
+    ["1. Revisão espaçada", "Rever quando você está quase esquecendo fixa muito mais do que rever logo depois. **Errou**: a questão volta em 1 dia. **Acertou com certeza**: o intervalo sobe para 3, 7, 15 e 30 dias, e depois ela sai. **Acertou no Acho ou no Chutei**: volta mesmo assim, sem subir. Acerto no chute parece domínio, mas não é."],
+    ["2. Certeza antes do gabarito", "Errar algo de que você tinha certeza e descobrir isso é o erro que mais ensina, e o que mais custa no ENEM. A calibração no Painel mostra se a sua certeza é confiável."],
+    ["3. Mistura inteligente", "Fazer 20 questões seguidas do mesmo assunto dá sensação de domínio. Misturar obriga você a reconhecer o tipo de problema, que é o que a prova exige. A mistura também puxa mais as matérias em que você erra."],
+    ["4. Explicar o erro antes da explicação", "Tentar dizer por que escolheu a sua letra ativa o raciocínio e faz a resolução fixar melhor. Uma linha basta."],
+    ["5. Causa do erro", "A nota sobe quando você ataca a causa. Se 40% dos erros são de leitura, o problema não é a matéria. O Painel mostra a distribuição e uma orientação para a principal."],
+    ["6. Ritmo de prova", "São cerca de 3 minutos por questão. Saber pular é uma habilidade: a barra de ritmo, o Pular e o relatório **Onde foi o tempo** (no fim de cada bloco) treinam isso."],
+    ["7. Escalada TRI", "Treinar perto do próprio limite rende mais do que fazer só fáceis ou só impossíveis. A escalada usa a dificuldade oficial das questões para manter você nessa faixa."],
+    ["8. Conquistas, com moderação", "Pontos e medalhas aumentam o engajamento, mas premiar velocidade incentiva o chute. Por isso as conquistas daqui premiam constância e método."],
+    ["Rotina sugerida", "- **Todo dia**: primeiro as revisões do dia, depois a meta diária com a mistura inteligente.\n- **2 vezes por semana**: uma Escalada TRI em cada área fraca.\n- **Toda semana**: uma prova real de uma área e uma olhada em *Por que você erra*."]]},
   {id:"inicio", t:"Início", href:"#inicio", ico:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", items:[
     ["Meta de hoje", "O anel conta as questões respondidas hoje. Ao lado aparecem o acerto do dia e quantos **dias seguidos** você estudou (a sequência zera se passar um dia inteiro sem responder nada)."],
     ["Continuar de onde parou", "Se você saiu no meio de um treino, aparece um cartão para voltar exatamente à questão em que estava. Nada se perde ao fechar o navegador."],
-    ["Atalhos", "- **Bloco rápido · 10**: 10 questões inéditas de todas as áreas.\n- **Refazer erradas**: até 20 questões que você errou.\n- **Prova real completa**: abre o simulado de um ano inteiro.\n- **Fórmulas**: vai para a lista de fórmulas."],
+    ["Revisão espaçada", "Quando há questões para rever no dia, aparece o cartão **N questões voltam hoje**. Toque em **Revisar** para fazê-las misturadas. Veja em *Método de estudo* como os intervalos funcionam."],
+    ["Atalhos", "- **Bloco rápido · 10**: 10 questões inéditas, misturadas e puxando as matérias em que você mais erra.\n- **Escalada TRI**: abre o modo em que a dificuldade acompanha você.\n- **Prova real completa**: abre o simulado de um ano inteiro.\n- **Refazer erradas**: até 20 questões que você errou."],
     ["Apostas ENEM 2026", "Cartão de atalho para as questões inéditas do curso, com quantas você já fez."],
     ["Nota TRI estimada", "Uma nota por área, calculada como o INEP calcula. Aparece depois de **10 questões** daquela área com parâmetros TRI. O número **±** é a margem de erro: quanto mais questões, menor. Toque numa área para treinar só ela."]]},
   {id:"treinar", t:"Treinar", href:"#treinar", ico:"M12 6h8M12 12h8M12 18h8M4 6h2M4 12h2M4 18h2", items:[
-    ["Três modos", "- **Treino**: corrige na hora e abre a explicação logo depois de cada resposta. Ideal para aprender.\n- **Simulado**: cronômetro ligado e correção só no fim, como no dia da prova.\n- **Prova real**: as 45 questões de uma área de um ano, na ordem do caderno azul, com 3 minutos por questão. No fim você recebe a **nota TRI** daquela prova."],
-    ["Filtros", "- **Área** e **Matéria** (pode marcar várias).\n- **Dificuldade na TRI**: Fácil (< 600), Média (600–700), Difícil (700–800), Muito difícil (≥ 800).\n- **Ano da prova**: 2018 a 2026.\n- **Quais questões**: só inéditas, todas, as que errou ou as favoritas.\n- **Só com explicação**: limita às questões já comentadas.\n- **Quantidade**: 10 a 90."],
+    ["Quatro modos", "- **Treino**: corrige na hora e abre a explicação logo depois de cada resposta. Ideal para aprender.\n- **Simulado**: cronômetro ligado e correção só no fim, como no dia da prova.\n- **Prova real**: as 45 questões de uma área de um ano, na ordem do caderno azul, com 3 minutos por questão. No fim você recebe a **nota TRI** daquela prova.\n- **Escalada TRI**: escolha a área e o tamanho (10, 15 ou 25). Cada acerto sobe a dificuldade da próxima questão; cada erro desce. No fim aparece o nível que você sustentou, o caminho percorrido e o seu recorde por área."],
+    ["Filtros", "- **Área** e **Matéria** (pode marcar várias).\n- **Dificuldade na TRI**: Fácil (< 600), Média (600–700), Difícil (700–800), Muito difícil (≥ 800).\n- **Ano da prova**: 2018 a 2026.\n- **Quais questões**: só inéditas, todas, **revisões de hoje**, as que errou ou as favoritas.\n- **Só com explicação**: limita às questões já comentadas.\n- **Quantidade**: 10 a 90.\n- **Mistura inteligente** (ligada por padrão): alterna as matérias e sorteia mais questões das matérias em que você acerta menos."],
     ["Contador", "A barra de baixo mostra quantas questões vão entrar e quantas existem com aqueles filtros. Os filtros ficam salvos para a próxima vez."],
     ["Língua estrangeira", "As questões 1 a 5 de Linguagens aparecem só na língua que você escolheu (troque no Painel ou na Prova real)."]]},
   {id:"questao", t:"Tela da questão", ico:"M4 4h16v16H4zM8 9h8M8 13h8M8 17h5", items:[
     ["Cabeçalho", "A tela assume a **cor da área** (como os cadernos). As etiquetas mostram área, matéria, dificuldade TRI e se a questão tem explicação. Abaixo vem a identificação: ano, dia, caderno, número e a habilidade (H) da Matriz de Referência."],
     ["A questão", "É a imagem oficial do caderno azul do INEP, com textos, gráficos e figuras. Nas Apostas, o texto aparece digitado (mais legível no celular) e a página original fica em **Ver como está no caderno**."],
-    ["Responder", "Toque na letra e depois em **Responder** (no Simulado, em **Próxima**). O tempo de cada questão é registrado."],
+    ["Responder com certeza", "Toque na letra. No lugar do botão Responder aparecem três: **Certeza**, **Acho** e **Chutei**. Toque no que descreve você naquele momento: ele já confirma a resposta. No Simulado, a certeza é marcada (opcional) logo abaixo das alternativas. No teclado: letras A–E escolhem, 1, 2 e 3 respondem."],
+    ["Quando você erra", "A explicação não abre direto. Antes aparece **O que aconteceu nesta questão?**: escolha a causa (não sabia o conteúdo, interpretei errado, errei conta, caí no distrator, faltou tempo) e, se quiser, escreva em uma linha por que achou que era a sua letra. Depois toque em **Ver explicação**. Na próxima vez que refizer a questão, o que você escreveu aparece em **Da última vez**."],
+    ["Ritmo e Pular", "A barra fina abaixo do progresso enche com o tempo da questão: verde até 3 minutos, amarela até 4, vermelha depois. O botão **Pular ↷** manda a questão para o fim da lista, como você faria na prova."],
     ["Riscar alternativa", "Ative **Riscar alternativa** e toque nas letras que quer eliminar, como se riscasse no papel. Toque de novo para desfazer."],
     ["Explicação (sempre nesta ordem)", "1. **Resposta direta**: a alternativa certa e o porquê em uma ou duas frases.\n2. **Tema** e **Resolução completa**: o raciocínio, com contexto teórico, autores, fórmulas e contas.\n3. **Alternativa por alternativa**: o erro de cada distrator; a sua resposta vem marcada.\n4. **Para não errar de novo**: o macete daquele tipo de questão.\n\nQuando a questão usa fórmulas, elas aparecem com link para a página de Fórmulas."],
     ["Peso na TRI", "Mostra os três parâmetros oficiais da questão: **dificuldade** (na escala de notas do ENEM), **discriminação** (o quanto ela separa quem sabe de quem não sabe) e **chance de acerto no chute**. A curva mostra a chance de acerto para cada nota, com destaque na sua meta. A etiqueta resume a importância:\n- **Base obrigatória**: muito abaixo da sua meta; errar derruba a nota.\n- **Peso alto para a sua meta**: um pouco abaixo da meta; é aqui que a nota se sustenta.\n- **Diferencial da sua meta**: perto da meta; acertar empurra a nota para cima.\n- **Teto**: acima da meta; bom bônus, mas não é prioridade."],
@@ -1047,6 +1308,8 @@ const MANUAL = [
     ["Números gerais", "Questões resolvidas, porcentagem de acerto e tempo médio por questão (na prova real você tem cerca de 3 minutos)."],
     ["Erros de incoerência", "Questões fáceis para o seu nível (mais de 100 pontos abaixo da sua nota) que você errou. São os erros que **mais derrubam a nota** na TRI: refaça-os primeiro."],
     ["Prioridade de estudo", "As três matérias com menor acerto (mínimo de 5 questões). Toque para montar um treino só dela."],
+    ["Revisão, calibração e causas", "- **Revisão espaçada**: quantas questões estão agendadas e as de hoje.\n- **Calibração da certeza**: seu acerto quando disse Certeza, Acho e Chutei. Se a certeza erra muito, aparece o aviso e um botão para refazer o que você errou com certeza.\n- **Por que você erra**: a porcentagem de cada causa e uma orientação para a principal."],
+    ["Conquistas", "Dez medalhas por constância e método: dias seguidos, Base obrigatória sem erro, certeza calibrada, revisões em dia, causas registradas, ritmo de prova, prova inteira e níveis 700 e 800 na Escalada. Cada uma mostra o progresso até ser liberada."],
     ["Gráficos", "Acerto por dificuldade TRI, questões por dia nos últimos 14 dias e acerto por matéria."],
     ["Configurações e backup", "Meta de nota, meta diária e língua estrangeira. O progresso fica salvo **neste aparelho e navegador**: para levar para outro, toque em **Copiar meu progresso**, cole o código no outro aparelho e toque em **Importar**. A importação soma os históricos, não apaga nada."]]},
   {id:"tri", t:"Como a nota TRI funciona", ico:"M3 18c4 0 5-12 9-12s5 12 9 12", items:[
