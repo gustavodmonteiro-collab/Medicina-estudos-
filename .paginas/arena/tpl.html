@@ -413,7 +413,7 @@ function topicBlock(a){const T=TOP[a];if(!T)return "";
 function renderFacts(){const a=view.a,T=TOP[a],app=$("#app");
   app.innerHTML=topbar(AREAS[a].nome)+`<div style="--acc:var(--${a})"><h2 style="margin:.3rem 0 .2rem">📄 O que mais cai · ${esc(AREAS[a].nome)}</h2><p class="hint">Fatos das provas antigas, do mais cobrado ao menos cobrado em cada assunto. Leia antes de dormir e de manhã.</p>
    ${T.topics.map(nm=>{const cs=Object.keys(T.concepts).filter(k=>T.concepts[k][0]===nm).sort((x,y)=>conceptFreq(a,y)-conceptFreq(a,x));
-     return `<h3 style="margin:1rem 0 .2rem">${esc(nm)}</h3>`+cs.map(k=>`<div class="fact"><h4>${esc(T.concepts[k][1])} ${conceptFreq(a,k)?`<span class="fire">🔥 ${conceptFreq(a,k)}×</span>`:`<span class="aulab">só na aula</span>`}</h4><ul>${(T.facts[k]||[]).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`).join("");}).join("")}</div>`;
+     return `<h3 style="margin:1rem 0 .2rem">${esc(nm)}</h3>`+cs.map(k=>`<div class="fact"><h4>${esc(T.concepts[k][1])} ${conceptFreq(a,k)?`<span class="fire">🔥 ${conceptFreq(a,k)}×</span>`:`<span class="aulab">só na aula</span>`}</h4>${T.aula&&T.aula[k]?`<div class="tbadge">📖 Aula: ${esc(T.aula[k])}</div>`:""}<ul>${(T.facts[k]||[]).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`).join("");}).join("")}</div>`;
   $("#bk").onclick=()=>go({v:"room",a});}
 
 /* ---------- 📝 prova antiga ---------- */
@@ -421,7 +421,8 @@ function afHtml(Q){if(!Q.af)return "";return `<div class="afbox"><b class="h">Po
 function gProva(i){const Q=PROVA[run.a][i];const br=s=>esc(s).replace(/\n/g,"<br>");
   const tail=()=>(run.rol&&run.lives<=0?"":nextBtn());const end=()=>{bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1500);};
   const tp=topicOf(run.a,i);const badge=tp?`<div class="tbadge"><b>${esc(tp[0])}</b> · ${esc(tp[1])} · ${Q.aula?'<span class="aulab">📘 caso da aula, não é de prova</span>':`<span class="fire">🔥 este assunto caiu ${conceptFreq(run.a,TOP[run.a].map[i])}×</span>`}</div>`:"";
-  const head=`${badge}<div class="pq">${br(Q.q)}</div>${Q.img?`<img class="pimg" src="img/${Q.img}" alt="Figura da questão">`:""}`;
+  const au=tp&&TOP[run.a].aula?TOP[run.a].aula[TOP[run.a].map[i]]:"";
+  const head=`${badge}${au?`<div class="tbadge">📖 Aula: <b>${esc(au)}</b></div>`:""}<div class="pq">${br(Q.q)}</div>${Q.img?`<img class="pimg" src="img/${Q.img}" alt="Figura da questão">`:""}`;
   if(Q.d){
     $("#stage").innerHTML=`<p class="hint"><b>Discursiva.</b> Pense na resposta (ou escreva num papel) e depois compare.</p>${head}<div class="row"><button class="btn" id="rev">Ver resposta-modelo</button></div><div id="after"></div>`;
     $("#rev").onclick=()=>{$("#rev").parentNode.remove();
@@ -452,7 +453,8 @@ function renderSim(){const app=$("#app"),a=SIM.a,R=SIM;const n=R.qs.length;
   const score=R.done?`<div class="simscore"><div class="big">${ok}/${n}</div><p>${Math.round(100*ok/n)}% · ${SIMFMT[a]}</p><div class="row"><button class="btn" id="simnew">Novo simulado</button><button class="btn ghost" id="simroom">Voltar à sala</button></div></div>`:"";
   app.innerHTML=topbar(AREAS[a].nome)+`<div style="--acc:var(--${a})"><div class="simhead"><h2>🎯 Simulado · ${esc(AREAS[a].nome)}</h2><p>${esc(SIMFMT[a])}. Responda tudo e toque em <b>Corrigir</b>, como na prova.</p></div>${score}
     ${R.qs.map((q,k)=>{const my=R.ans[k];const cls=R.done?(my===q.a?"right":"wrong"):"";
-      const head=`<div class="n">${k+1}${q.s?" · "+esc(q.s):""}</div>${q.ctx?`<div class="cctx">${esc(q.ctx)}</div>`:""}<div class="st">${esc(q.q)}</div>${q.img?`<img class="pimg" src="img/${q.img}" alt="Figura da questão">`:""}`;
+      const qi=(PROVA[a]||[]).indexOf(q);const tq=TOP[a]&&qi>=0?TOP[a].map[qi]:null;const au=tq&&TOP[a].aula?TOP[a].aula[tq]:"";
+      const head=`<div class="n">${k+1}${q.s?" · "+esc(q.s):""}${tq?" · "+esc(TOP[a].concepts[tq][0]):""}</div>${au?`<div class="cctx">📖 Aula: ${esc(au)}</div>`:""}${q.ctx?`<div class="cctx">${esc(q.ctx)}</div>`:""}<div class="st">${esc(q.q)}</div>${q.img?`<img class="pimg" src="img/${q.img}" alt="Figura da questão">`:""}`;
       if(q.vf){const b=(v,l)=>{let c="";if(R.done){if(v===q.a)c="ok";else if(my===v)c="bad";}else if(my===v)c="sel";return `<button class="${c}" data-k="${k}" data-v="${v}" ${R.done?"disabled":""}>${l}</button>`;};
         const fb=R.done?`<div class="fb ${my===q.a?"ok":"bad"}"><b>${my===undefined?"Sem resposta. ":""}É ${q.a?"VERDADEIRO":"FALSO"}.</b> ${esc(q.e||"A afirmativa está correta.")}</div>`:"";
         return `<div class="sq ${cls}">${head}<div class="vfpair">${b(1,"V")}${b(0,"F")}</div>${fb}</div>`;}
