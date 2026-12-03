@@ -177,6 +177,20 @@ h1,h2,h3{font-family:var(--f-d);letter-spacing:-.01em;margin:0;text-wrap:balance
 .aulab{display:inline-block;background:var(--chip);border-radius:8px;padding:.05rem .4rem;font-weight:700;font-size:.78rem}
 .fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.75rem .85rem;margin:.55rem 0}
 .fact h4{margin:0 0 .3rem;font-family:var(--f-d);font-size:.98rem} .fact ul{margin:.2rem 0 0;padding-left:1.1rem} .fact li{margin:.25rem 0;font-size:.9rem;line-height:1.4}
+/* resumos */
+.trow{display:flex;gap:.5rem;margin-top:.6rem} .trow button{flex:1;border:0;border-radius:12px;padding:.6rem;font-weight:700;font-size:.9rem}
+.trow .rb{background:color-mix(in srgb,var(--acc) 14%,var(--panel));color:var(--ink)} .trow .qb{background:var(--acc);color:var(--panel)}
+.rhead2 p{margin:.2rem 0;color:var(--mute);font-size:.86rem}
+details.rs{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:.6rem 0;overflow:hidden}
+details.rs summary{cursor:pointer;padding:.8rem .9rem;font-family:var(--f-d);font-weight:800;font-size:1rem;list-style:none;display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+details.rs summary::-webkit-details-marker{display:none} details.rs summary::after{content:"＋";color:var(--acc);font-weight:800} details.rs[open] summary::after{content:"－"}
+details.rs .rb2{padding:0 .9rem .9rem} details.rs ul{margin:.3rem 0;padding-left:1.1rem} details.rs li{margin:.35rem 0;line-height:1.45;font-size:.93rem}
+.rimg{display:block;width:100%;border-radius:10px;border:1px solid var(--line);margin:.5rem 0 .2rem;background:#fff;cursor:zoom-in}
+.rcap{font-size:.78rem;color:var(--mute);margin-bottom:.4rem}
+.rev{display:block;width:100%;text-align:left;border:1.5px dashed var(--acc);background:transparent;border-radius:12px;padding:.6rem .75rem;margin:.45rem 0;font-size:.9rem}
+.rev .ans{display:none;margin-top:.35rem;font-weight:700;color:var(--ok)} .rev.on .ans{display:block} .rev .qq::before{content:"❓ "}
+.zoomov{position:fixed;inset:0;z-index:70;background:rgba(10,12,16,.9);overflow:auto;padding:12px}
+.zoomov img{display:block;width:200%;max-width:none;height:auto;background:#fff} .zoomov button{position:fixed;top:10px;right:10px;border:0;border-radius:999px;padding:.5rem .9rem;font-weight:800}
 /* prova antiga */
 .pq{background:color-mix(in srgb,var(--acc) 10%,var(--panel));border-radius:14px;padding:.8rem .9rem;font-size:.98rem;line-height:1.5}
 .pimg{display:block;width:100%;height:auto;border-radius:12px;margin-top:.6rem;background:#fff;border:1px solid var(--line)}
@@ -289,10 +303,11 @@ function render(){const app=$("#app");
     $("#bk").onclick=()=>go({v:"home"});
     app.querySelectorAll(".game").forEach(b=>b.onclick=()=>startMission(a,b.dataset.g));
     $("#simgo").onclick=()=>startSim(a);
-    app.querySelectorAll(".tcard").forEach(b=>b.onclick=()=>startTopic(a,b.dataset.t));const fb=$("#facts");if(fb)fb.onclick=()=>go({v:"facts",a});
+    app.querySelectorAll(".tcard .qb").forEach(b=>b.onclick=()=>startTopic(a,b.dataset.t));app.querySelectorAll(".tcard .rb").forEach(b=>b.onclick=()=>{go({v:"res",a,t:b.dataset.res});});const fb=$("#facts");if(fb)fb.onclick=()=>go({v:"facts",a});
     return;}
   if(view.v==="sim")return renderSim();
   if(view.v==="facts")return renderFacts();
+  if(view.v==="res")return renderRes();
   if(view.v==="play"){app.innerHTML=topbar(run.rol?"Sair da roleta":AREAS[run.a].nome)+`<div class="play" id="play" style="--acc:var(--${run.a})"></div>`;
     $("#bk").onclick=()=>run.rol?endRoulette():go({v:"room",a:run.a});drawStep();}
 }
@@ -407,14 +422,38 @@ function topicBlock(a){const T=TOP[a];if(!T)return "";
   return `<div class="tsec"><h3>📚 Estudar por assunto da prova</h3><p>As questões que mais caíram vêm primeiro. Quando todas as barras estiverem cheias, você revisou tudo.</p></div>
    ${T.topics.map(nm=>{const st=topicStats(a,nm);const cs=[...new Set(T.map.filter(k=>T.concepts[k][0]===nm))];const top=cs.sort((x,y)=>conceptFreq(a,y)-conceptFreq(a,x))[0];
      const p=st.n?Math.round(100*st.r/st.n):0;
-     return `<button class="tcard ${st.r===st.n&&st.n?"done":""}" data-t="${esc(nm)}" style="--acc:var(--${a})"><b>${esc(nm)}</b><span class="meta">${st.n} questões · mais cobrado: ${esc(T.concepts[top][1])} <span class="fire">🔥 ${conceptFreq(a,top)}×</span></span>
-       <span class="tbar"><span style="width:${p}%"></span></span><span class="pr"><span>${st.r} de ${st.n} revisadas</span><span>${st.c} certas</span></span></button>`;}).join("")}
+     const R=(typeof RES!=="undefined"&&RES[a])?RES[a][nm]:null;const rd=R?R.secs.filter((_,j)=>(S.rr||{})[a+":"+nm+":"+j]).length:0;
+     return `<div class="tcard ${st.r===st.n&&st.n?"done":""}" style="--acc:var(--${a})"><b>${esc(nm)}</b><span class="meta">${st.n} questões · mais cobrado: ${esc(T.concepts[top][1])} <span class="fire">🔥 ${conceptFreq(a,top)}×</span></span>
+       <span class="tbar"><span style="width:${p}%"></span></span><span class="pr"><span>${st.r} de ${st.n} revisadas</span><span>${st.c} certas</span></span>
+       <div class="trow">${R?`<button class="rb" data-res="${esc(nm)}">📗 Resumo${rd?` · ${rd}/${R.secs.length}`:""}</button>`:""}<button class="qb" data-t="${esc(nm)}">▶ Questões</button></div></div>`;}).join("")}
    <button class="factbtn" id="facts" style="--acc:var(--${a})">📄 O que mais cai (folha para ler antes da prova)</button>`;}
 function renderFacts(){const a=view.a,T=TOP[a],app=$("#app");
   app.innerHTML=topbar(AREAS[a].nome)+`<div style="--acc:var(--${a})"><h2 style="margin:.3rem 0 .2rem">📄 O que mais cai · ${esc(AREAS[a].nome)}</h2><p class="hint">Fatos das provas antigas, do mais cobrado ao menos cobrado em cada assunto. Leia antes de dormir e de manhã.</p>
    ${T.topics.map(nm=>{const cs=Object.keys(T.concepts).filter(k=>T.concepts[k][0]===nm).sort((x,y)=>conceptFreq(a,y)-conceptFreq(a,x));
      return `<h3 style="margin:1rem 0 .2rem">${esc(nm)}</h3>`+cs.map(k=>`<div class="fact"><h4>${esc(T.concepts[k][1])} ${conceptFreq(a,k)?`<span class="fire">🔥 ${conceptFreq(a,k)}×</span>`:`<span class="aulab">só na aula</span>`}</h4>${T.aula&&T.aula[k]?`<div class="tbadge">📖 Aula: ${esc(T.aula[k])}</div>`:""}<ul>${(T.facts[k]||[]).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`).join("");}).join("")}</div>`;
   $("#bk").onclick=()=>go({v:"room",a});}
+
+/* ---------- 📗 resumos interativos ---------- */
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+function zoom(src){const ov=document.createElement("div");ov.className="zoomov";ov.innerHTML=`<button>✕ Fechar</button><img src="${src}" alt="">`;ov.querySelector("button").onclick=()=>ov.remove();document.body.appendChild(ov);}
+function renderRes(){const a=view.a,nm=view.t,R=RES[a][nm],app=$("#app");S.rr=S.rr||{};
+  app.innerHTML=topbar(AREAS[a].nome)+`<div style="--acc:var(--${a})"><div class="rhead2"><h2 style="margin:.3rem 0 .2rem">📗 ${esc(nm)}</h2><p>📖 Aula: <b>${esc(R.aula)}</b></p><p>📚 Referência: ${esc(R.ref)}</p><p class="hint">Toque nos títulos para abrir. Tente responder os ❓ antes de tocar. Toque na imagem para ampliar.</p></div>
+   ${R.secs.map((s,j)=>`<details class="rs" data-j="${j}" ${j===0?"open":""}><summary><span>${esc(s.h)}${(S.rr[a+":"+nm+":"+j])?" ✓":""}</span></summary><div class="rb2">
+     ${s.fire?`<span class="fire">🔥 ${esc(s.fire)}</span>`:""}
+     ${s.atlas&&ATLAS[s.atlas]?`<div class="atl" data-atl="${s.atlas}">${atlasPic(s.atlas,false)}</div><div class="rcap">Toque nas partes da figura.</div><div class="cap2"></div>`:""}
+     <ul>${s.pts.map(p=>`<li>${md(p)}</li>`).join("")}</ul>
+     ${s.img?`<img class="rimg" src="img/${s.img}" alt="${esc(s.cap||"")}"><div class="rcap">${esc(s.cap||"")}</div>`:""}
+     ${s.img2?`<img class="rimg" src="img/${s.img2}" alt="${esc(s.cap2||"")}"><div class="rcap">${esc(s.cap2||"")}</div>`:""}
+     ${(s.rev||[]).map(([q,r])=>`<button class="rev"><span class="qq">${esc(q)}</span><span class="ans">${esc(r)}</span></button>`).join("")}
+   </div></details>`).join("")}
+   <div class="row"><button class="btn" id="rtest">▶ Testar este assunto (questões de prova)</button></div><div class="row"><button class="btn ghost" id="rback">Voltar à sala</button></div></div>`;
+  $("#bk").onclick=()=>go({v:"room",a});$("#rback").onclick=()=>go({v:"room",a});$("#rtest").onclick=()=>startTopic(a,nm);
+  const mark=d=>{const k=a+":"+nm+":"+d.dataset.j;if(!S.rr[k]){S.rr[k]=1;save();}};
+  app.querySelectorAll("details.rs").forEach(d=>{if(d.open)mark(d);d.addEventListener("toggle",()=>{if(d.open)mark(d);});});
+  app.querySelectorAll(".rev").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
+  app.querySelectorAll(".rimg").forEach(im=>im.onclick=()=>zoom(im.src));
+  app.querySelectorAll(".atl[data-atl]").forEach(box=>{const A=ATLAS[box.dataset.atl];const cap=box.nextElementSibling.nextElementSibling;
+    box.querySelectorAll(".hs").forEach(g=>g.addEventListener("click",()=>{const [n2,ds]=A.hot[g.dataset.h];box.querySelectorAll(".hs").forEach(x=>x.classList.remove("hl-ok"));g.classList.add("hl-ok");cap.innerHTML=`<div class="fb ok"><b>${esc(n2)}.</b> ${esc(ds)}</div>`;}));});}
 
 /* ---------- 📝 prova antiga ---------- */
 function afHtml(Q){if(!Q.af)return "";return `<div class="afbox"><b class="h">Por que cada afirmativa</b>${Q.af.map(([l,v,r])=>`<div class="ai"><span class="vf ${v[0]==="V"?"v":"f"}">${esc(l)} ${v[0]}${v.includes("*")?"*":""}</span><span>${esc(r)}</span></div>`).join("")}${Q.af.some(z=>z[1].includes("*"))?'<small class="src">* segue o gabarito da professora; veja o aviso.</small>':""}</div>`;}
@@ -585,6 +624,7 @@ function shotTitle(){const v=view.v;
   if(v==="room")return AREAS[view.a].nome;
   if(v==="sim")return "Simulado · "+AREAS[view.a].nome;
   if(v==="facts")return "O que mais cai · "+AREAS[view.a].nome;
+  if(v==="res")return "Resumo · "+view.t;
   if(run&&run.topic)return AREAS[run.a].nome+" · "+run.topic;
   if(run&&run.rol)return "Roleta";
   if(run)return AREAS[run.a].nome+" · "+GAMES[run.g].n;return "Arena M3";}
