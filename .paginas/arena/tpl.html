@@ -305,6 +305,10 @@ details.rs .rb2{padding:0 .9rem .9rem} details.rs ul{margin:.3rem 0;padding-left
 .shotbtns .pri{background:var(--imu);color:#fff}
 .shotbtns .sec{background:var(--chip)}
 .shotmsg{font-size:.88rem;color:var(--mute);margin:0}
+.refbar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .6rem}.refbar span{background:var(--panel);border:1.5px solid var(--acc);border-radius:99px;padding:.15rem .6rem;font-size:.85rem}
+.refcard{border:2.5px solid var(--acc);border-radius:16px;padding:.8rem .9rem;margin:.6rem 0;background:var(--panel)}.refcard p{font-size:1.15rem;font-weight:700;margin:.35rem 0}
+.refvf{border:1.5px dashed var(--acc);border-radius:14px;padding:.7rem .9rem;margin:.6rem 0}.refvf .st{font-weight:600}.refvf .row button{min-width:6.5rem}
+.hits{letter-spacing:.15rem;color:var(--acc)}
 </style>
 
 <div class="app" id="app"></div>
@@ -363,6 +367,7 @@ function render(){const app=$("#app");
   if(view.v==="room"){const a=view.a;
     app.innerHTML=topbar("Mapa")+`<div class="rhead" style="--acc:var(--${a})">${ICON[a]}<div><h2>${AREAS[a].nome}</h2><p>${AREAS[a].sub}</p><p><b>${AREAS[a].prova}</b></p></div></div>
     ${typeof GIBIS!=="undefined"&&GIBIS[a]?`<button class="gibibtn ${a}" id="gibi" style="background-image:linear-gradient(90deg,#000a,#0004 70%,#0000),url(img/ch/capa_${a}.jpg);background-size:cover;background-position:center;color:#fff;min-height:110px"><span class="ic">${a==="pat"?"🦠":"🛡️"}</span><span><b>${a==="pat"?"A Jornada de M.Zoi":"Os Guardiões"} (gibi)</b><span>Aprenda como uma história em quadrinhos: decida, arraste, ganhe estrelas e figurinhas.</span></span></button>`:""}
+    ${TOP[a]?`<button class="simbtn" id="refgo" style="--acc:#7c4dff"><span class="ic">🧠</span><span><b>Modo reforço</b><span>Repete o que você erra em intervalos curtos até acertar 3 vezes. Pausa a cada 10 min.</span></span></button>`:""}
     ${TOP[a]?`<button class="simbtn" id="lastgo" style="--acc:#e0a100"><span class="ic">⏰</span><span><b>Última hora</b><span>Só o que você errou hoje + o que mais cai + seu glossário</span></span></button>`:""}
     ${srPanel(a)}
     ${(PROVA[a]||[]).some(q=>q.ined)?`<button class="simbtn" id="simnew2" style="--acc:var(--${a})"><span class="ic">✨</span><span><b>Simulado inédito</b><span>10 questões NOVAS no estilo da professora, com o mesmo conteúdo das provas antigas</span></span></button>`:""}
@@ -372,7 +377,7 @@ function render(){const app=$("#app");
       return `<button class="game" style="--acc:var(--${a})" data-g="${g}"><span class="ic">${x.i}</span><span><b>${x.n}</b><span>${x.d}</span></span><span class="best">${b!=null?"recorde "+b+"%":"novo"}</span></button>`;}).join("")}</div>`;
     $("#bk").onclick=()=>go({v:"home"});
     app.querySelectorAll(".game").forEach(b=>b.onclick=()=>startMission(a,b.dataset.g));
-    $("#simgo").onclick=()=>startSim(a);const sg=$("#srgo");if(sg)sg.onclick=()=>startSR(a);const lg=$("#lastgo");if(lg)lg.onclick=()=>go({v:"last",a});const sn2=$("#simnew2");if(sn2)sn2.onclick=()=>startSimNew(a);const gb=$("#gibi");if(gb)gb.onclick=()=>gibiHome(a);
+    $("#simgo").onclick=()=>startSim(a);const sg=$("#srgo");if(sg)sg.onclick=()=>startSR(a);const lg=$("#lastgo");if(lg)lg.onclick=()=>go({v:"last",a});const rg=$("#refgo");if(rg)rg.onclick=()=>refStart(a);const sn2=$("#simnew2");if(sn2)sn2.onclick=()=>startSimNew(a);const gb=$("#gibi");if(gb)gb.onclick=()=>gibiHome(a);
     app.querySelectorAll(".tcard .qb").forEach(b=>b.onclick=()=>startTopic(a,b.dataset.t));app.querySelectorAll(".tcard .rb").forEach(b=>b.onclick=()=>{go({v:"res",a,t:b.dataset.res});});const fb=$("#facts");if(fb)fb.onclick=()=>go({v:"facts",a});const gl=$("#gloss");if(gl)gl.onclick=()=>go({v:"gloss",a});
     return;}
   if(view.v==="sim")return renderSim();
@@ -396,18 +401,18 @@ function startMission(a,g){const list=LIST(a,g);let ord=pick(a,g,list);if(g==="p
 function drawStep(){const P=$("#play");
   if(run.rol){P.style.setProperty("--acc",`var(--${run.a})`);}
   if(!run.rol&&run.k>=run.items.length)return showResult();
-  const prog=run.rol?`<div class="lives">${"❤️".repeat(run.lives)}${"🤍".repeat(3-run.lives)} <span class="pill">${run.streak} acertos</span></div>`:`<div class="progress">${run.items.map((_,i)=>`<i class="${i<run.k?(run.res[i]?"on":"bad"):""}"></i>`).join("")}</div>`;
+  const prog=run.ref?refProg():run.rol?`<div class="lives">${"❤️".repeat(run.lives)}${"🤍".repeat(3-run.lives)} <span class="pill">${run.streak} acertos</span></div>`:`<div class="progress">${run.items.map((_,i)=>`<i class="${i<run.k?(run.res[i]?"on":"bad"):""}"></i>`).join("")}</div>`;
   P.innerHTML=`<div class="ptitle"><h3>${GAMES[run.g].i} ${GAMES[run.g].n}</h3><span class="k">${AREAS[run.a].nome}</span></div>${prog}<div id="stage"></div>`;
   ({lig:gLig,caca:gCaca,vf:gVF,seq:gSeq,des:gDes,prova:gProva})[run.g](run.items[run.k]);}
 function done(ok,weight){/* chamado ao fim de cada desafio */
   run.res[run.k]=ok;if(ok){run.ok++;gain(weight||10);}
   if(run.g==="prova"){S.pq=S.pq||{};const kk=run.a+":"+run.items[run.k];const p=S.pq[kk]||{n:0};p.n++;p.last=ok?1:0;S.pq[kk]=p;
     srUpdate(run.a,run.items[run.k],ok);
-    if(!ok&&!run.rol){run.re=run.re||{};const ii=run.items[run.k];if(!run.re[ii]){run.re[ii]=1;run.items.splice(Math.min(run.k+5,run.items.length),0,ii);}}}mark(run.a+":"+run.g+":"+run.items[run.k],ok);save();
+    if(run.ref)refQueue(ok);else if(!ok&&!run.rol){run.re=run.re||{};const ii=run.items[run.k];if(!run.re[ii]){run.re[ii]=1;run.items.splice(Math.min(run.k+5,run.items.length),0,ii);}}}mark(run.a+":"+run.g+":"+run.items[run.k],ok);save();
   if(run.rol){if(ok){run.streak++;if(run.streak>(S.rec||0)){S.rec=run.streak;save();}}else run.lives--;}}
 function nextBtn(label){return `<div class="row"><button class="btn" id="nx">${label||"Próximo"}</button></div>`;}
-function bindNext(){const b=$("#nx");if(b){b.onclick=()=>{if(run.rol)return rollNext();run.k++;drawStep();};b.focus();}}
-function showResult(){if(run.topic)return topicResult();const pct=Math.round(100*run.ok/run.items.length);const key=run.a+":"+run.g;
+function bindNext(){const b=$("#nx");if(b){b.onclick=()=>{if(run.rol)return rollNext();if(run.ref)return refNext();run.k++;drawStep();};b.focus();}}
+function showResult(){if(run.topic)return topicResult();if(run.ref){const R=run.ref;$("#play").innerHTML=`<div class="result"><h2>🧠 Reforço completo!</h2><p>Você dominou <b>${R.mast}</b> questões, acertando cada uma ${REF_HITS} vezes.</p>${nextBtn("Voltar à sala")}</div>`;$("#nx").onclick=()=>go({v:"room",a:run.a});return;}const pct=Math.round(100*run.ok/run.items.length);const key=run.a+":"+run.g;
   if(S.best[key]==null||pct>S.best[key])S.best[key]=pct;save();
   const others=GAMES_OF(run.a).filter(g=>g!==run.g);const nextG=rnd(others);
   $("#play").innerHTML=`<div class="result"><div class="big">${pct}%</div><p>${run.ok} de ${run.items.length} em ${GAMES[run.g].n}</p>
@@ -790,6 +795,47 @@ function renderGloss(){const a=view.a,app=$("#app");S.glos=S.glos||{};const L=Ob
    ${L.length?L.map(g=>`<details class="rs"><summary><span>${esc(g.t)}</span></summary><div class="rb2">${md(g.r).replace(/\n/g,"<br>")}</div></details>`).join(""):`<p class="hint">Ainda vazio. Nas questões, toque em "📖 Não entendi uma palavra" ou selecione um trecho.</p>`}</div>`;
   $("#bk").onclick=()=>go({v:"room",a});}
 
+/* ---------- 🧠 modo reforço: repetição curta e adaptativa ---------- */
+const REF_HITS=3,REF_GAP_BAD=2,REF_GAPS=[0,5,10],REF_ACTIVE=6,REF_BLOCK=10*60000,REF_PAUSE=60;
+function refStart(a){const pool=srOrder(a,srPool(a));if(!pool.length)return;
+  view={v:"play"};run={a,g:"prova",items:pool.splice(0,3),k:0,ok:0,res:[],rol:false,topic:null,
+   ref:{pool,hits:{},mast:0,blk:Date.now(),errs:[],msg:""}};render();window.scrollTo({top:0});}
+function refActive(){const R=run.ref;return new Set(run.items.slice(run.k+1)).size;}
+function refPlace(i,gap){const R=run.ref;
+  const want=run.k+1+gap;while(run.items.length<want&&R.pool.length&&refActive()<REF_ACTIVE)run.items.push(R.pool.shift());
+  run.items.splice(Math.min(want,run.items.length),0,i);}
+function refQueue(ok){const R=run.ref,i=run.items[run.k];
+  if(ok)R.hits[i]=(R.hits[i]||0)+1;else{R.hits[i]=R.hits[i]||0;R.errs.push(i);}
+  const h=R.hits[i];
+  if(h>=REF_HITS){R.mast++;R.msg=`🏆 Dominada! Você acertou ${REF_HITS} vezes.`;}
+  else{const gap=ok?REF_GAPS[h]:REF_GAP_BAD;refPlace(i,gap);
+    R.msg=ok?`✅ Acerto ${h} de ${REF_HITS}. Ela volta daqui a ${gap} questões.`:`🔁 Ela volta daqui a ${gap} questões. Precisa de ${REF_HITS-h} acerto${REF_HITS-h>1?"s":""} para sair.`;}
+  if(run.items.length<=run.k+1&&R.pool.length)run.items.push(R.pool.shift());}
+function refGuess(i){const R=run.ref;const was=R.hits[i]||0;R.hits[i]=Math.max(0,was-1);
+  const nx=run.items.indexOf(i,run.k+1);if(nx>-1)run.items.splice(nx,1);else if(was>=REF_HITS)R.mast--;refPlace(i,REF_GAP_BAD);}
+function keyFact(Q){const e=String(Q.e||"").replace(/^(Certa|Correta|Errada|Incorreta)[:.]\s*/i,"");const s=e.split(/(?<=[.!?])\s+/)[0]||e;return s.length>260?s.slice(0,257)+"…":s;}
+function refProg(){const R=run.ref,i=run.items[run.k],h=R.hits[i]||0;
+  return `<div class="refbar"><span>🏆 Dominadas ${R.mast}</span><span>🔄 Em treino ${refActive()+1}</span><span>🆕 Novas ${R.pool.length}</span></div><div class="hint">Acertos desta questão: <span class="hits">${"●".repeat(h)}${"○".repeat(REF_HITS-h)}</span></div>`;}
+function refWrong(Q,j){const f=keyFact(Q);const tv=Math.random()<.5;const st=tv?Q.o[Q.a]:Q.o[j];
+  return `<div class="refcard"><b>🔑 Fato-chave</b><p>${esc(f)}</p>${ttsNs?`<button class="btn ghost" id="refsay">🔊 Ouvir de novo</button>`:""}<div class="hint">Leia em voz alta uma vez. Ouvir, ver e falar juntos fixa mais.</div></div>
+   <div class="refvf"><div class="hint">Verdadeiro ou falso, agora:</div><p class="st">A resposta certa desta questão é: «${esc(st)}»</p>
+   <div class="row"><button class="btn" data-v="1">Verdadeiro</button><button class="btn" data-v="0">Falso</button></div><div id="refvfr"></div></div>`;}
+function refBindWrong(Q,j){const f=keyFact(Q);const say=()=>{if(ttsNs)ttsNs.speak(f,{language:"pt-BR"}).catch(()=>{});};say();
+  const sb=$("#refsay");if(sb)sb.onclick=say;const tv=document.querySelector(".refvf .st").textContent.includes(Q.o[Q.a]);
+  document.querySelectorAll(".refvf button").forEach(b=>b.onclick=()=>{const ok=(b.dataset.v==="1")===tv;
+    document.querySelectorAll(".refvf button").forEach(x=>x.disabled=true);
+    $("#refvfr").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Isso!":"Ainda não."}</b> ${tv?"É verdadeiro: essa é a resposta certa.":"É falso: a certa é «"+esc(Q.o[Q.a])+"»."}</div>`;});}
+function refNext(){const R=run.ref;
+  if(Date.now()-R.blk>=REF_BLOCK&&run.k+1<run.items.length)return refPause();run.k++;drawStep();window.scrollTo({top:0});}
+function refPause(){const R=run.ref,P=$("#play");const E=[...new Set(R.errs)];let s=REF_PAUSE;
+  P.innerHTML=`<div class="srpanel"><h3 style="margin:.2rem 0">☕ Pausa de 1 minuto</h3><p class="hint">Olhe para longe, respire e beba água. O cérebro consolida melhor depois de uma pausa curta.</p>
+   <h4 style="margin:.6rem 0 .2rem">${E.length?"O que você errou neste bloco (leia de novo):":"Você não errou nada neste bloco. 🎉"}</h4>
+   ${E.map(i=>`<div class="fact"><ul><li>${esc(keyFact(PROVA[run.a][i]))}</li></ul></div>`).join("")}
+   <div class="row"><button class="btn" id="refcont" disabled>Continuar (${s}s)</button><button class="btn ghost" id="refskip">Pular pausa</button></div></div>`;
+  const go2=()=>{clearInterval(tm);R.blk=Date.now();R.errs=[];run.k++;drawStep();window.scrollTo({top:0});};
+  const tm=setInterval(()=>{s--;const b=$("#refcont");if(!b)return clearInterval(tm);if(s<=0){clearInterval(tm);b.disabled=false;b.textContent="Continuar";}else b.textContent=`Continuar (${s}s)`;},1000);
+  $("#refcont").onclick=go2;$("#refskip").onclick=go2;}
+
 /* ---------- ⏰ modo última hora ---------- */
 function lastWrong(a){S.sr=S.sr||{};return srPool(a).filter(i=>{const r=S.sr[a+":"+i];return r&&(!r.last||r.g);}).sort((x,y)=>S.sr[a+":"+y].t-S.sr[a+":"+x].t);}
 function renderLast(){const a=view.a,T=TOP[a],app=$("#app");const W=lastWrong(a);
@@ -827,9 +873,10 @@ function gProva(i){const Q=PROVA[run.a][i];const br=s=>esc(s).replace(/\n/g,"<br
     document.querySelectorAll("#opts button").forEach(x=>{const k=+x.dataset.j;x.disabled=true;if(k===Q.a)x.classList.add("ok");else if(x===b)x.classList.add("bad");
       if(Q.x&&Q.x[k])x.insertAdjacentHTML("afterend",`<div class="ox ${k===Q.a?"ok":""}${x===b&&k!==Q.a?" mine":""}">${k===Q.a?"✓":x===b?"✗":"•"} ${esc(Q.x[k])}</div>`);});
     done(ok,12);
-    $("#after").innerHTML=`${ok?`<button class="guessb" id="guess">🤔 Acertei, mas foi no chute</button>`:`<div class="hint">🔁 Esta questão volta daqui a 4 questões nesta rodada.</div>`}<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo.":"Era a "+"ABCDE"[PM.indexOf(Q.a)]+"."}</b> ${esc(Q.e)}<small>${esc(Q.s)}</small></div>${afHtml(Q)}${Q.w?`<div class="warn">⚠️ ${esc(Q.w)}</div>`:""}`+tail();end();
+    $("#after").innerHTML=`${run.ref&&!ok?refWrong(Q,j):""}${ok?`<button class="guessb" id="guess">🤔 Acertei, mas foi no chute</button>`:""}${run.ref?`<div class="hint" id="refmsg">${run.ref.msg}</div>`:ok?"":`<div class="hint">🔁 Esta questão volta daqui a 4 questões nesta rodada.</div>`}<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo.":"Era a "+"ABCDE"[PM.indexOf(Q.a)]+"."}</b> ${esc(Q.e)}<small>${esc(Q.s)}</small></div>${afHtml(Q)}${Q.w?`<div class="warn">⚠️ ${esc(Q.w)}</div>`:""}`+tail();end();
     addAsk($("#after"),run.a,run.a+":p:"+i,Q,j,i);
-    const gb=$("#guess");if(gb)gb.onclick=()=>{srUpdate(run.a,i,true,true);gb.outerHTML='<div class="hint">🤔 Anotado: ela volta em 10 min.</div>';};});}
+    if(run.ref&&!ok)refBindWrong(Q,j);
+    const gb=$("#guess");if(gb)gb.onclick=()=>{srUpdate(run.a,i,true,true);if(run.ref){refGuess(i);const m=$("#refmsg");if(m)m.textContent="🤔 Chute não conta: ela volta daqui a 2 questões.";gb.remove();return;}gb.outerHTML='<div class="hint">🤔 Anotado: ela volta em 10 min.</div>';};});}
 
 /* ---------- 🎯 simulado no formato de cada prova ---------- */
 const SIMFMT={par:"40 itens de V ou F tirados das provas antigas, corrigidos no fim",mic:"10 questões das provas antigas de Micro, quase todas \"marque a incorreta\"",imu:"10 questões das AP2 e do Socrative de Imuno",pat:"10 questões das AP1 e AP2 de Pato"};
