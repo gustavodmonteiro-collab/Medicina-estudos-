@@ -411,7 +411,7 @@ function drawStep(){const P=$("#play");
   if(!run.rol&&run.k>=run.items.length)return showResult();
   const prog=run.ref?refProg():run.rol?`<div class="lives">${"❤️".repeat(run.lives)}${"🤍".repeat(3-run.lives)} <span class="pill">${run.streak} acertos</span></div>`:`<div class="progress">${run.items.map((_,i)=>`<i class="${i<run.k?(run.res[i]?"on":"bad"):""}"></i>`).join("")}</div>`;
   P.innerHTML=`<div class="ptitle"><h3>${GAMES[run.g].i} ${GAMES[run.g].n}</h3><span class="k">${AREAS[run.a].nome}</span></div>${prog}${run.g==="prova"?voiceBar()+miniBars():""}<div id="stage"></div>`;
-  ({lig:gLig,caca:gCaca,vf:gVF,seq:gSeq,des:gDes,prova:gProva})[run.g](run.items[run.k]);if(run.g==="prova"){bindVoice();const d=document.querySelector(".mbars");if(d&&!run.mix)d.ontoggle=()=>{S.mbOpen=d.open;save();};}}
+  ({lig:gLig,caca:gCaca,vf:gVF,seq:gSeq,des:gDes,prova:gProva})[run.g](run.items[run.k]);if(run.g==="prova"){bindVoice();}}
 function done(ok,weight){/* chamado ao fim de cada desafio */
   run.res[run.k]=ok;if(ok){run.ok++;gain(weight||10);}
   if(run.g==="prova"){pqMark(run.a,run.items[run.k],ok);
@@ -882,7 +882,7 @@ function startMix(a,ref){const it=mixOrder(a);if(!it.length)return;
   render();window.scrollTo({top:0});}
 function mixBlock(a){return `<div class="mixrow" style="--acc:var(--${a})"><button id="mixgo">🔀 Todos os assuntos misturados</button><button class="alt" id="mixref">🧠 Misturado + reforço</button></div>`;}
 function miniBars(){const a=run.a,T=TOP[a];if(!T||run.g!=="prova")return "";const tp=topicOf(a,run.items[run.k]);
-  return `<details class="mbars" ${run.mix||S.mbOpen?"open":""}><summary>📊 Barras dos assuntos</summary><div id="mbl">${T.topics.map(nm=>{const st=topicStats(a,nm);const p=st.n?Math.round(100*st.r/st.n):0;
+  return `<details class="mbars"><summary>📊 Barras dos assuntos</summary><div id="mbl">${T.topics.map(nm=>{const st=topicStats(a,nm);const p=st.n?Math.round(100*st.r/st.n):0;
     return `<div class="mb ${tp&&tp[0]===nm?"cur":""}" data-nm="${esc(nm)}"><span class="nm">${esc(nm)}</span><span class="bt"><span style="width:${p}%"></span></span><span class="ct">${st.r}/${st.n}</span></div>`;}).join("")}</div></details>`;}
 function updBars(){const a=run&&run.a;if(!a||!TOP[a])return;document.querySelectorAll(".mb").forEach(el=>{const st=topicStats(a,el.dataset.nm);const p=st.n?Math.round(100*st.r/st.n):0;
   const s=el.querySelector(".bt span");if(s.style.width!==p+"%"){s.style.width=p+"%";el.classList.remove("up");void el.offsetWidth;el.classList.add("up");}el.querySelector(".ct").textContent=st.r+"/"+st.n;});
