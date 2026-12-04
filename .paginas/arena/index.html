@@ -715,7 +715,7 @@ function pick(area,type,list){/* prioriza o que ainda não acertou */
 
 /* ---------- navegação ---------- */
 let view={v:"home"},run=null;
-function go(v){try{ttsNs&&ttsNs.stop();}catch(e){}view=v;run=null;hideTermBtn();const o=document.getElementById("termov");if(o)o.remove();render();window.scrollTo({top:0});}
+function go(v){vstop();view=v;run=null;hideTermBtn();const o=document.getElementById("termov");if(o)o.remove();render();window.scrollTo({top:0});}
 function topbar(back){return `<div class="top">${back?`<button class="back" id="bk">← ${back}</button>`:`<div class="brand">Arena M3<small>Provas antigas como jogo</small></div>`}<div class="stats"><button class="pill shotmini" id="vtog" aria-label="Leitura em voz alta" title="Leitura em voz alta">${vcfg().on?"🔊":"🔇"}</button><button class="pill shotmini" id="shotfab" aria-label="Salvar esta tela como imagem" title="Salvar tela">📸</button><span class="pill">⭐ ${S.xp||0} XP</span><span class="pill">🔥 ${S.rec||0}</span></div></div>`;}
 
 function render(){render0();setTimeout(autoRead,150);}
@@ -954,13 +954,26 @@ function panelHTML(P){
     ${cast?`<div class="cast">${cast}</div>`:""}</div>`;}
 function speakText(P){if(!P)return "";const parts=[];if(P.recap)parts.push(P.recap.q);if(P.narr)parts.push(P.narr);if(P.choice)parts.push(P.choice);if(P.act)parts.push(P.act);
   (P.cast||[]).forEach(([id,,say])=>{if(say)parts.push((CH[id]||{}).n+": "+say);});return parts.join(". ").replace(/\{R\}/g,RNAME()).replace(/\*\*/g,"");}
-let ttsNs=null,lastSay="";
-function vcfg(){S.voz=S.voz||{on:true,rate:1.2};return S.voz;}
-function vclean(s){return String(s||"").replace(/\*\*|__|[#`>]/g,"").replace(/\n+/g,". ").replace(/\s+/g," ").replace(/([.!?:])\s*\./g,"$1").trim().slice(0,1990);}
-function vchunks(s){s=String(s||"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu,"").replace(/[·•]/g,",").replace(/\*\*|__|[#`>]/g,"").replace(/\n+/g,". ").replace(/\s+/g," ");for(let i=0;i<3;i++)s=s.replace(/([.!?:])\s*\./g,"$1");s=s.trim();
+let ttsNs=null,lastSay="",ttsFail=false;
+function vcfg(){S.voz=S.voz||{on:true,rate:1.2};if(!S.voz.eng)S.voz.eng="auto";return S.voz;}
+function vchunks(s){s=String(s||"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}️‍]/gu,"").replace(/[·•]/g,",").replace(/\*\*|__|[#`>]/g,"").replace(/\n+/g,". ").replace(/\s+/g," ");for(let i=0;i<3;i++)s=s.replace(/([.!?:])\s*\./g,"$1");s=s.trim();
   const out=[];while(s.length>1800){let k=s.lastIndexOf(". ",1800);if(k<600)k=1800;out.push(s.slice(0,k+1));s=s.slice(k+1).trim();}if(s)out.push(s);return out.slice(0,12);}
-function say(s,force){if(!ttsNs)return;const c=vcfg();if(!c.on&&!force)return;lastSay=String(s||"");const L=vchunks(lastSay);if(!L.length)return;
-  (L.length===1?ttsNs.speak(L[0],{language:"pt-BR",rate:c.rate}):ttsNs.speak(L.map(x=>({text:x,language:"pt-BR",rate:c.rate})))).catch(()=>{});}
+function vtoast(m){let d=$("#vtoast");if(!d){d=document.createElement("div");d.id="vtoast";d.style.cssText="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#222;color:#fff;padding:.55rem .9rem;border-radius:12px;font-size:.85rem;z-index:99;max-width:90vw;text-align:center";document.body.appendChild(d);}
+  d.textContent=m;d.style.display="block";clearTimeout(d._t);d._t=setTimeout(()=>d.style.display="none",4500);}
+/* voz do aparelho (Safari/Chrome), usada se a voz do Claude não tocar */
+const WS=window.speechSynthesis||null;let wsVoice=null;
+function wsPick(){if(!WS)return;const v=WS.getVoices();wsVoice=v.find(x=>/pt[-_]BR/i.test(x.lang))||v.find(x=>/^pt/i.test(x.lang))||null;}
+if(WS){wsPick();try{WS.onvoiceschanged=wsPick;}catch(e){}}
+function wsSpeak(L,rate){if(!WS){vtoast("Este aparelho não tem voz disponível para a página.");return;}WS.cancel();
+  L.forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang="pt-BR";if(wsVoice)u.voice=wsVoice;u.rate=Math.min(2,rate*1.05);WS.speak(u);});}
+let wsUnlocked=false;document.addEventListener("pointerdown",()=>{if(wsUnlocked||!WS)return;wsUnlocked=true;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;WS.speak(u);}catch(e){}},true);
+function useWeb(){const c=vcfg();return c.eng==="web"||(c.eng==="auto"&&(!ttsNs||ttsFail));}
+function vstop(){try{ttsNs&&ttsNs.stop();}catch(e){}try{WS&&WS.cancel();}catch(e){}}
+function say(s,force){const c=vcfg();if(!c.on&&!force)return;s=String(s||"");lastSay=s;const L=vchunks(lastSay);if(!L.length)return;
+  if(useWeb())return wsSpeak(L,c.rate);
+  vSpoke=0;const p=L.length===1?ttsNs.speak(L[0],{language:"pt-BR",rate:c.rate}):ttsNs.speak(L.map(x=>({text:x,language:"pt-BR",rate:c.rate})));
+  if(ttsNs.onState)setTimeout(()=>{if(!vSpoke&&c.eng==="auto"&&!ttsFail&&lastSay===s){ttsFail=true;try{ttsNs.stop();}catch(e){}vtoast("A voz do Claude não tocou. Usando a voz do aparelho.");wsSpeak(L,c.rate);}},3500);
+  p.catch(err=>{const code=(err&&err.code)||"erro";if(code==="viewer_stopped"||code==="interrupted")return;if(c.eng==="auto"){ttsFail=true;vtoast("Voz do Claude indisponível ("+code+"). Usando a voz do aparelho.");wsSpeak(L,c.rate);}else vtoast("Voz do Claude: "+code);});}
 /* lê cada página assim que ela entra */
 let autoKey="";
 const AUTO_MENU=["home","room","gibi","album","atlas"];
@@ -968,20 +981,23 @@ function pageText(full){const app=$("#app");const c=app.cloneNode(true);
   c.querySelectorAll(".top,button,.vbar,.mbars,script,style,svg,img,input,textarea,.wordbtn,.termbox,.srb,.progress,.lives,.refbar").forEach(e=>e.remove());
   if(!full){const parts=[...c.querySelectorAll("h1,h2,h3,.tsec p,.hint")].map(e=>e.textContent.trim()).filter(Boolean);return parts.slice(0,8).join(". ");}
   c.querySelectorAll("h1,h2,h3,h4,h5,p,li,summary,div,br,td,.pq").forEach(e=>e.append(". "));return c.textContent;}
-function autoRead(){if(!ttsNs||!vcfg().on||!view)return;const v=view.v;if(v==="play")return;
+function autoRead(){if(!vcfg().on||!view)return;const v=view.v;if(v==="play")return;
   const key=JSON.stringify(view);if(key===autoKey)return;autoKey=key;
   if(v==="ep"){const b=$("#say");if(b){b.click();return;}}
   const txt=pageText(!AUTO_MENU.includes(v));if(txt.replace(/[.\s]/g,"").length>3)say(txt);}
-async function ttsReady(){if(ttsNs)return ttsNs;try{const u=window.claude?.use;if(u)ttsNs=await u("tts");}catch(e){}
-  if(!ttsNs)alert("A voz ainda não foi liberada neste aparelho. Recarregue a página; se continuar, abra o M3 pelo navegador (Safari/Chrome) em claude.ai.");return ttsNs;}
-document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("#vtog,#von,#vre,[data-rate]");if(b&&!ttsNs){e.stopImmediatePropagation();await ttsReady();return;}},true);
+function vsync(){const c=vcfg();const g=$("#vtog");if(g)g.textContent=c.on?"🔊":"🔇";const o=$("#von");if(o){o.className=c.on?"on":"";o.textContent=c.on?"🔊 Leitura ligada":"🔇 Leitura desligada";}
+  const e=$("#veng");if(e)e.textContent=engLabel();}
+function engLabel(){const c=vcfg();return c.eng==="web"?"🗣️ Voz: aparelho":c.eng==="claude"?"🗣️ Voz: Claude":"🗣️ Voz: automática";}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#vtog");if(!b)return;const c=vcfg();c.on=!c.on;save();
-  if(c.on){autoKey="";autoRead();}else{try{ttsNs.stop();}catch(x){}}b.textContent=c.on?"🔊":"🔇";const o=$("#von");if(o){o.className=c.on?"on":"";o.textContent=c.on?"🔊 Leitura ligada":"🔇 Leitura desligada";}});
-function voiceBar(){const c=vcfg();return `<div class="vbar"><button id="von" class="${c.on?"on":""}">${c.on?"🔊 Leitura ligada":"🔇 Leitura desligada"}</button>${[1,1.2,1.4].map(r=>`<button data-rate="${r}" class="${c.rate===r?"on":""}">${String(r).replace(".",",")}×</button>`).join("")}<button id="vre">↻ Ler de novo</button><button id="vstop">⏹</button></div>`;}
+  if(c.on){autoKey="";if(view&&view.v==="play"&&lastSay)say(lastSay);else autoRead();vtoast("Leitura ligada");}else{vstop();vtoast("Leitura desligada");}vsync();});
+function voiceBar(){const c=vcfg();return `<div class="vbar"><button id="von" class="${c.on?"on":""}">${c.on?"🔊 Leitura ligada":"🔇 Leitura desligada"}</button>${[1,1.2,1.4].map(r=>`<button data-rate="${r}" class="${c.rate===r?"on":""}">${String(r).replace(".",",")}×</button>`).join("")}<button id="vre">↻ Ler de novo</button><button id="vstop">⏹</button><button id="veng">${engLabel()}</button></div>`;}
 function bindVoice(){const c=vcfg();const o=$("#von");if(!o)return;
-  o.onclick=()=>{c.on=!c.on;save();if(!c.on)ttsNs.stop();o.className=c.on?"on":"";o.textContent=c.on?"🔊 Leitura ligada":"🔇 Leitura desligada";const g=$("#vtog");if(g)g.textContent=c.on?"🔊":"🔇";};
-  document.querySelectorAll(".vbar [data-rate]").forEach(b=>b.onclick=()=>{c.rate=+b.dataset.rate;save();document.querySelectorAll(".vbar [data-rate]").forEach(x=>x.className=x===b?"on":"");try{ttsNs.setRate(c.rate);}catch(e){}});
-  $("#vre").onclick=()=>{if(lastSay)say(lastSay,true);};$("#vstop").onclick=()=>{try{ttsNs.stop();}catch(e){}};}(async()=>{try{const u=window.claude?.use;if(u)ttsNs=await u("tts");}catch(e){}})();
+  o.onclick=()=>{c.on=!c.on;save();if(!c.on)vstop();vsync();};
+  document.querySelectorAll(".vbar [data-rate]").forEach(b=>b.onclick=()=>{c.rate=+b.dataset.rate;save();document.querySelectorAll(".vbar [data-rate]").forEach(x=>x.className=x===b?"on":"");try{ttsNs&&!useWeb()&&ttsNs.setRate(c.rate);}catch(e){}});
+  $("#vre").onclick=()=>{if(lastSay)say(lastSay,true);};$("#vstop").onclick=vstop;
+  $("#veng").onclick=()=>{c.eng=c.eng==="auto"?"web":c.eng==="web"?"claude":"auto";ttsFail=false;save();vsync();vstop();if(lastSay)say(lastSay,true);};}
+let vSpoke=0;(async()=>{try{const u=window.claude?.use;if(u)ttsNs=await u("tts");if(ttsNs&&ttsNs.onState)ttsNs.onState(({state})=>{if(state==="speaking")vSpoke=1;});}catch(e){}})();
+
 function GL(){return GIBIS[view.room||"pat"];}
 function starsOf(E){return (S.epStar||{})[E.id]||0;}
 function gibiHome(room){view={v:"gibi",room};render();window.scrollTo({top:0});}
@@ -1008,7 +1024,7 @@ function renderEp(){const app=$("#app"),L=GL(),E=L[view.i];
   const needs=view.k===-1||P.choice||P.act;
   app.innerHTML=topbar("Episódios")+`<div class="epwrap" style="--acc:var(--${view.room});--bg:url(img/bg/bg_${E.id}.jpg)"><div class="ptitle"><h3>Ep. ${view.i+1} · ${esc(E.t)}</h3><span class="k">${view.k<0?"⏪":view.k+1+"/"+n}</span></div>
    <div class="progress">${E.panels.map((_,j)=>`<i class="${j<view.k?"on":j===view.k?"cur":""}"></i>`).join("")}</div>${body}
-   ${ttsNs?`<div class="row"><button class="btn ghost" id="say">🔊 Ouvir este quadrinho</button></div>`:""}
+   ${1?`<div class="row"><button class="btn ghost" id="say">🔊 Ouvir este quadrinho</button></div>`:""}
    <div class="row"><button class="btn ghost" id="eprev" ${view.k>(E.recap?-1:0)?"":"disabled"}>◀ Voltar</button><button class="btn" id="enext" ${needs?"disabled":""}>${last?"🏁 Terminar":"Próximo ▶"}</button></div></div>`;
   $("#bk").onclick=()=>gibiHome(view.room);
   $("#eprev").onclick=()=>{view.k--;render();};
@@ -1229,7 +1245,7 @@ function keyFact(Q){const e=String(Q.e||"").replace(/^(Certa|Correta|Errada|Inco
 function refProg(){const R=run.ref,i=run.items[run.k],h=R.hits[i]||0;
   return `<div class="refbar"><span>🏆 Dominadas ${R.mast}</span><span>🔄 Em treino ${refActive()+1}</span><span>🆕 Novas ${R.pool.length}</span></div><div class="hint">Acertos desta questão: <span class="hits">${"●".repeat(h)}${"○".repeat(REF_HITS-h)}</span></div>`;}
 function refWrong(Q,j){const f=keyFact(Q);const tv=Math.random()<.5;const st=tv?Q.o[Q.a]:Q.o[j];
-  return `<div class="refcard"><b>🔑 Fato-chave</b><p>${esc(f)}</p>${ttsNs?`<button class="btn ghost" id="refsay">🔊 Ouvir de novo</button>`:""}<div class="hint">Leia em voz alta uma vez. Ouvir, ver e falar juntos fixa mais.</div></div>
+  return `<div class="refcard"><b>🔑 Fato-chave</b><p>${esc(f)}</p>${1?`<button class="btn ghost" id="refsay">🔊 Ouvir de novo</button>`:""}<div class="hint">Leia em voz alta uma vez. Ouvir, ver e falar juntos fixa mais.</div></div>
    <div class="refvf"><div class="hint">Verdadeiro ou falso, agora:</div><p class="st">A resposta certa desta questão é: «${esc(st)}»</p>
    <div class="row"><button class="btn" data-v="1">Verdadeiro</button><button class="btn" data-v="0">Falso</button></div><div id="refvfr"></div></div>`;}
 function refBindWrong(Q,j){const f=keyFact(Q);const sb=$("#refsay");if(sb)sb.onclick=()=>say(f,true);const tv=document.querySelector(".refvf .st").textContent.includes(Q.o[Q.a]);
