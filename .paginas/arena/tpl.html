@@ -365,10 +365,11 @@ function render0(){const app=$("#app");
     app.innerHTML=topbar()+`<div class="rooms">${ORDER.map(a=>{const p=Math.round(100*seenCount(a)/total(a));
       return `<button class="room" style="--acc:var(--${a})" data-a="${a}"><div>${ICON[a]}<h2>${AREAS[a].nome}</h2><div class="s">${AREAS[a].prova}</div></div><div><div class="bar"><span style="width:${p}%"></span></div><div class="pct">${p}% dominado</div></div></button>`;}).join("")}</div>
       <button class="atlbtn" id="atl"><span style="font-size:2rem">🖼️</span><span><b>Figuras das aulas (apoio)</b><span>Consulta para entender as explicações: vírus, HIV, hepatites, malária, rejeição, metástase e oncogênese. Não são questões de prova.</span></span></button>
+      <button class="atlbtn" id="vtest"><span style="font-size:2rem">🔊</span><span><b>Testar a voz</b><span>Toque aqui para ouvir um teste. Se não sair som, mande um print desta tela.</span></span></button><div id="vdiag"></div>
       <button class="roulette" id="rol"><span class="die">🎲</span><span><b>Roleta</b><span>Um desafio de cada vez, de qualquer sala e de qualquer jogo. Você tem 3 vidas.</span></span></button>
       <p class="note">Tudo nos jogos vem das provas antigas da faculdade (AP1, AP2 e Socrative): cada item mostra de qual questão saiu. As aulas e os resumos entram só nas explicações. Uma sala fica 100% quando você acerta cada item pelo menos uma vez.</p>`;
     app.querySelectorAll(".room").forEach(b=>b.onclick=()=>go({v:"room",a:b.dataset.a}));
-    $("#rol").onclick=startRoulette;$("#atl").onclick=()=>go({v:"atlas"});return;}
+    $("#rol").onclick=startRoulette;$("#vtest").onclick=voiceTest;$("#atl").onclick=()=>go({v:"atlas"});return;}
   if(view.v==="atlas")return renderAtlasIndex();
   if(view.v==="study")return renderStudy();
   if(view.v==="room"){const a=view.a;
@@ -619,6 +620,19 @@ function say(s,force){const c=vcfg();if(!c.on&&!force)return;s=String(s||"");las
     if(code==="stopped"&&sndDrawn&&!sndOn){vtoast("Toque no botão de som 🔈 no canto de baixo para ouvir.");return;}
     if(code==="not_granted"){vtoast("A leitura em voz alta está desligada nas Permissões deste artefato (menu ⋯ › Permissões).");return;}
     if(code==="no_gesture"){vtoast("Toque na página uma vez para liberar o som.");return;}if(c.eng==="auto"){ttsFail=true;vtoast("Voz do Claude indisponível ("+code+"). Usando a voz do aparelho.");wsSpeak(L,c.rate);}else vtoast("Voz do Claude: "+code);});}
+/* diagnóstico de voz */
+const vlog=[];function vl(m){vlog.push(new Date().toLocaleTimeString("pt-BR")+" "+m);const d=$("#vdiag");if(d)d.innerHTML=`<div class="srpanel" style="--acc:#e0a100;font-size:.8rem"><b>Diagnóstico da voz</b><ul style="margin:.3rem 0;padding-left:1.1rem">${vlog.slice(-14).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <div class="row"><button class="btn ghost" id="vtc">Testar voz do Claude</button><button class="btn ghost" id="vtw">Testar voz do aparelho</button></div></div>`;
+  const a=$("#vtc"),b=$("#vtw");if(a)a.onclick=()=>vtClaude();if(b)b.onclick=()=>vtWeb();}
+function vtClaude(){if(!ttsNs){vl("Claude: não disponível nesta tela (use() deu null)");return;}
+  vl("Claude: pedindo para falar… botão de som desenhado="+sndDrawn+", ligado="+sndOn);
+  try{ttsNs.speak("Teste de voz do Claude. Se você está ouvindo, está funcionando.",{language:"pt-BR"}).then(()=>vl("Claude: terminou de falar (ok)")).catch(e=>vl("Claude: erro "+(e&&e.code)+(e&&e.reason?" / "+e.reason:"")+(e&&e.message?" — "+e.message:"")));}catch(e){vl("Claude: exceção "+e.message);}}
+function vtWeb(){if(!WS){vl("Aparelho: speechSynthesis não existe aqui");return;}const v=WS.getVoices();vl("Aparelho: "+v.length+" vozes; pt-BR: "+(wsVoice?wsVoice.name:"nenhuma"));
+  try{WS.cancel();const u=new SpeechSynthesisUtterance("Teste de voz do aparelho. Se você está ouvindo, está funcionando.");u.lang="pt-BR";if(wsVoice)u.voice=wsVoice;
+    u.onstart=()=>vl("Aparelho: começou a falar");u.onend=()=>vl("Aparelho: terminou");u.onerror=e=>vl("Aparelho: erro "+(e.error||"?"));WS.speak(u);setTimeout(()=>vl("Aparelho: falando="+WS.speaking+" pendente="+WS.pending),1500);}catch(e){vl("Aparelho: exceção "+e.message);}}
+function voiceTest(){vlog.length=0;vl("Leitura "+(vcfg().on?"ligada":"desligada")+" · motor: "+vcfg().eng+" · Claude tts: "+(ttsNs?"sim":"não")+" · voz do aparelho: "+(WS?"sim":"não"));
+  if(ttsNs&&!(sndDrawn&&!sndOn))vtClaude();else{if(ttsNs)vl("O botão de som 🔈 da plataforma está DESLIGADO: toque nele no canto de baixo e teste de novo.");vtWeb();}}
+if(window.claude)setTimeout(()=>{},0);
 /* lê cada página assim que ela entra */
 let autoKey="";
 const AUTO_MENU=["home","room","gibi","album","atlas"];
@@ -643,9 +657,9 @@ function bindVoice(){const c=vcfg();const o=$("#von");if(!o)return;
   $("#veng").onclick=()=>{c.eng=c.eng==="auto"?"web":c.eng==="web"?"claude":"auto";ttsFail=false;save();vsync();vstop();if(lastSay)say(lastSay,true);};}
 let vSpoke=0,sndDrawn=false,sndOn=true;
 (async()=>{try{const u=window.claude?.use;if(u)ttsNs=await u("tts");if(!ttsNs)return;
-  if(ttsNs.onState)ttsNs.onState(({state})=>{if(state==="speaking"||state==="starting")vSpoke=1;});
+  if(ttsNs.onState)ttsNs.onState(({state,reason})=>{if(state==="speaking"||state==="starting")vSpoke=1;if($("#vdiag")&&vlog.length)vl("Claude estado: "+state+(reason?" ("+reason+")":""));});
   if(ttsNs.soundButton){const slot=document.createElement("div");slot.id="sndslot";slot.style.cssText="position:fixed;right:14px;bottom:14px;width:44px;height:44px;z-index:50;pointer-events:none";document.body.appendChild(slot);
-    ttsNs.onSound&&ttsNs.onSound(({drawn,on})=>{const was=sndOn;sndDrawn=drawn;sndOn=on;if(drawn&&on&&!was){autoKey="";if(view&&view.v==="play"&&lastSay)say(lastSay,true);else autoRead();}});
+    ttsNs.onSound&&ttsNs.onSound(({drawn,on})=>{if(vlog.length)vl("Botão de som: desenhado="+drawn+" ligado="+on);const was=sndOn;sndDrawn=drawn;sndOn=on;if(drawn&&on&&!was){autoKey="";if(view&&view.v==="play"&&lastSay)say(lastSay,true);else autoRead();}});
     const own=await ttsNs.soundButton(slot,{tone:"light"}).catch(()=>false);if(own){sndDrawn=true;vtoast("Para ouvir: toque no botão de som 🔈 no canto de baixo.");}}
  }catch(e){}})();
 
