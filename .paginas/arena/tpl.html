@@ -310,6 +310,11 @@ details.rs .rb2{padding:0 .9rem .9rem} details.rs ul{margin:.3rem 0;padding-left
 .refvf{border:1.5px dashed var(--acc);border-radius:14px;padding:.7rem .9rem;margin:.6rem 0}.refvf .st{font-weight:600}.refvf .row button{min-width:6.5rem}
 .hits{letter-spacing:.15rem;color:var(--acc)}
 .vbar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.2rem 0 .5rem}.vbar button{border:1.5px solid var(--acc);background:var(--panel);color:inherit;border-radius:99px;padding:.25rem .65rem;font:inherit;font-size:.85rem;cursor:pointer}.vbar button.on{background:var(--acc);color:#fff}
+.mixrow{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.5rem 0 .8rem}.mixrow button{border:0;border-radius:14px;padding:.75rem .6rem;font:inherit;font-weight:700;color:#fff;background:var(--acc);cursor:pointer}.mixrow button.alt{background:#7c4dff}
+.mbars{border:1.5px solid var(--acc);border-radius:14px;padding:.35rem .7rem;margin:.2rem 0 .6rem;background:var(--panel)}.mbars summary{cursor:pointer;font-weight:700;font-size:.9rem}
+.mb{display:grid;grid-template-columns:8.5rem 1fr 3.2rem;gap:.45rem;align-items:center;font-size:.8rem;margin:.3rem 0;opacity:.6}.mb.cur{opacity:1;font-weight:700}.mb .bt{height:8px;border-radius:9px;background:#0001;overflow:hidden}.mb .bt span{display:block;height:100%;background:var(--acc);transition:width .6s}
+.mb.cur .bt{outline:2px solid var(--acc);outline-offset:1px}.mb .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mb .ct{text-align:right}
+.mb.up .bt span{animation:mbup 1s}@keyframes mbup{0%{filter:brightness(1.8)}100%{filter:none}}
 </style>
 
 <div class="app" id="app"></div>
@@ -379,7 +384,7 @@ function render(){const app=$("#app");
     $("#bk").onclick=()=>go({v:"home"});
     app.querySelectorAll(".game").forEach(b=>b.onclick=()=>startMission(a,b.dataset.g));
     $("#simgo").onclick=()=>startSim(a);const sg=$("#srgo");if(sg)sg.onclick=()=>startSR(a);const lg=$("#lastgo");if(lg)lg.onclick=()=>go({v:"last",a});const rg=$("#refgo");if(rg)rg.onclick=()=>refStart(a);const sn2=$("#simnew2");if(sn2)sn2.onclick=()=>startSimNew(a);const gb=$("#gibi");if(gb)gb.onclick=()=>gibiHome(a);
-    app.querySelectorAll(".tcard .qb").forEach(b=>b.onclick=()=>startTopic(a,b.dataset.t));app.querySelectorAll(".tcard .rb").forEach(b=>b.onclick=()=>{go({v:"res",a,t:b.dataset.res});});const fb=$("#facts");if(fb)fb.onclick=()=>go({v:"facts",a});const gl=$("#gloss");if(gl)gl.onclick=()=>go({v:"gloss",a});
+    app.querySelectorAll(".tcard .qb").forEach(b=>b.onclick=()=>startTopic(a,b.dataset.t));const mg=$("#mixgo");if(mg)mg.onclick=()=>startMix(a);const mr=$("#mixref");if(mr)mr.onclick=()=>startMix(a,1);app.querySelectorAll(".tcard .rb").forEach(b=>b.onclick=()=>{go({v:"res",a,t:b.dataset.res});});const fb=$("#facts");if(fb)fb.onclick=()=>go({v:"facts",a});const gl=$("#gloss");if(gl)gl.onclick=()=>go({v:"gloss",a});
     return;}
   if(view.v==="sim")return renderSim();
   if(view.v==="facts")return renderFacts();
@@ -403,13 +408,13 @@ function drawStep(){const P=$("#play");
   if(run.rol){P.style.setProperty("--acc",`var(--${run.a})`);}
   if(!run.rol&&run.k>=run.items.length)return showResult();
   const prog=run.ref?refProg():run.rol?`<div class="lives">${"❤️".repeat(run.lives)}${"🤍".repeat(3-run.lives)} <span class="pill">${run.streak} acertos</span></div>`:`<div class="progress">${run.items.map((_,i)=>`<i class="${i<run.k?(run.res[i]?"on":"bad"):""}"></i>`).join("")}</div>`;
-  P.innerHTML=`<div class="ptitle"><h3>${GAMES[run.g].i} ${GAMES[run.g].n}</h3><span class="k">${AREAS[run.a].nome}</span></div>${prog}${run.g==="prova"?voiceBar():""}<div id="stage"></div>`;
-  ({lig:gLig,caca:gCaca,vf:gVF,seq:gSeq,des:gDes,prova:gProva})[run.g](run.items[run.k]);if(run.g==="prova")bindVoice();}
+  P.innerHTML=`<div class="ptitle"><h3>${GAMES[run.g].i} ${GAMES[run.g].n}</h3><span class="k">${AREAS[run.a].nome}</span></div>${prog}${run.g==="prova"?voiceBar()+miniBars():""}<div id="stage"></div>`;
+  ({lig:gLig,caca:gCaca,vf:gVF,seq:gSeq,des:gDes,prova:gProva})[run.g](run.items[run.k]);if(run.g==="prova"){bindVoice();const d=document.querySelector(".mbars");if(d&&!run.mix)d.ontoggle=()=>{S.mbOpen=d.open;save();};}}
 function done(ok,weight){/* chamado ao fim de cada desafio */
   run.res[run.k]=ok;if(ok){run.ok++;gain(weight||10);}
-  if(run.g==="prova"){S.pq=S.pq||{};const kk=run.a+":"+run.items[run.k];const p=S.pq[kk]||{n:0};p.n++;p.last=ok?1:0;S.pq[kk]=p;
+  if(run.g==="prova"){pqMark(run.a,run.items[run.k],ok);
     srUpdate(run.a,run.items[run.k],ok);
-    if(run.ref)refQueue(ok);else if(!ok&&!run.rol){run.re=run.re||{};const ii=run.items[run.k];if(!run.re[ii]){run.re[ii]=1;run.items.splice(Math.min(run.k+5,run.items.length),0,ii);}}}mark(run.a+":"+run.g+":"+run.items[run.k],ok);save();
+    if(run.ref)refQueue(ok);else if(!ok&&!run.rol){run.re=run.re||{};const ii=run.items[run.k];if(!run.re[ii]){run.re[ii]=1;run.items.splice(Math.min(run.k+5,run.items.length),0,ii);}}}mark(run.a+":"+run.g+":"+run.items[run.k],ok);save();if(run.g==="prova")setTimeout(updBars,50);
   if(run.rol){if(ok){run.streak++;if(run.streak>(S.rec||0)){S.rec=run.streak;save();}}else run.lives--;}}
 function nextBtn(label){return `<div class="row"><button class="btn" id="nx">${label||"Próximo"}</button></div>`;}
 function bindNext(){const b=$("#nx");if(b){b.onclick=()=>{if(run.rol)return rollNext();if(run.ref)return refNext();run.k++;drawStep();};b.focus();}}
@@ -505,6 +510,7 @@ function startTopic(a,name,onlyWrong){let it=topicItems(a,name);it=[...srOrder(a
   if(!it.length)return;view={v:"play"};run={a,g:"prova",items:it,k:0,ok:0,res:[],rol:false,topic:name,wrong:!!onlyWrong};render();window.scrollTo({top:0});}
 function topicBlock(a){const T=TOP[a];if(!T)return "";
   return `<div class="tsec"><h3>📚 Estudar por assunto da prova</h3><p>As questões que mais caíram vêm primeiro. Quando todas as barras estiverem cheias, você revisou tudo.</p></div>
+   ${mixBlock(a)}<p class="hint" style="margin:-.4rem 0 .6rem">Misturado: uma rodada só com todos os assuntos; o assunto com a barra mais vazia aparece mais. Toda questão respondida em qualquer modo enche a barra do assunto dela.</p>
    ${T.topics.map(nm=>{const st=topicStats(a,nm);const cs=[...new Set(T.map.filter(k=>T.concepts[k][0]===nm))];const top=cs.sort((x,y)=>conceptFreq(a,y)-conceptFreq(a,x))[0];
      const p=st.n?Math.round(100*st.r/st.n):0;
      const R=(typeof RES!=="undefined"&&RES[a])?RES[a][nm]:null;const rd=R?R.secs.filter((_,j)=>(S.rr||{})[a+":"+nm+":"+j]).length:0;
@@ -695,7 +701,7 @@ function renderBoss(){const room=view.room,B=BOSS[room],app=$("#app");if(!view.b
   app.querySelectorAll("#opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===Q.a;
     app.querySelectorAll("#opts button").forEach(x=>{const k=+x.dataset.j;x.disabled=true;if(k===Q.a)x.classList.add("ok");else if(x===b)x.classList.add("bad");
       if(Q.x&&Q.x[k])x.insertAdjacentHTML("afterend",`<div class="ox ${k===Q.a?"ok":""}${x===b&&k!==Q.a?" mine":""}">${k===Q.a?"✓":x===b?"✗":"•"} ${esc(Q.x[k])}</div>`);});
-    srUpdate(room,i,ok);if(ok){st.hp-=st.dmg;st.mood="sad";st.said=rnd(B.hit);gain(8);}else{st.hp=Math.min(100,st.hp+5);st.hearts--;st.mood="evil";st.said=rnd(B.miss);}
+    srUpdate(room,i,ok);pqMark(room,i,ok);if(ok){st.hp-=st.dmg;st.mood="sad";st.said=rnd(B.hit);gain(8);}else{st.hp=Math.min(100,st.hp+5);st.hearts--;st.mood="evil";st.said=rnd(B.miss);}
     const hb=app.querySelector(".hpbar span");if(hb)hb.style.width=Math.max(0,st.hp)+"%";
     $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"💥 Acertou! −"+st.dmg+" de vida":"🩸 Errou! Ele recuperou vida e você perdeu um coração."}</b> ${esc(Q.e||"")}<small>${esc(Q.s||"")}</small></div>`+nextBtn(st.hearts<=0?"Ver resultado":"Próximo golpe ▶");addAsk($("#after"),room,room+":p:"+i,Q,j,i);
     $("#nx").onclick=()=>{st.k++;if(st.hp<=0)st.k=st.qs.length;render();window.scrollTo({top:0});};});}
@@ -803,6 +809,24 @@ function renderGloss(){const a=view.a,app=$("#app");S.glos=S.glos||{};const L=Ob
   app.innerHTML=topbar(AREAS[a].nome)+`<div style="--acc:var(--${a})"><h2 style="margin:.3rem 0 .2rem">📖 Meu glossário · ${esc(AREAS[a].nome)}</h2><p class="hint">Termos que você pediu para explicar. Toque para abrir.</p>
    ${L.length?L.map(g=>`<details class="rs"><summary><span>${esc(g.t)}</span></summary><div class="rb2">${md(g.r).replace(/\n/g,"<br>")}</div></details>`).join(""):`<p class="hint">Ainda vazio. Nas questões, toque em "📖 Não entendi uma palavra" ou selecione um trecho.</p>`}</div>`;
   $("#bk").onclick=()=>go({v:"room",a});}
+
+/* ---------- 🔀 todos os assuntos misturados + barras ao vivo ---------- */
+function pqMark(a,i,ok){S.pq=S.pq||{};const kk=a+":"+i;const p=S.pq[kk]||{n:0};p.n++;p.last=ok?1:0;S.pq[kk]=p;}
+function mixOrder(a){const T=TOP[a],pool=new Set(srPool(a));
+  const Q=T.topics.map(nm=>{const st=topicStats(a,nm);return {nm,n:st.n||1,r:st.r,picks:0,q:srOrder(a,topicItems(a,nm).filter(i=>pool.has(i)))};}).filter(x=>x.q.length);
+  const out=[];while(Q.some(x=>x.q.length)){const c=Q.filter(x=>x.q.length).sort((x,y)=>(x.r+x.picks)/x.n-(y.r+y.picks)/y.n)[0];out.push(c.q.shift());c.picks++;}return out;}
+function startMix(a,ref){const it=mixOrder(a);if(!it.length)return;
+  if(ref){view={v:"play"};run={a,g:"prova",items:it.splice(0,3),k:0,ok:0,res:[],rol:false,topic:null,mix:1,ref:{pool:it,hits:{},mast:0,blk:Date.now(),errs:[],msg:""}};}
+  else{view={v:"play"};run={a,g:"prova",items:it.slice(0,20),k:0,ok:0,res:[],rol:false,topic:null,mix:1};}
+  render();window.scrollTo({top:0});}
+function mixBlock(a){return `<div class="mixrow" style="--acc:var(--${a})"><button id="mixgo">🔀 Todos os assuntos misturados</button><button class="alt" id="mixref">🧠 Misturado + reforço</button></div>`;}
+function miniBars(){const a=run.a,T=TOP[a];if(!T||run.g!=="prova")return "";const tp=topicOf(a,run.items[run.k]);
+  return `<details class="mbars" ${run.mix||S.mbOpen?"open":""}><summary>📊 Barras dos assuntos</summary><div id="mbl">${T.topics.map(nm=>{const st=topicStats(a,nm);const p=st.n?Math.round(100*st.r/st.n):0;
+    return `<div class="mb ${tp&&tp[0]===nm?"cur":""}" data-nm="${esc(nm)}"><span class="nm">${esc(nm)}</span><span class="bt"><span style="width:${p}%"></span></span><span class="ct">${st.r}/${st.n}</span></div>`;}).join("")}</div></details>`;}
+function updBars(){const a=run&&run.a;if(!a||!TOP[a])return;document.querySelectorAll(".mb").forEach(el=>{const st=topicStats(a,el.dataset.nm);const p=st.n?Math.round(100*st.r/st.n):0;
+  const s=el.querySelector(".bt span");if(s.style.width!==p+"%"){s.style.width=p+"%";el.classList.remove("up");void el.offsetWidth;el.classList.add("up");}el.querySelector(".ct").textContent=st.r+"/"+st.n;});
+  const tp=topicOf(a,run.items[run.k]),af=$("#after");if(tp&&af&&!af.querySelector(".mbafter")){const st=topicStats(a,tp[0]);const p=st.n?Math.round(100*st.r/st.n):0;
+    af.insertAdjacentHTML("afterbegin",`<div class="mbars mbafter"><div class="mb cur up"><span class="nm">📊 ${esc(tp[0])}</span><span class="bt"><span style="width:${p}%"></span></span><span class="ct">${st.r}/${st.n}</span></div></div>`);}}
 
 /* ---------- 🧠 modo reforço: repetição curta e adaptativa ---------- */
 const REF_HITS=3,REF_GAP_BAD=2,REF_GAPS=[0,5,10],REF_ACTIVE=6,REF_BLOCK=10*60000,REF_PAUSE=60;
@@ -923,7 +947,7 @@ function renderSim(){const app=$("#app"),a=SIM.a,R=SIM;const n=R.qs.length;
   app.querySelectorAll(".sq button[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;R.ans[k]=b.dataset.v!=null?+b.dataset.v:+b.dataset.j;
     b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));$("#simcount").textContent=`${Object.keys(R.ans).length} de ${n} respondidas`;});
   $("#simfix").onclick=()=>{const left=n-Object.keys(R.ans).length;if(left&&!confirm(`Faltam ${left} sem resposta. Corrigir assim mesmo?`))return;
-    R.done=true;R.qs.forEach((q,k)=>{const ii=(PROVA[a]||[]).indexOf(q);if(ii>=0&&R.ans[k]!==undefined)srUpdate(a,ii,R.ans[k]===q.a);});const ok2=R.qs.filter((q,k)=>R.ans[k]===q.a).length;const pct=Math.round(100*ok2/n);const key=a+":sim";
+    R.done=true;R.qs.forEach((q,k)=>{const ii=(PROVA[a]||[]).indexOf(q);if(ii>=0&&R.ans[k]!==undefined){srUpdate(a,ii,R.ans[k]===q.a);pqMark(a,ii,R.ans[k]===q.a);}});const ok2=R.qs.filter((q,k)=>R.ans[k]===q.a).length;const pct=Math.round(100*ok2/n);const key=a+":sim";
     if(S.best[key]==null||pct>S.best[key])S.best[key]=pct;gain(ok2*3);save();renderSim();window.scrollTo({top:0,behavior:"smooth"});};}
 
 /* ---------- 🎲 roleta ---------- */
