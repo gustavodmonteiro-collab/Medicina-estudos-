@@ -309,6 +309,7 @@ details.rs .rb2{padding:0 .9rem .9rem} details.rs ul{margin:.3rem 0;padding-left
 .refcard{border:2.5px solid var(--acc);border-radius:16px;padding:.8rem .9rem;margin:.6rem 0;background:var(--panel)}.refcard p{font-size:1.15rem;font-weight:700;margin:.35rem 0}
 .refvf{border:1.5px dashed var(--acc);border-radius:14px;padding:.7rem .9rem;margin:.6rem 0}.refvf .st{font-weight:600}.refvf .row button{min-width:6.5rem}
 .hits{letter-spacing:.15rem;color:var(--acc)}
+.vbar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.2rem 0 .5rem}.vbar button{border:1.5px solid var(--acc);background:var(--panel);color:inherit;border-radius:99px;padding:.25rem .65rem;font:inherit;font-size:.85rem;cursor:pointer}.vbar button.on{background:var(--acc);color:#fff}
 </style>
 
 <div class="app" id="app"></div>
@@ -709,7 +710,7 @@ function pick(area,type,list){/* prioriza o que ainda não acertou */
 
 /* ---------- navegação ---------- */
 let view={v:"home"},run=null;
-function go(v){view=v;run=null;hideTermBtn();const o=document.getElementById("termov");if(o)o.remove();render();window.scrollTo({top:0});}
+function go(v){try{ttsNs&&ttsNs.stop();}catch(e){}view=v;run=null;hideTermBtn();const o=document.getElementById("termov");if(o)o.remove();render();window.scrollTo({top:0});}
 function topbar(back){return `<div class="top">${back?`<button class="back" id="bk">← ${back}</button>`:`<div class="brand">Arena M3<small>Provas antigas como jogo</small></div>`}<div class="stats"><button class="pill shotmini" id="shotfab" aria-label="Salvar esta tela como imagem" title="Salvar tela">📸</button><span class="pill">⭐ ${S.xp||0} XP</span><span class="pill">🔥 ${S.rec||0}</span></div></div>`;}
 
 function render(){const app=$("#app");
@@ -761,8 +762,8 @@ function drawStep(){const P=$("#play");
   if(run.rol){P.style.setProperty("--acc",`var(--${run.a})`);}
   if(!run.rol&&run.k>=run.items.length)return showResult();
   const prog=run.ref?refProg():run.rol?`<div class="lives">${"❤️".repeat(run.lives)}${"🤍".repeat(3-run.lives)} <span class="pill">${run.streak} acertos</span></div>`:`<div class="progress">${run.items.map((_,i)=>`<i class="${i<run.k?(run.res[i]?"on":"bad"):""}"></i>`).join("")}</div>`;
-  P.innerHTML=`<div class="ptitle"><h3>${GAMES[run.g].i} ${GAMES[run.g].n}</h3><span class="k">${AREAS[run.a].nome}</span></div>${prog}<div id="stage"></div>`;
-  ({lig:gLig,caca:gCaca,vf:gVF,seq:gSeq,des:gDes,prova:gProva})[run.g](run.items[run.k]);}
+  P.innerHTML=`<div class="ptitle"><h3>${GAMES[run.g].i} ${GAMES[run.g].n}</h3><span class="k">${AREAS[run.a].nome}</span></div>${prog}${run.g==="prova"?voiceBar():""}<div id="stage"></div>`;
+  ({lig:gLig,caca:gCaca,vf:gVF,seq:gSeq,des:gDes,prova:gProva})[run.g](run.items[run.k]);if(run.g==="prova")bindVoice();}
 function done(ok,weight){/* chamado ao fim de cada desafio */
   run.res[run.k]=ok;if(ok){run.ok++;gain(weight||10);}
   if(run.g==="prova"){S.pq=S.pq||{};const kk=run.a+":"+run.items[run.k];const p=S.pq[kk]||{n:0};p.n++;p.last=ok?1:0;S.pq[kk]=p;
@@ -946,7 +947,15 @@ function panelHTML(P){
     ${cast?`<div class="cast">${cast}</div>`:""}</div>`;}
 function speakText(P){if(!P)return "";const parts=[];if(P.recap)parts.push(P.recap.q);if(P.narr)parts.push(P.narr);if(P.choice)parts.push(P.choice);if(P.act)parts.push(P.act);
   (P.cast||[]).forEach(([id,,say])=>{if(say)parts.push((CH[id]||{}).n+": "+say);});return parts.join(". ").replace(/\{R\}/g,RNAME()).replace(/\*\*/g,"");}
-let ttsNs=null;(async()=>{try{const u=window.claude?.use;if(u)ttsNs=await u("tts");}catch(e){}})();
+let ttsNs=null,lastSay="";
+function vcfg(){S.voz=S.voz||{on:true,rate:1.2};return S.voz;}
+function vclean(s){return String(s||"").replace(/\*\*|__|[#`>]/g,"").replace(/\n+/g,". ").replace(/\s+/g," ").replace(/([.!?:])\s*\./g,"$1").trim().slice(0,1990);}
+function say(s,force){if(!ttsNs)return;const c=vcfg();if(!c.on&&!force)return;lastSay=vclean(s);ttsNs.speak(lastSay,{language:"pt-BR",rate:c.rate}).catch(()=>{});}
+function voiceBar(){if(!ttsNs)return "";const c=vcfg();return `<div class="vbar"><button id="von" class="${c.on?"on":""}">${c.on?"🔊 Leitura ligada":"🔇 Leitura desligada"}</button>${[1,1.2,1.4].map(r=>`<button data-rate="${r}" class="${c.rate===r?"on":""}">${String(r).replace(".",",")}×</button>`).join("")}<button id="vre">↻ Ler de novo</button><button id="vstop">⏹</button></div>`;}
+function bindVoice(){const c=vcfg();const o=$("#von");if(!o)return;
+  o.onclick=()=>{c.on=!c.on;save();if(!c.on)ttsNs.stop();o.className=c.on?"on":"";o.textContent=c.on?"🔊 Leitura ligada":"🔇 Leitura desligada";};
+  document.querySelectorAll(".vbar [data-rate]").forEach(b=>b.onclick=()=>{c.rate=+b.dataset.rate;save();document.querySelectorAll(".vbar [data-rate]").forEach(x=>x.className=x===b?"on":"");try{ttsNs.setRate(c.rate);}catch(e){}});
+  $("#vre").onclick=()=>{if(lastSay)say(lastSay,true);};$("#vstop").onclick=()=>{try{ttsNs.stop();}catch(e){}};}(async()=>{try{const u=window.claude?.use;if(u)ttsNs=await u("tts");}catch(e){}})();
 function GL(){return GIBIS[view.room||"pat"];}
 function starsOf(E){return (S.epStar||{})[E.id]||0;}
 function gibiHome(room){view={v:"gibi",room};render();window.scrollTo({top:0});}
@@ -978,7 +987,7 @@ function renderEp(){const app=$("#app"),L=GL(),E=L[view.i];
   $("#bk").onclick=()=>gibiHome(view.room);
   $("#eprev").onclick=()=>{view.k--;render();};
   $("#enext").onclick=()=>{if(last)return finishEp();view.k++;render();window.scrollTo({top:0});};
-  const sb=$("#say");if(sb)sb.onclick=()=>{ttsNs.speak(speakText(view.k===-1?{recap:E.recap}:P),{language:"pt-BR"}).catch(()=>{});};
+  const sb=$("#say");if(sb)sb.onclick=()=>{say(speakText(view.k===-1?{recap:E.recap}:P),true);};
   const opts=view.k===-1?E.recap:P;
   if(view.k===-1||P.choice)app.querySelectorAll("#eo button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===opts.a;
     app.querySelectorAll("#eo button").forEach(x=>{x.disabled=true;if(+x.dataset.j===opts.a)x.classList.add("ok");else if(x===b)x.classList.add("bad");});
@@ -1107,7 +1116,7 @@ function addAsk(host,a,key,Q,my,i){if(!sampleNs||!host||!Q||!Q.o)return;if(my!=n
     log.insertAdjacentHTML("beforeend",`<div class="aq">🙋 ${esc(q)}</div><div class="ar">Pensando...</div>`);const out=log.lastElementChild;
     const msgs=conv.length?[...conv,{role:"user",content:q}]:[{role:"user",content:ASKSYS(a)+"\n\n"+askCtx(a,Q,my,i)+"\n\nDÚVIDA DO ALUNO: "+q}];
     try{const r=await sampleNs(msgs,{modelTier:"default",cache:false,onText:({text})=>{out.innerHTML=md(text).replace(/\n/g,"<br>");}});
-      const txt=r.text||"";out.innerHTML=md(txt).replace(/\n/g,"<br>");conv.push(msgs[msgs.length-1],{role:"assistant",content:txt});
+      const txt=r.text||"";out.innerHTML=md(txt).replace(/\n/g,"<br>");say(txt);conv.push(msgs[msgs.length-1],{role:"assistant",content:txt});
       const L=S.duv[key]||[];L.push({q,r:txt.slice(0,1500)});S.duv[key]=L.slice(-4);save();}
     catch(e){out.textContent=e&&e.code==="rate_limited"?"Muitas perguntas seguidas. Espere um pouco e tente de novo.":e&&e.code==="not_granted"?"Permissão negada para consultar o Claude.":"Não consegui responder agora. Tente de novo.";}
     busy=false;};
@@ -1179,8 +1188,7 @@ function refWrong(Q,j){const f=keyFact(Q);const tv=Math.random()<.5;const st=tv?
   return `<div class="refcard"><b>🔑 Fato-chave</b><p>${esc(f)}</p>${ttsNs?`<button class="btn ghost" id="refsay">🔊 Ouvir de novo</button>`:""}<div class="hint">Leia em voz alta uma vez. Ouvir, ver e falar juntos fixa mais.</div></div>
    <div class="refvf"><div class="hint">Verdadeiro ou falso, agora:</div><p class="st">A resposta certa desta questão é: «${esc(st)}»</p>
    <div class="row"><button class="btn" data-v="1">Verdadeiro</button><button class="btn" data-v="0">Falso</button></div><div id="refvfr"></div></div>`;}
-function refBindWrong(Q,j){const f=keyFact(Q);const say=()=>{if(ttsNs)ttsNs.speak(f,{language:"pt-BR"}).catch(()=>{});};say();
-  const sb=$("#refsay");if(sb)sb.onclick=say;const tv=document.querySelector(".refvf .st").textContent.includes(Q.o[Q.a]);
+function refBindWrong(Q,j){const f=keyFact(Q);const sb=$("#refsay");if(sb)sb.onclick=()=>say(f,true);const tv=document.querySelector(".refvf .st").textContent.includes(Q.o[Q.a]);
   document.querySelectorAll(".refvf button").forEach(b=>b.onclick=()=>{const ok=(b.dataset.v==="1")===tv;
     document.querySelectorAll(".refvf button").forEach(x=>x.disabled=true);
     $("#refvfr").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Isso!":"Ainda não."}</b> ${tv?"É verdadeiro: essa é a resposta certa.":"É falso: a certa é «"+esc(Q.o[Q.a])+"»."}</div>`;});}
@@ -1218,20 +1226,20 @@ function gProva(i){const Q=PROVA[run.a][i];const br=s=>esc(s).replace(/\n/g,"<br
   const au=tp&&TOP[run.a].aula?TOP[run.a].aula[TOP[run.a].map[i]]:"";
   const head=`<div class="tbadge">${srBadge(run.a,i)}</div>${wordBtn()}${badge}${au?`<div class="tbadge">📖 Aula: <b>${esc(au)}</b></div>`:""}<div class="pq">${br(Q.q)}</div>${Q.img?`<img class="pimg" src="img/${Q.img}" alt="Figura da questão">`:""}`;
   if(Q.d){
-    $("#stage").innerHTML=`<p class="hint"><b>Discursiva.</b> Pense na resposta (ou escreva num papel) e depois compare.</p>${head}<div class="row"><button class="btn" id="rev">Ver resposta-modelo</button></div><div id="after"></div>`;
+    say("Discursiva. "+Q.q);$("#stage").innerHTML=`<p class="hint"><b>Discursiva.</b> Pense na resposta (ou escreva num papel) e depois compare.</p>${head}<div class="row"><button class="btn" id="rev">Ver resposta-modelo</button></div><div id="after"></div>`;
     $("#rev").onclick=()=>{$("#rev").parentNode.remove();
-      $("#after").innerHTML=`<div class="model">${br(Q.r)}<ul>${Q.k.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+      say("Resposta-modelo. "+Q.r);$("#after").innerHTML=`<div class="model">${br(Q.r)}<ul>${Q.k.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
         <p class="hint" style="margin-top:.7rem">Sua resposta tinha os pontos principais?</p><div class="selfck"><button class="y" id="sy">Tinha</button><button class="n" id="sn">Faltou</button></div><small class="src">${esc(Q.s)}</small>`;
       const pickA=ok=>{$(".selfck").remove();done(ok,ok?15:5);$("#after").insertAdjacentHTML("beforeend",`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Boa.":"Ela volta depois para você treinar."}</b></div>`+tail());end();
         addAsk($("#after"),run.a,run.a+":p:"+i,{q:Q.q,o:["Resposta-modelo: "+Q.r],a:0,e:Q.k.join("; "),s:Q.s},null,i);};
       $("#sy").onclick=()=>pickA(true);$("#sn").onclick=()=>pickA(false);};
     return;}
-  const PM=permOf(run.a,Q);
+  const PM=permOf(run.a,Q);say(Q.q+". "+PM.map((j,pos)=>"Letra "+"ABCDE"[pos]+": "+Q.o[j]).join(". "));
   $("#stage").innerHTML=`${head}<div class="opts" id="opts">${PM.map((j,pos)=>`<button data-j="${j}"><span class="L">${"ABCDE"[pos]}</span><span>${esc(Q.o[j])}</span></button>`).join("")}</div><div id="after"></div>`;
   document.querySelectorAll("#opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===Q.a;
     document.querySelectorAll("#opts button").forEach(x=>{const k=+x.dataset.j;x.disabled=true;if(k===Q.a)x.classList.add("ok");else if(x===b)x.classList.add("bad");
       if(Q.x&&Q.x[k])x.insertAdjacentHTML("afterend",`<div class="ox ${k===Q.a?"ok":""}${x===b&&k!==Q.a?" mine":""}">${k===Q.a?"✓":x===b?"✗":"•"} ${esc(Q.x[k])}</div>`);});
-    done(ok,12);
+    done(ok,12);say((ok?"Certo. ":"Era a letra "+"ABCDE"[PM.indexOf(Q.a)]+". ")+(run.ref&&!ok?"Fato-chave: "+keyFact(Q)+". ":"")+(!ok&&Q.x&&Q.x[j]?"Você marcou a "+"ABCDE"[PM.indexOf(j)]+": "+Q.x[j]+". ":"")+Q.e);
     $("#after").innerHTML=`${run.ref&&!ok?refWrong(Q,j):""}${ok?`<button class="guessb" id="guess">🤔 Acertei, mas foi no chute</button>`:""}${run.ref?`<div class="hint" id="refmsg">${run.ref.msg}</div>`:ok?"":`<div class="hint">🔁 Esta questão volta daqui a 4 questões nesta rodada.</div>`}<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo.":"Era a "+"ABCDE"[PM.indexOf(Q.a)]+"."}</b> ${esc(Q.e)}<small>${esc(Q.s)}</small></div>${afHtml(Q)}${Q.w?`<div class="warn">⚠️ ${esc(Q.w)}</div>`:""}`+tail();end();
     addAsk($("#after"),run.a,run.a+":p:"+i,Q,j,i);
     if(run.ref&&!ok)refBindWrong(Q,j);
