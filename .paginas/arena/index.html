@@ -696,7 +696,7 @@ let dbRef=null,saveT=null,writing=false,dirty=false;
 function save(){try{localStorage.setItem("arena-m3",JSON.stringify(S));}catch(e){}if(!dbRef)return;dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,1200);}
 async function flush(){if(!dbRef||writing||!dirty)return;writing=true;dirty=false;try{await dbRef.set(JSON.parse(JSON.stringify(S)));}catch(e){}writing=false;if(dirty)flush();}
 (async()=>{const use=window.claude?.use;if(!use)return;try{const [db,user]=await Promise.all([use("db"),use("user")]);if(!db||!user)return;const id=await user.id();if(!id)return;
-  dbRef=db.doc("data/users/"+id+"/arena");const snap=await dbRef.get();if(snap.exists){const c=snap.data()||{};
+  dbRef=db.doc("data/users/"+id+"/arena");const snap=await dbRef.get();if(snap.exists){const c=JSON.parse(JSON.stringify(snap.data()||{}));
   S={...S,...c,xp:Math.max(S.xp||0,c.xp||0),rec:Math.max(S.rec||0,c.rec||0),best:{...(c.best||{}),...(S.best||{})},seen:{...(c.seen||{}),...(S.seen||{})}};if(view.v!=="play")render();}save();}catch(e){}})();
 
 /* ---------- utilidades ---------- */
@@ -956,7 +956,7 @@ function panelHTML(P){
 function speakText(P){if(!P)return "";const parts=[];if(P.recap)parts.push(P.recap.q);if(P.narr)parts.push(P.narr);if(P.choice)parts.push(P.choice);if(P.act)parts.push(P.act);
   (P.cast||[]).forEach(([id,,say])=>{if(say)parts.push((CH[id]||{}).n+": "+say);});return parts.join(". ").replace(/\{R\}/g,RNAME()).replace(/\*\*/g,"");}
 let ttsNs=null,lastSay="",ttsFail=false;
-function vcfg(){S.voz=S.voz||{on:true,rate:1.2};if(!S.voz.eng)S.voz.eng="auto";return S.voz;}
+function vcfg(){const v=S.voz;if(!v||!Object.isExtensible(v)||!v.eng)S.voz={on:true,rate:1.2,...(v||{}),eng:(v&&v.eng)||"auto"};return S.voz;}
 function vchunks(s){s=String(s||"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}️‍]/gu,"").replace(/[·•]/g,",").replace(/\*\*|__|[#`>]/g,"").replace(/\n+/g,". ").replace(/\s+/g," ");for(let i=0;i<3;i++)s=s.replace(/([.!?:])\s*\./g,"$1");s=s.trim();
   const out=[];while(s.length>1800){let k=s.lastIndexOf(". ",1800);if(k<600)k=1800;out.push(s.slice(0,k+1));s=s.slice(k+1).trim();}if(s)out.push(s);return out.slice(0,12);}
 function vtoast(m){let d=$("#vtoast");if(!d){d=document.createElement("div");d.id="vtoast";d.style.cssText="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#222;color:#fff;padding:.55rem .9rem;border-radius:12px;font-size:.85rem;z-index:99;max-width:90vw;text-align:center";document.body.appendChild(d);}
@@ -968,9 +968,10 @@ if(WS){wsPick();try{WS.onvoiceschanged=wsPick;}catch(e){}}
 function wsSpeak(L,rate){if(!WS){vtoast("Este aparelho não tem voz disponível para a página.");return;}WS.cancel();
   L.forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang="pt-BR";if(wsVoice)u.voice=wsVoice;u.rate=Math.min(2,rate*1.05);WS.speak(u);});}
 let wsUnlocked=false;document.addEventListener("pointerdown",()=>{if(wsUnlocked||!WS)return;wsUnlocked=true;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;WS.speak(u);}catch(e){}},true);
-function useWeb(){const c=vcfg();return c.eng==="web"||(c.eng==="auto"&&(!ttsNs||ttsFail));}
+function useWeb(){const c=vcfg();return !ttsNs||c.eng==="web"||(c.eng!=="claude"&&ttsFail);}
 function vstop(){try{ttsNs&&ttsNs.stop();}catch(e){}try{WS&&WS.cancel();}catch(e){}}
-function say(s,force){const c=vcfg();if(!c.on&&!force)return;s=String(s||"");lastSay=s;const L=vchunks(lastSay);if(!L.length)return;
+function say(s,force){try{say0(s,force);}catch(e){vtoast("Voz: "+e.message);}}
+function say0(s,force){const c=vcfg();if(!c.on&&!force)return;s=String(s||"");lastSay=s;const L=vchunks(lastSay);if(!L.length)return;
   if(useWeb())return wsSpeak(L,c.rate);
   vSpoke=0;const p=L.length===1?ttsNs.speak(L[0],{language:"pt-BR",rate:c.rate}):ttsNs.speak(L.map(x=>({text:x,language:"pt-BR",rate:c.rate})));
   if(ttsNs.onState&&!(sndDrawn&&!sndOn))setTimeout(()=>{if(!vSpoke&&c.eng==="auto"&&!ttsFail&&lastSay===s){ttsFail=true;try{ttsNs.stop();}catch(e){}vtoast("A voz do Claude não tocou. Usando a voz do aparelho.");wsSpeak(L,c.rate);}},3500);
