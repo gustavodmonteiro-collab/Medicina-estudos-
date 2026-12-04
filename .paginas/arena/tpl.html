@@ -655,7 +655,7 @@ function renderBoss(){const room=view.room,B=BOSS[room],app=$("#app");if(!view.b
     $("#bk").onclick=()=>gibiHome(room);$("#bagain").onclick=()=>{view.b=null;render();window.scrollTo({top:0});};$("#bback").onclick=()=>gibiHome(room);return;}
   const [f,i]=st.qs[st.k],Q=PROVA[room][i];
   app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--${room})">${head}<div class="ptitle"><h3>${esc(B.fases[f][0])}</h3><span class="k">${st.k+1}/${st.qs.length}</span></div>
-    <div class="pq">${esc(Q.q).replace(/\n/g,"<br>")}</div>${Q.img?`<img class="pimg" src="img/${Q.img}" alt="">`:""}<div class="opts" id="opts">${Q.o.map((o,j)=>`<button data-j="${j}"><span class="L">${"ABCDE"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div><div id="after"></div></div>`;
+    <div class="pq">${esc(Q.q).replace(/\n/g,"<br>")}</div>${Q.img?`<img class="pimg" src="img/${Q.img}" alt="">`:""}<div class="opts" id="opts">${permOf(room,Q).map((j,pos)=>`<button data-j="${j}"><span class="L">${"ABCDE"[pos]}</span><span>${esc(Q.o[j])}</span></button>`).join("")}</div><div id="after"></div></div>`;
   $("#bk").onclick=()=>gibiHome(room);
   app.querySelectorAll("#opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===Q.a;
     app.querySelectorAll("#opts button").forEach(x=>{const k=+x.dataset.j;x.disabled=true;if(k===Q.a)x.classList.add("ok");else if(x===b)x.classList.add("bad");
@@ -696,6 +696,11 @@ function srPanel(a){if(!TOP[a])return "";const c=srCounts(a,srPool(a)),tot=srPoo
    <button class="btn" id="srgo">▶ Revisão relâmpago (15 questões)</button></div>`;}
 function startSR(a){const it=srOrder(a,srPool(a)).slice(0,15);if(!it.length)return;view={v:"play"};run={a,g:"prova",items:it,k:0,ok:0,res:[],rol:false,topic:null,sr:1};render();window.scrollTo({top:0});}
 
+/* alternativas embaralhadas (exceto onde a explicação cita a letra) */
+const NOSHUF={imu:[0,21,22],pat:[0,2,11,23,32,36]};
+function permOf(a,q){const n=(q.o||[]).length,id=[...Array(n).keys()];const i=(PROVA[a]||[]).indexOf(q);
+  if(q.vf||(NOSHUF[a]&&NOSHUF[a].includes(i))||n<3)return id;return shuffle(id);}
+
 /* ---------- 📝 prova antiga ---------- */
 function afHtml(Q){if(!Q.af)return "";return `<div class="afbox"><b class="h">Por que cada afirmativa</b>${Q.af.map(([l,v,r])=>`<div class="ai"><span class="vf ${v[0]==="V"?"v":"f"}">${esc(l)} ${v[0]}${v.includes("*")?"*":""}</span><span>${esc(r)}</span></div>`).join("")}${Q.af.some(z=>z[1].includes("*"))?'<small class="src">* segue o gabarito da professora; veja o aviso.</small>':""}</div>`;}
 function gProva(i){const Q=PROVA[run.a][i];const br=s=>esc(s).replace(/\n/g,"<br>");
@@ -711,12 +716,13 @@ function gProva(i){const Q=PROVA[run.a][i];const br=s=>esc(s).replace(/\n/g,"<br
       const pickA=ok=>{$(".selfck").remove();done(ok,ok?15:5);$("#after").insertAdjacentHTML("beforeend",`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Boa.":"Ela volta depois para você treinar."}</b></div>`+tail());end();};
       $("#sy").onclick=()=>pickA(true);$("#sn").onclick=()=>pickA(false);};
     return;}
-  $("#stage").innerHTML=`${head}<div class="opts" id="opts">${Q.o.map((o,j)=>`<button data-j="${j}"><span class="L">${"ABCDE"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div><div id="after"></div>`;
+  const PM=permOf(run.a,Q);
+  $("#stage").innerHTML=`${head}<div class="opts" id="opts">${PM.map((j,pos)=>`<button data-j="${j}"><span class="L">${"ABCDE"[pos]}</span><span>${esc(Q.o[j])}</span></button>`).join("")}</div><div id="after"></div>`;
   document.querySelectorAll("#opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===Q.a;
     document.querySelectorAll("#opts button").forEach(x=>{const k=+x.dataset.j;x.disabled=true;if(k===Q.a)x.classList.add("ok");else if(x===b)x.classList.add("bad");
       if(Q.x&&Q.x[k])x.insertAdjacentHTML("afterend",`<div class="ox ${k===Q.a?"ok":""}${x===b&&k!==Q.a?" mine":""}">${k===Q.a?"✓":x===b?"✗":"•"} ${esc(Q.x[k])}</div>`);});
     done(ok,12);
-    $("#after").innerHTML=`${ok?`<button class="guessb" id="guess">🤔 Acertei, mas foi no chute</button>`:`<div class="hint">🔁 Esta questão volta daqui a 4 questões nesta rodada.</div>`}<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo.":"Era a "+"ABCDE"[Q.a]+"."}</b> ${esc(Q.e)}<small>${esc(Q.s)}</small></div>${afHtml(Q)}${Q.w?`<div class="warn">⚠️ ${esc(Q.w)}</div>`:""}`+tail();end();
+    $("#after").innerHTML=`${ok?`<button class="guessb" id="guess">🤔 Acertei, mas foi no chute</button>`:`<div class="hint">🔁 Esta questão volta daqui a 4 questões nesta rodada.</div>`}<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo.":"Era a "+"ABCDE"[PM.indexOf(Q.a)]+"."}</b> ${esc(Q.e)}<small>${esc(Q.s)}</small></div>${afHtml(Q)}${Q.w?`<div class="warn">⚠️ ${esc(Q.w)}</div>`:""}`+tail();end();
     const gb=$("#guess");if(gb)gb.onclick=()=>{srUpdate(run.a,i,true,true);gb.outerHTML='<div class="hint">🤔 Anotado: ela volta em 10 min.</div>';};});}
 
 /* ---------- 🎯 simulado no formato de cada prova ---------- */
@@ -728,7 +734,7 @@ function startSim(a){let qs=[];
     const per={};for(const c of shuffle(VF.par)){if(qs.length>=40)break;if((per[c.s]||0)>=2)continue;const k=tk(c);if(k.size>2&&pt.some(u=>sim(k,u)>=0.8))continue;pt.push(k);per[c.s]=(per[c.s]||0)+1;qs.push({vf:1,ctx:c.ctx,q:c.t,a:c.v,e:c.e,s:c.s});}
     qs=shuffle(qs);}
   else qs=shuffle(srOrder(a,srPool(a)).slice(0,10).map(i=>PROVA[a][i]));
-  SIM={a,qs,ans:{},done:false};view={v:"sim",a};render();window.scrollTo({top:0});}
+  SIM={a,qs,ans:{},done:false,perm:qs.map(q=>permOf(a,q))};view={v:"sim",a};render();window.scrollTo({top:0});}
 function renderSim(){const app=$("#app"),a=SIM.a,R=SIM;const n=R.qs.length;
   const ok=R.done?R.qs.filter((q,k)=>R.ans[k]===q.a).length:0;
   const score=R.done?`<div class="simscore"><div class="big">${ok}/${n}</div><p>${Math.round(100*ok/n)}% · ${SIMFMT[a]}</p><div class="row"><button class="btn" id="simnew">Novo simulado</button><button class="btn ghost" id="simroom">Voltar à sala</button></div></div>`:"";
@@ -739,10 +745,11 @@ function renderSim(){const app=$("#app"),a=SIM.a,R=SIM;const n=R.qs.length;
       if(q.vf){const b=(v,l)=>{let c="";if(R.done){if(v===q.a)c="ok";else if(my===v)c="bad";}else if(my===v)c="sel";return `<button class="${c}" data-k="${k}" data-v="${v}" ${R.done?"disabled":""}>${l}</button>`;};
         const fb=R.done?`<div class="fb ${my===q.a?"ok":"bad"}"><b>${my===undefined?"Sem resposta. ":""}É ${q.a?"VERDADEIRO":"FALSO"}.</b> ${esc(q.e||"A afirmativa está correta.")}</div>`:"";
         return `<div class="sq ${cls}">${head}<div class="vfpair">${b(1,"V")}${b(0,"F")}</div>${fb}</div>`;}
-      const opts=q.o.map((o,j)=>{let c="";if(R.done){if(j===q.a)c="ok";else if(my===j)c="bad";}else if(my===j)c="sel";
+      const PMs=(R.perm&&R.perm[k])||q.o.map((_,j)=>j);
+      const opts=PMs.map((j,pos)=>{const o=q.o[j];let c="";if(R.done){if(j===q.a)c="ok";else if(my===j)c="bad";}else if(my===j)c="sel";
         const ox=R.done&&q.x&&q.x[j]?`<div class="ox ${j===q.a?"ok":""}${my===j&&j!==q.a?" mine":""}">${j===q.a?"✓":my===j?"✗":"•"} ${esc(q.x[j])}</div>`:"";
-        return `<button class="${c}" data-k="${k}" data-j="${j}" ${R.done?"disabled":""}><span class="L">${"ABCDE"[j]}</span><span>${esc(o)}</span></button>${ox}`;}).join("");
-      const fb=R.done?`<div class="fb ${my===q.a?"ok":"bad"}"><b>${my===q.a?"Certo.":(my===undefined?"Sem resposta. ":"")+"Era a "+"ABCDE"[q.a]+"."}</b> ${q.eh?q.e:esc(q.e||"")}</div>${afHtml(q)}${q.w?`<div class="warn">⚠️ ${esc(q.w)}</div>`:""}`:"";
+        return `<button class="${c}" data-k="${k}" data-j="${j}" ${R.done?"disabled":""}><span class="L">${"ABCDE"[pos]}</span><span>${esc(o)}</span></button>${ox}`;}).join("");
+      const fb=R.done?`<div class="fb ${my===q.a?"ok":"bad"}"><b>${my===q.a?"Certo.":(my===undefined?"Sem resposta. ":"")+"Era a "+"ABCDE"[PMs.indexOf(q.a)]+"."}</b> ${q.eh?q.e:esc(q.e||"")}</div>${afHtml(q)}${q.w?`<div class="warn">⚠️ ${esc(q.w)}</div>`:""}`:"";
       return `<div class="sq ${cls}">${head}<div class="opts">${opts}</div>${fb}</div>`;}).join("")}
     ${R.done?score:`<div class="simbar"><span id="simcount">${Object.keys(R.ans).length} de ${n} respondidas</span><button class="btn" id="simfix">Corrigir</button></div>`}</div>`;
   $("#bk").onclick=()=>{if(!R.done&&Object.keys(R.ans).length&&!confirm("Sair do simulado? As respostas serão perdidas."))return;go({v:"room",a});};
