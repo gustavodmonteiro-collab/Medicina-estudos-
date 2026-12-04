@@ -250,6 +250,14 @@ details.rs .rb2{padding:0 .9rem .9rem} details.rs ul{margin:.3rem 0;padding-left
 .asklog .aq{margin-top:.6rem;font-weight:700;font-size:.88rem} .asklog .ar{margin-top:.25rem;font-size:.9rem;line-height:1.45;background:color-mix(in srgb,var(--acc) 7%,var(--panel));border-radius:10px;padding:.5rem .6rem}
 .askrow{display:flex;gap:.4rem;margin-top:.6rem} .askrow input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:.5rem .6rem;font:inherit;background:var(--panel);color:var(--ink)} .askrow button{border:0;border-radius:10px;padding:.5rem .8rem;font-weight:700;background:var(--acc);color:var(--panel)}
 .askst{color:var(--mute)}
+/* explicar palavra */
+.wordbtn{display:block;width:100%;border:1.5px dashed var(--line);background:transparent;color:var(--mute);border-radius:10px;padding:.4rem;font-weight:700;font-size:.82rem;margin:.2rem 0 .5rem}
+.wm .tw{border-bottom:1.5px dotted var(--acc);cursor:pointer} .wm .tw:active{background:color-mix(in srgb,var(--acc) 25%,transparent)}
+.termbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:65;border:0;border-radius:999px;padding:.6rem 1rem;font-weight:800;background:var(--ink);color:var(--bg);box-shadow:0 6px 18px #0004;max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.termov{position:fixed;inset:0;z-index:70;background:#0007;display:flex;align-items:flex-end;justify-content:center}
+.termbox{background:var(--panel);color:var(--ink);width:min(560px,100%);max-height:75vh;overflow:auto;border-radius:18px 18px 0 0;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px))}
+.termh{display:flex;justify-content:space-between;align-items:center;gap:.5rem} .termh b{font-family:var(--f-d);font-size:1.15rem} .termh button{border:0;background:var(--chip);border-radius:99px;width:32px;height:32px;font-weight:800;color:var(--ink)}
+.termr{margin-top:.5rem;line-height:1.5;font-size:.95rem} .termr .aq{margin-top:.6rem;font-weight:700} .termr .ar{margin-top:.25rem}
 /* prova antiga */
 .pq{background:color-mix(in srgb,var(--acc) 10%,var(--panel));border-radius:14px;padding:.8rem .9rem;font-size:.98rem;line-height:1.5}
 .pimg{display:block;width:100%;height:auto;border-radius:12px;margin-top:.6rem;background:#fff;border:1px solid var(--line)}
@@ -338,7 +346,7 @@ function pick(area,type,list){/* prioriza o que ainda não acertou */
 
 /* ---------- navegação ---------- */
 let view={v:"home"},run=null;
-function go(v){view=v;run=null;render();window.scrollTo({top:0});}
+function go(v){view=v;run=null;hideTermBtn();const o=document.getElementById("termov");if(o)o.remove();render();window.scrollTo({top:0});}
 function topbar(back){return `<div class="top">${back?`<button class="back" id="bk">← ${back}</button>`:`<div class="brand">Arena M3<small>Provas antigas como jogo</small></div>`}<div class="stats"><button class="pill shotmini" id="shotfab" aria-label="Salvar esta tela como imagem" title="Salvar tela">📸</button><span class="pill">⭐ ${S.xp||0} XP</span><span class="pill">🔥 ${S.rec||0}</span></div></div>`;}
 
 function render(){const app=$("#app");
@@ -363,10 +371,11 @@ function render(){const app=$("#app");
     $("#bk").onclick=()=>go({v:"home"});
     app.querySelectorAll(".game").forEach(b=>b.onclick=()=>startMission(a,b.dataset.g));
     $("#simgo").onclick=()=>startSim(a);const sg=$("#srgo");if(sg)sg.onclick=()=>startSR(a);const gb=$("#gibi");if(gb)gb.onclick=()=>gibiHome(a);
-    app.querySelectorAll(".tcard .qb").forEach(b=>b.onclick=()=>startTopic(a,b.dataset.t));app.querySelectorAll(".tcard .rb").forEach(b=>b.onclick=()=>{go({v:"res",a,t:b.dataset.res});});const fb=$("#facts");if(fb)fb.onclick=()=>go({v:"facts",a});
+    app.querySelectorAll(".tcard .qb").forEach(b=>b.onclick=()=>startTopic(a,b.dataset.t));app.querySelectorAll(".tcard .rb").forEach(b=>b.onclick=()=>{go({v:"res",a,t:b.dataset.res});});const fb=$("#facts");if(fb)fb.onclick=()=>go({v:"facts",a});const gl=$("#gloss");if(gl)gl.onclick=()=>go({v:"gloss",a});
     return;}
   if(view.v==="sim")return renderSim();
   if(view.v==="facts")return renderFacts();
+  if(view.v==="gloss")return renderGloss();
   if(view.v==="res")return renderRes();
   if(view.v==="gibi")return renderGibi();
   if(view.v==="ep")return renderEp();
@@ -493,7 +502,8 @@ function topicBlock(a){const T=TOP[a];if(!T)return "";
      return `<div class="tcard ${st.r===st.n&&st.n?"done":""}" style="--acc:var(--${a})"><b>${esc(nm)}</b><span class="meta">${st.n} questões · mais cobrado: ${esc(T.concepts[top][1])} <span class="fire">🔥 ${conceptFreq(a,top)}×</span></span>
        <span class="tbar"><span style="width:${p}%"></span></span><span class="pr"><span>${st.r} de ${st.n} revisadas</span><span>${st.c} certas</span></span>${(()=>{const c=srCounts(a,st.it.filter(i=>!PROVA[a][i].aula));return `<span class="pr"><span>🔁 ${c[0]} · 🆕 ${c[1]} · ✅ ${c[2]+c[3]} · 🏆 ${c[4]}</span></span>`;})()}
        <div class="trow">${R?`<button class="rb" data-res="${esc(nm)}">📗 Resumo${rd?` · ${rd}/${R.secs.length}`:""}</button>`:""}<button class="qb" data-t="${esc(nm)}">▶ Questões</button></div></div>`;}).join("")}
-   <button class="factbtn" id="facts" style="--acc:var(--${a})">📄 O que mais cai (folha para ler antes da prova)</button>`;}
+   <button class="factbtn" id="facts" style="--acc:var(--${a})">📄 O que mais cai (folha para ler antes da prova)</button>
+   <button class="factbtn" id="gloss" style="--acc:var(--${a})">📖 Meu glossário${(()=>{const n=Object.values(S.glos||{}).filter(g=>g.a===a).length;return n?" · "+n:"";})()}</button>`;}
 function renderFacts(){const a=view.a,T=TOP[a],app=$("#app");
   app.innerHTML=topbar(AREAS[a].nome)+`<div style="--acc:var(--${a})"><h2 style="margin:.3rem 0 .2rem">📄 O que mais cai · ${esc(AREAS[a].nome)}</h2><p class="hint">Fatos das provas antigas, do mais cobrado ao menos cobrado em cada assunto. Leia antes de dormir e de manhã.</p>
    ${T.topics.map(nm=>{const cs=Object.keys(T.concepts).filter(k=>T.concepts[k][0]===nm).sort((x,y)=>conceptFreq(a,y)-conceptFreq(a,x));
@@ -662,8 +672,8 @@ function renderBoss(){const room=view.room,B=BOSS[room],app=$("#app");if(!view.b
       <div class="row"><button class="btn" id="bagain">${win?"Jogar de novo":"Revanche"}</button></div><div class="row"><button class="btn ghost" id="bback">Episódios</button></div></div></div>`;
     $("#bk").onclick=()=>gibiHome(room);$("#bagain").onclick=()=>{view.b=null;render();window.scrollTo({top:0});};$("#bback").onclick=()=>gibiHome(room);return;}
   const [f,i]=st.qs[st.k],Q=PROVA[room][i];
-  app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--${room})">${head}<div class="ptitle"><h3>${esc(B.fases[f][0])}</h3><span class="k">${st.k+1}/${st.qs.length}</span></div>
-    <div class="pq">${esc(Q.q).replace(/\n/g,"<br>")}</div>${Q.img?`<img class="pimg" src="img/${Q.img}" alt="">`:""}<div class="opts" id="opts">${permOf(room,Q).map((j,pos)=>`<button data-j="${j}"><span class="L">${"ABCDE"[pos]}</span><span>${esc(Q.o[j])}</span></button>`).join("")}</div><div id="after"></div></div>`;
+  app.innerHTML=topbar("Episódios")+`<div style="--acc:var(--${room})">${head}<div class="ptitle"><h3>${esc(B.fases[f][0])}</h3><span class="k">${st.k+1}/${st.qs.length}</span></div><div id="stage">${sampleNs?`<button class="wordbtn" onclick="wordMode(document.querySelector('#stage'));this.textContent='👆 Toque na palavra que você não entendeu';this.disabled=true">📖 Não entendi uma palavra</button>`:""}
+    <div class="pq">${esc(Q.q).replace(/\n/g,"<br>")}</div>${Q.img?`<img class="pimg" src="img/${Q.img}" alt="">`:""}<div class="opts" id="opts">${permOf(room,Q).map((j,pos)=>`<button data-j="${j}"><span class="L">${"ABCDE"[pos]}</span><span>${esc(Q.o[j])}</span></button>`).join("")}</div><div id="after"></div></div></div>`;
   $("#bk").onclick=()=>gibiHome(room);
   app.querySelectorAll("#opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===Q.a;
     app.querySelectorAll("#opts button").forEach(x=>{const k=+x.dataset.j;x.disabled=true;if(k===Q.a)x.classList.add("ok");else if(x===b)x.classList.add("bad");
@@ -738,13 +748,52 @@ function addAsk(host,a,key,Q,my,i){if(!sampleNs||!host||!Q||!Q.o)return;if(my!=n
   const inp=box.querySelector(".askq");box.querySelector(".asksend").onclick=()=>{send(inp.value);inp.value="";};
   inp.addEventListener("keydown",e=>{if(e.key==="Enter"){send(inp.value);inp.value="";}});}
 
+/* ---------- 📖 explicar palavra ou conceito ---------- */
+function termCtx(){const st=document.querySelector("#stage")||document.querySelector(".sq")||document.querySelector("#app");
+  const answered=!!document.querySelector("#after .fb, .sq .fb");return {txt:(st?st.innerText:"").replace(/\s+/g," ").slice(0,1600),answered};}
+function termRoom(){return (run&&run.a)||(view&&(view.a||view.room))||"";}
+let termConv=[];
+function openTerm(term){term=String(term||"").replace(/\s+/g," ").trim().replace(/^[^\wÀ-ú0-9]+|[^\wÀ-ú0-9%]+$/g,"");if(!term||!sampleNs)return;
+  hideTermBtn();const room=termRoom(),cx=termCtx();termConv=[];
+  let ov=$("#termov");if(ov)ov.remove();ov=document.createElement("div");ov.id="termov";ov.className="termov";
+  ov.innerHTML=`<div class="termbox" style="--acc:var(--${room||"imu"})"><div class="termh"><b>📖 ${esc(term)}</b><button id="termx">✕</button></div><div class="termr" id="termr">Pensando...</div>
+    <div class="askrow"><input id="termq" placeholder="Outra dúvida sobre este termo..." maxlength="300"><button id="termgo">Enviar</button></div></div>`;
+  document.body.appendChild(ov);$("#termx").onclick=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)ov.remove();};
+  const out=$("#termr");
+  const first=`Você é um tutor de medicina (UFC Sobral, módulo 3: Parasitologia, Microbiologia, Imunologia e Patologia). O aluno não entendeu um termo ao resolver uma questão. Explique em português do Brasil, em até 90 palavras, com **negrito** nos pontos-chave, neste formato: 1) o que é, de forma simples; 2) o que significa NESTA questão; 3) em qual assunto ou aula costuma aparecer. Baseie-se em ${ASKREF[room]||"livros-texto de medicina"}.${cx.answered?"":" ATENÇÃO: o aluno AINDA NÃO respondeu; NÃO diga qual alternativa é a correta nem dê pistas diretas do gabarito."}\n\nTERMO: "${term}"\n\nTEXTO NA TELA:\n${cx.txt}`;
+  const ask=async msg=>{out.innerHTML+=termConv.length?`<div class="aq">🙋 ${esc(msg)}</div><div class="ar">Pensando...</div>`:"";const tgt=termConv.length?out.lastElementChild:out;
+    const msgs=termConv.length?[...termConv,{role:"user",content:msg}]:[{role:"user",content:first}];
+    try{const r=await sampleNs(msgs,{modelTier:"default",cache:false,onText:({text})=>{tgt.innerHTML=md(text).replace(/\n/g,"<br>");}});
+      const tx=r.text||"";tgt.innerHTML=md(tx).replace(/\n/g,"<br>");termConv.push(msgs[msgs.length-1],{role:"assistant",content:tx});
+      if(termConv.length===2){S.glos=S.glos||{};S.glos[term.toLowerCase()]={t:term,r:tx.slice(0,1200),a:room,d:Date.now()};save();}}
+    catch(e){tgt.textContent=e&&e.code==="rate_limited"?"Muitas perguntas seguidas. Espere um pouco.":"Não consegui explicar agora. Tente de novo.";}};
+  ask(first);const q=$("#termq");$("#termgo").onclick=()=>{if(q.value.trim()){ask(q.value.trim());q.value="";}};q.addEventListener("keydown",e=>{if(e.key==="Enter"&&q.value.trim()){ask(q.value.trim());q.value="";}});}
+/* seleção de texto → botão flutuante */
+function hideTermBtn(){const b=$("#termbtn");if(b)b.remove();}
+document.addEventListener("selectionchange",()=>{clearTimeout(window.__tsel);window.__tsel=setTimeout(()=>{if(!sampleNs)return;const s=window.getSelection();const txt=s?String(s).trim():"";
+  if(!txt||txt.length>60||!s.anchorNode||!(s.anchorNode.parentElement&&s.anchorNode.parentElement.closest("#app"))){hideTermBtn();return;}
+  let b=$("#termbtn");if(!b){b=document.createElement("button");b.id="termbtn";b.className="termbtn";document.body.appendChild(b);b.addEventListener("pointerdown",e=>e.preventDefault());}
+  b.textContent=`📖 O que é “${txt.length>28?txt.slice(0,28)+"…":txt}”?`;b.onclick=()=>openTerm(txt);},250);});
+/* modo tocar na palavra */
+function wordMode(box){if(!box||box.dataset.wm)return;box.dataset.wm=1;
+  box.querySelectorAll(".pq, #opts button span:last-child, .cctx, .card, .sent").forEach(el=>{
+    const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(/^\s+$/.test(w)||!w||w.replace(/[^\wÀ-ú]/g,"").length<3){f.appendChild(document.createTextNode(w));return;}
+          const s=document.createElement("span");s.className="tw";s.textContent=w;f.appendChild(s);});c.replaceWith(f);}else if(c.nodeType===1&&!c.classList.contains("L"))walk(c);});};walk(el);});
+  box.querySelectorAll(".tw").forEach(s=>s.addEventListener("click",e=>{e.stopPropagation();e.preventDefault();openTerm(s.textContent);},true));
+  box.classList.add("wm");}
+function wordBtn(){return sampleNs?`<button class="wordbtn" onclick="wordMode(document.querySelector('#stage'));this.textContent='👆 Toque na palavra que você não entendeu';this.disabled=true">📖 Não entendi uma palavra</button>`:"";}
+function renderGloss(){const a=view.a,app=$("#app");S.glos=S.glos||{};const L=Object.values(S.glos).filter(g=>g.a===a).sort((x,y)=>x.t.localeCompare(y.t,"pt"));
+  app.innerHTML=topbar(AREAS[a].nome)+`<div style="--acc:var(--${a})"><h2 style="margin:.3rem 0 .2rem">📖 Meu glossário · ${esc(AREAS[a].nome)}</h2><p class="hint">Termos que você pediu para explicar. Toque para abrir.</p>
+   ${L.length?L.map(g=>`<details class="rs"><summary><span>${esc(g.t)}</span></summary><div class="rb2">${md(g.r).replace(/\n/g,"<br>")}</div></details>`).join(""):`<p class="hint">Ainda vazio. Nas questões, toque em "📖 Não entendi uma palavra" ou selecione um trecho.</p>`}</div>`;
+  $("#bk").onclick=()=>go({v:"room",a});}
+
 /* ---------- 📝 prova antiga ---------- */
 function afHtml(Q){if(!Q.af)return "";return `<div class="afbox"><b class="h">Por que cada afirmativa</b>${Q.af.map(([l,v,r])=>`<div class="ai"><span class="vf ${v[0]==="V"?"v":"f"}">${esc(l)} ${v[0]}${v.includes("*")?"*":""}</span><span>${esc(r)}</span></div>`).join("")}${Q.af.some(z=>z[1].includes("*"))?'<small class="src">* segue o gabarito da professora; veja o aviso.</small>':""}</div>`;}
 function gProva(i){const Q=PROVA[run.a][i];const br=s=>esc(s).replace(/\n/g,"<br>");
   const tail=()=>(run.rol&&run.lives<=0?"":nextBtn());const end=()=>{bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1500);};
   const tp=topicOf(run.a,i);const badge=tp?`<div class="tbadge"><b>${esc(tp[0])}</b> · ${esc(tp[1])} · ${Q.aula?'<span class="aulab">📘 caso da aula, não é de prova</span>':`<span class="fire">🔥 este assunto caiu ${conceptFreq(run.a,TOP[run.a].map[i])}×</span>`}</div>`:"";
   const au=tp&&TOP[run.a].aula?TOP[run.a].aula[TOP[run.a].map[i]]:"";
-  const head=`<div class="tbadge">${srBadge(run.a,i)}</div>${badge}${au?`<div class="tbadge">📖 Aula: <b>${esc(au)}</b></div>`:""}<div class="pq">${br(Q.q)}</div>${Q.img?`<img class="pimg" src="img/${Q.img}" alt="Figura da questão">`:""}`;
+  const head=`<div class="tbadge">${srBadge(run.a,i)}</div>${wordBtn()}${badge}${au?`<div class="tbadge">📖 Aula: <b>${esc(au)}</b></div>`:""}<div class="pq">${br(Q.q)}</div>${Q.img?`<img class="pimg" src="img/${Q.img}" alt="Figura da questão">`:""}`;
   if(Q.d){
     $("#stage").innerHTML=`<p class="hint"><b>Discursiva.</b> Pense na resposta (ou escreva num papel) e depois compare.</p>${head}<div class="row"><button class="btn" id="rev">Ver resposta-modelo</button></div><div id="after"></div>`;
     $("#rev").onclick=()=>{$("#rev").parentNode.remove();
