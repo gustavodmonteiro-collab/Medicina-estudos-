@@ -716,7 +716,7 @@ function pick(area,type,list){/* prioriza o que ainda não acertou */
 /* ---------- navegação ---------- */
 let view={v:"home"},run=null;
 function go(v){try{ttsNs&&ttsNs.stop();}catch(e){}view=v;run=null;hideTermBtn();const o=document.getElementById("termov");if(o)o.remove();render();window.scrollTo({top:0});}
-function topbar(back){return `<div class="top">${back?`<button class="back" id="bk">← ${back}</button>`:`<div class="brand">Arena M3<small>Provas antigas como jogo</small></div>`}<div class="stats">${ttsNs?`<button class="pill shotmini" id="vtog" aria-label="Leitura em voz alta" title="Leitura em voz alta">${vcfg().on?"🔊":"🔇"}</button>`:""}<button class="pill shotmini" id="shotfab" aria-label="Salvar esta tela como imagem" title="Salvar tela">📸</button><span class="pill">⭐ ${S.xp||0} XP</span><span class="pill">🔥 ${S.rec||0}</span></div></div>`;}
+function topbar(back){return `<div class="top">${back?`<button class="back" id="bk">← ${back}</button>`:`<div class="brand">Arena M3<small>Provas antigas como jogo</small></div>`}<div class="stats"><button class="pill shotmini" id="vtog" aria-label="Leitura em voz alta" title="Leitura em voz alta">${vcfg().on?"🔊":"🔇"}</button><button class="pill shotmini" id="shotfab" aria-label="Salvar esta tela como imagem" title="Salvar tela">📸</button><span class="pill">⭐ ${S.xp||0} XP</span><span class="pill">🔥 ${S.rec||0}</span></div></div>`;}
 
 function render(){render0();setTimeout(autoRead,150);}
 function render0(){const app=$("#app");
@@ -972,9 +972,12 @@ function autoRead(){if(!ttsNs||!vcfg().on||!view)return;const v=view.v;if(v==="p
   const key=JSON.stringify(view);if(key===autoKey)return;autoKey=key;
   if(v==="ep"){const b=$("#say");if(b){b.click();return;}}
   const txt=pageText(!AUTO_MENU.includes(v));if(txt.replace(/[.\s]/g,"").length>3)say(txt);}
+async function ttsReady(){if(ttsNs)return ttsNs;try{const u=window.claude?.use;if(u)ttsNs=await u("tts");}catch(e){}
+  if(!ttsNs)alert("A voz ainda não foi liberada neste aparelho. Recarregue a página; se continuar, abra o M3 pelo navegador (Safari/Chrome) em claude.ai.");return ttsNs;}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("#vtog,#von,#vre,[data-rate]");if(b&&!ttsNs){e.stopImmediatePropagation();await ttsReady();return;}},true);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#vtog");if(!b)return;const c=vcfg();c.on=!c.on;save();
   if(c.on){autoKey="";autoRead();}else{try{ttsNs.stop();}catch(x){}}b.textContent=c.on?"🔊":"🔇";const o=$("#von");if(o){o.className=c.on?"on":"";o.textContent=c.on?"🔊 Leitura ligada":"🔇 Leitura desligada";}});
-function voiceBar(){if(!ttsNs)return "";const c=vcfg();return `<div class="vbar"><button id="von" class="${c.on?"on":""}">${c.on?"🔊 Leitura ligada":"🔇 Leitura desligada"}</button>${[1,1.2,1.4].map(r=>`<button data-rate="${r}" class="${c.rate===r?"on":""}">${String(r).replace(".",",")}×</button>`).join("")}<button id="vre">↻ Ler de novo</button><button id="vstop">⏹</button></div>`;}
+function voiceBar(){const c=vcfg();return `<div class="vbar"><button id="von" class="${c.on?"on":""}">${c.on?"🔊 Leitura ligada":"🔇 Leitura desligada"}</button>${[1,1.2,1.4].map(r=>`<button data-rate="${r}" class="${c.rate===r?"on":""}">${String(r).replace(".",",")}×</button>`).join("")}<button id="vre">↻ Ler de novo</button><button id="vstop">⏹</button></div>`;}
 function bindVoice(){const c=vcfg();const o=$("#von");if(!o)return;
   o.onclick=()=>{c.on=!c.on;save();if(!c.on)ttsNs.stop();o.className=c.on?"on":"";o.textContent=c.on?"🔊 Leitura ligada":"🔇 Leitura desligada";const g=$("#vtog");if(g)g.textContent=c.on?"🔊":"🔇";};
   document.querySelectorAll(".vbar [data-rate]").forEach(b=>b.onclick=()=>{c.rate=+b.dataset.rate;save();document.querySelectorAll(".vbar [data-rate]").forEach(x=>x.className=x===b?"on":"");try{ttsNs.setRate(c.rate);}catch(e){}});
