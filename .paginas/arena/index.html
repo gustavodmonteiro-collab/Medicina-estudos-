@@ -242,6 +242,14 @@ details.rs .rb2{padding:0 .9rem .9rem} details.rs ul{margin:.3rem 0;padding-left
 .srbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--chip);margin:.3rem 0 .7rem}
 .srbar span.dom{background:#e0a100} .srbar span.wait{background:color-mix(in srgb,var(--ok) 45%,var(--chip))} .srbar span.ok{background:var(--ok)} .srbar span.bad{background:var(--bad)} .srbar span.new{background:var(--chip)}
 .guessb{display:block;width:100%;border:1.5px dashed var(--line);background:transparent;border-radius:12px;padding:.5rem;font-weight:700;color:var(--mute);margin-top:.6rem}
+/* tirar dúvida */
+.askbox{margin-top:.7rem}
+.askopen{width:100%;border:1.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--panel));color:var(--ink);border-radius:12px;padding:.6rem;font-weight:700}
+.askin{border:1.5px solid var(--line);border-radius:12px;padding:.6rem;margin-top:.4rem;background:var(--panel)}
+.askchips{display:flex;flex-wrap:wrap;gap:.35rem} .askchips .chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:99px;padding:.35rem .6rem;font-size:.8rem;text-align:left}
+.asklog .aq{margin-top:.6rem;font-weight:700;font-size:.88rem} .asklog .ar{margin-top:.25rem;font-size:.9rem;line-height:1.45;background:color-mix(in srgb,var(--acc) 7%,var(--panel));border-radius:10px;padding:.5rem .6rem}
+.askrow{display:flex;gap:.4rem;margin-top:.6rem} .askrow input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:.5rem .6rem;font:inherit;background:var(--panel);color:var(--ink)} .askrow button{border:0;border-radius:10px;padding:.5rem .8rem;font-weight:700;background:var(--acc);color:var(--panel)}
+.askst{color:var(--mute)}
 /* prova antiga */
 .pq{background:color-mix(in srgb,var(--acc) 10%,var(--panel));border-radius:14px;padding:.8rem .9rem;font-size:.98rem;line-height:1.5}
 .pimg{display:block;width:100%;height:auto;border-radius:12px;margin-top:.6rem;background:#fff;border:1px solid var(--line)}
@@ -789,7 +797,7 @@ function gCaca(i){const [frase,certo,dist,exp,src]=CACA[run.a][i];
         const ok=f.dataset.o===certo;document.querySelectorAll(".fix button").forEach(x=>{x.disabled=true;if(x.dataset.o===certo)x.classList.add("ok");else if(x===f)x.classList.add("bad");});
         b.textContent=certo;b.classList.remove("found");b.classList.add("fixed");
         const full=ok&&tries===0;done(full,full?15:5);
-        $("#after").insertAdjacentHTML("beforeend",`<div class="fb ${full?"ok":"bad"}"><b>${full?"Perfeito.":ok?"Consertou, mas errou o lugar antes.":"Era: "+esc(certo)+"."}</b> ${esc(exp)}<small>${esc(src)}</small></div>`+(run.rol&&run.lives<=0?"":nextBtn()));bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1200);});}
+        $("#after").insertAdjacentHTML("beforeend",`<div class="fb ${full?"ok":"bad"}"><b>${full?"Perfeito.":ok?"Consertou, mas errou o lugar antes.":"Era: "+esc(certo)+"."}</b> ${esc(exp)}<small>${esc(src)}</small></div>`+(run.rol&&run.lives<=0?"":nextBtn()));bindNext();addAsk($("#after"),run.a,run.a+":caca:"+i,{q:"Frase de prova com uma palavra trocada: "+frase.replace(/\[\[(.+?)\]\]/,"[$1]")+" — qual a palavra certa no lugar do trecho entre colchetes?",o:[certo,...dist],a:0,e:exp,s:src},[certo,...dist].indexOf(f.dataset.o));if(run.rol&&run.lives<=0)setTimeout(endRoulette,1200);});}
     else{tries++;b.classList.add("miss");}});}
 
 /* ---------- 👆 deslize V ou F ---------- */
@@ -799,7 +807,7 @@ function gVF(i){const C=VF[run.a][i],t=C.t,v=C.v,exp=C.e;const nextIdx=run.rol?n
   const c=$("#card");let x0=null,dx=0,answered=false;
   const decide=ans=>{if(answered)return;answered=true;const ok=ans===v;c.style.transition="transform .3s, opacity .3s";c.style.transform=`translateX(${ans?420:-420}px) rotate(${ans?18:-18}deg)`;c.style.opacity="0";
     done(ok,8);$("#vfb").hidden=true;
-    $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo":"Errou"}: é ${v?"VERDADEIRO":"FALSO"}.</b> ${esc(exp||"")}<small>${esc(C.s||"")}</small></div>`+(run.rol&&run.lives<=0?"":nextBtn());bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1200);};
+    $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo":"Errou"}: é ${v?"VERDADEIRO":"FALSO"}.</b> ${esc(exp||"")}<small>${esc(C.s||"")}</small></div>`+(run.rol&&run.lives<=0?"":nextBtn());bindNext();addAsk($("#after"),run.a,run.a+":vf:"+i,{q:(C.ctx?C.ctx+": ":"")+t,o:["Verdadeiro","Falso"],a:v?0:1,e:exp,s:C.s},ans?0:1);if(run.rol&&run.lives<=0)setTimeout(endRoulette,1200);};
   c.addEventListener("pointerdown",e=>{x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition="none";});
   c.addEventListener("pointermove",e=>{if(x0==null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
     c.querySelector(".lv").style.opacity=Math.max(0,Math.min(1,dx/90));c.querySelector(".lf").style.opacity=Math.max(0,Math.min(1,-dx/90));});
@@ -1017,7 +1025,7 @@ function renderBoss(){const room=view.room,B=BOSS[room],app=$("#app");if(!view.b
       if(Q.x&&Q.x[k])x.insertAdjacentHTML("afterend",`<div class="ox ${k===Q.a?"ok":""}${x===b&&k!==Q.a?" mine":""}">${k===Q.a?"✓":x===b?"✗":"•"} ${esc(Q.x[k])}</div>`);});
     srUpdate(room,i,ok);if(ok){st.hp-=st.dmg;st.mood="sad";st.said=rnd(B.hit);gain(8);}else{st.hp=Math.min(100,st.hp+5);st.hearts--;st.mood="evil";st.said=rnd(B.miss);}
     const hb=app.querySelector(".hpbar span");if(hb)hb.style.width=Math.max(0,st.hp)+"%";
-    $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"💥 Acertou! −"+st.dmg+" de vida":"🩸 Errou! Ele recuperou vida e você perdeu um coração."}</b> ${esc(Q.e||"")}<small>${esc(Q.s||"")}</small></div>`+nextBtn(st.hearts<=0?"Ver resultado":"Próximo golpe ▶");
+    $("#after").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"💥 Acertou! −"+st.dmg+" de vida":"🩸 Errou! Ele recuperou vida e você perdeu um coração."}</b> ${esc(Q.e||"")}<small>${esc(Q.s||"")}</small></div>`+nextBtn(st.hearts<=0?"Ver resultado":"Próximo golpe ▶");addAsk($("#after"),room,room+":p:"+i,Q,j,i);
     $("#nx").onclick=()=>{st.k++;if(st.hp<=0)st.k=st.qs.length;render();window.scrollTo({top:0});};});}
 
 /* ---------- ⏱️ revisão espaçada relâmpago (prova hoje) ---------- */
@@ -1056,6 +1064,35 @@ const NOSHUF={imu:[0,21,22],pat:[0,2,11,23,32,36]};
 function permOf(a,q){const n=(q.o||[]).length,id=[...Array(n).keys()];const i=(PROVA[a]||[]).indexOf(q);
   if(q.vf||(NOSHUF[a]&&NOSHUF[a].includes(i))||n<3)return id;return shuffle(id);}
 
+/* ---------- 🤔 tirar dúvida sobre a questão (Claude) ---------- */
+let sampleNs=null;(async()=>{try{const u=window.claude?.use;if(u)sampleNs=await u("sample");}catch(e){}})();
+const ASKREF={par:"Neves (Parasitologia Humana) e Guia de Tratamento da Malária do Ministério da Saúde",mic:"slides de Microbiologia (Prof.ª Camila) e Murray",imu:"slides de Imunologia (Prof.ª Emmanuelle) e Abbas",pat:"slides de Patologia e Robbins"};
+function askCtx(a,Q,my,i){const L=n=>"ABCDE"[n];const tp=i!=null&&TOP[a]&&TOP[a].map[i]?TOP[a].concepts[TOP[a].map[i]]:null;const au=i!=null&&TOP[a]&&TOP[a].aula?TOP[a].aula[TOP[a].map[i]]:"";
+  return `QUESTÃO (${Q.s||"prova antiga"}${tp?" · assunto: "+tp[0]+" / "+tp[1]:""}${au?" · aula: "+au:""}):\n${Q.q}\n\nALTERNATIVAS:\n${(Q.o||[]).map((o,j)=>`${L(j)}) ${o}`).join("\n")}\n\nGABARITO: ${L(Q.a)}) ${(Q.o||[])[Q.a]}\n${my!=null&&my!==Q.a?`O ALUNO MARCOU: ${L(my)}) ${(Q.o||[])[my]}\n`:my===Q.a?"O aluno acertou.\n":""}\nEXPLICAÇÃO DO APP: ${Q.e||""}\n${Q.x?"POR ALTERNATIVA:\n"+Q.x.map((x,j)=>`${L(j)}) ${x}`).join("\n"):""}\n${Q.af?"AFIRMATIVAS:\n"+Q.af.map(z=>z.join(" ")).join("\n"):""}\n${Q.w?"AVISO: "+Q.w:""}`;}
+const ASKSYS=a=>`Você é um tutor de medicina de uma faculdade brasileira (UFC Sobral, módulo 3). O aluno está revisando para a prova de hoje e tem dúvida sobre a questão abaixo. Responda em português do Brasil, direto e didático, em até 120 palavras (salvo se pedirem uma questão nova), com **negrito** nos termos-chave. Baseie-se no material abaixo e em ${ASKREF[a]||"livros-texto"}. As letras das alternativas no app são embaralhadas: cite a alternativa pelo TEXTO, não pela letra. Respeite o gabarito da professora; se ele divergir da literatura, explique o gabarito e aponte a divergência. Não invente fontes.`;
+function askChips(Q,my){const c=[];if(my!=null&&my!==Q.a)c.push("Por que a que eu marquei está errada?");
+  c.push("Explique como se eu tivesse 10 anos","Me dê um macete para não esquecer","Compare as alternativas parecidas","Como isso pode cair de outro jeito? Crie uma questão parecida com gabarito no final");return c;}
+function addAsk(host,a,key,Q,my,i){if(!sampleNs||!host||!Q||!Q.o)return;if(my!=null&&!(my>=0&&my<Q.o.length))my=null;S.duv=S.duv||{};const old=S.duv[key]||[];
+  const box=document.createElement("div");box.className="askbox";
+  box.innerHTML=`<button class="askopen">🤔 Tirar dúvida sobre esta questão${old.length?` · 💬 ${old.length} salva${old.length>1?"s":""}`:""}</button>
+   <div class="askin" hidden><div class="askchips">${askChips(Q,my).map(c=>`<button class="chip">${esc(c)}</button>`).join("")}</div>
+   <div class="asklog">${old.map(d=>`<div class="aq">🙋 ${esc(d.q)}</div><div class="ar">${md(d.r).replace(/\n/g,"<br>")}</div>`).join("")}</div>
+   <div class="askrow"><input class="askq" placeholder="Escreva sua dúvida..." maxlength="400"><button class="asksend">Enviar</button></div><small class="askst"></small></div>`;
+  const nx=host.querySelector(".row #nx");if(nx)host.insertBefore(box,nx.closest(".row"));else host.appendChild(box);
+  const conv=[];let busy=false;const log=box.querySelector(".asklog"),st=box.querySelector(".askst");
+  box.querySelector(".askopen").onclick=()=>{const p=box.querySelector(".askin");p.hidden=!p.hidden;};
+  const send=async q=>{q=String(q||"").trim();if(!q||busy)return;busy=true;st.textContent="";
+    log.insertAdjacentHTML("beforeend",`<div class="aq">🙋 ${esc(q)}</div><div class="ar">Pensando...</div>`);const out=log.lastElementChild;
+    const msgs=conv.length?[...conv,{role:"user",content:q}]:[{role:"user",content:ASKSYS(a)+"\n\n"+askCtx(a,Q,my,i)+"\n\nDÚVIDA DO ALUNO: "+q}];
+    try{const r=await sampleNs(msgs,{modelTier:"default",cache:false,onText:({text})=>{out.innerHTML=md(text).replace(/\n/g,"<br>");}});
+      const txt=r.text||"";out.innerHTML=md(txt).replace(/\n/g,"<br>");conv.push(msgs[msgs.length-1],{role:"assistant",content:txt});
+      const L=S.duv[key]||[];L.push({q,r:txt.slice(0,1500)});S.duv[key]=L.slice(-4);save();}
+    catch(e){out.textContent=e&&e.code==="rate_limited"?"Muitas perguntas seguidas. Espere um pouco e tente de novo.":e&&e.code==="not_granted"?"Permissão negada para consultar o Claude.":"Não consegui responder agora. Tente de novo.";}
+    busy=false;};
+  box.querySelectorAll(".chip").forEach(b=>b.onclick=()=>send(b.textContent));
+  const inp=box.querySelector(".askq");box.querySelector(".asksend").onclick=()=>{send(inp.value);inp.value="";};
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){send(inp.value);inp.value="";}});}
+
 /* ---------- 📝 prova antiga ---------- */
 function afHtml(Q){if(!Q.af)return "";return `<div class="afbox"><b class="h">Por que cada afirmativa</b>${Q.af.map(([l,v,r])=>`<div class="ai"><span class="vf ${v[0]==="V"?"v":"f"}">${esc(l)} ${v[0]}${v.includes("*")?"*":""}</span><span>${esc(r)}</span></div>`).join("")}${Q.af.some(z=>z[1].includes("*"))?'<small class="src">* segue o gabarito da professora; veja o aviso.</small>':""}</div>`;}
 function gProva(i){const Q=PROVA[run.a][i];const br=s=>esc(s).replace(/\n/g,"<br>");
@@ -1068,7 +1105,8 @@ function gProva(i){const Q=PROVA[run.a][i];const br=s=>esc(s).replace(/\n/g,"<br
     $("#rev").onclick=()=>{$("#rev").parentNode.remove();
       $("#after").innerHTML=`<div class="model">${br(Q.r)}<ul>${Q.k.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
         <p class="hint" style="margin-top:.7rem">Sua resposta tinha os pontos principais?</p><div class="selfck"><button class="y" id="sy">Tinha</button><button class="n" id="sn">Faltou</button></div><small class="src">${esc(Q.s)}</small>`;
-      const pickA=ok=>{$(".selfck").remove();done(ok,ok?15:5);$("#after").insertAdjacentHTML("beforeend",`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Boa.":"Ela volta depois para você treinar."}</b></div>`+tail());end();};
+      const pickA=ok=>{$(".selfck").remove();done(ok,ok?15:5);$("#after").insertAdjacentHTML("beforeend",`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Boa.":"Ela volta depois para você treinar."}</b></div>`+tail());end();
+        addAsk($("#after"),run.a,run.a+":p:"+i,{q:Q.q,o:["Resposta-modelo: "+Q.r],a:0,e:Q.k.join("; "),s:Q.s},null,i);};
       $("#sy").onclick=()=>pickA(true);$("#sn").onclick=()=>pickA(false);};
     return;}
   const PM=permOf(run.a,Q);
@@ -1078,6 +1116,7 @@ function gProva(i){const Q=PROVA[run.a][i];const br=s=>esc(s).replace(/\n/g,"<br
       if(Q.x&&Q.x[k])x.insertAdjacentHTML("afterend",`<div class="ox ${k===Q.a?"ok":""}${x===b&&k!==Q.a?" mine":""}">${k===Q.a?"✓":x===b?"✗":"•"} ${esc(Q.x[k])}</div>`);});
     done(ok,12);
     $("#after").innerHTML=`${ok?`<button class="guessb" id="guess">🤔 Acertei, mas foi no chute</button>`:`<div class="hint">🔁 Esta questão volta daqui a 4 questões nesta rodada.</div>`}<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Certo.":"Era a "+"ABCDE"[PM.indexOf(Q.a)]+"."}</b> ${esc(Q.e)}<small>${esc(Q.s)}</small></div>${afHtml(Q)}${Q.w?`<div class="warn">⚠️ ${esc(Q.w)}</div>`:""}`+tail();end();
+    addAsk($("#after"),run.a,run.a+":p:"+i,Q,j,i);
     const gb=$("#guess");if(gb)gb.onclick=()=>{srUpdate(run.a,i,true,true);gb.outerHTML='<div class="hint">🤔 Anotado: ela volta em 10 min.</div>';};});}
 
 /* ---------- 🎯 simulado no formato de cada prova ---------- */
@@ -1099,15 +1138,18 @@ function renderSim(){const app=$("#app"),a=SIM.a,R=SIM;const n=R.qs.length;
       const head=`<div class="n">${k+1}${q.s?" · "+esc(q.s):""}${tq?" · "+esc(TOP[a].concepts[tq][0]):""}</div>${au?`<div class="cctx">📖 Aula: ${esc(au)}</div>`:""}${q.ctx?`<div class="cctx">${esc(q.ctx)}</div>`:""}<div class="st">${esc(q.q)}</div>${q.img?`<img class="pimg" src="img/${q.img}" alt="Figura da questão">`:""}`;
       if(q.vf){const b=(v,l)=>{let c="";if(R.done){if(v===q.a)c="ok";else if(my===v)c="bad";}else if(my===v)c="sel";return `<button class="${c}" data-k="${k}" data-v="${v}" ${R.done?"disabled":""}>${l}</button>`;};
         const fb=R.done?`<div class="fb ${my===q.a?"ok":"bad"}"><b>${my===undefined?"Sem resposta. ":""}É ${q.a?"VERDADEIRO":"FALSO"}.</b> ${esc(q.e||"A afirmativa está correta.")}</div>`:"";
-        return `<div class="sq ${cls}">${head}<div class="vfpair">${b(1,"V")}${b(0,"F")}</div>${fb}</div>`;}
+        return `<div class="sq ${cls}">${head}<div class="vfpair">${b(1,"V")}${b(0,"F")}</div>${fb}${R.done?`<div class="askslot" data-k="${k}"></div>`:""}</div>`;}
       const PMs=(R.perm&&R.perm[k])||q.o.map((_,j)=>j);
       const opts=PMs.map((j,pos)=>{const o=q.o[j];let c="";if(R.done){if(j===q.a)c="ok";else if(my===j)c="bad";}else if(my===j)c="sel";
         const ox=R.done&&q.x&&q.x[j]?`<div class="ox ${j===q.a?"ok":""}${my===j&&j!==q.a?" mine":""}">${j===q.a?"✓":my===j?"✗":"•"} ${esc(q.x[j])}</div>`:"";
         return `<button class="${c}" data-k="${k}" data-j="${j}" ${R.done?"disabled":""}><span class="L">${"ABCDE"[pos]}</span><span>${esc(o)}</span></button>${ox}`;}).join("");
       const fb=R.done?`<div class="fb ${my===q.a?"ok":"bad"}"><b>${my===q.a?"Certo.":(my===undefined?"Sem resposta. ":"")+"Era a "+"ABCDE"[PMs.indexOf(q.a)]+"."}</b> ${q.eh?q.e:esc(q.e||"")}</div>${afHtml(q)}${q.w?`<div class="warn">⚠️ ${esc(q.w)}</div>`:""}`:"";
-      return `<div class="sq ${cls}">${head}<div class="opts">${opts}</div>${fb}</div>`;}).join("")}
+      return `<div class="sq ${cls}">${head}<div class="opts">${opts}</div>${fb}${R.done?`<div class="askslot" data-k="${k}"></div>`:""}</div>`;}).join("")}
     ${R.done?score:`<div class="simbar"><span id="simcount">${Object.keys(R.ans).length} de ${n} respondidas</span><button class="btn" id="simfix">Corrigir</button></div>`}</div>`;
   $("#bk").onclick=()=>{if(!R.done&&Object.keys(R.ans).length&&!confirm("Sair do simulado? As respostas serão perdidas."))return;go({v:"room",a});};
+  if(R.done)app.querySelectorAll(".askslot").forEach(sl=>{const k=+sl.dataset.k,q=R.qs[k],ii=(PROVA[a]||[]).indexOf(q);
+    const Qx=q.vf?{q:(q.ctx?q.ctx+": ":"")+q.q,o:["Verdadeiro","Falso"],a:q.a?0:1,e:q.e,s:q.s}:q;const my=q.vf?(R.ans[k]===undefined?null:(R.ans[k]?0:1)):R.ans[k];
+    addAsk(sl,a,ii>=0?a+":p:"+ii:a+":sim:"+k,Qx,my===undefined?null:my,ii>=0?ii:null);});
   if(R.done){app.querySelectorAll("#simnew").forEach(b=>b.onclick=()=>startSim(a));app.querySelectorAll("#simroom").forEach(b=>b.onclick=()=>go({v:"room",a}));return;}
   app.querySelectorAll(".sq button[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;R.ans[k]=b.dataset.v!=null?+b.dataset.v:+b.dataset.j;
     b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));$("#simcount").textContent=`${Object.keys(R.ans).length} de ${n} respondidas`;});
