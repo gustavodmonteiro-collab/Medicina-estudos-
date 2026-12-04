@@ -722,6 +722,7 @@ function render(){const app=$("#app");
   if(view.v==="room"){const a=view.a;
     app.innerHTML=topbar("Mapa")+`<div class="rhead" style="--acc:var(--${a})">${ICON[a]}<div><h2>${AREAS[a].nome}</h2><p>${AREAS[a].sub}</p><p><b>${AREAS[a].prova}</b></p></div></div>
     ${typeof GIBIS!=="undefined"&&GIBIS[a]?`<button class="gibibtn ${a}" id="gibi" style="background-image:linear-gradient(90deg,#000a,#0004 70%,#0000),url(img/ch/capa_${a}.jpg);background-size:cover;background-position:center;color:#fff;min-height:110px"><span class="ic">${a==="pat"?"🦠":"🛡️"}</span><span><b>${a==="pat"?"A Jornada de M.Zoi":"Os Guardiões"} (gibi)</b><span>Aprenda como uma história em quadrinhos: decida, arraste, ganhe estrelas e figurinhas.</span></span></button>`:""}
+    ${TOP[a]?`<button class="simbtn" id="lastgo" style="--acc:#e0a100"><span class="ic">⏰</span><span><b>Última hora</b><span>Só o que você errou hoje + o que mais cai + seu glossário</span></span></button>`:""}
     ${srPanel(a)}
     ${(PROVA[a]||[]).some(q=>q.ined)?`<button class="simbtn" id="simnew2" style="--acc:var(--${a})"><span class="ic">✨</span><span><b>Simulado inédito</b><span>10 questões NOVAS no estilo da professora, com o mesmo conteúdo das provas antigas</span></span></button>`:""}
     ${topicBlock(a)}
@@ -730,12 +731,13 @@ function render(){const app=$("#app");
       return `<button class="game" style="--acc:var(--${a})" data-g="${g}"><span class="ic">${x.i}</span><span><b>${x.n}</b><span>${x.d}</span></span><span class="best">${b!=null?"recorde "+b+"%":"novo"}</span></button>`;}).join("")}</div>`;
     $("#bk").onclick=()=>go({v:"home"});
     app.querySelectorAll(".game").forEach(b=>b.onclick=()=>startMission(a,b.dataset.g));
-    $("#simgo").onclick=()=>startSim(a);const sg=$("#srgo");if(sg)sg.onclick=()=>startSR(a);const sn2=$("#simnew2");if(sn2)sn2.onclick=()=>startSimNew(a);const gb=$("#gibi");if(gb)gb.onclick=()=>gibiHome(a);
+    $("#simgo").onclick=()=>startSim(a);const sg=$("#srgo");if(sg)sg.onclick=()=>startSR(a);const lg=$("#lastgo");if(lg)lg.onclick=()=>go({v:"last",a});const sn2=$("#simnew2");if(sn2)sn2.onclick=()=>startSimNew(a);const gb=$("#gibi");if(gb)gb.onclick=()=>gibiHome(a);
     app.querySelectorAll(".tcard .qb").forEach(b=>b.onclick=()=>startTopic(a,b.dataset.t));app.querySelectorAll(".tcard .rb").forEach(b=>b.onclick=()=>{go({v:"res",a,t:b.dataset.res});});const fb=$("#facts");if(fb)fb.onclick=()=>go({v:"facts",a});const gl=$("#gloss");if(gl)gl.onclick=()=>go({v:"gloss",a});
     return;}
   if(view.v==="sim")return renderSim();
   if(view.v==="facts")return renderFacts();
   if(view.v==="gloss")return renderGloss();
+  if(view.v==="last")return renderLast();
   if(view.v==="res")return renderRes();
   if(view.v==="gibi")return renderGibi();
   if(view.v==="ep")return renderEp();
@@ -1146,6 +1148,21 @@ function renderGloss(){const a=view.a,app=$("#app");S.glos=S.glos||{};const L=Ob
   app.innerHTML=topbar(AREAS[a].nome)+`<div style="--acc:var(--${a})"><h2 style="margin:.3rem 0 .2rem">📖 Meu glossário · ${esc(AREAS[a].nome)}</h2><p class="hint">Termos que você pediu para explicar. Toque para abrir.</p>
    ${L.length?L.map(g=>`<details class="rs"><summary><span>${esc(g.t)}</span></summary><div class="rb2">${md(g.r).replace(/\n/g,"<br>")}</div></details>`).join(""):`<p class="hint">Ainda vazio. Nas questões, toque em "📖 Não entendi uma palavra" ou selecione um trecho.</p>`}</div>`;
   $("#bk").onclick=()=>go({v:"room",a});}
+
+/* ---------- ⏰ modo última hora ---------- */
+function lastWrong(a){S.sr=S.sr||{};return srPool(a).filter(i=>{const r=S.sr[a+":"+i];return r&&(!r.last||r.g);}).sort((x,y)=>S.sr[a+":"+y].t-S.sr[a+":"+x].t);}
+function renderLast(){const a=view.a,T=TOP[a],app=$("#app");const W=lastWrong(a);
+  const cs=Object.keys(T.concepts).map(k=>[k,conceptFreq(a,k)]).filter(([,f])=>f>=2).sort((x,y)=>y[1]-x[1]);
+  const G=Object.values(S.glos||{}).filter(g=>g.a===a);
+  app.innerHTML=topbar(AREAS[a].nome)+`<div style="--acc:var(--${a})"><h2 style="margin:.3rem 0 .2rem">⏰ Última hora · ${esc(AREAS[a].nome)}</h2><p class="hint">Para os 30 minutos antes da prova: refaça o que errou e leia só o que mais cai.</p>
+   <div class="srpanel"><b>1. Refazer o que você errou ou chutou (${W.length})</b>
+    ${W.length?`<button class="btn" id="lhgo" style="margin-top:.5rem">▶ Refazer agora</button>`:`<p class="hint" style="margin:.4rem 0 0">Nenhuma pendente. Faça uma Revisão relâmpago ou um Simulado para encontrar seus pontos fracos.</p>`}</div>
+   <h3 style="margin:1rem 0 .2rem">2. O que mais cai (🔥 2× ou mais)</h3>
+   ${cs.map(([k,f])=>`<div class="fact"><h4>${esc(T.concepts[k][1])} <span class="fire">🔥 ${f}×</span></h4><ul>${(T.facts[k]||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
+   ${G.length?`<h3 style="margin:1rem 0 .2rem">3. Seu glossário (${G.length})</h3>${G.map(g=>`<details class="rs"><summary><span>${esc(g.t)}</span></summary><div class="rb2">${md(g.r).replace(/\n/g,"<br>")}</div></details>`).join("")}`:""}
+   <div class="row"><button class="btn ghost" id="lhback">Voltar à sala</button></div></div>`;
+  $("#bk").onclick=()=>go({v:"room",a});$("#lhback").onclick=()=>go({v:"room",a});
+  const g=$("#lhgo");if(g)g.onclick=()=>{view={v:"play"};run={a,g:"prova",items:W.slice(0,20),k:0,ok:0,res:[],rol:false,topic:null};render();window.scrollTo({top:0});};}
 
 /* ---------- 📝 prova antiga ---------- */
 function afHtml(Q){if(!Q.af)return "";return `<div class="afbox"><b class="h">Por que cada afirmativa</b>${Q.af.map(([l,v,r])=>`<div class="ai"><span class="vf ${v[0]==="V"?"v":"f"}">${esc(l)} ${v[0]}${v.includes("*")?"*":""}</span><span>${esc(r)}</span></div>`).join("")}${Q.af.some(z=>z[1].includes("*"))?'<small class="src">* segue o gabarito da professora; veja o aviso.</small>':""}</div>`;}
