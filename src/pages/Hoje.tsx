@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { carregarExemplos } from '../actions';
+import { carregarBancoOficial, carregarExemplos, TOTAL_OFICIAIS } from '../actions';
 import { AREAS } from '../data/taxonomy';
 import { pct, useStudyData, useToday } from '../hooks';
 import { diasAte, MINUTOS_POR_QUESTAO } from '../lib/today';
@@ -8,6 +9,7 @@ export default function Hoje() {
   const data = useStudyData();
   const plan = useToday(data);
   const nav = useNavigate();
+  const [carregando, setCarregando] = useState(false);
 
   if (!data || !plan) return <p className="muted">Carregando…</p>;
 
@@ -23,7 +25,13 @@ export default function Hoje() {
           <h2>Comece por aqui</h2>
           <p>Seu banco de questões está vazio. Você pode:</p>
           <div className="stack">
-            <button className="btn primary" onClick={() => carregarExemplos()}>
+            <button className="btn primary" disabled={carregando} onClick={async () => {
+              setCarregando(true);
+              try { await carregarBancoOficial(); } finally { setCarregando(false); }
+            }}>
+              {carregando ? 'Carregando…' : `Carregar ${TOTAL_OFICIAIS} questões oficiais (ENARE 2020–2024 + ENAMED 2025–2026)`}
+            </button>
+            <button className="btn" onClick={() => carregarExemplos()}>
               Carregar 26 questões de exemplo
             </button>
             <Link className="btn" to="/importar">
@@ -31,7 +39,7 @@ export default function Hoje() {
             </Link>
           </div>
           <p className="muted small">
-            As questões de exemplo são fictícias e servem para testar o fluxo. Depois, é só importar provas reais.
+            As oficiais vêm das provas e gabaritos definitivos publicados pela EBSERH e pelo INEP. As de exemplo são fictícias.
           </p>
         </section>
       </>

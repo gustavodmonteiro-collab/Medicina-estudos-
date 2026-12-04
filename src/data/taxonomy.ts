@@ -30,6 +30,8 @@ const TEMAS: Record<AreaId, [string, number][]> = {
     ['Reumatologia', 7],
     ['Neurologia', 7],
     ['Emergência e Terapia Intensiva', 4],
+    ['Psiquiatria', 6],
+    ['Dermatologia', 3],
   ],
   cir: [
     ['Trauma', 25],
@@ -42,6 +44,7 @@ const TEMAS: Record<AreaId, [string, number][]> = {
     ['Coloproctologia', 6],
     ['Cabeça e Pescoço', 5],
     ['Queimaduras', 3],
+    ['Oncologia Cirúrgica', 4],
   ],
   go: [
     ['Pré-natal', 15],
@@ -55,6 +58,7 @@ const TEMAS: Record<AreaId, [string, number][]> = {
     ['Diabetes Gestacional', 6],
     ['Climatério', 5],
     ['Mastologia', 5],
+    ['Uroginecologia e Prolapso', 2],
   ],
   ped: [
     ['Neonatologia', 20],
@@ -67,6 +71,13 @@ const TEMAS: Record<AreaId, [string, number][]> = {
     ['Emergências Pediátricas', 8],
     ['Nefrologia Pediátrica', 5],
     ['Cardiologia Pediátrica', 4],
+    ['Neurologia Pediátrica', 5],
+    ['Gastroenterologia Pediátrica', 5],
+    ['Infectologia Pediátrica', 5],
+    ['Endocrinologia Pediátrica', 4],
+    ['Adolescência', 4],
+    ['Onco-hematologia Pediátrica', 4],
+    ['Cirurgia Pediátrica', 3],
   ],
   prev: [
     ['Epidemiologia e Bioestatística', 20],
@@ -77,6 +88,7 @@ const TEMAS: Record<AreaId, [string, number][]> = {
     ['Saúde do Trabalhador', 8],
     ['Ética Médica', 8],
     ['Testes Diagnósticos', 7],
+    ['Populações Vulneráveis e Determinantes Sociais', 4],
   ],
 };
 

@@ -58,10 +58,10 @@ describe('importador', () => {
   });
 
   it('cria tema custom quando não existe na taxonomia', () => {
-    const csv = 'area,tema,enunciado,A,B,gabarito\nCM,Dermatologia clínica,Texto,x,y,A';
+    const csv = 'area,tema,enunciado,A,B,gabarito\nCM,Geriatria,Texto,x,y,A';
     const r = parseImport(csv, 'x.csv', DEFAULT_TOPICS);
     expect(r.newTopics).toHaveLength(1);
-    expect(r.newTopics[0]).toMatchObject({ area: 'cm', nome: 'Dermatologia clínica', custom: true });
+    expect(r.newTopics[0]).toMatchObject({ area: 'cm', nome: 'Geriatria', custom: true });
   });
 
   it('aponta erros por linha', () => {
@@ -161,5 +161,34 @@ describe('fila do dia', () => {
 
   it('conta dias até a prova', () => {
     expect(diasAte('2026-12-12', NOW)).toBe(10);
+  });
+});
+
+describe('banco oficial ENARE/ENAMED', () => {
+  it('importa todas as questões sem erros e só com temas da taxonomia', async () => {
+    const { default: banco } = await import('../src/data/enare-oficial.json');
+    const { TOTAL_OFICIAIS } = await import('../src/data/oficial');
+    const r = parseImport(JSON.stringify(banco), 'enare-oficial.json', DEFAULT_TOPICS);
+    expect(r.errors).toEqual([]);
+    expect(r.questions.length).toBe(TOTAL_OFICIAIS);
+    expect(r.newTopics).toEqual([]);
+    expect(new Set(r.questions.map((q) => q.id)).size).toBe(TOTAL_OFICIAIS);
+    const porAno = new Map<number, number>();
+    for (const q of r.questions) porAno.set(q.ano!, (porAno.get(q.ano!) ?? 0) + 1);
+    expect([...porAno.keys()].sort()).toEqual([2020, 2021, 2022, 2023, 2024, 2025, 2026]);
+    for (const q of r.questions) {
+      expect(q.alternativas[q.gabarito]).toBeTruthy();
+      expect(Object.keys(q.alternativas).length).toBe(q.ano! >= 2025 ? 4 : 5);
+    }
+  });
+});
+
+describe('tema da taxonomia ausente no banco', () => {
+  it('usa o peso padrão em vez do peso custom', () => {
+    const semPsiq = DEFAULT_TOPICS.filter((t) => t.nome !== 'Psiquiatria');
+    const r = parseImport('area,tema,enunciado,A,B,gabarito\nCM,Psiquiatria,Texto,x,y,A', 'x.csv', semPsiq);
+    expect(r.newTopics).toHaveLength(1);
+    expect(r.newTopics[0].custom).toBeFalsy();
+    expect(r.newTopics[0].peso).toBe(DEFAULT_TOPICS.find((t) => t.nome === 'Psiquiatria')!.peso);
   });
 });

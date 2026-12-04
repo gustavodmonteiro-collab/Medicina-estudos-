@@ -17,6 +17,8 @@ Funciona no celular como app instalável (PWA) e **100% offline**: os dados fica
 - **Importação CSV/JSON** com prévia e relatório de erros por linha, sem duplicar ao reimportar.
 - **Desempenho**: acerto geral e por área, questões por dia, sequência de dias, padrão de erros, temas.
 - **Ajustes**: data da prova, ritmo diário, retenção desejada, peso das áreas, backup e restauração.
+- **650 questões oficiais** com gabarito definitivo (botão em **Hoje** ou **Importar**):
+  ENARE 2020/21 a 2024/25 (acesso direto) e ENAMED 2025 e 2026, usado pelo ENARE no acesso direto desde 2025/26.
 - **26 questões de exemplo** (fictícias) para testar.
 
 > Os pesos dos temas (`src/data/taxonomy.ts`) são **estimativas iniciais**. Na Fase 2, o raio-X das
@@ -63,6 +65,23 @@ Baixe o modelo em **Importar → Modelo CSV/JSON**. Colunas:
 - `area`: Clínica Médica/CM, Cirurgia, GO, Pediatria, Preventiva.
 - `tema` aceita nome parcial ("cardio" → Cardiologia). Tema desconhecido vira um tema novo.
 - CSV com vírgula ou ponto e vírgula (padrão do Excel em português).
+
+## Banco oficial (ENARE + ENAMED)
+
+`src/data/enare-oficial.json` foi gerado a partir dos PDFs oficiais:
+
+| Edição | Fonte | Questões no banco |
+|---|---|---|
+| ENARE 2020/21, 2021/22, 2022/23, 2023/24 | gov.br/ebserh (Instituto AOCP), caderno tipo 1 + gabarito pós-recursos | 90 + 92 + 98 + 97 |
+| ENARE 2024/25 | FGV Conhecimento, acesso direto tipo 1 + gabarito definitivo | 96 |
+| ENAMED 2025 e 2026 | INEP (download.inep.gov.br), caderno 1 + gabarito definitivo | 87 + 90 |
+
+- Não existe ENARE 2019: a primeira edição foi a 2020/21.
+- Ficaram de fora as **30 anuladas** e **20 que dependem de imagem** (ECG, foto, gráfico).
+- **Área**: nas provas do ENARE vem do bloco da prova (20 por área). No ENAMED foi inferida pelo texto.
+  **Tema**: classificado por palavras-chave. Pode haver erros de classificação.
+- As questões oficiais não têm comentário. Os comentários das plataformas comerciais não foram copiados.
+- Para refazer: `scripts/enare/` (Python + pdfplumber). Todos recebem a pasta de trabalho como argumento. Ordem: `cols.py` → `gab.py` → `parse.py` → `classify.py` → `build.py`.
 
 ## Estrutura
 

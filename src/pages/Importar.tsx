@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { baixarArquivo, carregarExemplos } from '../actions';
+import { baixarArquivo, carregarBancoOficial, carregarExemplos, TOTAL_OFICIAIS } from '../actions';
 import modeloCsv from '../data/modelo-importacao.csv?raw';
 import modeloJson from '../data/modelo-importacao.json?raw';
 import { db, saveImport } from '../db';
@@ -11,6 +11,7 @@ export default function Importar() {
   const [nome, setNome] = useState('colado.csv');
   const [res, setRes] = useState<ImportResult | null>(null);
   const [msg, setMsg] = useState('');
+  const [carregando, setCarregando] = useState(false);
 
   const analisar = async (conteudo: string, arquivo: string) => {
     setMsg('');
@@ -105,6 +106,24 @@ export default function Importar() {
       )}
 
       {msg && <p className="card ok">{msg}</p>}
+
+      <section className="card">
+        <h2>Provas oficiais ENARE e ENAMED</h2>
+        <p className="muted small">
+          {TOTAL_OFICIAIS} questões com gabarito definitivo: ENARE 2020/21 a 2024/25 (acesso direto, EBSERH) e ENAMED 2025 e 2026
+          (INEP, usado pelo ENARE no acesso direto desde 2025/26). Ficaram de fora as anuladas e as que dependem de imagem
+          (ECG, foto, gráfico). Área e tema foram classificados automaticamente. Carregar de novo não duplica nem apaga seu histórico.
+        </p>
+        <button className="btn primary" disabled={carregando} onClick={async () => {
+          setCarregando(true);
+          try {
+            const r = await carregarBancoOficial();
+            setMsg(`Provas oficiais: ${r.novas} novas, ${r.atualizadas} já existiam.`);
+          } finally {
+            setCarregando(false);
+          }
+        }}>{carregando ? 'Carregando…' : 'Carregar provas oficiais'}</button>
+      </section>
 
       <section className="card">
         <h2>Questões de exemplo</h2>

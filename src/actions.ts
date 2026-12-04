@@ -9,6 +9,15 @@ export async function carregarExemplos() {
   return saveImport(r.questions, r.newTopics);
 }
 
+/** Questões oficiais ENARE 2020–2024 e ENAMED 2025–2026 (carregadas sob demanda). */
+export { TOTAL_OFICIAIS } from './data/oficial';
+
+export async function carregarBancoOficial() {
+  const [{ default: banco }, topics] = await Promise.all([import('./data/enare-oficial.json'), db.topics.toArray()]);
+  const r = parseImport(JSON.stringify(banco), 'enare-oficial.json', topics);
+  return saveImport(r.questions, r.newTopics);
+}
+
 /**
  * Oferece um arquivo para salvar. Dentro do Claude usa a capacidade
  * `downloads` (o visualizador bloqueia links de download comuns).

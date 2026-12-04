@@ -1,5 +1,5 @@
 import Papa from 'papaparse';
-import { PESO_TEMA_CUSTOM, parseArea, slug, topicId } from '../data/taxonomy';
+import { DEFAULT_TOPICS, PESO_TEMA_CUSTOM, parseArea, slug, topicId } from '../data/taxonomy';
 import { LETRAS, type AreaId, type Estilo, type Letra, type Question, type Topic } from '../types';
 
 export interface ImportError {
@@ -59,7 +59,9 @@ function resolveTopic(area: AreaId, temaRaw: string, topics: Map<string, Topic>,
     const partial = inArea.find((t) => slug(t.nome).startsWith(s) || s.startsWith(slug(t.nome)));
     if (partial) return partial;
   }
-  const t: Topic = { id: topicId(area, temaRaw), area, nome: temaRaw.trim(), peso: PESO_TEMA_CUSTOM, custom: true };
+  // Tema da taxonomia padrão que ainda não existe neste banco (ex.: criado numa versão nova do app).
+  const padrao = DEFAULT_TOPICS.find((t) => t.area === area && slug(t.nome) === s);
+  const t: Topic = padrao ? { ...padrao } : { id: topicId(area, temaRaw), area, nome: temaRaw.trim(), peso: PESO_TEMA_CUSTOM, custom: true };
   created.set(t.id, t);
   return t;
 }
