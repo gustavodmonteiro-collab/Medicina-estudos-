@@ -359,7 +359,7 @@ let view={v:"home"},run=null;
 function go(v){vstop();view=v;run=null;hideTermBtn();const o=document.getElementById("termov");if(o)o.remove();render();window.scrollTo({top:0});}
 function topbar(back){return `<div class="top">${back?`<button class="back" id="bk">← ${back}</button>`:`<div class="brand">Arena M3<small>Provas antigas como jogo</small></div>`}<div class="stats"><button class="pill shotmini" id="vtog" aria-label="Leitura em voz alta" title="Leitura em voz alta">${vcfg().on?"🔊":"🔇"}</button><button class="pill shotmini" id="shotfab" aria-label="Salvar esta tela como imagem" title="Salvar tela">📸</button><span class="pill">⭐ ${S.xp||0} XP</span><span class="pill">🔥 ${S.rec||0}</span></div></div>`;}
 
-function render(){render0();setTimeout(autoRead,150);}
+function render(){render0();try{autoRead();}catch(e){}}
 function render0(){const app=$("#app");
   if(view.v==="home"){
     app.innerHTML=topbar()+`<div class="rooms">${ORDER.map(a=>{const p=Math.round(100*seenCount(a)/total(a));
@@ -613,8 +613,12 @@ function vstop(){try{ttsNs&&ttsNs.stop();}catch(e){}try{WS&&WS.cancel();}catch(e
 function say(s,force){const c=vcfg();if(!c.on&&!force)return;s=String(s||"");lastSay=s;const L=vchunks(lastSay);if(!L.length)return;
   if(useWeb())return wsSpeak(L,c.rate);
   vSpoke=0;const p=L.length===1?ttsNs.speak(L[0],{language:"pt-BR",rate:c.rate}):ttsNs.speak(L.map(x=>({text:x,language:"pt-BR",rate:c.rate})));
-  if(ttsNs.onState)setTimeout(()=>{if(!vSpoke&&c.eng==="auto"&&!ttsFail&&lastSay===s){ttsFail=true;try{ttsNs.stop();}catch(e){}vtoast("A voz do Claude não tocou. Usando a voz do aparelho.");wsSpeak(L,c.rate);}},3500);
-  p.catch(err=>{const code=(err&&err.code)||"erro";if(code==="viewer_stopped"||code==="interrupted")return;if(c.eng==="auto"){ttsFail=true;vtoast("Voz do Claude indisponível ("+code+"). Usando a voz do aparelho.");wsSpeak(L,c.rate);}else vtoast("Voz do Claude: "+code);});}
+  if(ttsNs.onState&&!(sndDrawn&&!sndOn))setTimeout(()=>{if(!vSpoke&&c.eng==="auto"&&!ttsFail&&lastSay===s){ttsFail=true;try{ttsNs.stop();}catch(e){}vtoast("A voz do Claude não tocou. Usando a voz do aparelho.");wsSpeak(L,c.rate);}},3500);
+  p.catch(err=>{const code=(err&&err.code)||"erro",rs=err&&err.reason;vSpoke=2;
+    if(code==="stopped"&&(rs==="replaced"||rs==="stopped"||rs==="viewer_stopped"||rs==="hidden"||rs==="interrupted"))return;
+    if(code==="stopped"&&sndDrawn&&!sndOn){vtoast("Toque no botão de som 🔈 no canto de baixo para ouvir.");return;}
+    if(code==="not_granted"){vtoast("A leitura em voz alta está desligada nas Permissões deste artefato (menu ⋯ › Permissões).");return;}
+    if(code==="no_gesture"){vtoast("Toque na página uma vez para liberar o som.");return;}if(c.eng==="auto"){ttsFail=true;vtoast("Voz do Claude indisponível ("+code+"). Usando a voz do aparelho.");wsSpeak(L,c.rate);}else vtoast("Voz do Claude: "+code);});}
 /* lê cada página assim que ela entra */
 let autoKey="";
 const AUTO_MENU=["home","room","gibi","album","atlas"];
@@ -637,7 +641,13 @@ function bindVoice(){const c=vcfg();const o=$("#von");if(!o)return;
   document.querySelectorAll(".vbar [data-rate]").forEach(b=>b.onclick=()=>{c.rate=+b.dataset.rate;save();document.querySelectorAll(".vbar [data-rate]").forEach(x=>x.className=x===b?"on":"");try{ttsNs&&!useWeb()&&ttsNs.setRate(c.rate);}catch(e){}});
   $("#vre").onclick=()=>{if(lastSay)say(lastSay,true);};$("#vstop").onclick=vstop;
   $("#veng").onclick=()=>{c.eng=c.eng==="auto"?"web":c.eng==="web"?"claude":"auto";ttsFail=false;save();vsync();vstop();if(lastSay)say(lastSay,true);};}
-let vSpoke=0;(async()=>{try{const u=window.claude?.use;if(u)ttsNs=await u("tts");if(ttsNs&&ttsNs.onState)ttsNs.onState(({state})=>{if(state==="speaking")vSpoke=1;});}catch(e){}})();
+let vSpoke=0,sndDrawn=false,sndOn=true;
+(async()=>{try{const u=window.claude?.use;if(u)ttsNs=await u("tts");if(!ttsNs)return;
+  if(ttsNs.onState)ttsNs.onState(({state})=>{if(state==="speaking"||state==="starting")vSpoke=1;});
+  if(ttsNs.soundButton){const slot=document.createElement("div");slot.id="sndslot";slot.style.cssText="position:fixed;right:14px;bottom:14px;width:44px;height:44px;z-index:50;pointer-events:none";document.body.appendChild(slot);
+    ttsNs.onSound&&ttsNs.onSound(({drawn,on})=>{const was=sndOn;sndDrawn=drawn;sndOn=on;if(drawn&&on&&!was){autoKey="";if(view&&view.v==="play"&&lastSay)say(lastSay,true);else autoRead();}});
+    const own=await ttsNs.soundButton(slot,{tone:"light"}).catch(()=>false);if(own){sndDrawn=true;vtoast("Para ouvir: toque no botão de som 🔈 no canto de baixo.");}}
+ }catch(e){}})();
 
 function GL(){return GIBIS[view.room||"pat"];}
 function starsOf(E){return (S.epStar||{})[E.id]||0;}
