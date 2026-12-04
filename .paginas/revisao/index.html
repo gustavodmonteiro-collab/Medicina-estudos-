@@ -162,8 +162,8 @@ select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--
 .infog img{display:block;width:100%}
 .infog figcaption{padding:.45rem .8rem;font-size:13px;color:#615b70;background:#fff}
 /* salvar a tela */
-body{padding-bottom:5.5rem}
-.shotfab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:.4rem;border:0;border-radius:999px;padding:.65rem 1rem;background:var(--fg);color:var(--bg);font:inherit;font-weight:700;font-size:.92rem;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer}
+
+.shotfab{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:40;width:40px;height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font-size:1.1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .shotfab[disabled]{opacity:.6}
 .shotov{position:fixed;inset:0;z-index:60;background:rgba(10,12,16,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 .shotbox{background:var(--surface);color:var(--fg);border-radius:18px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;gap:.7rem;padding:1rem}
@@ -1737,7 +1737,7 @@ let dlNs=null;(async()=>{try{const u=window.claude?.use;if(u)dlNs=await u("downl
 function loadShotLib(){if(window.html2canvas)return Promise.resolve();
   return new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js";s.onload=ok;s.onerror=()=>no(new Error("lib"));document.head.appendChild(s);});}
 function slug(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase();}
-async function takeShot(){const fab=document.getElementById("shotfab");if(fab.disabled)return;fab.disabled=true;const lbl=fab.innerHTML;fab.innerHTML="⏳ Gerando…";
+async function takeShot(){const fab=document.getElementById("shotfab");if(fab.disabled)return;fab.disabled=true;const lbl=fab.innerHTML;fab.innerHTML="⏳";
   try{await loadShotLib();await (document.fonts?document.fonts.ready:Promise.resolve());
     const sec=document.querySelector("section[data-section]:not([hidden])")||document.querySelector(".wrap");
     const v=sec.dataset.section||"hoje";const tab=document.querySelector(`.tabs a[data-view="${v}"]`);const title=tab?tab.textContent.trim():"Revisão";
@@ -1777,5 +1777,5 @@ function openShot(blob,name,whole){const url=URL.createObjectURL(blob);const ov=
       else msg.textContent="Não deu para baixar aqui. Toque e segure a imagem para salvar.";}
     dl.disabled=false;};
   ov.querySelector("#shotx").focus();}
-(()=>{const b=document.createElement("button");b.id="shotfab";b.className="shotfab";b.innerHTML="📸 Salvar tela";b.setAttribute("aria-label","Salvar esta tela como imagem");b.onclick=takeShot;document.body.appendChild(b);})();
+(()=>{const b=document.createElement("button");b.id="shotfab";b.className="shotfab";b.innerHTML="📸";b.title="Salvar tela";b.setAttribute("aria-label","Salvar esta tela como imagem");b.onclick=takeShot;document.body.appendChild(b);})();
 </script>
