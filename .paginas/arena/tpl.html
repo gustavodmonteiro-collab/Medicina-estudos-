@@ -364,13 +364,14 @@ function render(){const app=$("#app");
     app.innerHTML=topbar("Mapa")+`<div class="rhead" style="--acc:var(--${a})">${ICON[a]}<div><h2>${AREAS[a].nome}</h2><p>${AREAS[a].sub}</p><p><b>${AREAS[a].prova}</b></p></div></div>
     ${typeof GIBIS!=="undefined"&&GIBIS[a]?`<button class="gibibtn ${a}" id="gibi" style="background-image:linear-gradient(90deg,#000a,#0004 70%,#0000),url(img/ch/capa_${a}.jpg);background-size:cover;background-position:center;color:#fff;min-height:110px"><span class="ic">${a==="pat"?"🦠":"🛡️"}</span><span><b>${a==="pat"?"A Jornada de M.Zoi":"Os Guardiões"} (gibi)</b><span>Aprenda como uma história em quadrinhos: decida, arraste, ganhe estrelas e figurinhas.</span></span></button>`:""}
     ${srPanel(a)}
+    ${(PROVA[a]||[]).some(q=>q.ined)?`<button class="simbtn" id="simnew2" style="--acc:var(--${a})"><span class="ic">✨</span><span><b>Simulado inédito</b><span>10 questões NOVAS no estilo da professora, com o mesmo conteúdo das provas antigas</span></span></button>`:""}
     ${topicBlock(a)}
     <button class="simbtn" id="simgo" style="--acc:var(--${a})"><span class="ic">🎯</span><span><b>Simulado da prova</b><span>${esc(SIMFMT[a])}${S.best[a+":sim"]!=null?" · recorde "+S.best[a+":sim"]+"%":""}</span></span></button>
     <div class="games">${GAMES_OF(a).map(g=>[g,GAMES[g]]).map(([g,x])=>{const b=S.best[a+":"+g];
       return `<button class="game" style="--acc:var(--${a})" data-g="${g}"><span class="ic">${x.i}</span><span><b>${x.n}</b><span>${x.d}</span></span><span class="best">${b!=null?"recorde "+b+"%":"novo"}</span></button>`;}).join("")}</div>`;
     $("#bk").onclick=()=>go({v:"home"});
     app.querySelectorAll(".game").forEach(b=>b.onclick=()=>startMission(a,b.dataset.g));
-    $("#simgo").onclick=()=>startSim(a);const sg=$("#srgo");if(sg)sg.onclick=()=>startSR(a);const gb=$("#gibi");if(gb)gb.onclick=()=>gibiHome(a);
+    $("#simgo").onclick=()=>startSim(a);const sg=$("#srgo");if(sg)sg.onclick=()=>startSR(a);const sn2=$("#simnew2");if(sn2)sn2.onclick=()=>startSimNew(a);const gb=$("#gibi");if(gb)gb.onclick=()=>gibiHome(a);
     app.querySelectorAll(".tcard .qb").forEach(b=>b.onclick=()=>startTopic(a,b.dataset.t));app.querySelectorAll(".tcard .rb").forEach(b=>b.onclick=()=>{go({v:"res",a,t:b.dataset.res});});const fb=$("#facts");if(fb)fb.onclick=()=>go({v:"facts",a});const gl=$("#gloss");if(gl)gl.onclick=()=>go({v:"gloss",a});
     return;}
   if(view.v==="sim")return renderSim();
@@ -387,7 +388,7 @@ function render(){const app=$("#app");
 }
 
 /* ---------- missão: 5 desafios do mesmo jogo ---------- */
-function startMission(a,g){const list=LIST(a,g);let ord=pick(a,g,list);if(g==="prova")ord=srOrder(a,ord.filter(i=>!list[i].aula));
+function startMission(a,g){const list=LIST(a,g);let ord=pick(a,g,list);if(g==="prova")ord=srOrder(a,ord.filter(i=>!list[i].aula&&!list[i].ined));
   const n=g==="vf"?10:g==="lig"?3:g==="seq"?3:g==="des"?2:g==="prova"?5:6;
   view={v:"play"};run={a,g,items:ord.slice(0,Math.min(n,ord.length)),k:0,ok:0,res:[],rol:false};render();}
 function drawStep(){const P=$("#play");
@@ -486,7 +487,7 @@ function gSeq(i){const [tit,items,src]=SEQ[run.a][i];const pool=shuffle(items.ma
 /* ---------- 📚 assuntos, frequência e progresso ---------- */
 const srcN=s=>{const m=String(s||"").match(/(AP[12] ?20\d\d|Socrative 20\d\d|Compilado da AP2|AP[12]M3 T3\d|AP[12] T3\d)/g);return Math.max(1,new Set(m||[]).size);};
 const topicOf=(a,i)=>TOP[a]?TOP[a].concepts[TOP[a].map[i]]:null;
-function conceptFreq(a,c){const T=TOP[a];const seen=new Set();let n=0;T.map.forEach((k,i)=>{const q=PROVA[a][i];if(k!==c||q.aula)return;const base=String(q.s).replace(/ \(item \d+\)$/,"");if(seen.has(base))return;seen.add(base);n+=srcN(base);});return n;}
+function conceptFreq(a,c){const T=TOP[a];const seen=new Set();let n=0;T.map.forEach((k,i)=>{const q=PROVA[a][i];if(k!==c||q.aula||q.ined)return;const base=String(q.s).replace(/ \(item \d+\)$/,"");if(seen.has(base))return;seen.add(base);n+=srcN(base);});return n;}
 function topicItems(a,name){const T=TOP[a];const ix=T.map.map((k,i)=>i).filter(i=>T.concepts[T.map[i]][0]===name);
   const ex=ix.filter(i=>!PROVA[a][i].aula).sort((x,y)=>conceptFreq(a,T.map[y])-conceptFreq(a,T.map[x])||srcN(PROVA[a][y].s)-srcN(PROVA[a][x].s));
   return [...ex,...ix.filter(i=>PROVA[a][i].aula)];}
@@ -791,7 +792,7 @@ function renderGloss(){const a=view.a,app=$("#app");S.glos=S.glos||{};const L=Ob
 function afHtml(Q){if(!Q.af)return "";return `<div class="afbox"><b class="h">Por que cada afirmativa</b>${Q.af.map(([l,v,r])=>`<div class="ai"><span class="vf ${v[0]==="V"?"v":"f"}">${esc(l)} ${v[0]}${v.includes("*")?"*":""}</span><span>${esc(r)}</span></div>`).join("")}${Q.af.some(z=>z[1].includes("*"))?'<small class="src">* segue o gabarito da professora; veja o aviso.</small>':""}</div>`;}
 function gProva(i){const Q=PROVA[run.a][i];const br=s=>esc(s).replace(/\n/g,"<br>");
   const tail=()=>(run.rol&&run.lives<=0?"":nextBtn());const end=()=>{bindNext();if(run.rol&&run.lives<=0)setTimeout(endRoulette,1500);};
-  const tp=topicOf(run.a,i);const badge=tp?`<div class="tbadge"><b>${esc(tp[0])}</b> · ${esc(tp[1])} · ${Q.aula?'<span class="aulab">📘 caso da aula, não é de prova</span>':`<span class="fire">🔥 este assunto caiu ${conceptFreq(run.a,TOP[run.a].map[i])}×</span>`}</div>`:"";
+  const tp=topicOf(run.a,i);const badge=tp?`<div class="tbadge"><b>${esc(tp[0])}</b> · ${esc(tp[1])} · ${Q.aula?'<span class="aulab">📘 caso da aula, não é de prova</span>':Q.ined?'<span class="aulab">✨ Inédita no estilo da prova</span>':`<span class="fire">🔥 este assunto caiu ${conceptFreq(run.a,TOP[run.a].map[i])}×</span>`}</div>`:"";
   const au=tp&&TOP[run.a].aula?TOP[run.a].aula[TOP[run.a].map[i]]:"";
   const head=`<div class="tbadge">${srBadge(run.a,i)}</div>${wordBtn()}${badge}${au?`<div class="tbadge">📖 Aula: <b>${esc(au)}</b></div>`:""}<div class="pq">${br(Q.q)}</div>${Q.img?`<img class="pimg" src="img/${Q.img}" alt="Figura da questão">`:""}`;
   if(Q.d){
@@ -821,12 +822,14 @@ function startSim(a){let qs=[];
     const sim=(x,y)=>{let c=0;x.forEach(w=>{if(y.has(w))c++;});return c/Math.max(1,Math.min(x.size,y.size));};const pt=[];
     const per={};for(const c of shuffle(VF.par)){if(qs.length>=40)break;if((per[c.s]||0)>=2)continue;const k=tk(c);if(k.size>2&&pt.some(u=>sim(k,u)>=0.8))continue;pt.push(k);per[c.s]=(per[c.s]||0)+1;qs.push({vf:1,ctx:c.ctx,q:c.t,a:c.v,e:c.e,s:c.s});}
     qs=shuffle(qs);}
-  else qs=shuffle(srOrder(a,srPool(a)).slice(0,10).map(i=>PROVA[a][i]));
+  else qs=shuffle(srOrder(a,srPool(a).filter(i=>!PROVA[a][i].ined)).slice(0,10).map(i=>PROVA[a][i]));
   SIM={a,qs,ans:{},done:false,perm:qs.map(q=>permOf(a,q))};view={v:"sim",a};render();window.scrollTo({top:0});}
+function startSimNew(a){const qs=shuffle(srOrder(a,srPool(a).filter(i=>PROVA[a][i].ined)).slice(0,10).map(i=>PROVA[a][i]));
+  SIM={a,qs,ans:{},done:false,ined:1,perm:qs.map(q=>permOf(a,q))};view={v:"sim",a};render();window.scrollTo({top:0});}
 function renderSim(){const app=$("#app"),a=SIM.a,R=SIM;const n=R.qs.length;
   const ok=R.done?R.qs.filter((q,k)=>R.ans[k]===q.a).length:0;
   const score=R.done?`<div class="simscore"><div class="big">${ok}/${n}</div><p>${Math.round(100*ok/n)}% · ${SIMFMT[a]}</p><div class="row"><button class="btn" id="simnew">Novo simulado</button><button class="btn ghost" id="simroom">Voltar à sala</button></div></div>`:"";
-  app.innerHTML=topbar(AREAS[a].nome)+`<div style="--acc:var(--${a})"><div class="simhead"><h2>🎯 Simulado · ${esc(AREAS[a].nome)}</h2><p>${esc(SIMFMT[a])}. Responda tudo e toque em <b>Corrigir</b>, como na prova.</p></div>${score}
+  app.innerHTML=topbar(AREAS[a].nome)+`<div style="--acc:var(--${a})"><div class="simhead"><h2>${R.ined?"✨ Simulado inédito":"🎯 Simulado"} · ${esc(AREAS[a].nome)}</h2><p>${R.ined?"10 questões novas, no estilo da professora, com o conteúdo das provas antigas":esc(SIMFMT[a])}. Responda tudo e toque em <b>Corrigir</b>, como na prova.</p></div>${score}
     ${R.qs.map((q,k)=>{const my=R.ans[k];const cls=R.done?(my===q.a?"right":"wrong"):"";
       const qi=(PROVA[a]||[]).indexOf(q);const tq=TOP[a]&&qi>=0?TOP[a].map[qi]:null;const au=tq&&TOP[a].aula?TOP[a].aula[tq]:"";
       const head=`<div class="n">${k+1}${q.s?" · "+esc(q.s):""}${tq?" · "+esc(TOP[a].concepts[tq][0]):""}</div>${au?`<div class="cctx">📖 Aula: ${esc(au)}</div>`:""}${q.ctx?`<div class="cctx">${esc(q.ctx)}</div>`:""}<div class="st">${esc(q.q)}</div>${q.img?`<img class="pimg" src="img/${q.img}" alt="Figura da questão">`:""}`;
@@ -844,7 +847,7 @@ function renderSim(){const app=$("#app"),a=SIM.a,R=SIM;const n=R.qs.length;
   if(R.done)app.querySelectorAll(".askslot").forEach(sl=>{const k=+sl.dataset.k,q=R.qs[k],ii=(PROVA[a]||[]).indexOf(q);
     const Qx=q.vf?{q:(q.ctx?q.ctx+": ":"")+q.q,o:["Verdadeiro","Falso"],a:q.a?0:1,e:q.e,s:q.s}:q;const my=q.vf?(R.ans[k]===undefined?null:(R.ans[k]?0:1)):R.ans[k];
     addAsk(sl,a,ii>=0?a+":p:"+ii:a+":sim:"+k,Qx,my===undefined?null:my,ii>=0?ii:null);});
-  if(R.done){app.querySelectorAll("#simnew").forEach(b=>b.onclick=()=>startSim(a));app.querySelectorAll("#simroom").forEach(b=>b.onclick=()=>go({v:"room",a}));return;}
+  if(R.done){app.querySelectorAll("#simnew").forEach(b=>b.onclick=()=>R.ined?startSimNew(a):startSim(a));app.querySelectorAll("#simroom").forEach(b=>b.onclick=()=>go({v:"room",a}));return;}
   app.querySelectorAll(".sq button[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;R.ans[k]=b.dataset.v!=null?+b.dataset.v:+b.dataset.j;
     b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));$("#simcount").textContent=`${Object.keys(R.ans).length} de ${n} respondidas`;});
   $("#simfix").onclick=()=>{const left=n-Object.keys(R.ans).length;if(left&&!confirm(`Faltam ${left} sem resposta. Corrigir assim mesmo?`))return;
