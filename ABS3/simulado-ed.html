@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulado ED ABS 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday study: calm, exact, the exam paper and nothing else
+   IDEA the Grangeiro exam booklet: 22 questions, pick 20, formula sheet on the back
+   PICTURE the booklet itself, question cards you answer and correct on the spot
+   COLOUR ABS petrol blue cover band, white paper, green/red only for right/wrong
+   TYPE Fraunces for titles, IBM Plex Sans for text (same as the ABS 3 summary)
+   LAYOUT cover band, slim sticky score bar, one column of questions; same on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1318);--card:light-dark(#ffffff,#171c23);--ink:light-dark(#15181d,#e8e6e1);--soft:light-dark(#5b6170,#9aa2b2);--rule:light-dark(#e1e4e8,#2a303b);--abs:light-dark(#0f6a7d,#63c3d8);--cover:light-dark(#0f5566,#0c2f38);--wash:light-dark(#eef6f8,#14262c);--ok:light-dark(#1f7a45,#7fd29f);--okw:light-dark(#e8f5ed,#15291e);--bad:light-dark(#b03a22,#ec8a72);--badw:light-dark(#fbece8,#2e1a15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.cover{background:var(--cover);color:#fff;padding:clamp(26px,4vw,48px) max(5vw,16px) 26px}
+.in{max-width:820px;margin:0 auto}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.cover p{margin:0 0 6px;color:#d6eef3;max-width:62ch}
+.cover ul{margin:12px 0 0;padding-left:1.1em;color:#e9f6f9;font-size:15px}
+.cover li{margin:2px 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px max(5vw,16px)}
+.bar .in{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:15px}
+.bar b{font-variant-numeric:tabular-nums}
+.bar .nota{font-weight:600;color:var(--abs)}
+.bar button{margin-left:auto}
+main{padding:20px max(5vw,16px) 64px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--abs)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--abs);outline-offset:2px}
+details.f{border:1px solid var(--rule);border-radius:10px;margin:0 0 22px;background:var(--wash)}
+details.f summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 24px;padding:0 16px 14px;font-size:15px}
+.fgrid div{padding:5px 0;border-bottom:1px dotted var(--rule)}
+.ctx{background:var(--wash);border-left:3px solid var(--abs);padding:12px 16px;margin:30px 0 12px;border-radius:0 8px 8px 0}
+.ctx p{margin:0}.ctx .lab{font-weight:600;color:var(--abs);font-size:14px;margin-bottom:4px}
+.q{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.q.nul{opacity:.55}
+.qh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.qn{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px;color:var(--abs);flex:none}
+.qt{flex:1 1 300px;margin:0}
+.qt em{font-style:normal;font-weight:600}
+.asr{margin:8px 0 0;padding-left:0;list-style:none;font-size:15px}
+.asr li{margin:3px 0}
+.opts{display:grid;gap:6px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:9px 12px;line-height:1.45;height:auto}
+.opt .l{font-weight:600;flex:none;width:1.2em}
+.opt.ok{border-color:var(--ok);background:var(--okw)}
+.opt.bad{border-color:var(--bad);background:var(--badw)}
+.opt[disabled]{cursor:default;color:var(--ink)}
+.open{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.open input{font:inherit;font-size:16px;flex:1 1 220px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.res{margin-top:12px;padding:12px 14px;border-radius:8px;background:var(--wash);font-size:15px}
+.res .g{font-weight:600;margin:0 0 6px}
+.res p{margin:0 0 6px}.res p:last-child{margin:0}
+.res.ok{background:var(--okw)}.res.bad{background:var(--badw)}
+.self{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.self button.on{border-color:var(--abs);background:var(--abs);color:var(--bg)}
+.tools{display:flex;justify-content:flex-end;margin-top:10px}
+.tools button{min-height:36px;font-size:14px;color:var(--soft)}
+.end{margin-top:28px;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.res{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<header class="cover"><div class="in">
+<h1>Simulado da ED de ABS 3</h1>
+<p>Epidemiologia clínica e medicina baseada em evidências · Prof. Alex Grangeiro · prova na sexta-feira, 11/12.</p>
+<p>Montado no formato da AP2 dele: questões abertas de cálculo, múltipla escolha e asserção-razão, todas valendo 0,5.</p>
+<ul>
+<li>São 22 questões. Responda 20 e anule 2 no botão "Anular", como na prova.</li>
+<li>Múltipla escolha corrige na hora. Nas abertas, escreva a resposta, confira e marque se acertou.</li>
+<li>O progresso fica salvo neste navegador.</li>
+</ul>
+</div></header>
+
+<div class="bar"><div class="in">
+<span>Respondidas <b id="sR">0</b>/20</span>
+<span>Acertos <b id="sA">0</b></span>
+<span>Anuladas <b id="sN">0</b>/2</span>
+<span class="nota">Nota <b id="sNota">0,0</b></span>
+<button id="reset" type="button">Recomeçar</button>
+</div></div>
+
+<main><div class="in">
+<details class="f">
+<summary>Quadro de fórmulas (o mesmo tipo do verso da prova)</summary>
+<div class="fgrid">
+<div><b>Incidência</b> = casos novos ÷ pop. em risco × constante</div>
+<div><b>Prevalência</b> = casos existentes ÷ população × constante</div>
+<div><b>RR</b> = incidência expostos ÷ incidência não expostos</div>
+<div><b>RP</b> = prevalência expostos ÷ prevalência não expostos</div>
+<div><b>OR</b> = (a × d) ÷ (b × c)</div>
+<div><b>RA</b> = Ie − Ine</div>
+<div><b>RAP</b> = (Ie − Ine) ÷ Ie × 100</div>
+<div><b>RA na população</b> = RA × prevalência do fator</div>
+<div><b>RAR</b> = Ine − Ie · <b>RRR</b> = RAR ÷ Ine</div>
+<div><b>NNT</b> = 1 ÷ RAR (arredonda para cima)</div>
+<div><b>S</b> = A ÷ (A + C) · <b>E</b> = D ÷ (B + D)</div>
+<div><b>VPP</b> = A ÷ (A + B) · <b>VPN</b> = D ÷ (C + D)</div>
+<div><b>VPP</b> = S·P ÷ [S·P + (1 − E)(1 − P)]</div>
+<div><b>RV+</b> = S ÷ (1 − E) · <b>RV−</b> = (1 − S) ÷ E</div>
+<div><b>Paralelo</b>: S = Sa + Sb − Sa·Sb · E = Ea × Eb</div>
+<div><b>Série</b>: S = Sa × Sb · E = Ea + Eb − Ea·Eb</div>
+<div><b>Variância</b> = Σ(x − x̄)² ÷ (n − 1) · <b>DP</b> = √variância</div>
+<div><b>Normal</b>: ±1 DP 68% · ±2 DP 95% · ±3 DP 99,7%</div>
+</div>
+</details>
+<div id="qs"></div>
+<p class="end">Questões inéditas, escritas para este simulado a partir do conteúdo de ABS 3 e do estilo da AP2 da T33. Os números dos casos são fictícios.</p>
+</div></main>
+
+<script>
+{
+const AR=['As asserções I e II são verdadeiras, e a II é uma justificativa correta da I.','As asserções I e II são verdadeiras, mas a II não é uma justificativa correta da I.','A asserção I é verdadeira, e a II é falsa.','A asserção I é falsa, e a II é verdadeira.','As asserções I e II são falsas.'];
+const CTX={
+A:['Estudo 1 · questões 10 a 13','Pesquisadores de Sobral acompanharam por 10 anos 500 fumantes e 1.000 não fumantes, todos sem DPOC no início. Ao final, 60 fumantes e 20 não fumantes desenvolveram DPOC. A prevalência de tabagismo entre os adultos do município é de 20%.'],
+B:['Estudo 2 · questões 14 e 15','Ensaio clínico randomizado com 4.000 adultos de risco cardiovascular intermediário. Em 5 anos, houve IAM em 8% do grupo placebo e em 6% do grupo estatina. RR = 0,75 (IC95%: 0,62 – 0,91).'],
+C:['Estudo 3 · questão 16','Estudo caso-controle sobre câncer de bexiga: entre 200 casos, 60 haviam trabalhado com corantes industriais; entre 400 controles, 60 haviam trabalhado com corantes.'],
+D:['Estudo 4 · questão 17','Em um inquérito com 1.000 trabalhadores, 200 eram motoristas de ônibus, dos quais 60 relataram lombalgia crônica. Entre os 800 demais trabalhadores, 80 relataram lombalgia crônica.'],
+E:['Estudo 5 · questão 20','Um teste rápido para sífilis tem sensibilidade de 90% e especificidade de 95%. Ele será usado na triagem de gestantes de uma UBS onde a prevalência de sífilis é de 2%.']
+};
+// t: enunciado, o: alternativas (mc) ou null (aberta), a: índice correto ou resposta escrita, x: comentário
+const Q=[
+{t:'Em um estudo sobre pré-natal, a variável "número de consultas realizadas" é do tipo:',o:['Qualitativa nominal','Qualitativa ordinal','Quantitativa discreta','Quantitativa contínua','Nenhuma das alternativas'],a:2,x:['É uma contagem: só assume valores inteiros (0, 1, 2…). Contagem é quantitativa discreta.','Contínua seria idade, peso, glicemia ou tempo, que admitem qualquer valor num intervalo.']},
+{t:'A renda familiar mensal de 300 usuários de uma UBS teve média de R$ 3.200 e mediana de R$ 2.100.',as:['I – A mediana é a medida de tendência central mais adequada para descrever esses dados.','PORQUE','II – A média maior que a mediana indica assimetria positiva, e a média é puxada pelos valores extremos altos.'],o:AR,a:0,x:['Média > mediana indica cauda à direita (assimetria positiva). A média sofre com outliers; a mediana não. Por isso a II justifica a I.']},
+{t:'O tempo de internação de 5 pacientes com pneumonia foi de 4, 6, 8, 10 e 12 dias. Qual o desvio-padrão?',o:null,a:'≈ 3,16 dias',x:['Média = 40 ÷ 5 = 8. Desvios: −4, −2, 0, 2, 4. Quadrados: 16 + 4 + 0 + 4 + 16 = 40.','Variância = 40 ÷ (5 − 1) = 10. DP = √10 ≈ 3,16 dias.','Cuidado: a divisão é por n − 1, não por n.']},
+{t:'A glicemia de jejum de uma população segue distribuição normal, com média de 90 mg/dL e desvio-padrão de 8 mg/dL. Qual a probabilidade de um indivíduo ter glicemia abaixo de 74 ou acima de 106 mg/dL?',o:['32%','5%','2,5%','0,3%','Nenhuma das alternativas'],a:1,x:['74 e 106 são média ± 2 DP (90 ± 16). Dentro desse intervalo ficam 95% dos valores, fora dele 5%.','2,5% seria só uma das caudas. 32% corresponde a fora de ±1 DP; 0,3% a fora de ±3 DP.']},
+{t:'Para comparar a pressão arterial sistólica média entre três grupos de tratamento anti-hipertensivo, com distribuição normal e variâncias semelhantes, o teste adequado é:',o:['Teste t pareado','Qui-quadrado','ANOVA seguida de teste post-hoc','Kruskal-Wallis','Correlação de Pearson'],a:2,x:['Três ou mais médias com normalidade e homocedasticidade pedem ANOVA. O post-hoc diz quais grupos diferem.','Kruskal-Wallis seria a escolha sem normalidade. Fazer vários testes t inflaria o erro tipo I.']},
+{t:'Um ensaio clínico com 40 pacientes não encontrou diferença entre dois analgésicos (p = 0,21). A conclusão mais adequada é:',o:['Os dois analgésicos têm eficácia igual.','Há 21% de probabilidade de H0 ser verdadeira.','Não se rejeita H0; a amostra pequena pode ter levado a um erro tipo II.','Houve erro tipo I.','O resultado é significativo com 79% de confiança.'],a:2,x:['p ≥ 0,05 não rejeita H0, mas isso não prova que os tratamentos são iguais. Ausência de evidência não é evidência de ausência.','Com n pequeno, o poder é baixo, e o estudo pode ter deixado passar uma diferença real (erro tipo II, β).','O p não é a probabilidade de H0 ser verdadeira: é a de obter um resultado tão ou mais extremo supondo H0 verdadeira.']},
+{t:'Para estimar a cobertura vacinal infantil em Sobral, os pesquisadores sortearam 30 setores censitários e entrevistaram todas as famílias com crianças dos setores sorteados. Esse tipo de amostragem é:',o:['Aleatória simples','Sistemática','Estratificada','Por conglomerados','Por conveniência'],a:3,x:['Sorteiam-se agrupamentos naturais (setores, bairros, escolas) e incluem-se todos os elementos deles: amostragem por conglomerados.','Sistemática usaria um intervalo fixo k (a cada 16 pessoas, por exemplo). Estratificada sortearia dentro de cada estrato, mantendo as proporções.']},
+{t:'Em uma amostra aleatória de 400 idosos, 80 tinham diabetes. Com margem de erro de 4 pontos percentuais, qual o IC95% da prevalência?',o:null,a:'20% (IC95%: 16% a 24%)',x:['Prevalência = 80 ÷ 400 = 20%. Com margem de 4 pontos, o IC95% vai de 16% a 24%.','Conferindo: erro-padrão = √(0,2 × 0,8 ÷ 400) = 0,02; 1,96 × 0,02 ≈ 0,04.']},
+{t:'Em 01/01/2026, um município tinha 300 casos de tuberculose em tratamento. Durante 2026 foram diagnosticados 100 casos novos; 40 pacientes tiveram alta por cura, 10 morreram e 5 mudaram-se do município. A população em 31/12/2026 era de 200.000 habitantes. Qual a prevalência de tuberculose em 31/12/2026?',o:null,a:'172,5 por 100.000 habitantes (345 casos)',x:['Casos existentes em 31/12 = 300 + 100 − 40 − 10 − 5 = 345.','Prevalência = 345 ÷ 200.000 = 0,001725, ou seja 172,5 por 100.000 (1,7 por 1.000).','A incidência de 2026 usaria só os 100 casos novos: cerca de 50 por 100.000.']},
+{c:'A',t:'Quantas vezes maior é o risco de desenvolver DPOC entre os fumantes, em comparação com os não fumantes?',o:null,a:'RR = 6,0',x:['Coorte permite calcular incidência, logo a medida é o risco relativo.','Ie = 60 ÷ 500 = 0,12. Ine = 20 ÷ 1.000 = 0,02. RR = 0,12 ÷ 0,02 = 6: o risco é 6 vezes maior nos fumantes.']},
+{c:'A',t:'Qual o risco de DPOC atribuível ao tabagismo, por 1.000 fumantes, em 10 anos?',o:null,a:'100 por 1.000 em 10 anos',x:['RA = Ie − Ine = 0,12 − 0,02 = 0,10, ou seja 100 casos por 1.000 fumantes em 10 anos.','É o número de casos que seriam evitados entre os fumantes se o tabagismo fosse eliminado.']},
+{c:'A',t:'Que proporção dos casos de DPOC entre os fumantes se deve ao tabagismo?',o:null,a:'83,3%',x:['RAP = (Ie − Ine) ÷ Ie × 100 = (0,12 − 0,02) ÷ 0,12 × 100 = 83,3%.']},
+{c:'A',t:'Qual o risco de DPOC atribuível ao tabagismo na população do município, em 10 anos?',o:null,a:'20 por 1.000 em 10 anos',x:['RA na população = RA × prevalência do fator = 0,10 × 0,20 = 0,02, ou seja 20 por 1.000 habitantes adultos em 10 anos.']},
+{c:'B',t:'Quantos pacientes precisam ser tratados com estatina por 5 anos para evitar um IAM?',o:null,a:'NNT = 50',x:['RAR = 8% − 6% = 2 pontos percentuais. NNT = 100 ÷ 2 = 50 pacientes em 5 anos.','A RRR é 2 ÷ 8 = 25%, o número que impressiona no folder do laboratório. A RAR de 2% e o NNT de 50 contam a história real.']},
+{c:'B',t:'Sobre o resultado do ensaio, é correto afirmar:',o:['Não há associação, pois o RR é menor que 1.','A estatina reduz o risco de IAM, e o resultado é estatisticamente significativo, pois o IC95% não inclui o 1.','A estatina reduz o risco de IAM em 75%.','O resultado não é significativo, pois o IC95% não inclui o zero.','Não é possível concluir sem o valor de p.'],a:1,x:['RR < 1 indica fator de proteção. Para razões (RR, RP, OR), o valor nulo é 1; como o IC vai de 0,62 a 0,91, sem cruzar o 1, o resultado é significativo.','RR de 0,75 é redução relativa de 25%, não de 75%. O zero é o valor nulo das diferenças, não das razões.']},
+{c:'C',t:'Qual a razão de chances (odds ratio) de exposição a corantes entre casos e controles?',o:['1,50','2,00','2,43','3,00','Não é possível calcular com os dados disponíveis'],a:2,x:['Tabela: a = 60 casos expostos, b = 60 controles expostos, c = 140 casos não expostos, d = 340 controles não expostos.','OR = (a × d) ÷ (b × c) = (60 × 340) ÷ (60 × 140) = 20.400 ÷ 8.400 = 2,43.','O distrator 2,00 é 30% ÷ 15%, uma razão de proporções de exposição, não de chances.']},
+{c:'D',t:'Qual a medida de associação adequada para esse estudo e qual o seu valor?',o:null,a:'Razão de prevalência = 3,0',x:['Exposição e desfecho medidos no mesmo momento, sem seguimento: estudo transversal, logo razão de prevalência.','Motoristas: 60 ÷ 200 = 30%. Demais: 80 ÷ 800 = 10%. RP = 3: a lombalgia é 3 vezes mais prevalente entre os motoristas.']},
+{t:'Uma metanálise de 8 estudos avaliou a associação entre uso prolongado de inibidor de bomba de prótons e fratura de quadril. A medida-sumário foi OR = 1,45 (IC95%: 0,92 – 2,10), com resultados muito discrepantes entre os estudos. É correto afirmar:',o:['Existe associação, e o IBP aumenta o risco de fratura.','Existe associação, e o IBP diminui o risco de fratura.','Com base nesse resultado, não é possível afirmar que existe associação, pois o IC95% inclui o 1.','Está provado que não existe associação.','A heterogeneidade pode ser ignorada, pois a metanálise aumenta o poder estatístico.'],a:2,x:['O IC cruza o 1, então a associação não é estatisticamente significativa.','Isso não prova ausência de associação (alternativa D). E heterogeneidade precisa ser problematizada, não ignorada.']},
+{t:'Qual destas é uma característica da revisão sistemática, e não da revisão narrativa?',o:['Seleção dos estudos segundo a experiência e o julgamento do autor.','Método de busca explícito e reprodutível, com seleção por dois revisores independentes.','Abordagem de temas amplos sem uma pergunta definida.','Ausência de avaliação da qualidade dos estudos incluídos.','Dispensa a existência de estudos primários.'],a:1,x:['A revisão sistemática parte de uma pergunta PICO, faz busca de máxima sensibilidade descrita no método e seleção e extração em dupla, independentes.','A, C e D descrevem a revisão narrativa (ou a de escopo, no caso de C). Toda revisão é pesquisa secundária e depende de estudos primários.']},
+{c:'E',t:'Qual o valor preditivo positivo do teste nessa população?',o:['90%','95%','26,9%','64,3%','99,8%'],a:2,x:['Monte a tabela com 1.000 gestantes: 20 com sífilis dão 18 VP e 2 FN; 980 sem sífilis dão 931 VN e 49 FP.','VPP = 18 ÷ (18 + 49) = 26,9%. VPN = 931 ÷ 933 = 99,8%.','Com prevalência de 40%, o mesmo teste teria VPP de 92,3%: o VPP depende da prevalência, a S e a E não. RV+ = 0,90 ÷ 0,05 = 18.']},
+{t:'Dois testes para tuberculose são usados juntos: o teste A tem S = 80% e E = 90%; o teste B tem S = 70% e E = 95%. Se forem aplicados em paralelo, quais são a sensibilidade e a especificidade do conjunto?',o:null,a:'S = 94% e E = 85,5%',x:['Paralelo (positivo se qualquer um der positivo): S = 0,80 + 0,70 − 0,80 × 0,70 = 0,94; E = 0,90 × 0,95 = 0,855.','Em série seria o contrário: S = 0,80 × 0,70 = 0,56; E = 0,90 + 0,95 − 0,855 = 0,995.']},
+{t:'Considere o uso da glicemia de jejum como teste diagnóstico para diabetes.',as:['I – Ao reduzir o ponto de corte de 126 para 100 mg/dL, o teste passa a ter maior sensibilidade.','PORQUE','II – Com um corte mais baixo, menos doentes ficam com resultado negativo, o que diminui os falsos-negativos.'],o:AR,a:0,x:['Baixar o corte aumenta a sensibilidade (menos falso-negativo) e reduz a especificidade (mais falso-positivo). A II explica exatamente por que a I acontece.']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='simED-abs3-v1';
+let S={mc:{},txt:{},chk:{},self:{},nul:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const L='abcde';
+const $=id=>document.getElementById(id);
+
+function card(q,i){
+  const n=i+1,nul=!!S.nul[i];
+  let h='<article class="q'+(nul?' nul':'')+'" id="q'+n+'"><div class="qh"><span class="qn">'+n+'</span><p class="qt">'+esc(q.t)+'</p></div>';
+  if(q.as)h+='<ul class="asr">'+q.as.map(x=>'<li>'+(x==='PORQUE'?'<b>PORQUE</b>':esc(x))+'</li>').join('')+'</ul>';
+  if(q.o){
+    const sel=S.mc[i];
+    h+='<div class="opts">'+q.o.map((o,j)=>{
+      let c='';if(sel!==undefined){if(j===q.a)c=' ok';else if(j===sel)c=' bad'}
+      return '<button type="button" class="opt'+c+'" data-q="'+i+'" data-o="'+j+'"'+(sel!==undefined||nul?' disabled':'')+'><span class="l">'+L[j]+')</span><span>'+esc(o)+'</span></button>'}).join('')+'</div>';
+    if(sel!==undefined){const ok=sel===q.a;h+='<div class="res '+(ok?'ok':'bad')+'"><p class="g">'+(ok?'Certo.':'Errado. A resposta é a letra '+L[q.a]+'.')+'</p>'+q.x.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>'}
+  }else{
+    const chk=!!S.chk[i];
+    h+='<div class="open"><input id="in'+i+'" data-q="'+i+'" placeholder="Sua resposta" value="'+esc(S.txt[i]||'')+'"'+(chk||nul?' disabled':'')+'><button type="button" data-chk="'+i+'"'+(chk||nul?' disabled':'')+'>Conferir</button></div>';
+    if(chk){const sf=S.self[i];h+='<div class="res'+(sf===1?' ok':sf===0?' bad':'')+'"><p class="g">Gabarito: '+esc(q.a)+'</p>'+q.x.map(p=>'<p>'+esc(p)+'</p>').join('')+'<div class="self"><button type="button" data-self="'+i+'" data-v="1" class="'+(sf===1?'on':'')+'">Acertei</button><button type="button" data-self="'+i+'" data-v="0" class="'+(sf===0?'on':'')+'">Errei</button></div></div>'}
+  }
+  h+='<div class="tools"><button type="button" data-nul="'+i+'">'+(nul?'Desfazer anulação':'Anular')+'</button></div></article>';
+  return h;
+}
+function render(){
+  let prev=null,h='';
+  Q.forEach((q,i)=>{if(q.c&&q.c!==prev){h+='<div class="ctx"><p class="lab">'+esc(CTX[q.c][0])+'</p><p>'+esc(CTX[q.c][1])+'</p></div>'}prev=q.c||null;h+=card(q,i)});
+  $('qs').innerHTML=h;score();
+}
+function score(){
+  let r=0,a=0,n=0;
+  Q.forEach((q,i)=>{if(S.nul[i]){n++;return}
+    if(q.o){if(S.mc[i]!==undefined){r++;if(S.mc[i]===q.a)a++}}
+    else if(S.chk[i]){r++;if(S.self[i]===1)a++}});
+  $('sR').textContent=r;$('sA').textContent=a;$('sN').textContent=n;
+  const nota=n===2?a*0.5:a*10/22;
+  $('sNota').textContent=nota.toFixed(1).replace('.',',');
+}
+function redraw(i){const el=$('q'+(i+1));const t=document.createElement('div');t.innerHTML=card(Q[i],i);el.replaceWith(t.firstChild);score()}
+$('qs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.o!==undefined){const i=+b.dataset.q;S.mc[i]=+b.dataset.o;save();redraw(i)}
+  else if(b.dataset.chk!==undefined){const i=+b.dataset.chk;S.txt[i]=$('in'+i).value;S.chk[i]=1;save();redraw(i)}
+  else if(b.dataset.self!==undefined){const i=+b.dataset.self;S.self[i]=+b.dataset.v;save();redraw(i)}
+  else if(b.dataset.nul!==undefined){const i=+b.dataset.nul;if(S.nul[i])delete S.nul[i];else S.nul[i]=1;save();redraw(i)}
+});
+$('qs').addEventListener('input',e=>{if(e.target.matches('input[data-q]')){S.txt[+e.target.dataset.q]=e.target.value;save()}});
+$('qs').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-q]')){const i=+e.target.dataset.q;S.txt[i]=e.target.value;S.chk[i]=1;save();redraw(i)}});
+let armed=false,tm=null;
+$('reset').addEventListener('click',()=>{
+  if(!armed){armed=true;$('reset').textContent='Toque de novo para apagar';clearTimeout(tm);tm=setTimeout(()=>{armed=false;$('reset').textContent='Recomeçar'},3000);return}
+  armed=false;clearTimeout(tm);$('reset').textContent='Recomeçar';S={mc:{},txt:{},chk:{},self:{},nul:{}};save();render();window.scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
