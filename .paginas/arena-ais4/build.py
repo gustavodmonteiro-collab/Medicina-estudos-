@@ -77,7 +77,7 @@ rep('${srPanel(a)}', '<button class="simbtn" id="apogo" style="--acc:var(--${a})
 rep('const gb=$("#gibi");', 'const ag=$("#apogo");if(ag)ag.onclick=()=>go({v:"apost",a});const gb=$("#gibi");')
 rep('  if(view.v==="atlas")return renderAtlasIndex();', '  if(view.v==="apost")return renderApost();\n  if(view.v==="atlas")return renderAtlasIndex();')
 rep('/* ---------- 🎯 simulado no formato de cada prova ---------- */', r"""/* ---------- 📘 aba Apostila ---------- */
-const APOROOM={seg:["s1"],ras:["s2","s5","s6"],ges:["s3","s4"],pol:["s6","s7"],ext:["s0"]};
+const APOROOM={seg:["s1"],ras:["s2","s5","s6","s9"],ges:["s3","s4","s9"],pol:["s6","s7","s9"],ext:["s0"]};
 function renderApost(){const a=view.a,app=$("#app");S.ar=S.ar||{};const only=a?APOROOM[a]:null;const L=only?APOST.filter(x=>only.includes(x.id)):APOST;
   app.innerHTML=topbar(a?AREAS[a].nome:"Mapa")+`<div class="apo" style="--acc:var(--${a||"ras"})"><h2 style="margin:.3rem 0 .2rem">📘 Apostila${a?" · "+esc(AREAS[a].nome):""}</h2>
    <p class="hint">${a?"Só as seções que esta sala cobra.":"Apostila de revisão da APM-2, feita a partir dos slides do módulo."} Toque no título para abrir; ✓ marca o que você já abriu.${a==="ext"?" Esta sala usa literatura: a apostila só traz os ganchos mínimos (tabela \"Fora desta apostila\").":""}</p>
