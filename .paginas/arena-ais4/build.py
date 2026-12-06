@@ -68,6 +68,37 @@ rep(r"const ASKREF=\{.*?\};", 'const ASKREF={seg:"slides de Segurança do Pacien
 rep("(UFC Sobral, módulo 3)", "(Sobral, módulo Atenção Integral em Saúde 4: gestão, qualidade e segurança na APS)")
 rep("(UFC Sobral, módulo 3: Parasitologia, Microbiologia, Imunologia e Patologia)", "(Sobral, módulo Atenção Integral em Saúde 4: gestão, qualidade e segurança na APS)")
 
+
+# ---------- aba Apostila ----------
+rep('const AUTO_MENU=["home","room",', 'const AUTO_MENU=["apost","home","room",')
+rep('<button class="atlbtn" id="vtest">', '<button class="atlbtn" id="apo"><span style="font-size:2rem">📘</span><span><b>Apostila</b><span>O texto da apostila de revisão, feita a partir dos slides do módulo, por seção. Leia aqui e treine nas salas.</span></span></button>\n      <button class="atlbtn" id="vtest">')
+rep('$("#rol").onclick=startRoulette;', '$("#rol").onclick=startRoulette;$("#apo").onclick=()=>go({v:"apost"});')
+rep('${srPanel(a)}', '<button class="simbtn" id="apogo" style="--acc:var(--${a})"><span class="ic">📘</span><span><b>Apostila desta sala</b><span>As seções da apostila que esta sala cobra</span></span></button>\n    ${srPanel(a)}')
+rep('const gb=$("#gibi");', 'const ag=$("#apogo");if(ag)ag.onclick=()=>go({v:"apost",a});const gb=$("#gibi");')
+rep('  if(view.v==="atlas")return renderAtlasIndex();', '  if(view.v==="apost")return renderApost();\n  if(view.v==="atlas")return renderAtlasIndex();')
+rep('/* ---------- 🎯 simulado no formato de cada prova ---------- */', r"""/* ---------- 📘 aba Apostila ---------- */
+const APOROOM={seg:["s1"],ras:["s2","s5","s6"],ges:["s3","s4"],pol:["s6","s7"],ext:["s0"]};
+function renderApost(){const a=view.a,app=$("#app");S.ar=S.ar||{};const only=a?APOROOM[a]:null;const L=only?APOST.filter(x=>only.includes(x.id)):APOST;
+  app.innerHTML=topbar(a?AREAS[a].nome:"Mapa")+`<div class="apo" style="--acc:var(--${a||"ras"})"><h2 style="margin:.3rem 0 .2rem">📘 Apostila${a?" · "+esc(AREAS[a].nome):""}</h2>
+   <p class="hint">${a?"Só as seções que esta sala cobra.":"Apostila de revisão da APM-2, feita a partir dos slides do módulo."} Toque no título para abrir; ✓ marca o que você já abriu.${a==="ext"?" Esta sala usa literatura: a apostila só traz os ganchos mínimos (tabela \"Fora desta apostila\").":""}</p>
+   <div class="apoix">${L.map(x=>`<button data-go="${x.id}">${esc(x.h)}${S.ar[x.id]?" ✓":""}</button>`).join("")}</div>
+   ${L.map((x,j)=>`<details class="rs" id="ap-${x.id}" data-id="${x.id}" ${L.length===1||j===0?"open":""}><summary><span>${esc(x.h)}${S.ar[x.id]?" ✓":""}</span></summary><div class="rb2 apob">${x.html}</div></details>`).join("")}
+   <div class="row">${a?`<button class="btn" id="apoq">▶ Questões desta sala</button>`:`<button class="btn ghost" id="apoall">Voltar ao mapa</button>`}</div>
+   ${a?`<div class="row"><button class="btn ghost" id="apoall">Apostila inteira</button></div>`:""}</div>`;
+  $("#bk").onclick=()=>go(a?{v:"room",a}:{v:"home"});
+  const q=$("#apoq");if(q)q.onclick=()=>startMix(a);const al=$("#apoall");if(al)al.onclick=()=>go(a?{v:"apost"}:{v:"home"});
+  const mk=d=>{if(!S.ar[d.dataset.id]){S.ar[d.dataset.id]=1;save();}};
+  app.querySelectorAll("details.rs").forEach(d=>{if(d.open)mk(d);d.addEventListener("toggle",()=>{if(d.open)mk(d);});});
+  app.querySelectorAll(".apoix button").forEach(b=>b.onclick=()=>{const d=document.getElementById("ap-"+b.dataset.go);d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});});
+  app.querySelectorAll(".apob a").forEach(x=>{x.target="_blank";x.rel="noopener";});}
+
+/* ---------- 🎯 simulado no formato de cada prova ---------- */""")
+rep("</style>", """.apoix{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 .8rem}.apoix button{border:1.5px solid var(--acc);background:var(--panel);color:inherit;border-radius:99px;padding:.3rem .7rem;font:inherit;font-size:.85rem;cursor:pointer;text-align:left}
+.apob h3{font-size:1.05rem;margin:1rem 0 .3rem}.apob h4{font-size:.98rem;margin:.8rem 0 .2rem}.apob p{margin:.45rem 0;line-height:1.5}.apob ul,.apob ol{padding-left:1.2rem;margin:.3rem 0}.apob li{margin:.2rem 0}.apob li.tg{list-style:none;margin-left:-1.2rem}
+.atab{overflow-x:auto;margin:.5rem 0}.atab table{border-collapse:collapse;width:100%;font-size:.88rem}.atab th,.atab td{border:1px solid var(--line);padding:.35rem .5rem;vertical-align:top;text-align:left}.atab th{background:var(--chip)}.atab p{margin:0}
+.apob a{color:var(--acc);overflow-wrap:anywhere}
+</style>""")
+
 data = "\n".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(os.path.join(HERE, "d*.js"))))
 open(os.path.join(OUT, "data.js"), "w", encoding="utf-8").write(data)
 open(os.path.join(OUT, "tpl.html"), "w", encoding="utf-8").write(t)
