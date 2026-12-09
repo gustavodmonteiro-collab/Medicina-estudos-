@@ -233,6 +233,45 @@ details.man summary{font-size:1.02rem;display:flex;align-items:center;justify-co
 .ag.bad{background:var(--bad)} .ag.warn{background:var(--warn)} .ag.ok{background:var(--ok)} .ag.easy{background:var(--L)}
 .arq summary{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .arqn{font-family:var(--f-mono);font-size:.72rem;word-break:break-all}
+/* jogos e selo do ano */
+.ybadge{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--c,var(--pen));border-radius:10px;padding:3px 10px 3px 3px;background:var(--card);white-space:nowrap}
+.ybadge b{background:var(--c,var(--pen));color:var(--card);font:800 .9rem/1.2 var(--f-mono);padding:3px 7px;border-radius:7px}
+.ybadge span{font-size:.74rem;font-weight:600;color:var(--muted)}
+.ybadge.big b{font-size:1.2rem;padding:4px 9px}
+.ybadge.big span{font-size:.8rem}
+.ybadge.ap{--c:var(--gold)}
+.qhead .ybadge{flex:none}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hearts{color:var(--bad);font-size:1.25rem;letter-spacing:3px}
+.hearts i{font-style:normal}.hearts .off{opacity:.18}
+.gscore{font:800 1.3rem var(--f-mono)}
+.combo{font:700 .78rem var(--f-body);padding:4px 9px;border-radius:999px;background:var(--warn-soft);color:var(--warn)}
+.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.games{display:grid;gap:8px}
+.gcard{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;text-align:left;border:1px solid var(--line);border-left:4px solid var(--c);background:linear-gradient(90deg,var(--cs),var(--card) 45%);border-radius:var(--r);padding:16px;color:inherit}
+.gcard b{font:800 1.1rem var(--f-display)}
+.gico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:var(--card);font-size:1.15rem;letter-spacing:-1px}
+.lvl{display:flex;gap:16px;align-items:center;border-top:4px solid var(--gold)}
+.lvlnum{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px}
+.lvlnum b{font-size:2.2rem;line-height:1;color:var(--gold)}
+.stars{display:inline-flex;gap:1px;color:var(--line);font-size:1rem}
+.stars i{font-style:normal}.stars i.on{color:var(--gold)}
+.big .stars{font-size:3rem}
+.trail{display:flex;flex-direction:column;gap:8px}
+.tyear{display:grid;grid-template-columns:58px repeat(3,1fr);gap:6px;align-items:center}
+.tyear .yr{font:800 1.05rem var(--f-mono)}
+.fase{border:1px solid var(--line);border-radius:12px;padding:8px 4px;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.76rem;font-weight:600;min-height:52px}
+.fase.done{border-color:var(--gold);background:var(--warn-soft)}
+.fase:disabled{opacity:.45;cursor:not-allowed}
+.duel{display:grid;gap:10px}
+@media (min-width:600px){.duel{grid-template-columns:1fr 1fr}}
+.duelc{display:flex;flex-direction:column;gap:10px;text-align:left;color:inherit;font:inherit}
+.duelc:not(:disabled):hover{border-color:var(--pen)}
+.duelc.win{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.duelc.lose{opacity:.75}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -240,6 +279,7 @@ details.man summary{font-size:1.02rem;display:flex;align-items:center;justify-co
 <div class="tabs" id="tabs" hidden><nav>
   <a href="#inicio" data-tab="inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
   <a href="#treinar" data-tab="treinar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M12 6h8M12 12h8M12 18h8"/></svg>Treinar</a>
+  <a href="#jogos" data-tab="jogos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r=".8" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".8" fill="currentColor"/></svg>Jogos</a>
   <a href="#buscar" data-tab="buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</a>
   <a href="#anki" data-tab="anki"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="3" width="13" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/></svg>Anki</a>
   <a href="#apostas" data-tab="apostas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Apostas</a>
@@ -400,14 +440,14 @@ function groupStats(key){
 }
 
 /* ---------- rotas ---------- */
-const views = {inicio, treinar, questao, resultado, erros, desempenho, formulas, apostas, buscar, manual, anki, arquivos};
+const views = {inicio, treinar, jogos, jogo, questao, resultado, erros, desempenho, formulas, apostas, buscar, manual, anki, arquivos};
 function route(){
   const v = (location.hash||"#inicio").slice(1);
   const fn = views[v] || inicio;
   if(fn===questao && !S.sess){ location.hash="#treinar"; return; }
-  document.getElementById("tabs").hidden = fn===questao || (fn===anki && AQ && AQ.cur);
+  document.getElementById("tabs").hidden = fn===questao || fn===jogo || (fn===anki && AQ && AQ.cur);
   document.querySelectorAll("#tabs a").forEach(a => { if(a.dataset.tab===v){ a.setAttribute("aria-current","page"); const nv = a.parentElement; nv.scrollLeft = Math.max(0, a.offsetLeft - (nv.clientWidth - a.offsetWidth)/2); } else a.removeAttribute("aria-current"); });
-  accent(null); stopTimer(); fn(); window.scrollTo(0,0);
+  accent(null); stopTimer(); gStop(); fn(); window.scrollTo(0,0);
 }
 /* cor de destaque da tela = cor da área (como os cadernos) */
 function accent(a){ const st = document.body.style; if(a){ st.setProperty("--pen", `var(--${a})`); st.setProperty("--pen-soft", `var(--${a}-soft)`); } else { st.removeProperty("--pen"); st.removeProperty("--pen-soft"); } }
@@ -434,6 +474,7 @@ function inicio(){
     </section>
     ${(()=>{ const d = dueIds(); return d.length ? `<button class="card resume row between" id="revtoday" style="--c:var(--warn)"><div><div class="eyebrow">Revisão espaçada</div><h3 style="margin-top:4px">${d.length} ${d.length===1?"questão volta":"questões voltam"} hoje</h3><div class="muted small">Erros e acertos no chute, no dia certo de rever.</div></div><span class="btn primary small">Revisar</span></button>` : ""; })()}
     ${(()=>{ const A = ankiState(); const n = DECKS.filter(d=>A.on[d.id]).reduce((t,d)=>{ const k = counts(d.id); return t+k.nw+k.lr+k.rv; }, 0); return n ? `<a class="card resume row between" href="#anki" style="text-decoration:none;color:inherit"><div><div class="eyebrow">Anki</div><h3 style="margin-top:4px">${n} ${n===1?"carta":"cartas"} para hoje</h3><div class="muted small">Fórmulas, ideias-chave e os seus erros.</div></div><span class="btn small">Abrir</span></a>` : ""; })()}
+    ${(()=>{ const g = gState(); return `<a class="card resume row between" href="#jogos" style="text-decoration:none;color:inherit;--pen:var(--gold)"><div><div class="eyebrow">Jogos · nível ${gLevel(g.xp)}</div><h3 style="margin-top:4px">Sobrevivência, Duelo TRI e Jornada dos anos</h3><div class="muted small">Questões reais do ENEM, com o ano de cada uma.</div></div><span class="btn small">Jogar</span></a>`; })()}
     <div class="quick">
       <button class="btn primary" data-quick="10">Bloco rápido · 10</button>
       <button class="btn" data-quick="esc">Escalada TRI</button>
@@ -663,7 +704,7 @@ function questao(){
       ${sim || !answered ? `<div class="pace" id="pace" title="Ritmo: verde até 3 min, amarelo até 4 min"><i></i></div>` : ""}
       ${s.esc?`<div class="row between small"><span class="muted">Escalada TRI · nível atual</span><b class="num" style="color:var(--pen)">${Math.round(s.esc.L)}</b></div>`:""}
     </div>
-    <div class="qhead"><b>QUESTÃO ${q.n}</b><i></i><span class="eyebrow">${q.ap?"Aposta 2026":"ENEM "+q.y}</span></div>
+    <div class="qhead"><b>QUESTÃO ${q.n}</b><i></i>${yearBadge(q)}</div>
     ${q.ap?`<div class="card objbox stack tight" style="--c:var(--${q.a})"><div class="eyebrow">Objeto de conhecimento${q.disc&&q.ar==="CN"?" · "+esc(q.disc):""}</div><b>${esc(q.obj)}</b>${q.sub?`<span class="small">Subtópico: ${esc(q.sub)}</span>`:""}${q.eixo?`<span class="muted small">${esc(q.eixo)}</span>`:""}</div>`:""}
     <div class="row">
       <span class="tag areatag">${a.nome}</span>
@@ -979,8 +1020,8 @@ function desempenho(){
   $app.querySelector("#goal").onchange = e => { S.goal = Math.max(5, Math.min(300, +e.target.value||30)); save(); toast("Meta diária salva."); };
   $app.querySelector("#lang").onchange = e => { S.lang = e.target.value; save(); toast("Língua salva."); };
   const bk = $app.querySelector("#bk");
-  $app.querySelector("#copy").onclick = () => { bk.value = JSON.stringify({ans:S.ans, fav:S.fav, goal:S.goal, meta:S.meta, lang:S.lang, rev:S.rev, stats:S.stats, escBest:S.escBest, medals:S.medals, anki:S.anki}); bk.select(); (navigator.clipboard ? navigator.clipboard.writeText(bk.value).then(()=>toast("Copiado."), ()=>toast("Texto selecionado: copie manualmente.")) : toast("Texto selecionado: copie manualmente.")); };
-  $app.querySelector("#imp").onclick = () => { try{ const d = JSON.parse(bk.value); if(!d.ans) throw 0; for(const id in d.ans){ const mine = S.ans[id]||[]; const ts = new Set(mine.map(a=>a.t)); S.ans[id] = mine.concat(d.ans[id].filter(a=>!ts.has(a.t))).sort((a,b)=>a.t-b.t); } Object.assign(S.fav, d.fav||{}); for(const id in (d.rev||{})) if(!S.rev[id] || d.rev[id].due < S.rev[id].due) S.rev[id] = d.rev[id]; for(const a in (d.escBest||{})) S.escBest[a] = Math.max(S.escBest[a]||0, d.escBest[a]); S.stats = {revs: Math.max(S.stats.revs||0, (d.stats||{}).revs||0), provas: Math.max(S.stats.provas||0, (d.stats||{}).provas||0)}; Object.assign(S.medals, d.medals||{}); if(d.anki){ const A = ankiState(); for(const k in (d.anki.cards||{})) if(!A.cards[k] || (d.anki.cards[k].reps||0) > (A.cards[k].reps||0)) A.cards[k] = d.anki.cards[k]; Object.assign(A.mine, d.anki.mine||{}); } save(); toast("Progresso importado."); desempenho(); }catch(e){ toast("Código inválido. Cole o texto inteiro do backup."); } };
+  $app.querySelector("#copy").onclick = () => { bk.value = JSON.stringify({ans:S.ans, fav:S.fav, goal:S.goal, meta:S.meta, lang:S.lang, rev:S.rev, stats:S.stats, escBest:S.escBest, medals:S.medals, anki:S.anki, games:S.games}); bk.select(); (navigator.clipboard ? navigator.clipboard.writeText(bk.value).then(()=>toast("Copiado."), ()=>toast("Texto selecionado: copie manualmente.")) : toast("Texto selecionado: copie manualmente.")); };
+  $app.querySelector("#imp").onclick = () => { try{ const d = JSON.parse(bk.value); if(!d.ans) throw 0; for(const id in d.ans){ const mine = S.ans[id]||[]; const ts = new Set(mine.map(a=>a.t)); S.ans[id] = mine.concat(d.ans[id].filter(a=>!ts.has(a.t))).sort((a,b)=>a.t-b.t); } Object.assign(S.fav, d.fav||{}); for(const id in (d.rev||{})) if(!S.rev[id] || d.rev[id].due < S.rev[id].due) S.rev[id] = d.rev[id]; for(const a in (d.escBest||{})) S.escBest[a] = Math.max(S.escBest[a]||0, d.escBest[a]); S.stats = {revs: Math.max(S.stats.revs||0, (d.stats||{}).revs||0), provas: Math.max(S.stats.provas||0, (d.stats||{}).provas||0)}; Object.assign(S.medals, d.medals||{}); if(d.anki){ const A = ankiState(); for(const k in (d.anki.cards||{})) if(!A.cards[k] || (d.anki.cards[k].reps||0) > (A.cards[k].reps||0)) A.cards[k] = d.anki.cards[k]; Object.assign(A.mine, d.anki.mine||{}); } if(d.games){ const g = gState(); g.xp = Math.max(g.xp, d.games.xp||0); g.played = Math.max(g.played, d.games.played||0); for(const k in (d.games.best||{})) g.best[k] = Math.max(g.best[k]||0, d.games.best[k]); for(const k in (d.games.trilha||{})) g.trilha[k] = Math.max(g.trilha[k]||0, d.games.trilha[k]); } save(); toast("Progresso importado."); desempenho(); }catch(e){ toast("Código inválido. Cole o texto inteiro do backup."); } };
 }
 
 /* ---------- MÉTODO: revisão espaçada, certeza, causa do erro, mistura, escalada, conquistas ---------- */
@@ -1483,6 +1524,12 @@ function buscar(){
 
 /* ---------- MANUAL ---------- */
 const MANUAL = [
+  {id:"jogos", t:"Jogos", ico:"M6 9v6M3 12h6M15 10h.01M18 13h.01M7 5h10a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5v-4a5 5 0 0 1 5-5z", href:"#jogos", items:[
+    ["Sobrevivência", "Você tem **3 vidas**. Cada questão certa vale pontos pela dificuldade TRI oficial; acertos seguidos multiplicam os pontos (até ×3) e responder em até 90 segundos dá bônus. Cada erro custa uma vida."],
+    ["Duelo TRI", "Duas questões reais da mesma área, lado a lado: escolha a que foi **mais difícil** no ENEM. O gabarito é a dificuldade TRI do INEP. Serve para aprender a reconhecer, só de ler, o que pesa mais na nota."],
+    ["Jornada dos anos", "Um mapa com as provas de cada ano. Cada ano tem 3 fases (Fácil, Média, Difícil) de 5 questões daquele ENEM. Acerte 3 para ganhar 1 estrela, 4 para 2 e 5 para 3. A estrela abre a próxima fase; a fase Fácil abre o ano seguinte."],
+    ["O ano de cada questão", "Toda questão, nos jogos e no treino, traz o **selo do ano**: o ano em destaque, o dia da prova e o número da questão no caderno azul."],
+    ["Conta para o seu progresso", "As respostas dos jogos entram na nota estimada, no caderno de erros e na revisão espaçada, como no treino. XP e nível medem quanto você jogou."]]},
   {id:"comecar", t:"Primeiros passos", ico:"M5 12l5 5 9-11", items:[
     ["1. Ajuste suas metas", "No **Painel → Configurações**, escolha a língua estrangeira (inglês ou espanhol), a meta de nota (padrão: 800) e quantas questões quer fazer por dia. A meta de nota muda como o peso de cada questão é explicado."],
     ["2. Faça o primeiro bloco", "No **Início**, toque em **Bloco rápido · 10**. São 10 questões oficiais sorteadas de todas as áreas. Responda sem pressa: cada resposta alimenta a sua nota estimada."],
@@ -1588,6 +1635,256 @@ function manual(){
   $app.querySelectorAll("[data-mj]").forEach(c=>c.onclick=()=>{ const d = document.getElementById("m-"+c.dataset.mj); d.open = true; d.scrollIntoView({behavior:"smooth", block:"start"}); });
   if(S.manJump){ const d = document.getElementById("m-"+S.manJump); S.manJump = null; save(); if(d){ d.open = true; setTimeout(()=>d.scrollIntoView({block:"start"}), 30); } }
 }
+
+/* ---------- JOGOS: Sobrevivência, Duelo TRI e Jornada dos anos ---------- */
+let G = null, gTimer = null;
+function gStop(){ if(gTimer){ clearInterval(gTimer); gTimer = null; } }
+function gState(){ S.games = S.games || {}; const g = S.games; g.xp = g.xp||0; g.best = g.best||{}; g.trilha = g.trilha||{}; g.played = g.played||0; return g; }
+const gLevel = xp => Math.floor(Math.sqrt(xp/60)) + 1;
+const gLevelXp = l => 60*(l-1)*(l-1);
+const gPool = area => Q.filter(q => !isNull(q) && (!q.lg || q.lg===S.lang) && (!area || q.a===area));
+/* selo do ano: aparece em toda questão, nos jogos e no treino */
+function yearBadge(q, big){
+  if(q.ap) return `<span class="ybadge ap${big?" big":""}"><b>2026</b><span>Aposta · inédita · Q${q.n}</span></span>`;
+  return `<span class="ybadge${big?" big":""}" style="--c:${AREAS[q.a].c}" title="ENEM ${q.y}, ${q.d}º dia, questão ${q.n}"><b>${q.y}</b><span>ENEM · ${q.d}º dia · Q${q.n}</span></span>`;
+}
+function snippet(q, n){ n = n||230; const t = String(q.t||"").replace(/\s+/g," ").trim(); if(t.length<=n) return t; const k = t.lastIndexOf(" ", n); return t.slice(0, k>0?k:n).replace(/[\s.,;:…-]+$/,"") + "…"; }
+const stars = n => `<span class="stars" aria-label="${n} de 3 estrelas">${[1,2,3].map(k=>`<i class="${k<=n?"on":""}">★</i>`).join("")}</span>`;
+const FASES = [["Fácil", 0, 600], ["Média", 600, 700], ["Difícil", 700, 1e4]];
+const tStars = (y,k) => gState().trilha[y+"-"+k]||0;
+const tOpen = (y,k) => k ? tStars(y,k-1)>=1 : (y===YEARS[0] || tStars(y-1,0)>=1);
+function roundRobin(ids, n){
+  const by = {}; ids.forEach(id=>{ const a = BY[id].a; (by[a]=by[a]||[]).push(id); });
+  const ks = shuffle(Object.keys(by)), out = [];
+  while(out.length<n && ks.some(k=>by[k].length)) for(const k of ks){ if(by[k].length && out.length<n) out.push(by[k].shift()); }
+  return out;
+}
+function trilhaIds(y, k){
+  const [, lo, hi] = FASES[k];
+  let pool = gPool().filter(q=>q.y===y);
+  const comTri = pool.filter(q=>q.tri);
+  if(comTri.length) pool = comTri.filter(q=>{ const d = triInfo(q).dif; return d>=lo && d<hi; });
+  const ids = shuffle(pool.map(q=>q.id));
+  ids.sort((a,b)=>(S.ans[a]?1:0)-(S.ans[b]?1:0));
+  return roundRobin(ids, 5);
+}
+
+/* ---------- tela dos jogos ---------- */
+function jogos(){
+  const g = gState(), lv = gLevel(g.xp), x0 = gLevelXp(lv), x1 = gLevelXp(lv+1);
+  const area = S.garea || "";
+  const totSt = YEARS.reduce((t,y)=>t+[0,1,2].reduce((u,k)=>u+tStars(y,k),0),0);
+  const chip = (val,on,txt) => `<button class="chip" data-ga="${val}" aria-pressed="${on}">${txt}</button>`;
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Jogos</div><h1>Aprenda jogando com as questões reais</h1>
+      <p class="muted small">Todas as questões dos jogos são do ENEM, com o ano de cada uma sempre visível. O que você responde aqui conta para a nota estimada, o caderno de erros e a revisão espaçada.</p></div>
+    <section class="card lvl">
+      <div class="lvlnum"><span class="eyebrow">Nível</span><b class="num">${lv}</b></div>
+      <div class="stack tight" style="flex:1;min-width:0"><div class="row between"><b>${g.xp} XP</b><span class="muted small num">faltam ${x1-g.xp} para o nível ${lv+1}</span></div>
+        <div class="bar" style="height:8px"><i style="width:${pct(g.xp-x0, x1-x0)}%"></i></div>
+        <span class="muted small">${g.played} ${g.played===1?"partida":"partidas"} · ${totSt}/${YEARS.length*9} estrelas na Jornada</span></div>
+    </section>
+    <fieldset><legend class="eyebrow">Área (Sobrevivência e Duelo)</legend><div class="row">${chip("",!area,"Todas")}${Object.entries(AREAS).map(([k,a])=>chip(k,area===k,`<span class="area-dot" style="--c:${a.c}"></span> ${a.nome}`)).join("")}</div></fieldset>
+    <div class="games">
+      <button class="gcard" data-game="surv" style="--c:var(--bad);--cs:var(--bad-soft)">
+        <span class="gico" aria-hidden="true">♥♥♥</span><span class="stack tight"><b>Sobrevivência</b>
+        <span class="muted small">3 vidas. Cada acerto vale pela dificuldade TRI, com bônus de sequência e de rapidez. Até onde você chega?</span>
+        <span class="small num">${g.best.surv?`Recorde: ${g.best.surv} pts`:"Sem recorde ainda"}</span></span></button>
+      <button class="gcard" data-game="duelo" style="--c:var(--L);--cs:var(--L-soft)">
+        <span class="gico" aria-hidden="true">⚔</span><span class="stack tight"><b>Duelo TRI</b>
+        <span class="muted small">Duas questões reais lado a lado: qual foi mais difícil no ENEM? Treina o olho para o que a TRI pesa. 10 rodadas.</span>
+        <span class="small num">${g.best.duelo?`Recorde: ${g.best.duelo} pts`:"Sem recorde ainda"}</span></span></button>
+    </div>
+    <section class="stack tight">
+      <div class="row between"><h2>Jornada dos anos</h2><span class="muted small num">${totSt}/${YEARS.length*9} ★</span></div>
+      <p class="muted small">Atravesse as provas de ${YEARS[0]} a ${YEARS[YEARS.length-1]}. Cada ano tem 3 fases de 5 questões daquele ENEM, separadas pela dificuldade TRI oficial. Acerte 3 de 5 para ganhar estrela e abrir a próxima fase; a fase Fácil abre o ano seguinte.${YEARS.includes(2026)?" O ENEM 2026 ainda não tem TRI: as fases dele são sorteadas.":""}</p>
+      <div class="trail">${YEARS.map(y=>`<div class="tyear"><span class="yr">${y}</span>${FASES.map(([nm],k)=>{ const op = tOpen(y,k), st = tStars(y,k); return `<button class="fase ${st?"done":""}" data-tri="${y}|${k}" ${op?"":"disabled"} aria-label="ENEM ${y}, fase ${nm}${op?"":", bloqueada"}">${op?stars(st):"🔒"}<span>${nm}</span></button>`; }).join("")}</div>`).join("")}</div>
+    </section>
+  </div>`;
+  $app.querySelectorAll("[data-ga]").forEach(b=>b.onclick=()=>{ S.garea = b.dataset.ga; save(); jogos(); });
+  $app.querySelector('[data-game="surv"]').onclick = () => startSurv(area);
+  $app.querySelector('[data-game="duelo"]').onclick = () => startDuelo(area);
+  $app.querySelectorAll("[data-tri]").forEach(b=>b.onclick=()=>{ const [y,k] = b.dataset.tri.split("|").map(Number); startTrilha(y,k); });
+}
+
+/* ---------- início de cada jogo ---------- */
+function startSurv(area){
+  const pool = gPool(area), nv = pool.filter(q=>!S.ans[q.id]);
+  const ids = shuffle((nv.length>=30?nv:pool).map(q=>q.id)).slice(0,80);
+  if(!ids.length) return toast("Nenhuma questão disponível.");
+  G = {kind:"surv", title:"Sobrevivência"+(area?" · "+AREAS[area].nome:""), area, ids, i:0, lives:3, score:0, combo:0, maxCombo:0, res:[]};
+  go("#jogo");
+}
+function startTrilha(y, k){
+  const ids = trilhaIds(y, k);
+  if(ids.length<3) return toast("Poucas questões nesta fase.");
+  G = {kind:"trilha", title:`Jornada · ENEM ${y} · ${FASES[k][0]}`, y, k, ids, i:0, score:0, combo:0, maxCombo:0, res:[]};
+  go("#jogo");
+}
+function startDuelo(area){
+  const pool = shuffle(gPool(area).filter(q=>q.tri));
+  const pairs = [], used = new Set();
+  for(const q of pool){
+    if(pairs.length>=10) break; if(used.has(q.id)) continue;
+    const d = triInfo(q).dif;
+    const o = pool.find(r=>r.a===q.a && !used.has(r.id) && r.id!==q.id && Math.abs(triInfo(r).dif-d)>=80);
+    if(!o) continue; used.add(q.id); used.add(o.id); pairs.push(Math.random()<.5?[q.id,o.id]:[o.id,q.id]);
+  }
+  if(pairs.length<3) return toast("Poucas questões com TRI nessa área.");
+  G = {kind:"duelo", title:"Duelo TRI"+(area?" · "+AREAS[area].nome:""), area, pairs, i:0, score:0, streak:0, maxStreak:0, res:[]};
+  go("#jogo");
+}
+
+/* ---------- partida ---------- */
+function jogo(){
+  gStop();
+  if(!G) return go("#jogos");
+  if(G.over) return gameOver();
+  if(G.kind==="duelo") return duelo();
+  const q = BY[G.ids[G.i]]; accent(q.a);
+  const t = triInfo(q), r = G.ans!=null ? G.res[G.res.length-1] : null;
+  const tot = G.kind==="trilha" ? G.ids.length : null;
+  const hud = G.kind==="surv"
+    ? `<span class="hearts" aria-label="${G.lives} vidas">${[0,1,2].map(k=>`<i class="${k<G.lives?"":"off"}">♥</i>`).join("")}</span>`
+    : `<span class="num" style="font-weight:600">${G.i+1}<span class="muted">/${tot}</span></span>`;
+  const ansHtml = LET.split("").map((L,k)=>{ let c = "ans";
+    if(r){ if(L===q.g) c+=" right"; else if(G.ans===k) c+=" wrong"; }
+    return `<button class="${c}" data-gk="${k}" ${r?"disabled":""} aria-label="Alternativa ${L}"><span class="bub">${L}</span></button>`; }).join("");
+  $app.innerHTML = `<div class="wrap stack" style="padding-top:0">
+    <div class="qbar">
+      <div class="hud"><button class="btn ghost small" id="gexit">✕ Sair</button>${hud}
+        <span class="row" style="gap:6px">${G.combo>=2?`<span class="combo">${G.combo}× seguidas</span>`:""}<span class="gscore num" id="gsc">${G.score}</span></span></div>
+      ${tot?`<div class="prog"><i style="width:${pct(G.i+(r?1:0),tot)}%"></i></div>`:""}
+      ${r?"":`<div class="pace" id="gpace"><i></i></div>`}
+    </div>
+    <div class="row between"><span class="eyebrow">${esc(G.title)}</span><span class="num muted small" id="gclock">0:00</span></div>
+    <div class="row">${yearBadge(q, true)}<span class="tag areatag">${AREAS[q.a].nome}</span><span class="tag">${esc(q.s)}</span>${t?`<span class="tag">TRI ${Math.round(t.dif)} · ${t.nivel}</span>`:""}</div>
+    <div class="sheet-img loading" id="gimg">Carregando a questão do ENEM ${q.y}…</div>
+    <div class="answers ${r&&!r.ok?"shake":""}">${ansHtml}</div>
+    ${r?`<div class="verdict ${r.ok?"ok":"bad"} pop">${r.ok?`Certa! <span class="num">+${r.pts}</span>${r.mult>1?` <span class="tag">×${r.mult} sequência</span>`:""}${r.fast?` <span class="tag">rápida</span>`:""}`:`Gabarito: ${q.g}.${G.kind==="surv"?` Você perdeu uma vida${G.lives?"":" e o jogo acabou"}.`:""}`}<span class="muted num" style="margin-left:auto;font-weight:500">${fmtT(r.sec)}</span></div>
+      <details class="card"><summary>Ver explicação da questão (ENEM ${q.y} · Q${q.n})</summary><div style="margin-top:12px">${expCard(q, G.ans)}</div></details>`:""}
+  </div>
+  <div class="dock"><div class="in" style="grid-template-columns:1fr">
+    ${r?`<button class="btn primary" id="gnext">${gEnds()?"Ver resultado":"Próxima questão"}</button>`:`<button class="btn primary" disabled>Toque numa alternativa</button>`}
+  </div></div>`;
+  qImage(q, $app.querySelector("#gimg"));
+  $app.querySelector("#gexit").onclick = () => { if(G.res.length && !confirm("Sair da partida? O que já respondeu fica salvo.")) return; G = null; go("#jogos"); };
+  $app.querySelectorAll("[data-gk]").forEach(b=>b.onclick=()=>gAnswer(q, +b.dataset.gk));
+  $app.querySelector("#gnext")?.addEventListener("click", gNext);
+  if(!r){
+    G.qt = G.qt || Date.now();
+    const el = $app.querySelector("#gclock"), pb = $app.querySelector("#gpace i");
+    const tick = () => { const s = (Date.now()-G.qt)/1000; el.textContent = fmtT(s); if(pb){ pb.style.width = Math.min(100, s/180*100)+"%"; pb.style.background = s<=90 ? "var(--ok)" : s<=180 ? "var(--warn)" : "var(--bad)"; } };
+    tick(); gTimer = setInterval(tick, 1000);
+  } else $app.querySelector("#gclock").textContent = fmtT(r.sec);
+}
+const gEnds = () => G.kind==="surv" ? (!G.lives || G.i>=G.ids.length-1) : G.i>=G.ids.length-1;
+function gAnswer(q, k){
+  gStop();
+  const sec = (Date.now()-(G.qt||Date.now()))/1000, ok = LET[k]===q.g, t = triInfo(q);
+  record(q, k, sec);
+  let pts = 0, mult = 1, fast = false;
+  if(ok){
+    G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo);
+    mult = [1,1,1.5,2,2.5,3][Math.min(G.combo,5)];
+    fast = sec<=90;
+    pts = Math.round(((t ? Math.max(50, Math.round(t.dif/5)) : 120) * mult + (fast?50:sec<=180?20:0)));
+    G.score += pts;
+  } else { G.combo = 0; if(G.kind==="surv") G.lives--; }
+  G.ans = k; G.res.push({id:q.id, ok, pts, mult, fast, sec:Math.round(sec), p:k});
+  save(); checkMedals(); const y = window.scrollY; jogo(); window.scrollTo(0,y);
+  setTimeout(()=>document.querySelector(".verdict")?.scrollIntoView({behavior:"smooth", block:"center"}), 60);
+}
+function gNext(){
+  if(gEnds()) return gFinish();
+  G.i++; G.ans = null; G.qt = 0; jogo(); window.scrollTo(0,0);
+}
+function gFinish(){
+  const g = gState(), lv0 = gLevel(g.xp);
+  const okN = G.res.filter(r=>r.ok).length;
+  const xp = Math.round(G.score/10) + G.res.length*2;
+  g.xp += xp; g.played++; G.xp = xp;
+  if(G.kind==="trilha"){
+    const st = okN>=5 ? 3 : okN>=4 ? 2 : okN>=3 ? 1 : 0, key = G.y+"-"+G.k;
+    G.stars = st; G.newBest = st > (g.trilha[key]||0); g.trilha[key] = Math.max(g.trilha[key]||0, st);
+  } else { G.newBest = G.score > (g.best[G.kind]||0); g.best[G.kind] = Math.max(g.best[G.kind]||0, G.score); }
+  G.lvUp = gLevel(g.xp) > lv0 ? gLevel(g.xp) : 0;
+  G.over = true; save(); jogo(); window.scrollTo(0,0);
+}
+
+/* ---------- Duelo TRI ---------- */
+function duelo(){
+  const [ia, ib] = G.pairs[G.i], A = BY[ia], B = BY[ib];
+  accent(A.a);
+  const da = triInfo(A).dif, db = triInfo(B).dif, harder = da>db ? ia : ib;
+  const r = G.pick ? G.res[G.res.length-1] : null;
+  const card = (q, d) => { const cls = r ? (q.id===harder ? "win" : "lose") : "";
+    return `<button class="card duelc ${cls}" data-dp="${q.id}" ${r?"disabled":""}>
+      <span class="row between">${yearBadge(q)}<span class="tag">${esc(q.s)}</span></span>
+      <span class="exp small">${esc(snippet(q))}</span>
+      ${r?`<span class="stack tight"><span class="row between"><b class="num">TRI ${Math.round(d)}</b><span class="small">${q.id===harder?"Mais difícil":"Mais fácil"}${G.pick===q.id?" · sua escolha":""}</span></span>
+        <span class="bar" style="--c:${q.id===harder?"var(--ok)":"var(--muted)"}"><i style="width:${Math.min(100,Math.max(4,(d-300)/7))}%"></i></span></span>`:""}
+    </button>`; };
+  $app.innerHTML = `<div class="wrap stack" style="padding-top:0">
+    <div class="qbar"><div class="hud"><button class="btn ghost small" id="gexit">✕ Sair</button><span class="num" style="font-weight:600">${G.i+1}<span class="muted">/${G.pairs.length}</span></span>
+      <span class="row" style="gap:6px">${G.streak>=2?`<span class="combo">${G.streak}× seguidas</span>`:""}<span class="gscore num">${G.score}</span></span></div>
+      <div class="prog"><i style="width:${pct(G.i+(r?1:0),G.pairs.length)}%"></i></div></div>
+    <div class="stack tight"><div class="eyebrow">${esc(G.title)} · ${AREAS[A.a].nome}</div><h2>Qual destas foi mais difícil no ENEM?</h2>
+      <p class="muted small">Pense em quantos conceitos a questão exige, no tamanho do raciocínio e na força das alternativas erradas. O gabarito é a dificuldade TRI oficial do INEP.</p></div>
+    <div class="duel">${card(A,da)}${card(B,db)}</div>
+    ${r?`<div class="verdict ${r.ok?"ok":"bad"} pop">${r.ok?`Isso! <span class="num">+${r.pts}</span>`:"Não foi dessa vez."} Diferença: <span class="num">${Math.abs(Math.round(da-db))}</span> pontos na escala do ENEM.</div>
+      <div class="row"><button class="btn small" data-dq="${ia}">Resolver a do ENEM ${A.y}</button><button class="btn small" data-dq="${ib}">Resolver a do ENEM ${B.y}</button></div>`:""}
+  </div>
+  <div class="dock"><div class="in" style="grid-template-columns:1fr">
+    ${r?`<button class="btn primary" id="gnext">${G.i>=G.pairs.length-1?"Ver resultado":"Próximo duelo"}</button>`:`<button class="btn primary" disabled>Toque na questão mais difícil</button>`}
+  </div></div>`;
+  $app.querySelector("#gexit").onclick = () => { G = null; go("#jogos"); };
+  $app.querySelectorAll("[data-dp]").forEach(b=>b.onclick=()=>{
+    const ok = b.dataset.dp===harder; G.pick = b.dataset.dp;
+    let pts = 0; if(ok){ G.streak++; G.maxStreak = Math.max(G.maxStreak, G.streak); pts = 100 + 20*Math.min(G.streak-1, 5); G.score += pts; } else G.streak = 0;
+    G.res.push({ok, pts, pair:[ia,ib]}); duelo();
+    setTimeout(()=>document.querySelector(".verdict")?.scrollIntoView({behavior:"smooth", block:"center"}), 60); });
+  $app.querySelectorAll("[data-dq]").forEach(b=>b.onclick=()=>startSess([b.dataset.dq], "treino", "Questão do duelo"));
+  $app.querySelector("#gnext")?.addEventListener("click", ()=>{ if(G.i>=G.pairs.length-1) return gFinish(); G.i++; G.pick = null; duelo(); window.scrollTo(0,0); });
+}
+
+/* ---------- fim de partida ---------- */
+function gameOver(){
+  const okN = G.res.filter(r=>r.ok).length, n = G.res.length;
+  const wrong = G.kind==="duelo" ? [] : G.res.filter(r=>!r.ok).map(r=>r.id);
+  const isT = G.kind==="trilha";
+  const head = isT
+    ? `<div class="big">${stars(G.stars)}</div><p>${G.stars ? (G.stars===3?"Fase perfeita!":"Fase concluída.") : "Faltou pouco: acerte 3 de 5 para ganhar a estrela."} ${okN}/${n} certas.</p>`
+    : `<div class="big num">${G.score}</div><p class="muted">pontos · ${okN}/${n} ${G.kind==="duelo"?"duelos certos":"certas"}${G.kind==="surv"?` · melhor sequência: ${G.maxCombo}`:` · melhor sequência: ${G.maxStreak}`}</p>`;
+  const list = G.kind==="duelo"
+    ? G.res.map(r=>{ const [a,b] = r.pair.map(id=>BY[id]); return `<div class="li" style="grid-template-columns:auto 1fr"><span class="mark ${r.ok?"ok":"bad"}">${r.ok?"✓":"✕"}</span><span class="row" style="gap:6px">${yearBadge(a)}<span class="muted small">vs</span>${yearBadge(b)}</span></div>`; }).join("")
+    : G.res.map(r=>{ const q = BY[r.id]; return `<button class="li" data-gq="${r.id}"><span class="mark ${r.ok?"ok":"bad"}">${LET[r.p]}</span><span class="stack tight" style="min-width:0;gap:4px">${yearBadge(q)}<span class="snip muted">${esc(q.s)}</span></span><span class="num muted">${r.ok?"+"+r.pts:q.g}</span></button>`; }).join("");
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="eyebrow">${esc(G.title)} · fim de jogo</div>
+    <section class="card hero stack tight pop" style="text-align:center;align-items:center">
+      ${head}
+      <div class="row" style="justify-content:center"><span class="tag">+${G.xp} XP</span>${G.newBest&&(G.score||G.stars)?`<span class="tag ap">Novo recorde!</span>`:""}${G.lvUp?`<span class="tag areatag">Nível ${G.lvUp}!</span>`:""}</div>
+    </section>
+    <section class="card"><h2 style="margin-bottom:8px">${G.kind==="duelo"?"Os duelos":"As questões, com o ano de cada uma"}</h2><div class="list">${list}</div></section>
+    ${wrong.length?`<button class="btn block" id="gwrong">Revisar as ${wrong.length} erradas com explicação</button>`:""}
+    <div class="quick"><button class="btn primary" id="gagain">${isT&&G.stars&&G.k<2?"Próxima fase":"Jogar de novo"}</button><a class="btn" href="#jogos">Jogos</a></div>
+  </div>`;
+  if(G.lvUp) toast(`Subiu para o nível ${G.lvUp}!`);
+  $app.querySelectorAll("[data-gq]").forEach(b=>b.onclick=()=>startSess([b.dataset.gq],"treino","Questão do jogo"));
+  $app.querySelector("#gwrong")?.addEventListener("click", ()=>startSess(wrong,"treino","Erradas do jogo"));
+  $app.querySelector("#gagain").onclick = () => {
+    const g = G;
+    if(g.kind==="surv") startSurv(g.area); else if(g.kind==="duelo") startDuelo(g.area);
+    else if(g.stars && g.k<2) startTrilha(g.y, g.k+1); else startTrilha(g.y, g.k);
+  };
+}
+document.addEventListener("keydown", e => {
+  if(location.hash!=="#jogo" || !G || e.target.matches("input,textarea")) return;
+  const k = e.key.toUpperCase();
+  if(G.kind!=="duelo" && k.length===1 && LET.includes(k)) $app.querySelector(`[data-gk="${LET.indexOf(k)}"]`)?.click();
+  else if(G.kind==="duelo" && (e.key==="1"||e.key==="2")) $app.querySelectorAll("[data-dp]")[+e.key-1]?.click();
+  else if(e.key==="Enter") $app.querySelector("#gnext")?.click();
+});
 
 /* ---------- carga ---------- */
 async function getJSON(url, onProgress){
