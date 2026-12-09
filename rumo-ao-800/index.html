@@ -290,6 +290,12 @@ details.man summary{font-size:1.02rem;display:flex;align-items:center;justify-co
 .mis.on .mico{background:var(--ok);border-color:var(--ok)}
 .rdots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
 .rdots i{width:12px;height:12px;border-radius:50%;background:var(--pen)}
+.flipcard{cursor:pointer;transform-origin:center;will-change:transform}
+.flipcard.flip-out{animation:flipout .19s ease-in forwards}
+.flipcard.flip-in{animation:flipin .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes flipout{to{transform:perspective(1200px) rotateY(90deg);opacity:.6}}
+@keyframes flipin{from{transform:perspective(1200px) rotateY(-90deg);opacity:.6}to{transform:perspective(1200px) rotateY(0);opacity:1}}
+.fliphint{font-size:.78rem;font-weight:600;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -348,7 +354,7 @@ function md(src){
   let s = esc(src);
   s = s.replace(/&lt;(\/?)(sub|sup)&gt;/g, "<$1$2>");
   s = s.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
-  s = s.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s.,;:)!?]|$)/g, "$1<em>$2</em>");
+  s = s.replace(/(^|[\s(«“"'])\*([^*\n]+)\*(?=[\s.,;:)!?»”"']|$)/g, "$1<em>$2</em>");
   const isLi = l => /^\s*[-•] /.test(l);
   return s.split(/\n{2,}/).map(p => {
     const out = []; let txt = [], li = [];
@@ -1337,7 +1343,7 @@ function ankiNextCard(){
   if(!cid){ const pickRev = AQ.rev.length && (!AQ.nw.length || Math.random() < AQ.rev.length/(AQ.rev.length+AQ.nw.length)); cid = pickRev ? AQ.rev.shift() : AQ.nw.shift() || null; }
   else AQ.learn.splice(AQ.learn.indexOf(cid),1);
   if(!cid && AQ.learn.length && A.cards[AQ.learn[0]].due - now < 20*MIN){ cid = AQ.learn.shift(); }
-  AQ.cur = cid; AQ.show = false;
+  AQ.cur = cid; AQ.show = false; AQ.face = "front"; AQ.anim = "";
 }
 function ankiStudy(){
   const A = ankiState();
@@ -1357,24 +1363,45 @@ function ankiStudy(){
   const opts = [0,1,2,3].map(g=>({g, c:ankiNext(c, g)}));
   const names = ["Errei","Difícil","Bom","Fácil"], cls = ["bad","warn","ok","easy"];
   document.body.style.setProperty("--pen", f.c);
+  /* verso: resposta + explicação completa (cartas de questão) */
+  const dk0 = cid.split(":")[0], e0 = EXP[cid.slice(2)];
+  let backHtml = f.back;
+  if(["x","a","e"].includes(dk0)){
+    const ex = e0 && e0.resolucao ? `<div class="stack tight"><div class="eyebrow">Explicação${e0.tema?" · "+esc(e0.tema):""}</div><div class="exp small">${md(e0.resolucao)}</div></div>`
+      : `<p class="muted small">A explicação completa desta questão ainda está sendo escrita.</p>`;
+    const cut = backHtml.indexOf("</div></div>");
+    backHtml = cut>=0 ? backHtml.slice(0, cut+12) + ex + backHtml.slice(cut+12) : ex + backHtml;
+  }
+  const back = AQ.face==="back";
   $app.innerHTML = `<div class="wrap stack" style="padding-top:0">
     <div class="qbar"><div class="row between"><button class="btn ghost small" id="aexit">✕ Sair</button><span class="small muted num">${AQ.done} feitas · ${left} na fila</span><span class="tag">${isNew?"Nova":c.q==="l"?"Aprendendo":"Revisão"}</span></div></div>
     <div class="eyebrow" style="color:${f.c}">${esc(f.tag)}</div>
-    <section class="card stack acard" style="border-top:5px solid ${f.c}">
-      ${f.img && !f.imgOpt ? `<div class="sheet-img loading" id="aimg">Carregando a questão…</div>` : ""}
+    <section class="card stack acard flipcard ${AQ.anim||""}" id="acard" style="border-top:5px solid ${f.c}" tabindex="0" role="button" aria-label="${back?"Verso da carta: resposta e explicação. Toque para ver a frente.":"Frente da carta. Toque para virar."}">
+      ${back ? `<div class="row between"><span class="eyebrow" style="color:${f.c}">Verso · resposta e explicação</span><span class="fliphint">↺ ver a frente</span></div>${backHtml}`
+      : `${f.img && !f.imgOpt ? `<div class="sheet-img loading" id="aimg">Carregando a questão…</div>` : ""}
       ${f.front}
       ${f.img && f.imgOpt ? `<details id="aimgd"><summary class="muted small">Ver a questão</summary><div class="sheet-img loading" id="aimg" style="margin-top:8px">Carregando…</div></details>` : ""}
-      ${AQ.show ? `<hr class="asep">${f.back}` : ""}
+      <span class="fliphint" style="align-self:center">↻ Toque na carta para virar</span>`}
     </section>
   </div>
   <div class="dock"><div class="in" style="grid-template-columns:1fr">
     ${AQ.show ? `<div class="agrades">${opts.map(o=>`<button class="btn ag ${cls[o.g]}" data-g="${o.g}"><b>${names[o.g]}</b><small>${ivlTxt(o.c)}</small></button>`).join("")}</div>`
-      : `<button class="btn primary" id="ashow">Mostrar resposta</button>`}
+      : `<button class="btn primary" id="ashow">Virar a carta</button>`}
   </div></div>`;
   const im = $app.querySelector("#aimg");
   if(im){ if(f.imgOpt) $app.querySelector("#aimgd").addEventListener("toggle", ()=>{ if(im.classList.contains("loading")) qImage(f.img, im); }, {once:true}); else qImage(f.img, im); }
   $app.querySelector("#aexit").onclick = () => { AQ = null; accent(null); anki(); };
-  $app.querySelector("#ashow")?.addEventListener("click", () => { AQ.show = true; const y = window.scrollY; ankiStudy(); window.scrollTo(0,y); });
+  const card = $app.querySelector("#acard");
+  const flip = () => {
+    if(card.classList.contains("flip-out")) return;
+    card.classList.remove("flip-in"); card.classList.add("flip-out");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => { if(!AQ || AQ.cur!==cid) return; AQ.face = AQ.face==="back" ? "front" : "back"; AQ.show = true; AQ.anim = "flip-in"; ankiStudy(); AQ.anim = ""; window.scrollTo(0,0); }, reduce ? 0 : 190);
+  };
+  AQ.flip = flip;
+  card.addEventListener("click", e => { if(e.target.closest("details,summary,a,button")) return; flip(); });
+  card.addEventListener("keydown", e => { if(e.key===" " || e.key==="Enter"){ e.preventDefault(); flip(); } });
+  $app.querySelector("#ashow")?.addEventListener("click", flip);
   $app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ const g = +b.dataset.g;
     if(isNew){ const dk = cid.split(":")[0], t = today(); A.nd[t] = A.nd[t]||{}; A.nd[t][dk] = (A.nd[t][dk]||0)+1; for(const k in A.nd) if(k!==t) delete A.nd[k]; }
     A.cards[cid] = opts[g].c; AQ.done++; if(g===0) AQ.again++;
@@ -1382,6 +1409,12 @@ function ankiStudy(){
     S.stats = S.stats||{}; S.stats.anki = (S.stats.anki||0)+1;
     save(); checkMedals(); ankiNextCard(); ankiStudy(); window.scrollTo(0,0); });
 }
+
+document.addEventListener("keydown", e => {
+  if(location.hash!=="#anki" || !AQ || !AQ.cur || e.target.matches("input,textarea,#acard")) return;
+  if(e.key===" "){ e.preventDefault(); AQ.flip && AQ.flip(); }
+  else if(AQ.show && ["1","2","3","4"].includes(e.key)) $app.querySelector(`[data-g="${+e.key-1}"]`)?.click();
+});
 
 /* ---------- ARQUIVOS ---------- */
 let ARQ = null;
@@ -1603,7 +1636,7 @@ const MANUAL = [
     ["Filtros", "Área (incluindo Apostas 2026), ano, situação (inéditas, que errei, que acertei, favoritas) e **com explicação**. Funcionam também sem digitar nada."],
     ["Resultados", "Os mais relevantes vêm primeiro (tema da explicação vale mais que uma palavra solta no texto). Cada resultado mostra o trecho com a palavra destacada, a dificuldade TRI e o seu histórico: **✓** acertou, **✗** errou, **·** ainda não fez. Toque para abrir a questão, ou em **Treinar** para fazer até 60 resultados em sequência."]]},
   {id:"anki", t:"Anki", href:"#anki", ico:"M7 3h13v16H7zM4 7v12a2 2 0 0 0 2 2h10", items:[
-    ["O que é", "Cartões de memorização com o mesmo agendamento do Anki. Você vê a frente, tenta lembrar, toca em **Mostrar resposta** e diz como foi: **Errei**, **Difícil**, **Bom** ou **Fácil**. Embaixo de cada botão aparece quando a carta volta."],
+    ["O que é", "Cartões de memorização com o mesmo agendamento do Anki. Você vê a frente, tenta lembrar, toca na carta para **virá-la**: o verso mostra a resposta e a explicação completa. Depois diga como foi: **Errei**, **Difícil**, **Bom** ou **Fácil**. Embaixo de cada botão aparece quando a carta volta."],
     ["Baralhos", "- **Fórmulas**: nome da fórmula na frente; expressão, quando usar e pegadinhas no verso.\n- **Ideias-chave do ENEM**: o tema de cada questão explicada; no verso, a resposta direta e a dica. Dá para abrir a questão em **Ver a questão**.\n- **Meus erros**: toda questão que você já errou, com a imagem da prova na frente e, no verso, o gabarito, a explicação e o que você pensou quando errou. Cresce sozinho.\n- **Apostas 2026**: os comentários das questões do curso (desligado por padrão).\n- **Minhas cartas**: as que você escreve em **Nova carta**."],
     ["Os números", "Ao lado de cada baralho: **azul** = novas de hoje, **vermelho** = em aprendizado, **verde** = revisões vencidas. Marque ✓ nos baralhos que entram no **Estudar agora**, ou toque no nome para estudar só um."],
     ["Como os intervalos funcionam", "Carta nova passa por dois passos curtos (1 e 10 minutos). Depois de **Bom**, volta em 1 dia; **Fácil** pula para 4 dias. A cada revisão certa o intervalo multiplica (cerca de 2,5×): 1, 3, 8, 20 dias… **Difícil** cresce pouco; **Errei** faz a carta reaprender e encurta o intervalo."],

@@ -9,7 +9,7 @@ App de estudo para o ENEM (questões oficiais 2018–2026, nota TRI, jogos, apos
 | Artefato | **Rumo ao 800** |
 | Link | https://claude.ai/artifact/9vrfyikmUkQeWLGH4cqXQ4 |
 | Slug | `484e23fc-448a-473e-beee-3e03cda84381` |
-| Versão sincronizada | `1796775874-ced1` |
+| Versão sincronizada | `1796775972-5e73` |
 | Visibilidade | pública |
 
 Esta pasta espelha os arquivos do artefato (mesmos caminhos servidos). Os arquivos foram conferidos por SHA-256 com a versão acima.
