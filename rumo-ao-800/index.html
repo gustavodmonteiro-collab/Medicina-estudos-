@@ -1,0 +1,1624 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rumo ao 800</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#A8472A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: app de uma coluna (máx. 720px), abas fixas embaixo. Questões são o recorte fiel da prova oficial (caderno azul). */
+:root{
+  --paper:#F5F1E7; --card:#FFFDF8; --ink:#1F1B16; --muted:#6B6458; --line:#E4DCCB; --gold:#C9AE5A;
+  --pen:#A8472A; --pen-soft:#F6E4DC; --ok:#2F6B4F; --ok-soft:#E1EEE6; --bad:#B4352A; --bad-soft:#F8E1DC; --warn:#946A10; --warn-soft:#F5EBCF;
+  --L:#2A4D80; --H:#A8472A; --N:#2F6B4F; --M:#6A3D8F;
+  --L-soft:#E2E9F4; --H-soft:#F6E4DC; --N-soft:#E1EEE6; --M-soft:#ECE3F3; --sheet:#FFFFFF;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#15130F; --card:#201D18; --ink:#F1ECE2; --muted:#ABA393; --line:#3A352C; --gold:#B39A4C;
+  --pen:#E8957A; --pen-soft:#3C2219; --ok:#6FC49B; --ok-soft:#173226; --bad:#FF8A7A; --bad-soft:#3D1D19; --warn:#E3B44E; --warn-soft:#3A2E12;
+  --L:#8FB0E8; --H:#E8957A; --N:#6FC49B; --M:#B993DE;
+  --L-soft:#1C2A40; --H-soft:#3C2219; --N-soft:#173226; --M-soft:#2D2140; --sheet:#F3F1EC; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#15130F; --card:#201D18; --ink:#F1ECE2; --muted:#ABA393; --line:#3A352C; --gold:#B39A4C;
+  --pen:#E8957A; --pen-soft:#3C2219; --ok:#6FC49B; --ok-soft:#173226; --bad:#FF8A7A; --bad-soft:#3D1D19; --warn:#E3B44E; --warn-soft:#3A2E12;
+  --L:#8FB0E8; --H:#E8957A; --N:#6FC49B; --M:#B993DE;
+  --L-soft:#1C2A40; --H-soft:#3C2219; --N-soft:#173226; --M-soft:#2D2140; --sheet:#F3F1EC; color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{background:var(--paper);color:var(--ink)}
+body{font:15px/1.5 var(--f-body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px calc(100px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:1.7rem;font-weight:800;line-height:1.1}
+h2{font-size:1.2rem;font-weight:700}
+h3{font-size:1rem;font-weight:700}
+p{margin:0}
+.eyebrow{font:600 .72rem/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.stack{display:flex;flex-direction:column;gap:16px}
+.stack.tight{gap:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 16px;font-weight:600;min-height:46px;text-decoration:none;color:inherit}
+.btn.primary{background:var(--pen);border-color:var(--pen);color:var(--card)}
+.btn.ghost{background:transparent}
+.btn.small{min-height:36px;padding:6px 12px;font-size:.88rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.block{width:100%}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:.88rem;font-weight:500;color:inherit;text-decoration:none}
+.chip[aria-pressed="true"]{background:var(--pen-soft);border-color:var(--pen);color:var(--pen);font-weight:600}
+.area-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c,var(--muted));flex:none}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.tag.warn{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.brand{font:800 1rem var(--f-display);display:flex;align-items:center;gap:8px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--c,var(--pen));border-radius:3px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.resume{border-color:var(--pen);background:var(--pen-soft);text-align:left}
+.goal{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.ring{width:88px;height:88px}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:var(--line)} .ring .fg{stroke:var(--pen);stroke-linecap:round}
+.ring text{fill:var(--ink);font:700 20px var(--f-mono);text-anchor:middle;dominant-baseline:central}
+.areas{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.area{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:14px;position:relative;overflow:hidden;color:inherit}
+.area::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c)}
+.area .nm{font:700 .98rem var(--f-display)}
+.score{font:800 1.6rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+legend{padding:0;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--line)}
+.seg button{border:0;background:var(--card);padding:12px 8px;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0}
+.seg button[aria-pressed="true"]{background:var(--pen-soft);color:var(--pen)}
+.seg button small{color:var(--muted);font-size:.74rem;line-height:1.3}
+.count-line{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:3}
+select{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 10px;min-height:42px}
+
+/* questão */
+.qbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:10px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--pen)}
+.code{font:500 .76rem var(--f-mono);color:var(--muted)}
+.sheet-img{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:8px;overflow:hidden}
+.sheet-img img{display:block;width:100%;height:auto;max-width:100%}
+.sheet-img.loading{min-height:240px;display:grid;place-items:center;color:#5B6478}
+.answers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ans{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 0 8px;position:relative}
+.ans .bub{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:700 1rem var(--f-mono)}
+.ans.sel{border-color:var(--pen);box-shadow:0 0 0 1px var(--pen)}
+.ans.sel .bub{background:var(--ink);color:var(--card)}
+.ans.cut .bub{opacity:.35}
+.ans.cut::after{content:"";position:absolute;left:18%;right:18%;top:30px;height:2px;background:var(--bad);transform:rotate(-35deg)}
+.ans.right{border-color:var(--ok);background:var(--ok-soft)} .ans.right .bub{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.ans.wrong{border-color:var(--bad);background:var(--bad-soft)} .ans.wrong .bub{background:var(--bad);border-color:var(--bad);color:var(--card)}
+.ans small{font-size:.68rem;color:var(--muted)}
+.cutmode[aria-pressed="true"]{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.verdict{display:flex;gap:12px;align-items:center;border-radius:12px;padding:12px 14px;font-weight:600}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)} .verdict.bad{background:var(--bad-soft);color:var(--bad)} .verdict.null{background:var(--warn-soft);color:var(--warn)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tri .k{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tri .k b{font:700 1.15rem var(--f-mono)}
+.tri .k span{font-size:.72rem;color:var(--muted);line-height:1.3}
+.peso{border-left:4px solid var(--c,var(--pen));padding:10px 12px;background:var(--paper);border-radius:0 10px 10px 0}
+.curve{width:100%;height:auto;display:block}
+.exp{font:16px/1.6 var(--f-read);overflow-wrap:anywhere}
+.exp p{margin:0 0 .7em} .exp p:last-child{margin-bottom:0}
+.exp ul{margin:0 0 .7em;padding-left:1.2em}
+.altexp{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.altexp:first-child{border-top:0}
+.mark{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 .82rem var(--f-mono);color:var(--card);flex:none}
+.mark.ok{background:var(--ok)} .mark.bad{background:var(--bad)} .mark.blank{background:var(--muted)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dock .in{max-width:720px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:auto 1fr auto;gap:8px}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:46px;min-height:46px;display:grid;place-items:center}
+.iconbtn[aria-pressed="true"]{color:var(--warn);border-color:var(--warn)}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.sheet button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 0;font:600 .82rem var(--f-mono);display:flex;flex-direction:column;align-items:center;gap:2px}
+.sheet button small{font-size:.7rem;color:var(--muted)}
+.sheet button.ans2{background:var(--pen-soft);border-color:var(--pen)}
+.sheet button.cur{outline:2px solid var(--ink);outline-offset:1px}
+
+/* listas e gráficos */
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) 110px 52px;gap:10px;align-items:center;font-size:.9rem}
+.hbar .bar{height:8px}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:110px}
+.days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;min-width:0}
+.days i{display:block;width:100%;background:var(--pen);border-radius:3px 3px 0 0;min-height:2px}
+.days span{font:500 .62rem var(--f-mono);color:var(--muted)}
+.list{display:flex;flex-direction:column}
+.li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border:0;border-top:1px solid var(--line);text-align:left;background:none;width:100%;color:inherit}
+.li:first-child{border-top:0}
+.snip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
+.big{font:800 3rem/1 var(--f-display);letter-spacing:-.02em}
+
+/* fórmulas */
+.fcard{display:flex;flex-direction:column;gap:10px}
+.fexpr{font:500 .9rem/1.55 var(--f-mono);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap}
+.rec{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:4px 9px;border-radius:999px}
+.rec i{display:inline-flex;gap:2px} .rec i b{width:5px;height:12px;border-radius:2px;background:currentColor;opacity:.25} .rec i b.on{opacity:1}
+.rec.n4{background:var(--bad-soft);color:var(--bad)} .rec.n3{background:var(--warn-soft);color:var(--warn)} .rec.n2{background:var(--pen-soft);color:var(--pen)} .rec.n1{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+details summary{cursor:pointer;font-weight:600;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:" +";color:var(--muted)}
+details[open] summary::after{content:" −"}
+
+/* cabeçalho de questão no estilo dos cadernos */
+.qhead{display:flex;align-items:center;gap:10px}
+.qhead b{font:800 1.15rem var(--f-display);color:var(--pen);white-space:nowrap}
+.qhead i{flex:1;height:2px;background:linear-gradient(90deg,var(--gold) 0 70%,var(--pen) 70%)}
+.tag.areatag{background:var(--pen);border-color:var(--pen);color:var(--card)}
+.tag.ap{background:var(--warn-soft);border-color:var(--gold);color:var(--warn)}
+.direct{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--pen-soft);border-radius:12px;padding:12px 14px;border-left:4px solid var(--pen)}
+.direct .mark{width:34px;height:34px;font-size:.95rem;background:var(--pen)}
+.direct p{margin:0}
+.objbox{border-left:4px solid var(--c);background:var(--card)}
+.objbox .eyebrow{color:var(--c)}
+.apseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.apseg button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.apseg button[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:var(--cs)}
+.apseg button b{font:800 1.05rem var(--f-display);color:var(--c)}
+.hero{border-top:4px solid var(--H);background:linear-gradient(180deg,var(--H-soft),var(--card) 70%)}
+/* texto das apostas (montado a partir do caderno) */
+.qtext{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font:17px/1.6 var(--f-read);overflow-wrap:anywhere}
+.qtext p{margin:0 0 .75em;text-align:left}
+.qtext p.src{font:12px/1.45 var(--f-body);color:var(--muted);text-align:right}
+.qtext p.note{font-size:14px}
+.qtext h4{font:700 12px var(--f-body);letter-spacing:.08em;margin:.4em 0 .5em}
+.qtext figure{margin:.4em auto .9em;min-width:min(100%,240px)}
+.qtext figure img{display:block;width:100%;height:auto;border-radius:6px}
+.qtext ol.alts{list-style:none;padding:0;margin:.6em 0 0;display:flex;flex-direction:column;gap:10px}
+.qtext ol.alts li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+.qtext ol.alts li::before{content:attr(data-l);width:24px;height:24px;border-radius:50%;background:var(--pen);color:var(--card);font:700 12px/24px var(--f-body);text-align:center;margin-top:2px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs nav{max-width:720px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;color:var(--muted);text-decoration:none;font-size:.64rem;font-weight:600}
+.tabs a[aria-current="page"]{color:var(--pen)}
+.loading{min-height:60vh;display:grid;place-items:center;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-size:.9rem;z-index:20;max-width:calc(100% - 32px)}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:10px;font:12px/1.4 var(--f-mono)}
+input[type=number]{width:90px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card)}
+@media (max-width:420px){.hbar{grid-template-columns:minmax(0,1fr) 70px 46px}.ans .bub{width:34px;height:34px}.tri .k b{font-size:1rem}}
+.search{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:4px 6px 4px 12px;color:var(--muted)}
+.search:focus-within{border-color:var(--pen);color:var(--pen)}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;padding:10px 0;outline:none}
+.search input::-webkit-search-cancel-button{display:none}
+.sfil select{border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:var(--card);color:inherit;font:inherit;font-size:.88rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sr-item{align-items:start}
+.ssnip{font-size:.84rem;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ssnip mark{background:var(--pen-soft);color:var(--ink);border-radius:3px;padding:0 2px;font-weight:600}
+.sr-item .area-dot{margin-top:6px}
+details.man summary{font-size:1.02rem;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.manico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--pen-soft);color:var(--pen);flex:none}
+.tabs a{font-size:.6rem}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.pace i{display:block;height:100%;width:0;background:var(--ok);transition:width 1s linear,background .3s}
+.confbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.confbtns .btn{padding-inline:4px}
+.conf-sim{gap:6px}
+.refl{border-color:var(--bad)}
+.refl textarea{font:inherit;font-size:.95rem;min-height:60px}
+.prevthought{border-left:4px solid var(--warn);padding:10px 12px}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.medal{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px;opacity:.85}
+.medal.on{border-color:var(--gold);background:var(--warn-soft);opacity:1}
+.medal .mico{font-size:1.3rem;line-height:1;color:var(--gold)}
+.medal .bar{height:5px;margin-top:4px}
+.medal>.stack{flex:1}
+.medal .bar{width:100%}
+.tabs nav::-webkit-scrollbar{display:none}
+.tabs a{flex:1 0 60px}
+.deck{gap:10px;align-items:center}
+.dkname{border:0;background:none;text-align:left;color:inherit;display:flex;flex-direction:column;gap:2px;min-width:0;padding:0}
+.dk-on{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.dkc{display:inline-flex;gap:8px;font-weight:700}
+.dkc .n{color:var(--L)} .dkc .l{color:var(--bad)} .dkc .r{color:var(--ok)}
+.acard h2{font-size:1.25rem}
+.asep{border:0;border-top:1px dashed var(--line);margin:4px 0}
+.agrades{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ag{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;color:var(--card);border:0}
+.ag small{font:500 .72rem var(--f-mono);opacity:.9}
+.ag.bad{background:var(--bad)} .ag.warn{background:var(--warn)} .ag.ok{background:var(--ok)} .ag.easy{background:var(--L)}
+.arq summary{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.arqn{font-family:var(--f-mono);font-size:.72rem;word-break:break-all}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div id="app"><div class="wrap loading"><div class="stack"><h2>Rumo ao 800</h2><p class="muted" id="loadmsg">Carregando as provas oficiais do ENEM…</p></div></div></div>
+<div class="tabs" id="tabs" hidden><nav>
+  <a href="#inicio" data-tab="inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+  <a href="#treinar" data-tab="treinar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M12 6h8M12 12h8M12 18h8"/></svg>Treinar</a>
+  <a href="#buscar" data-tab="buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</a>
+  <a href="#anki" data-tab="anki"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="3" width="13" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/></svg>Anki</a>
+  <a href="#apostas" data-tab="apostas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Apostas</a>
+  <a href="#formulas" data-tab="formulas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4H7l6 8-6 8h10"/></svg>Fórmulas</a>
+  <a href="#erros" data-tab="erros"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M9 11l6 6M15 11l-6 6"/></svg>Erros</a>
+  <a href="#desempenho" data-tab="desempenho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</a>
+  <a href="#arquivos" data-tab="arquivos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Arquivos</a>
+</nav></div>
+
+<script>
+(() => {
+"use strict";
+/* Escala oficial de cada área (nota = A + B·θ). Calibrada com as notas oficiais dos microdados do INEP: erro < 0,1 ponto. */
+const AREAS = {
+  L: {nome:"Linguagens", sg:"LC", c:"var(--L)", A:499.980, B:108.085},
+  H: {nome:"Humanas", sg:"CH", c:"var(--H)", A:501.495, B:112.305},
+  N: {nome:"Natureza", sg:"CN", c:"var(--N)", A:501.150, B:113.096},
+  M: {nome:"Matemática", sg:"MT", c:"var(--M)", A:500.037, B:129.631},
+};
+const LET = "ABCDE";
+const KEY = "rumo800:v1";
+const $app = document.getElementById("app");
+let Q = [], BY = {}, YEARS = [], EXP = {}, FORM = [], FBY = {}, AP = [], AP_SRC = "";
+
+/* ---------- armazenamento ---------- */
+const blank = () => ({ans:{}, fav:{}, goal:30, meta:800, lang:"ingles", sess:null, filt:null, rev:{}, stats:{revs:0, provas:0}, escBest:{}, medals:{}});
+let S = blank();
+function load(){ try{ const r = localStorage.getItem(KEY); if(r) S = Object.assign(blank(), JSON.parse(r)); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------- utilidades ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (a,b) => b ? Math.round(100*a/b) : 0;
+const dayKey = t => { const d = new Date(t); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const today = () => dayKey(Date.now());
+const fmtT = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return (h? h+":"+String(m).padStart(2,"0") : m)+":"+String(x).padStart(2,"0"); };
+const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const last = id => { const h = S.ans[id]; return h && h.length ? h[h.length-1] : null; };
+const AP_AREA = {CN:"Ciências da Natureza", CH:"Ciências Humanas"};
+const apLabel = q => `Aposta 2026 · ${q.ar} · Questão ${q.n}`;
+const lgName = q => q.lg==="ingles" ? "Inglês" : q.lg==="espanhol" ? "Espanhol" : "";
+const label = q => q.ap ? apLabel(q) : `ENEM ${q.y} · Questão ${q.n}` + (q.lg ? ` (${lgName(q)})` : "");
+const fullLabel = q => q.ap ? `Apostas ENEM 2026 · ${AP_AREA[q.ar]} · Questão ${q.n}` : `ENEM ${q.y} · ${q.d}º dia · Caderno Azul · Questão ${q.n}` + (q.lg ? ` (${lgName(q)})` : "");
+const code = q => q.ap ? `APOSTA2026-${q.ar}-Q${String(q.n).padStart(3,"0")}` : `ENEM${q.y}-${AREAS[q.a].sg}-Q${String(q.n).padStart(3,"0")}${q.lg?"-"+q.lg.slice(0,3).toUpperCase():""}`;
+const isNull = q => q.g === "X";
+function toast(msg){ const t = document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2400); }
+
+function md(src){
+  if(!src) return "";
+  let s = esc(src);
+  s = s.replace(/&lt;(\/?)(sub|sup)&gt;/g, "<$1$2>");
+  s = s.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s.,;:)!?]|$)/g, "$1<em>$2</em>");
+  const isLi = l => /^\s*[-•] /.test(l);
+  return s.split(/\n{2,}/).map(p => {
+    const out = []; let txt = [], li = [];
+    const flushT = () => { if(txt.length){ out.push("<p>"+txt.join("<br>")+"</p>"); txt=[]; } };
+    const flushL = () => { if(li.length){ out.push("<ul>"+li.map(l=>"<li>"+l.replace(/^\s*[-•] /,"")+"</li>").join("")+"</ul>"); li=[]; } };
+    p.split(/\n/).forEach(l => { if(isLi(l)){ flushT(); li.push(l); } else { flushL(); txt.push(l); } });
+    flushT(); flushL(); return out.join("");
+  }).join("");
+}
+
+/* ---------- imagens das provas (pacotes por ano e dia) ---------- */
+const packs = {};
+function pack(name){
+  if(!packs[name]) packs[name] = fetch(`data/img-${name}.json`).then(r => { if(!r.ok) throw 0; return r.json(); }).catch(() => { delete packs[name]; return {}; });
+  return packs[name];
+}
+function qImage(q, el){
+  if(q.ap && q.html){
+    el.className = "qtext"; el.innerHTML = q.html;
+    const figs = el.querySelectorAll("figure[data-fig]");
+    if(figs.length) pack(`apostas-${q.ar}-fig`).then(m => figs.forEach(f => { const src = m[f.dataset.fig]; f.innerHTML = src ? `<img alt="Figura da questão" src="${src}" width="${f.dataset.w}" height="${f.dataset.h}">` : `<span class="muted small">Figura não carregou.</span>`; }));
+    return;
+  }
+  pack(q.ap ? `apostas-${q.ar}` : `${q.y}-d${q.d}`).then(m => {
+    if(!m[q.id]){ el.textContent = "Não consegui carregar a imagem desta questão. Verifique a conexão."; return; }
+    el.classList.remove("loading"); el.innerHTML = `<img alt="${esc(fullLabel(q))}" src="${m[q.id]}" width="${q.w}" height="${q.h}">`;
+  });
+}
+
+/* ---------- TRI ---------- */
+const P3 = (th, a, b, c) => c + (1-c)/(1+Math.exp(-a*(th-b)));
+const toTheta = (a, nota) => (nota - AREAS[a].A)/AREAS[a].B;
+const toNota = (a, th) => AREAS[a].A + AREAS[a].B*th;
+function triInfo(q){
+  if(!q.tri) return null;
+  const [a,b,c,h] = q.tri, ar = AREAS[q.a];
+  const dif = toNota(q.a, b);
+  const meta = S.meta||800, thm = toTheta(q.a, meta);
+  const pm = P3(thm, a, b, c);
+  const nivel = dif < 600 ? "Fácil" : dif < 700 ? "Média" : dif < 800 ? "Difícil" : "Muito difícil";
+  let peso, cor;
+  if(dif < meta - 150){ peso = "Base obrigatória"; cor = "var(--bad)"; }
+  else if(dif < meta - 30){ peso = "Peso alto para a sua meta"; cor = "var(--warn)"; }
+  else if(dif <= meta + 60){ peso = "Diferencial da sua meta"; cor = "var(--pen)"; }
+  else { peso = "Teto (acima da meta)"; cor = "var(--muted)"; }
+  return {a, b, c, h, dif, nivel, pm, peso, cor, meta};
+}
+const nivelOf = q => q.tri ? triInfo(q).nivel : null;
+function triText(t, q){
+  const p = Math.round(t.pm*100), M = t.meta;
+  if(t.peso === "Base obrigatória") return `Questão de nível ${Math.round(t.dif)}. Um candidato de ${M} acerta em ${p}% das vezes. Na TRI, errar uma questão assim é lido como incoerência: o modelo passa a atribuir os seus acertos difíceis em parte ao chute, e a nota cai mais do que cairia num erro de questão difícil.`;
+  if(t.peso === "Peso alto para a sua meta") return `Nível ${Math.round(t.dif)}, um pouco abaixo da sua meta. É a faixa que mais move a nota de quem está chegando a ${M}: um candidato de ${M} acerta em ${p}% das vezes. Acertar esse bloco com consistência é o que sustenta a nota.`;
+  if(t.peso === "Diferencial da sua meta") return `Nível ${Math.round(t.dif)}, bem na faixa da sua meta. Um candidato de ${M} acerta em ${p}% das vezes. É o tipo de questão que separa quem fica em ${M - 50} de quem passa de ${M}.`;
+  return `Nível ${Math.round(t.dif)}, acima da sua meta. Mesmo um candidato de ${M} acerta só ${p}% das vezes. Acertar ajuda, mas o ganho só se confirma se as questões mais fáceis estiverem certas.`;
+}
+/* curva característica do item */
+function iccSvg(q, t){
+  const W=300,H=120,pad=26, x0=200, x1=1000;
+  const X = n => pad + (n-x0)/(x1-x0)*(W-pad-8), Y = p => H-18 - p*(H-30);
+  let d=""; for(let n=x0;n<=x1;n+=10){ const p = P3(toTheta(q.a,n), t.a, t.b, t.c); d += (n===x0?"M":"L")+X(n).toFixed(1)+","+Y(p).toFixed(1); }
+  const mx = X(t.meta), my = Y(t.pm), dx = X(Math.min(x1,Math.max(x0,t.dif)));
+  const ticks = [300,500,700,900].map(n=>`<text x="${X(n)}" y="${H-4}" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--f-mono)">${n}</text>`).join("");
+  return `<svg class="curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Chance de acerto em função da nota">
+    <line x1="${pad}" y1="${Y(0)}" x2="${W-8}" y2="${Y(0)}" stroke="var(--line)"/><line x1="${pad}" y1="${Y(1)}" x2="${W-8}" y2="${Y(1)}" stroke="var(--line)" stroke-dasharray="3 3"/>
+    <text x="${pad-4}" y="${Y(1)+3}" text-anchor="end" font-size="9" fill="var(--muted)" font-family="var(--f-mono)">100%</text>
+    <text x="${pad-4}" y="${Y(0)+3}" text-anchor="end" font-size="9" fill="var(--muted)" font-family="var(--f-mono)">0%</text>
+    <line x1="${dx}" y1="${Y(0)}" x2="${dx}" y2="${Y(1)}" stroke="var(--muted)" stroke-dasharray="2 3"/>
+    <path d="${d}" fill="none" stroke="${AREAS[q.a].c}" stroke-width="2.5"/>
+    <line x1="${mx}" y1="${Y(0)}" x2="${mx}" y2="${my}" stroke="var(--ink)" stroke-dasharray="2 2"/>
+    <circle cx="${mx}" cy="${my}" r="4" fill="var(--ink)"/>
+    <text x="${Math.min(mx+6,W-60)}" y="${Math.max(my-6,10)}" font-size="10" fill="var(--ink)" font-family="var(--f-mono)">${t.meta}: ${Math.round(t.pm*100)}%</text>
+    ${ticks}</svg>`;
+}
+/* nota estimada: EAP com priori N(0,1), mesmo método do INEP */
+function eap(items){
+  let num=0, den=0, num2=0;
+  for(let th=-4; th<=5.0001; th+=0.02){
+    let L = Math.exp(-th*th/2);
+    for(const [a,b,c,u] of items){ const p = P3(th,a,b,c); L *= u ? p : 1-p; }
+    num += th*L; num2 += th*th*L; den += L;
+  }
+  const m = num/den; return {th:m, sd:Math.sqrt(Math.max(0,num2/den - m*m))};
+}
+function notaEstimada(area, ids){
+  const items = [];
+  for(const id of ids){ const q = BY[id]; if(!q || q.a!==area || !q.tri) continue; const l = last(id); if(!l) continue; items.push([q.tri[0], q.tri[1], q.tri[2], l.ok]); }
+  if(!items.length) return null;
+  const r = eap(items); return {nota: toNota(area, r.th), erro: AREAS[area].B*r.sd, n: items.length};
+}
+
+/* ---------- estatísticas ---------- */
+function allAttempts(){ const out=[]; for(const id in S.ans){ const q = BY[id]; if(!q) continue; for(const a of S.ans[id]) out.push({q, ...a}); } return out; }
+function summary(){
+  const at = allAttempts(); const t = today();
+  const td = at.filter(a => dayKey(a.t)===t);
+  let streak = 0; const days = new Set(at.map(a=>dayKey(a.t)));
+  for(let d = new Date(); streak < 3650; d.setDate(d.getDate()-1)){ const k = dayKey(d); if(days.has(k)) streak++; else if(k!==t) break; }
+  return {at, td, ok: at.filter(a=>a.ok).length, streak, solved: Object.keys(S.ans).filter(id=>BY[id]).length};
+}
+function groupStats(key){
+  const g = {};
+  for(const id in S.ans){ const q = BY[id]; if(!q) continue; const l = last(id); const k = key(q);
+    g[k] = g[k] || {k, n:0, ok:0}; g[k].n++; if(l.ok) g[k].ok++; }
+  return g;
+}
+
+/* ---------- rotas ---------- */
+const views = {inicio, treinar, questao, resultado, erros, desempenho, formulas, apostas, buscar, manual, anki, arquivos};
+function route(){
+  const v = (location.hash||"#inicio").slice(1);
+  const fn = views[v] || inicio;
+  if(fn===questao && !S.sess){ location.hash="#treinar"; return; }
+  document.getElementById("tabs").hidden = fn===questao || (fn===anki && AQ && AQ.cur);
+  document.querySelectorAll("#tabs a").forEach(a => { if(a.dataset.tab===v){ a.setAttribute("aria-current","page"); const nv = a.parentElement; nv.scrollLeft = Math.max(0, a.offsetLeft - (nv.clientWidth - a.offsetWidth)/2); } else a.removeAttribute("aria-current"); });
+  accent(null); stopTimer(); fn(); window.scrollTo(0,0);
+}
+/* cor de destaque da tela = cor da área (como os cadernos) */
+function accent(a){ const st = document.body.style; if(a){ st.setProperty("--pen", `var(--${a})`); st.setProperty("--pen-soft", `var(--${a}-soft)`); } else { st.removeProperty("--pen"); st.removeProperty("--pen-soft"); } }
+const go = h => { if(location.hash===h) route(); else location.hash = h; };
+function logo(){ return `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--pen)" stroke-width="2.2"/><circle cx="12" cy="12" r="5" fill="var(--pen)"/></svg>`; }
+
+/* ---------- INÍCIO ---------- */
+function inicio(){
+  const s = summary(), goal = S.goal||30, done = s.td.length, C = 2*Math.PI*38;
+  const tdOk = s.td.filter(a=>a.ok).length;
+  const sess = S.sess && !S.sess.fin ? S.sess : null;
+  const h = new Date().getHours(), hi = h<12 ? "Bom dia" : h<18 ? "Boa tarde" : "Boa noite";
+  const ids = Object.keys(S.ans);
+  const notas = Object.keys(AREAS).map(k => ({k, r: notaEstimada(k, ids)}));
+  const nExp = Object.keys(EXP).filter(id=>BY[id] && !BY[id].ap).length;
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="row between"><span class="brand">${logo()} Rumo ao 800</span><a class="chip" href="#manual" aria-label="Manual de instruções"><b>?</b> Manual</a></div><h1>${hi}. Bora fazer questão?</h1></div>
+    ${!Object.keys(S.ans).length?`<a class="card hero stack tight" href="#manual" style="text-decoration:none;color:inherit"><div class="eyebrow">Primeira vez aqui?</div><h3>Leia o manual em 5 minutos</h3><p class="muted small">O que cada tela faz, como ler o peso TRI e como montar a rotina para os 800.</p></a>`:""}
+    ${sess ? `<button class="card resume row between" id="resume"><div><div class="eyebrow">Continuar de onde parou</div><h3 style="margin-top:4px">${sess.title||"Treino"} · ${Object.keys(sess.pick).length}/${sess.ids.length}</h3></div><span class="btn primary small">Continuar</span></button>` : ""}
+    <section class="card goal" aria-label="Meta do dia">
+      <svg class="ring" viewBox="0 0 100 100" role="img" aria-label="${done} de ${goal} questões hoje"><circle class="bg" cx="50" cy="50" r="38"/><circle class="fg" cx="50" cy="50" r="38" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,done/goal))}" transform="rotate(-90 50 50)"/><text x="50" y="50">${done}</text></svg>
+      <div class="stack tight"><div class="eyebrow">Meta de hoje</div><h2>${done>=goal ? "Meta batida. Respeito." : `Faltam ${goal-done} de ${goal} questões`}</h2>
+      <div class="muted small">${done? `${pct(tdOk,done)}% de acerto hoje` : "Um bloco de 10 leva uns 30 minutos."} · <span class="num">${s.streak}</span> dia${s.streak===1?"":"s"} seguido${s.streak===1?"":"s"}</div></div>
+    </section>
+    ${(()=>{ const d = dueIds(); return d.length ? `<button class="card resume row between" id="revtoday" style="--c:var(--warn)"><div><div class="eyebrow">Revisão espaçada</div><h3 style="margin-top:4px">${d.length} ${d.length===1?"questão volta":"questões voltam"} hoje</h3><div class="muted small">Erros e acertos no chute, no dia certo de rever.</div></div><span class="btn primary small">Revisar</span></button>` : ""; })()}
+    ${(()=>{ const A = ankiState(); const n = DECKS.filter(d=>A.on[d.id]).reduce((t,d)=>{ const k = counts(d.id); return t+k.nw+k.lr+k.rv; }, 0); return n ? `<a class="card resume row between" href="#anki" style="text-decoration:none;color:inherit"><div><div class="eyebrow">Anki</div><h3 style="margin-top:4px">${n} ${n===1?"carta":"cartas"} para hoje</h3><div class="muted small">Fórmulas, ideias-chave e os seus erros.</div></div><span class="btn small">Abrir</span></a>` : ""; })()}
+    <div class="quick">
+      <button class="btn primary" data-quick="10">Bloco rápido · 10</button>
+      <button class="btn" data-quick="esc">Escalada TRI</button>
+      <button class="btn" data-quick="prova">Prova real completa</button>
+      <button class="btn" data-quick="erros">Refazer erradas</button>
+    </div>
+    ${AP.length?`<a class="card hero stack tight" href="#apostas" style="text-decoration:none;color:inherit">
+      <div class="eyebrow" style="color:var(--H)">Apostas ENEM 2026 · Curso Edcley Teixeira</div>
+      <h2>${AP.length} questões inéditas por objeto de conhecimento</h2>
+      <p class="muted small">Natureza (${AP.filter(q=>q.ar==="CN").length}) e Humanas (${AP.filter(q=>q.ar==="CH").length}), com imagem, gabarito e comentário. ${AP.filter(q=>S.ans[q.id]).length} feitas.</p></a>`:""}
+    <section class="stack tight">
+      <div class="row between"><h2>Nota TRI estimada</h2><span class="muted small">meta ${S.meta}</span></div>
+      <div class="areas">${notas.map(({k,r})=>{ const a = AREAS[k]; const tot = Q.filter(q=>q.a===k).length; const g = groupStats(q=>q.a)[k]||{n:0,ok:0}; return `
+        <button class="area" style="--c:${a.c}" data-area="${k}">
+          <span class="nm">${a.nome}</span>
+          ${r && r.n>=10 ? `<span class="row between"><span class="score">${Math.round(r.nota)}</span><span class="muted small num">±${Math.round(r.erro)}</span></span>` : `<span class="muted small">faça ${10-(r?r.n:0)} questões para estimar</span>`}
+          <span class="bar"><i style="width:${r&&r.n>=10?Math.min(100,Math.max(0,(r.nota-300)/6)):0}%"></i></span>
+          <span class="muted small num">${g.n}/${tot} feitas · ${g.n?pct(g.ok,g.n)+"% acerto":"–"}</span>
+        </button>`}).join("")}</div>
+      <p class="muted small">A nota é calculada como o INEP calcula (TRI, parâmetros oficiais dos microdados), usando todas as questões de 2018 a 2025 que você já respondeu.</p>
+    </section>
+    <p class="muted small">${Q.length} questões oficiais do ENEM ${YEARS[0]}–${YEARS[YEARS.length-1]} (caderno azul, gabarito do INEP) · ${nExp} com explicação completa.</p>
+  </div>`;
+  $app.querySelector("#resume")?.addEventListener("click", ()=>go("#questao"));
+  $app.querySelector("#revtoday")?.addEventListener("click", ()=>startSess(mixPick(dueIds(), 40), "treino", "Revisão espaçada"));
+  $app.querySelectorAll("[data-area]").forEach(b => b.onclick = () => { S.filt = Object.assign(defFilt(), {areas:[b.dataset.area]}); save(); go("#treinar"); });
+  $app.querySelectorAll("[data-quick]").forEach(b => b.onclick = () => {
+    const k = b.dataset.quick;
+    if(k==="10") startSess(pickIds(Object.assign(defFilt(), {status:"novas", n:10})), "treino", "Bloco rápido");
+    if(k==="erros"){ const ids = wrongIds(); if(!ids.length) return toast("Nenhuma questão errada ainda."); startSess(shuffle(ids).slice(0,20), "treino", "Refazendo erradas"); }
+    if(k==="prova"){ S.filt = Object.assign(defFilt(), S.filt||{}, {mode:"prova"}); save(); go("#treinar"); }
+    if(k==="esc"){ S.filt = Object.assign(defFilt(), S.filt||{}, {mode:"escalada"}); save(); go("#treinar"); }
+  });
+}
+
+/* ---------- TREINAR ---------- */
+function defFilt(){ return {areas:[], subj:[], years:[], niv:[], status:"novas", n:20, mode:"treino", comExp:false, pa:"M", py:2025, mix:true, ea:"M", el:15}; }
+function pickIds(f, all){
+  let pool = Q.filter(q => !isNull(q) &&
+    (!f.areas.length || f.areas.includes(q.a)) &&
+    (!f.subj.length || f.subj.includes(q.s)) &&
+    (!f.years.length || f.years.includes(q.y)) &&
+    (!f.niv.length || f.niv.includes(nivelOf(q))) &&
+    (!f.comExp || EXP[q.id]) &&
+    (!q.lg || q.lg === S.lang));
+  if(f.status==="novas") pool = pool.filter(q=>!S.ans[q.id]);
+  if(f.status==="erradas") pool = pool.filter(q=>{ const l = last(q.id); return l && !l.ok; });
+  if(f.status==="favoritas") pool = pool.filter(q=>S.fav[q.id]);
+  if(f.status==="revisao"){ const d = new Set(dueIds()); pool = pool.filter(q=>d.has(q.id)); }
+  pool = shuffle(pool).map(q=>q.id);
+  if(all) return pool;
+  if(f.mix!==false && !f.subj.length && f.status!=="favoritas") return mixPick(pool, f.n);
+  return pool.slice(0, f.n);
+}
+function provaIds(y, a){ return Q.filter(q=>q.y===y && q.a===a && (!q.lg || q.lg===S.lang)).sort((x,z)=>x.n-z.n).map(q=>q.id); }
+const wrongIds = () => Object.keys(S.ans).filter(id => BY[id] && !last(id).ok);
+function treinar(){
+  const f = S.filt = Object.assign(defFilt(), S.filt||{});
+  const chip = (attr,val,on,txt) => `<button class="chip" data-${attr}="${esc(val)}" aria-pressed="${on}">${txt}</button>`;
+  const seg = `<div class="seg" role="group" aria-label="Modo">
+      <button data-mode="treino" aria-pressed="${f.mode==="treino"}"><b>Treino</b><small>Corrige na hora, com explicação</small></button>
+      <button data-mode="sim" aria-pressed="${f.mode==="sim"}"><b>Simulado</b><small>Cronômetro, corrige no fim</small></button>
+      <button data-mode="prova" aria-pressed="${f.mode==="prova"}"><b>Prova real</b><small>45 questões de um ano, nota TRI</small></button>
+      <button data-mode="escalada" aria-pressed="${f.mode==="escalada"}"><b>Escalada TRI</b><small>A dificuldade acompanha você</small></button></div>`;
+  if(f.mode==="escalada"){
+    const ea = f.ea||"M", el = f.el||15, best = (S.escBest||{})[ea];
+    const est = notaEstimada(ea, Object.keys(S.ans));
+    const L0 = est && est.n>=10 ? Math.round(Math.max(400, Math.min(750, est.nota-60))/10)*10 : 500;
+    $app.innerHTML = `<div class="wrap stack">
+      <div class="stack tight"><div class="eyebrow">Escalada TRI</div><h1>Treine sempre perto do seu limite</h1></div>
+      ${seg}
+      <fieldset><legend class="eyebrow">Área</legend><div class="row">${Object.entries(AREAS).map(([k,a])=>chip("ea",k,ea===k,`<span class="area-dot" style="--c:${a.c}"></span> ${a.nome}`)).join("")}</div></fieldset>
+      <fieldset><legend class="eyebrow">Tamanho</legend><div class="row">${[10,15,25].map(n=>chip("el",n,el===n,n+" questões")).join("")}</div></fieldset>
+      <section class="card stack tight">
+        <h3>Como funciona</h3>
+        <p class="muted small">Começa em questões de nível <b>${L0}</b>${est&&est.n>=10?" (um pouco abaixo da sua nota estimada)":""}. Cada acerto puxa a próxima questão para cima; cada erro, para baixo. Os saltos começam grandes e vão diminuindo, então o fim da escalada mostra o nível que você consegue sustentar. A escolha usa a dificuldade oficial (TRI) de cada questão.</p>
+        ${best?`<p class="small">Seu melhor em ${AREAS[ea].nome}: <b class="num">${best}</b></p>`:""}
+      </section>
+      <div class="card count-line row between"><span><b class="num">${el}</b> questões · ${AREAS[ea].nome}</span><button class="btn primary" id="start">Começar</button></div>
+    </div>`;
+    bindSeg(f);
+    $app.querySelectorAll("[data-ea]").forEach(b=>b.onclick=()=>{ f.ea=b.dataset.ea; save(); treinar(); });
+    $app.querySelectorAll("[data-el]").forEach(b=>b.onclick=()=>{ f.el=+b.dataset.el; save(); treinar(); });
+    $app.querySelector("#start").onclick = () => startEscalada(ea, el, L0);
+    return;
+  }
+  if(f.mode==="prova"){
+    const ys = YEARS.slice().reverse();
+    const ids = provaIds(+f.py, f.pa);
+    const temTri = ids.some(id=>BY[id].tri);
+    const feitas = ids.filter(id=>S.ans[id]).length;
+    $app.innerHTML = `<div class="wrap stack">
+      <div class="stack tight"><div class="eyebrow">Prova real completa</div><h1>Faça a prova de um ano inteiro e veja a nota TRI</h1></div>
+      ${seg}
+      <fieldset><legend class="eyebrow">Área</legend><div class="row">${Object.entries(AREAS).map(([k,a])=>chip("pa",k,f.pa===k,`<span class="area-dot" style="--c:${a.c}"></span> ${a.nome}`)).join("")}</div></fieldset>
+      <fieldset><legend class="eyebrow">Ano</legend><div class="row">${ys.map(y=>chip("py",y,+f.py===y,y)).join("")}</div></fieldset>
+      ${f.pa==="L"?`<fieldset><legend class="eyebrow">Língua estrangeira</legend><div class="row">${chip("lang","ingles",S.lang==="ingles","Inglês")}${chip("lang","espanhol",S.lang==="espanhol","Espanhol")}</div></fieldset>`:""}
+      <section class="card stack tight">
+        <h3>ENEM ${f.py} · ${AREAS[f.pa].nome}</h3>
+        <p class="muted small">${ids.length} questões na ordem do caderno azul, com cronômetro (3 min por questão). ${temTri ? "No final você recebe a nota TRI calculada com os parâmetros oficiais do INEP para essa prova." : "Os parâmetros TRI desta prova ainda não foram publicados pelo INEP. Você recebe acertos e tempo."} ${feitas?`Você já respondeu ${feitas} delas antes.`:""}</p>
+      </section>
+      <div class="card count-line row between"><span><b class="num">${ids.length}</b> questões</span><button class="btn primary" id="start">Começar prova</button></div>
+    </div>`;
+    bindSeg(f);
+    $app.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>{ f.pa=b.dataset.pa; save(); treinar(); });
+    $app.querySelectorAll("[data-py]").forEach(b=>b.onclick=()=>{ f.py=+b.dataset.py; save(); treinar(); });
+    $app.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{ S.lang=b.dataset.lang; save(); treinar(); });
+    $app.querySelector("#start").onclick = () => startSess(ids, "sim", `Prova ENEM ${f.py} · ${AREAS[f.pa].nome}`, {prova:{y:+f.py, a:f.pa}});
+    return;
+  }
+  const subjOpts = [...new Set(Q.filter(q=>!f.areas.length||f.areas.includes(q.a)).map(q=>q.s))].sort((a,b)=>a.localeCompare(b,"pt"));
+  f.subj = f.subj.filter(s=>subjOpts.includes(s));
+  const avail = pickIds(f, true).length;
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Montar treino</div><h1>Escolha o que vai cair na sua lista</h1></div>
+    ${seg}
+    <fieldset><legend class="eyebrow">Área</legend><div class="row">${chip("area","",!f.areas.length,"Todas")}${Object.entries(AREAS).map(([k,a])=>chip("area",k,f.areas.includes(k),`<span class="area-dot" style="--c:${a.c}"></span> ${a.nome}`)).join("")}</div></fieldset>
+    <fieldset><legend class="eyebrow">Matéria</legend><div class="row">${chip("subj","",!f.subj.length,"Todas")}${subjOpts.map(s=>chip("subj",s,f.subj.includes(s),esc(s))).join("")}</div></fieldset>
+    <fieldset><legend class="eyebrow">Dificuldade na TRI</legend><div class="row">${chip("niv","",!f.niv.length,"Todas")}${["Fácil","Média","Difícil","Muito difícil"].map(n=>chip("niv",n,f.niv.includes(n),n)).join("")}</div>
+      <p class="muted small">Nível da questão na escala do ENEM, pelos parâmetros oficiais. Fácil &lt; 600, Média 600–700, Difícil 700–800, Muito difícil ≥ 800. Questões de 2026 ainda não têm TRI.</p></fieldset>
+    <fieldset><legend class="eyebrow">Ano da prova</legend><div class="row">${chip("year","",!f.years.length,"Todos")}${YEARS.slice().reverse().map(y=>chip("year",y,f.years.includes(y),y)).join("")}</div></fieldset>
+    <fieldset><legend class="eyebrow">Quais questões</legend><div class="row">${[["novas","Só inéditas"],["todas","Todas"],["revisao",`Revisões de hoje (${dueIds().length})`],["erradas","Que errei"],["favoritas","Favoritas"]].map(([k,t])=>chip("status",k,f.status===k,t)).join("")}${chip("exp","1",f.comExp,"Só com explicação")}</div></fieldset>
+    <fieldset><legend class="eyebrow">Ordem</legend><div class="row">${chip("mix","1",f.mix!==false,"Mistura inteligente")}</div>
+      <p class="muted small">${f.mix!==false?"Mistura as matérias (nunca duas seguidas da mesma) e puxa mais as que você mais erra. Misturar é mais difícil na hora, mas ensina a reconhecer o tipo de problema, como na prova.":"Sorteio simples, sem priorizar matérias."} Quando você escolhe uma matéria específica, a mistura não se aplica.</p></fieldset>
+    <fieldset><legend class="eyebrow">Quantidade</legend><div class="row">${[10,20,30,45,90].map(n=>chip("n",n,f.n===n,n)).join("")}</div></fieldset>
+    <div class="card count-line row between"><span><b class="num">${Math.min(f.n,avail)}</b> questões <span class="muted">· ${avail} disponíveis</span></span><button class="btn primary" id="start" ${avail?"":"disabled"}>Começar</button></div>
+  </div>`;
+  const toggle = (arr,v) => arr.includes(v) ? arr.filter(x=>x!==v) : arr.concat(v);
+  bindSeg(f);
+  $app.querySelectorAll("[data-area]").forEach(b=>b.onclick=()=>{ const v=b.dataset.area; f.areas = v? toggle(f.areas,v):[]; save(); treinar(); });
+  $app.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{ const v=b.dataset.subj; f.subj = v? toggle(f.subj,v):[]; save(); treinar(); });
+  $app.querySelectorAll("[data-niv]").forEach(b=>b.onclick=()=>{ const v=b.dataset.niv; f.niv = v? toggle(f.niv,v):[]; save(); treinar(); });
+  $app.querySelectorAll("[data-year]").forEach(b=>b.onclick=()=>{ const v=b.dataset.year; f.years = v? toggle(f.years,+v):[]; save(); treinar(); });
+  $app.querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{ f.status=b.dataset.status; save(); treinar(); });
+  $app.querySelector("[data-exp]").onclick=()=>{ f.comExp=!f.comExp; save(); treinar(); };
+  $app.querySelector("[data-mix]").onclick=()=>{ f.mix = f.mix===false; save(); treinar(); };
+  $app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{ f.n=+b.dataset.n; save(); treinar(); });
+  $app.querySelector("#start").onclick = () => startSess(pickIds(f), f.mode, f.mode==="sim"?"Simulado":"Treino");
+}
+function bindSeg(f){ $app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{ f.mode=b.dataset.mode; save(); treinar(); }); }
+
+/* ---------- SESSÃO ---------- */
+function startSess(ids, mode, title, extra){
+  if(!ids.length) return toast("Nenhuma questão com esses filtros.");
+  S.sess = Object.assign({mode: mode==="sim"?"sim":"treino", title, ids, i:0, pick:{}, cut:{}, conf:{}, cf:{}, refl:{}, secs:{}, t0:Date.now(), fin:false}, extra||{});
+  save(); go("#questao");
+}
+let timer = null, tickStart = 0, cutMode = false;
+function stopTimer(){ if(timer){ clearInterval(timer); timer=null; flushTime(); } }
+function flushTime(){ const s = S.sess; if(!s || !tickStart) return; const id = s.ids[s.i]; s.secs[id] = (s.secs[id]||0) + (Date.now()-tickStart)/1000; tickStart = 0; save(); }
+function startTimer(){
+  tickStart = Date.now(); const el = document.getElementById("clock");
+  timer = setInterval(()=>{
+    const s = S.sess; if(!s||!el) return;
+    const tot = Object.values(s.secs).reduce((a,b)=>a+b,0) + (Date.now()-tickStart)/1000;
+    const cur = (s.secs[s.ids[s.i]]||0) + (Date.now()-tickStart)/1000;
+    el.textContent = s.mode==="sim" ? fmtT(tot) : fmtT(cur);
+    el.style.color = (s.mode==="sim" ? tot > s.ids.length*180 : cur > 180) ? "var(--bad)" : "";
+    const pb = document.querySelector("#pace i"); if(pb){ pb.style.width = Math.min(100, cur/240*100)+"%"; pb.style.background = cur<=180 ? "var(--ok)" : cur<=240 ? "var(--warn)" : "var(--bad)"; }
+  }, 1000);
+}
+function triCard(q){
+  const t = triInfo(q);
+  if(!t) return `<section class="card stack tight"><h3>Peso na TRI</h3><p class="muted small">${q.y>=2026 ? "O INEP ainda não publicou os parâmetros TRI do ENEM 2026. Eles saem com os microdados, normalmente no ano seguinte à prova." : isNull(q) ? "Questão anulada: não entra no cálculo da nota." : "O INEP não divulgou parâmetros para este item."}</p></section>`;
+  return `<section class="card stack tight" style="--c:${t.cor}">
+    <div class="row between"><h3>Peso na TRI · ENEM ${q.y}</h3><span class="tag" style="color:${t.cor};border-color:${t.cor}">${t.peso}</span></div>
+    <div class="tri">
+      <div class="k"><b>${Math.round(t.dif)}</b><span>dificuldade na escala do ENEM (${t.nivel.toLowerCase()})</span></div>
+      <div class="k"><b>${t.a.toFixed(2)}</b><span>discriminação (${t.a>=2.5?"alta":t.a>=1.5?"média":"baixa"})</span></div>
+      <div class="k"><b>${Math.round(t.c*100)}%</b><span>chance de acerto no chute</span></div>
+    </div>
+    ${iccSvg(q,t)}
+    <p class="peso small">${esc(triText(t,q))}</p>
+    <p class="muted small">Parâmetros oficiais do item ${t.h?`(habilidade H${t.h} da Matriz de Referência) `:""}nos microdados do INEP, ENEM ${q.y}. A curva mostra a chance de acerto conforme a nota do candidato.</p>
+  </section>`;
+}
+function expCard(q, pick){
+  const e = EXP[q.id];
+  if(!e) return `<section class="card stack tight"><h3>Explicação</h3><p class="muted small">A explicação comentada desta questão ainda está sendo escrita. Gabarito oficial do INEP: <b>${isNull(q)?"anulada":q.g}</b>.</p></section>`;
+  const direta = e.direta || String(e.alts?.[q.g]||"").replace(/^\*\*Correta\.\*\*\s*/,"");
+  const alts = LET.split("").map((L,k)=>{ const ok = L===q.g; const mine = pick===k; const t = e.alts?.[L];
+    return `<div class="altexp"><span class="mark ${ok?"ok":"bad"}">${L}</span><div class="exp small">${mine?`<span class="tag" style="margin-bottom:4px">sua resposta</span> `:""}${t?md(t):`<span class="muted">${ok?"É a resposta: veja a resolução acima.":"O comentário trata desta alternativa junto com as outras, na resolução acima."}</span>`}</div></div>`; }).join("");
+  const fs = (e.formulas||[]).map(id=>FBY[id]).filter(Boolean);
+  return `<section class="card stack">
+    <div class="eyebrow">Explicação · ${esc(fullLabel(q))}</div>
+    ${isNull(q)?"":`<div class="direct"><span class="mark ok">${q.g}</span><div class="exp small"><p><b>Resposta direta.</b> ${md(direta).replace(/^<p>|<\/p>$/g,"")}</p></div></div>`}
+    ${e.tema?`<h3>${esc(e.tema)}</h3>`:""}
+    <div><div class="eyebrow" style="margin-bottom:6px">Resolução completa</div><div class="exp">${md(e.resolucao)}</div></div>
+    ${fs.length?`<div class="row">${fs.map(f=>`<a class="chip" href="#formulas" data-fgo="${f.id}">Fórmula: ${esc(f.nome)}</a>`).join("")}</div>`:""}
+    <div><div class="eyebrow" style="margin-bottom:6px">Alternativa por alternativa, em detalhe</div>${alts}</div>
+    ${e.dica?`<p class="peso small" style="--c:var(--pen)"><b>Para não errar de novo:</b> ${md(e.dica).replace(/^<p>|<\/p>$/g,"")}</p>`:""}
+    ${q.ap?`<p class="muted small">Comentário do caderno do ${esc(AP_SRC)}, reorganizado em resposta direta, resolução e alternativas.</p>`:""}
+  </section>`;
+}
+/* aposta: no lugar do peso TRI, mostra como o tema caiu no ENEM real */
+function relCard(q){
+  const rel = (q.rel||[]).map(id=>BY[id]).filter(Boolean);
+  return `<section class="card stack tight">
+    <h3>Peso na TRI</h3>
+    <p class="muted small">Questão inédita do curso: ela nunca foi aplicada, então não existem parâmetros TRI oficiais para ela.${rel.length?" Abaixo, questões reais do ENEM com tema parecido, com o peso TRI de cada uma.":""}</p>
+    ${rel.length?`<div class="list">${rel.map(r=>{ const t = triInfo(r); return `<button class="li" data-rel="${r.id}"><span class="area-dot" style="--c:${AREAS[r.a].c}"></span><span style="min-width:0"><div class="snip">${label(r)} · ${esc(r.s)}</div><div class="snip muted">${t?`TRI ${Math.round(t.dif)} · ${t.peso}`:"sem TRI"}${S.ans[r.id]?" · já feita":""}</div></span><span class="muted">›</span></button>`; }).join("")}</div>
+    <button class="btn block" id="relall">Treinar essas ${rel.length} questões reais</button>
+    <p class="muted small">Semelhança encontrada automaticamente pelo vocabulário do tema.</p>`:""}
+  </section>`;
+}
+function questao(){
+  const s = S.sess, id = s.ids[s.i], q = BY[id];
+  if(!q){ s.ids.splice(s.i,1); if(!s.ids.length){ S.sess=null; save(); return go("#inicio"); } return questao(); }
+  s.cf = s.cf||{}; s.refl = s.refl||{};
+  const sim = s.mode==="sim", answered = !sim && s.conf[id], pick = s.pick[id], cut = s.cut[id]||[];
+  const a = AREAS[q.a], n = s.esc ? s.esc.n : s.ids.length, t = triInfo(q);
+  const wrongNow = answered && !isNull(q) && LET[pick]!==q.g, needRefl = wrongNow && !s.refl[id];
+  accent(q.a);
+  const done = sim ? Object.keys(s.pick).length : Object.keys(s.conf).length;
+  const hist = S.ans[id]||[];
+  const ansHtml = LET.split("").map((L,k)=>{
+    let cls = "ans"; if(pick===k) cls+=" sel"; if(cut.includes(k)) cls+=" cut";
+    if(answered && !isNull(q)){ if(L===q.g) cls+=" right"; else if(pick===k) cls+=" wrong"; }
+    return `<button class="${cls}" data-k="${k}" ${answered?"disabled":""} aria-label="Alternativa ${L}"><span class="bub">${L}</span></button>`;
+  }).join("");
+  const right = LET.indexOf(q.g);
+  $app.innerHTML = `<div class="wrap stack" style="padding-top:0">
+    <div class="qbar">
+      <div class="row between"><button class="btn ghost small" id="exit">✕ Sair</button><span class="num" style="font-weight:600">${s.i+1}<span class="muted">/${n}</span></span>
+        <span class="row" style="gap:6px">${!answered && !s.esc && s.i<s.ids.length-1?`<button class="btn ghost small" id="skip" title="Manda esta questão para o fim da lista">Pular ↷</button>`:""}<span class="num" id="clock">0:00</span>${sim?`<button class="btn small" id="grid">Cartão</button>`:""}</span></div>
+      <div class="prog"><i style="width:${pct(done,n)}%"></i></div>
+      ${sim || !answered ? `<div class="pace" id="pace" title="Ritmo: verde até 3 min, amarelo até 4 min"><i></i></div>` : ""}
+      ${s.esc?`<div class="row between small"><span class="muted">Escalada TRI · nível atual</span><b class="num" style="color:var(--pen)">${Math.round(s.esc.L)}</b></div>`:""}
+    </div>
+    <div class="qhead"><b>QUESTÃO ${q.n}</b><i></i><span class="eyebrow">${q.ap?"Aposta 2026":"ENEM "+q.y}</span></div>
+    ${q.ap?`<div class="card objbox stack tight" style="--c:var(--${q.a})"><div class="eyebrow">Objeto de conhecimento${q.disc&&q.ar==="CN"?" · "+esc(q.disc):""}</div><b>${esc(q.obj)}</b>${q.sub?`<span class="small">Subtópico: ${esc(q.sub)}</span>`:""}${q.eixo?`<span class="muted small">${esc(q.eixo)}</span>`:""}</div>`:""}
+    <div class="row">
+      <span class="tag areatag">${a.nome}</span>
+      ${q.ap?`<span class="tag ap">Inédita · não é questão oficial</span>`:`<span class="tag">${esc(q.s)}</span>`}
+      ${t?`<span class="tag" title="Dificuldade TRI">TRI ${Math.round(t.dif)} · ${t.nivel}</span>`:""}
+      ${EXP[q.id]?`<span class="tag">com explicação</span>`:""}
+      ${isNull(q)?`<span class="tag warn">Anulada pelo INEP</span>`:""}
+    </div>
+    <div class="code">${esc(fullLabel(q))}${t&&t.h?` · H${t.h}`:""}</div>
+    ${hist.length && !answered ? `<div class="muted small">Você já fez esta questão ${hist.length}× · última: ${hist[hist.length-1].ok?"acertou":"errou"}</div>`:""}
+    <div class="sheet-img loading" id="qimg">${q.ap?"Carregando a questão…":"Carregando a questão da prova…"}</div>
+    ${q.ap?`<details class="small"><summary class="muted">Ver como está no caderno (imagem original)</summary><div class="sheet-img loading" id="qorig" style="margin-top:8px">Carregando…</div></details>`:""}
+    <div class="row between"><span class="eyebrow">Sua resposta</span><button class="chip cutmode" id="cutmode" aria-pressed="${cutMode}">${cutMode?"Riscando: toque para eliminar":"Riscar alternativa"}</button></div>
+    <div class="answers">${ansHtml}</div>
+    ${sim ? `<div class="row conf-sim" role="group" aria-label="Sua certeza"><span class="muted small">Certeza:</span>${CONF.map((t,k)=>`<button class="chip" data-scf="${k}" aria-pressed="${s.cf[id]===k}">${t}</button>`).join("")}</div>` : ""}
+    ${!sim && !answered && pick!=null ? `<p class="muted small conf-hint">Responda dizendo o quanto tem certeza. O que você acerta no chute também volta para revisão.</p>` : ""}
+    ${answered ? (isNull(q) ? `<div class="verdict null">Questão anulada pelo INEP. Qualquer resposta é desconsiderada.</div>` :
+      `<div class="verdict ${pick===right?"ok":"bad"}">${pick===right?"Certa! Gabarito "+q.g+".":"Você marcou "+LET[pick]+". Gabarito oficial: "+q.g+"."}${s.cf[id]!=null?`<span class="tag" style="margin-left:6px">${CONF[s.cf[id]]}</span>`:""}<span class="muted num" style="margin-left:auto;font-weight:500">${fmtT(s.secs[id]||0)}</span></div>`
+      + (pick===right && s.cf[id]===2 ? `<p class="muted small">Acertou no chute: ela volta para revisão em 1 dia, para virar conhecimento de verdade.</p>` : "")
+      + (wrongNow && s.cf[id]===0 ? `<p class="small" style="color:var(--bad);font-weight:600">Errou com certeza. É o erro mais valioso de corrigir: preste atenção no que te convenceu.</p>` : ""))
+      + (needRefl ? reflCard(q,pick) : prevThought(hist) + expCard(q,pick) + (q.ap ? relCard(q) : triCard(q))) : ""}
+    <div class="code">${code(q)}</div>
+    ${sim?`<div class="card stack" id="gridcard" hidden><div class="row between"><h3>Cartão-resposta</h3><button class="btn small" id="finish">Entregar</button></div><div class="sheet">${s.ids.map((x,k)=>`<button data-go="${k}" class="${s.pick[x]!=null?"ans2":""} ${k===s.i?"cur":""}">${BY[x]?BY[x].n:k+1}<small>${s.pick[x]!=null?LET[s.pick[x]]:"·"}</small></button>`).join("")}</div></div>`:""}
+  </div>
+  <div class="dock"><div class="in">
+    <button class="iconbtn" id="prev" ${s.i?"":"disabled"} aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    ${mainBtn()}
+    <button class="iconbtn" id="fav" aria-pressed="${!!S.fav[id]}" aria-label="Favoritar"><svg width="20" height="20" viewBox="0 0 24 24" fill="${S.fav[id]?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button>
+  </div></div>`;
+  function mainBtn(){
+    if(sim) return s.i<n-1 ? `<button class="btn primary" id="next">Próxima</button>` : `<button class="btn primary" id="finish2">Entregar</button>`;
+    if(!answered) return pick==null ? `<button class="btn primary" disabled>Escolha uma alternativa</button>`
+      : `<div class="confbtns" role="group" aria-label="Responder com qual certeza?">${CONF.map((t,k)=>`<button class="btn ${k===0?"primary":""}" data-cf="${k}">${t}</button>`).join("")}</div>`;
+    return s.i<n-1 ? `<button class="btn primary" id="next">Próxima questão</button>` : `<button class="btn primary" id="finish2">Ver resultado</button>`;
+  }
+  qImage(q, $app.querySelector("#qimg"));
+  const orig = $app.querySelector("#qorig");
+  if(orig) orig.closest("details").addEventListener("toggle", () => { if(orig.classList.contains("loading")) pack(`apostas-${q.ar}`).then(m => { orig.classList.remove("loading"); orig.innerHTML = m[q.id] ? `<img alt="${esc(fullLabel(q))}" src="${m[q.id]}" width="${q.w}" height="${q.h}">` : "Não consegui carregar a imagem."; }); }, {once:true});
+  const rerender = () => { flushTime(); stopTimer(); const y = window.scrollY; questao(); window.scrollTo(0,y); };
+  $app.querySelectorAll(".ans").forEach(b=>b.onclick=()=>{ const k=+b.dataset.k;
+    if(cutMode){ const c=s.cut[id]||[]; s.cut[id]= c.includes(k)? c.filter(x=>x!==k) : c.concat(k); if(s.pick[id]===k) delete s.pick[id]; }
+    else { if(s.pick[id]===k && sim) delete s.pick[id]; else s.pick[id]=k; s.cut[id]=(s.cut[id]||[]).filter(x=>x!==k); }
+    save(); rerender(); });
+  $app.querySelector("#cutmode").onclick = () => { cutMode = !cutMode; rerender(); };
+  $app.querySelector("#exit").onclick = () => go("#inicio");
+  $app.querySelector("#fav").onclick = () => { if(S.fav[id]) delete S.fav[id]; else S.fav[id]=1; save(); rerender(); };
+  const move = i => { flushTime(); s.i=i; save(); stopTimer(); questao(); window.scrollTo(0,0); };
+  $app.querySelector("#prev").onclick = () => move(s.i-1);
+  $app.querySelector("#next")?.addEventListener("click", () => move(s.i+1));
+  $app.querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>{ const c = +b.dataset.cf; flushTime(); s.cf[id]=c; record(q, s.pick[id], s.secs[id], c); s.conf[id]=1;
+    if(s.esc) escAdvance(s, q, LET[s.pick[id]]===q.g);
+    save(); stopTimer(); checkMedals(); rerender();
+    if(LET[s.pick[id]]!==q.g && !isNull(q)) setTimeout(()=>document.getElementById("refl")?.scrollIntoView({behavior:"smooth", block:"center"}), 60); });
+  $app.querySelectorAll("[data-scf]").forEach(b=>b.onclick=()=>{ const c = +b.dataset.scf; if(s.cf[id]===c) delete s.cf[id]; else s.cf[id]=c; save(); rerender(); });
+  $app.querySelectorAll("[data-ec]").forEach(b=>b.onclick=()=>{ const on = b.getAttribute("aria-pressed")!=="true"; $app.querySelectorAll("[data-ec]").forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed", on); });
+  $app.querySelector("#seeexp")?.addEventListener("click", () => {
+    const h = S.ans[id]; const at = h && h[h.length-1];
+    const ec = $app.querySelector('[data-ec][aria-pressed="true"]'), why = ($app.querySelector("#why").value||"").trim();
+    if(at){ if(ec) at.ec = ec.dataset.ec; if(why) at.why = why.slice(0,280); }
+    s.refl[id] = 1; save(); checkMedals(); rerender();
+    setTimeout(()=>document.querySelector(".verdict")?.scrollIntoView({behavior:"smooth", block:"start"}), 60); });
+  $app.querySelector("#skip")?.addEventListener("click", () => { flushTime(); stopTimer(); const [x] = s.ids.splice(s.i,1); s.ids.push(x); s.skip = (s.skip||0)+1; save(); toast("Ela volta no fim da lista."); questao(); window.scrollTo(0,0); });
+  $app.querySelector("#finish2")?.addEventListener("click", finish);
+  $app.querySelector("#finish")?.addEventListener("click", finish);
+  $app.querySelector("#grid")?.addEventListener("click", () => { const g = $app.querySelector("#gridcard"); g.hidden = !g.hidden; if(!g.hidden) g.scrollIntoView({behavior:"smooth"}); });
+  $app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>move(+b.dataset.go));
+  $app.querySelectorAll("[data-fgo]").forEach(b=>b.onclick=()=>{ S.fopen=b.dataset.fgo; save(); });
+  $app.querySelectorAll("[data-rel]").forEach(b=>b.onclick=()=>startSess([b.dataset.rel],"treino","ENEM real · tema da aposta"));
+  $app.querySelector("#relall")?.addEventListener("click", ()=>startSess((q.rel||[]).filter(x=>BY[x]),"treino","ENEM real · "+(q.sub||q.obj)));
+  if(sim || !answered) startTimer(); else document.getElementById("clock").textContent = fmtT(s.secs[id]||0);
+}
+function record(q, pick, secs, c){
+  if(isNull(q)) return;
+  const ok = LET[pick]===q.g, r = S.rev[q.id];
+  if(r && r.due <= endOfToday()){ S.stats = S.stats||{}; S.stats.revs = (S.stats.revs||0)+1; }
+  const at = {t:Date.now(), p:pick, ok, sec:Math.round(secs||0)}; if(c!=null) at.c = c;
+  (S.ans[q.id] = S.ans[q.id]||[]).push(at);
+  schedule(q.id, ok, c);
+}
+function finish(){
+  const s = S.sess; flushTime(); stopTimer();
+  if(s.mode==="sim"){
+    const blank = s.ids.filter(id=>s.pick[id]==null).length;
+    if(blank && !s.warned){ s.warned = true; save(); return toast(`${blank} em branco. Toque de novo em Entregar para confirmar.`); }
+    for(const id of s.ids) if(s.pick[id]!=null) record(BY[id], s.pick[id], s.secs[id], (s.cf||{})[id]);
+    else if(BY[id] && !isNull(BY[id])){ (S.ans[id] = S.ans[id]||[]).push({t:Date.now(), p:null, ok:false, sec:Math.round(s.secs[id]||0)}); schedule(id, false); }
+  }
+  if(s.prova && !s.counted){ s.counted = 1; S.stats = S.stats||{}; S.stats.provas = (S.stats.provas||0)+1; }
+  s.fin = true; save(); checkMedals(); go("#resultado");
+}
+document.addEventListener("keydown", e => {
+  if(location.hash!=="#questao" || e.target.matches("input,textarea")) return;
+  const k = e.key.toUpperCase();
+  if(k.length===1 && LET.includes(k)) $app.querySelector(`.ans[data-k="${LET.indexOf(k)}"]`)?.click();
+  else if(["1","2","3"].includes(e.key)) $app.querySelector(`[data-cf="${+e.key-1}"]`)?.click();
+  else if(e.key==="Enter") ($app.querySelector("#seeexp")||$app.querySelector("#next")||$app.querySelector("#finish2"))?.click();
+  else if(e.key==="ArrowRight") $app.querySelector("#next")?.click();
+  else if(e.key==="ArrowLeft") $app.querySelector("#prev:not(:disabled)")?.click();
+});
+
+/* ---------- RESULTADO ---------- */
+function resultado(){
+  const s = S.sess; if(!s) return go("#inicio");
+  const rows = s.ids.map(id=>BY[id]).filter(Boolean);
+  const valid = rows.filter(q=>!isNull(q));
+  const okN = valid.filter(q=>LET[s.pick[q.id]]===q.g).length;
+  const tot = Object.values(s.secs).reduce((a,b)=>a+b,0);
+  const bySub = {}; valid.forEach(q=>{ const g = bySub[q.s] = bySub[q.s]||{n:0,ok:0,a:q.a}; g.n++; if(LET[s.pick[q.id]]===q.g) g.ok++; });
+  let notaHtml = "";
+  if(s.prova){
+    const items = valid.filter(q=>q.tri).map(q=>[q.tri[0],q.tri[1],q.tri[2], LET[s.pick[q.id]]===q.g]);
+    if(items.length){ const r = eap(items); const nota = toNota(s.prova.a, r.th);
+      notaHtml = `<section class="card stack tight" style="border-color:${AREAS[s.prova.a].c}"><div class="eyebrow">Nota TRI nesta prova</div><div class="big num">${nota.toFixed(1)}</div>
+      <p class="muted small">Calculada como o INEP calcula a nota oficial: modelo de 3 parâmetros, estimação EAP e os parâmetros dos ${items.length} itens válidos do ENEM ${s.prova.y} (${AREAS[s.prova.a].nome}). Conferimos esse cálculo com as notas oficiais de candidatos reais: a diferença é menor que 0,1 ponto. ${nota>=S.meta?"Acima da sua meta.":`Faltam ${Math.round(S.meta-nota)} pontos para a meta de ${S.meta}.`}</p></section>`;
+      const coer = valid.filter(q=>q.tri && LET[s.pick[q.id]]!==q.g && triInfo(q).dif < nota - 100);
+      if(coer.length) notaHtml += `<section class="card stack tight"><h3>Erros que mais custaram (incoerência)</h3><p class="muted small">Questões bem abaixo do seu nível que você errou. Na TRI elas pesam contra: revise primeiro estas.</p><div class="list">${coer.map(q=>`<button class="li" data-rev="${s.ids.indexOf(q.id)}"><span class="mark bad">${s.pick[q.id]!=null?LET[s.pick[q.id]]:"–"}</span><span style="min-width:0"><div class="snip">Questão ${q.n} · ${esc(q.s)}</div><div class="snip muted">nível ${Math.round(triInfo(q).dif)}</div></span><span class="num muted">${q.g}</span></button>`).join("")}</div></section>`;
+    }
+  }
+  if(s.esc){ const nota = escResult(s); if(nota!=null){ const c = AREAS[s.esc.a].c; checkMedals();
+    notaHtml = `<section class="card stack tight" style="border-color:${c}"><div class="eyebrow">Escalada TRI · ${AREAS[s.esc.a].nome}</div>
+      <div class="big num" style="color:${c}">${Math.round(nota)}</div>
+      <p class="muted small">Nível que você sustentou, calculado pela TRI com as ${valid.length} questões da escalada. Seu melhor nesta área: <b>${S.escBest[s.esc.a]}</b>.</p>
+      ${pathSvg(s.esc.path, c)}<p class="muted small">O caminho mostra a dificuldade das questões ao longo da escalada.</p></section>` + notaHtml; } }
+  const tSub = {}; rows.forEach(q=>{ const g = tSub[q.s] = tSub[q.s]||{t:0,n:0,a:q.a}; g.t += s.secs[q.id]||0; g.n++; });
+  const slow = rows.filter(q=>s.secs[q.id]).sort((a,b)=>s.secs[b.id]-s.secs[a.id]).slice(0,3);
+  const timeHtml = rows.length>1 && tot ? `<section class="card stack"><h2>Onde foi o tempo</h2>
+      ${Object.entries(tSub).sort((a,b)=>b[1].t/b[1].n-a[1].t/a[1].n).map(([k,g])=>{ const m = g.t/g.n; return `<div class="hbar"><span class="row" style="gap:8px;min-width:0;flex-wrap:nowrap"><span class="area-dot" style="--c:${AREAS[g.a].c}"></span><span class="snip">${esc(k)}</span></span><span class="bar" style="--c:${m>240?"var(--bad)":m>180?"var(--warn)":"var(--ok)"}"><i style="width:${Math.min(100,m/300*100)}%"></i></span><span class="num muted" style="text-align:right">${fmtT(m)}</span></div>`; }).join("")}
+      <div class="eyebrow">As mais demoradas</div>
+      <div class="list">${slow.map(q=>`<button class="li" data-rev="${s.ids.indexOf(q.id)}"><span class="mark ${LET[s.pick[q.id]]===q.g?"ok":"bad"}">${s.pick[q.id]!=null?LET[s.pick[q.id]]:"–"}</span><span style="min-width:0"><div class="snip">Questão ${q.n} · ${esc(q.s)}</div></span><span class="num">${fmtT(s.secs[q.id])}</span></button>`).join("")}</div>
+      <p class="muted small">Média por matéria: verde até 3 min, amarelo até 4, vermelho acima.${s.skip?` Você usou o Pular ${s.skip} ${s.skip===1?"vez":"vezes"}.`:""}</p></section>` : "";
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="eyebrow">${esc(s.title||"Treino")} · concluído</div>
+    ${notaHtml}
+    <section class="card stack">
+      <div class="row between" style="align-items:flex-end">
+        <div><div class="big num">${okN}<span class="muted" style="font-size:1.4rem">/${valid.length}</span></div><div class="muted">acertos · ${pct(okN,valid.length)}%</div></div>
+        <div style="text-align:right"><div class="num" style="font-size:1.2rem;font-weight:700">${fmtT(tot)}</div><div class="muted">${fmtT(rows.length? tot/rows.length:0)} por questão</div></div>
+      </div>
+      <p class="muted small">Na prova, o tempo médio é de 3 min por questão (menos no 1º dia, por causa da redação). ${rows.length && tot/rows.length>180 ? "Seu ritmo está acima disso: vale treinar velocidade." : "Seu ritmo está dentro do tempo da prova."}</p>
+    </section>
+    ${timeHtml}
+    <section class="card stack"><h2>Por matéria</h2>
+      ${Object.entries(bySub).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).map(([k,g])=>`<div class="hbar"><span class="row" style="gap:8px;min-width:0;flex-wrap:nowrap"><span class="area-dot" style="--c:${AREAS[g.a].c}"></span><span class="snip">${esc(k)}</span></span><span class="bar" style="--c:${AREAS[g.a].c}"><i style="width:${pct(g.ok,g.n)}%"></i></span><span class="num muted" style="text-align:right">${g.ok}/${g.n}</span></div>`).join("")}
+    </section>
+    <section class="card"><h2 style="margin-bottom:8px">Revisar com explicação</h2><div class="list">
+      ${rows.map((q,k)=>{ const p = s.pick[q.id]; const st = isNull(q)?"blank":p==null?"blank":LET[p]===q.g?"ok":"bad"; const t = triInfo(q); return `<button class="li" data-rev="${k}"><span class="mark ${st}">${p==null?"–":LET[p]}</span><span style="min-width:0"><div class="snip">Questão ${q.n} · ${esc(q.s)}</div><div class="snip muted">${q.ap?"Aposta 2026":"ENEM "+q.y}${t?` · TRI ${Math.round(t.dif)}`:""}${EXP[q.id]?" · com explicação":""}</div></span><span class="num muted">${isNull(q)?"anul.":q.g}</span></button>`}).join("")}
+    </div></section>
+    <div class="quick"><button class="btn primary" id="again">Novo bloco</button><a class="btn" href="#inicio">Início</a></div>
+  </div>`;
+  $app.querySelectorAll("[data-rev]").forEach(b=>b.onclick=()=>{ s.mode="treino"; s.i=+b.dataset.rev; s.ids.forEach(id=>{ s.conf[id]=1; }); s.fin=false; save(); go("#questao"); });
+  $app.querySelector("#again").onclick = () => { if(s.esc) return startEscalada(s.esc.a, s.esc.n, Math.round(s.esc.path[0])); const f = Object.assign(defFilt(), S.filt||{}); if(f.mode==="prova"||f.mode==="escalada") f.mode="treino"; startSess(pickIds(f), f.mode, f.mode==="sim"?"Simulado":"Treino"); };
+}
+
+/* ---------- APOSTAS 2026 ---------- */
+function apostas(){
+  const ar = S.apar || "CN";
+  const disc = ar==="CN" ? (S.apdisc || "") : "";
+  const pool = AP.filter(q=>q.ar===ar && (!disc || q.disc===disc));
+  const area = ar==="CN" ? "N" : "H";
+  const groups = []; const gi = {};
+  pool.forEach(q=>{ const k = q.obj; if(!(k in gi)){ gi[k]=groups.length; groups.push({obj:k, eixo:q.eixo, disc:q.disc, qs:[]}); } groups[gi[k]].qs.push(q); });
+  const st = qs => { const f = qs.filter(q=>S.ans[q.id]); return {f:f.length, ok:f.filter(q=>last(q.id).ok).length}; };
+  const tot = st(pool);
+  const wrong = pool.filter(q=>S.ans[q.id] && !last(q.id).ok);
+  accent(area);
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Apostas ENEM 2026 · ${esc(AP_SRC)}</div><h1>Questões inéditas por objeto de conhecimento</h1>
+      <p class="muted small">Questões escritas pelo curso no estilo do ENEM, organizadas pelos objetos de conhecimento do edital. Não são questões oficiais do INEP. Cada uma tem imagem, gabarito e comentário do caderno, e aponta as questões reais do ENEM com tema parecido.</p></div>
+    <div class="apseg">${[["CN","N","Natureza"],["CH","H","Humanas"]].map(([k,a,nm])=>`<button data-ar="${k}" aria-pressed="${ar===k}" style="--c:var(--${a});--cs:var(--${a}-soft)"><b>${nm}</b><span class="muted small">${AP.filter(q=>q.ar===k).length} questões · ${AP.filter(q=>q.ar===k&&S.ans[q.id]).length} feitas</span></button>`).join("")}</div>
+    ${ar==="CN"?`<div class="row">${["","Física","Química","Biologia"].map(d=>`<button class="chip" data-disc="${d}" aria-pressed="${disc===d}">${d||"Todas"} <span class="muted num">${AP.filter(q=>q.ar==="CN"&&(!d||q.disc===d)).length}</span></button>`).join("")}</div>`:""}
+    <section class="card stack tight">
+      <div class="row between"><span><b class="num">${tot.f}</b><span class="muted">/${pool.length} feitas</span>${tot.f?` · <span class="num">${pct(tot.ok,tot.f)}%</span> de acerto`:""}</span></div>
+      <div class="bar" style="--c:var(--${area})"><i style="width:${pct(tot.f,pool.length)}%"></i></div>
+      <div class="quick"><button class="btn primary" id="aprand">10 inéditas</button><button class="btn" id="apwrong" ${wrong.length?"":"disabled"}>Refazer erradas${wrong.length?` (${wrong.length})`:""}</button></div>
+    </section>
+    <div class="stack tight">${groups.map((g,k)=>{ const x = st(g.qs); const subs = [...new Set(g.qs.map(q=>q.sub).filter(Boolean))];
+      return `<details class="card objbox stack tight" style="--c:var(--${area})">
+        <summary><div class="stack tight"><div class="eyebrow">${ar==="CN"?esc(g.disc):"Objeto de conhecimento"}</div><span>${esc(g.obj)}</span>
+          <div class="row"><span class="muted small num">${g.qs.length} ${g.qs.length===1?"questão":"questões"}</span>${x.f?`<span class="muted small num">· ${x.f} feitas · ${pct(x.ok,x.f)}%</span>`:""}</div></div></summary>
+        ${g.eixo?`<p class="muted small">${esc(g.eixo)}</p>`:""}
+        ${subs.length>1?`<div class="row">${subs.map(sb=>`<button class="chip" data-sub="${k}|${esc(sb)}">${esc(sb)}</button>`).join("")}</div>`:subs.length?`<p class="small">Subtópico: ${esc(subs[0])}</p>`:""}
+        <button class="btn primary block" data-grp="${k}">Treinar ${g.qs.length===1?"esta questão":"as "+g.qs.length+" questões"}</button>
+      </details>`; }).join("")}</div>
+  </div>`;
+  const begin = (qs, title) => { if(!qs.length) return toast("Nada para treinar aqui."); startSess(qs.map(q=>q.id), "treino", title); };
+  $app.querySelectorAll("[data-ar]").forEach(b=>b.onclick=()=>{ S.apar=b.dataset.ar; save(); apostas(); });
+  $app.querySelectorAll("[data-disc]").forEach(b=>b.onclick=()=>{ S.apdisc=b.dataset.disc; save(); apostas(); });
+  $app.querySelector("#aprand").onclick = () => { const nv = pool.filter(q=>!S.ans[q.id]); begin(shuffle(nv.length?nv:pool.slice()).slice(0,10), "Apostas · 10 inéditas"); };
+  $app.querySelector("#apwrong").onclick = () => begin(shuffle(wrong).slice(0,20), "Apostas · erradas");
+  $app.querySelectorAll("[data-grp]").forEach(b=>b.onclick=()=>{ const g = groups[+b.dataset.grp]; begin(g.qs, "Aposta · "+g.obj); });
+  $app.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{ const [k, sb] = b.dataset.sub.split(/\|(.*)/s); const g = groups[+k]; begin(g.qs.filter(q=>q.sub===sb), "Aposta · "+sb); });
+}
+
+/* ---------- FÓRMULAS ---------- */
+function recBadge(f){
+  const lv = {"Altíssima":4,"Alta":3,"Média":2,"Baixa":1}[f.nivel]||1;
+  return `<span class="rec n${lv}"><i>${[1,2,3,4].map(k=>`<b class="${k<=lv?"on":""}"></b>`).join("")}</i>Recorrência ${f.nivel.toLowerCase()}</span>`;
+}
+function formulas(){
+  const ordem = S.ford || "rec";
+  const mats = ["Matemática","Física","Química","Biologia"];
+  const list = FORM.slice().sort((a,b)=> ordem==="rec" ? b.n-a.n : a.nome.localeCompare(b.nome,"pt"));
+  const nProvas = YEARS.length;
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Fórmulas do ENEM</div><h1>O que mais cai, com as questões reais em que caiu</h1>
+    <p class="muted small">A recorrência conta em quantas questões das ${nProvas} provas (${YEARS[0]}–${YEARS[YEARS.length-1]}, caderno azul) a fórmula foi usada. A contagem começa por detecção automática no texto das provas e é conferida questão a questão conforme as explicações ficam prontas.</p></div>
+    <div class="row">${[["rec","Mais recorrentes"],["az","A–Z"]].map(([k,t])=>`<button class="chip" data-ord="${k}" aria-pressed="${ordem===k}">${t}</button>`).join("")}</div>
+    ${mats.map(m=>{ const fs = list.filter(f=>f.materia===m); if(!fs.length) return ""; return `<section class="stack tight"><h2>${m}</h2>${fs.map(f=>`
+      <details class="card fcard" id="f-${f.id}" ${S.fopen===f.id?"open":""}>
+        <summary><div class="stack tight"><div class="row between"><span>${esc(f.nome)}</span></div><div class="row">${recBadge(f)}<span class="muted small num">${f.n} questões · ${f.anos} de ${nProvas} provas</span></div></div></summary>
+        <div class="fexpr">${esc(f.expr)}</div>
+        <div class="exp small"><p>${esc(f.explica)}</p><p><b>Quando usar:</b> ${esc(f.quando)}</p><p><b>Pegadinhas do ENEM:</b> ${esc(f.pegadinhas)}</p></div>
+        ${f.qs.length?`<div class="stack tight"><div class="eyebrow">Questões reais em que caiu</div><div class="row">${f.qs.slice(0,12).map(id=>{ const q = BY[id]; return q?`<button class="chip" data-q="${id}">${q.y} · Q${q.n}${EXP[id]?" ✓":""}</button>`:""; }).join("")}${f.qs.length>12?`<span class="muted small">+${f.qs.length-12}</span>`:""}</div>
+        <button class="btn primary block" data-ftrain="${f.id}">Treinar as ${f.qs.length} questões desta fórmula</button></div>`:""}
+      </details>`).join("")}</section>`; }).join("")}
+  </div>`;
+  $app.querySelectorAll("[data-ord]").forEach(b=>b.onclick=()=>{ S.ford=b.dataset.ord; save(); formulas(); });
+  $app.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open){ S.fopen=d.id.slice(2); save(); } }));
+  $app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>startSess([b.dataset.q],"treino","Questão da fórmula"));
+  $app.querySelectorAll("[data-ftrain]").forEach(b=>b.onclick=()=>{ const f = FBY[b.dataset.ftrain]; startSess(shuffle(f.qs.filter(id=>BY[id] && !isNull(BY[id]) && (!BY[id].lg||BY[id].lg===S.lang))), "treino", "Fórmula: "+f.nome); });
+  if(S.fopen) document.getElementById("f-"+S.fopen)?.scrollIntoView({block:"start"});
+}
+
+/* ---------- ERROS ---------- */
+function erros(){
+  const ids = wrongIds().sort((a,b)=>last(b).t-last(a).t);
+  const bySub = {}; ids.forEach(id=>{ const q=BY[id]; bySub[q.s]=(bySub[q.s]||0)+1; });
+  const favs = Object.keys(S.fav).filter(id=>BY[id]);
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Caderno de erros</div><h1>${ids.length? `${ids.length} questões para refazer` : "Nenhum erro guardado"}</h1>
+    <p class="muted">Toda questão que você erra entra aqui, com a explicação. Quando acertar de novo, ela sai.</p></div>
+    ${ids.length?`<div class="row">${Object.entries(bySub).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<button class="chip" data-sub="${esc(k)}">${esc(k)} <span class="num muted">${n}</span></button>`).join("")}</div>
+    <button class="btn primary block" id="redo">Refazer ${Math.min(20,ids.length)} erradas</button>`:""}
+    ${favs.length?`<button class="btn block" id="favs">Treinar favoritas (${favs.length})</button>`:""}
+    ${ids.length?`<section class="card"><div class="list">${ids.slice(0,80).map(id=>{ const q=BY[id], l=last(id), t=triInfo(q); return `<button class="li" data-id="${id}"><span class="mark bad">${l.p!=null?LET[l.p]:"–"}</span><span style="min-width:0"><div class="snip">${esc(q.s)} · ${label(q)}</div><div class="snip muted">${t?`TRI ${Math.round(t.dif)} · ${t.peso}`:"sem TRI"}${l.ec?` · ${CAUSE_N[l.ec]}`:""}${l.c===0?" · com certeza":""}</div>${l.why?`<div class="snip small"><i>“${esc(l.why)}”</i></div>`:""}</span><span class="num muted small">${new Date(l.t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}</span></button>`}).join("")}</div></section>`:""}
+  </div>`;
+  $app.querySelector("#redo")?.addEventListener("click", ()=>startSess(shuffle(ids.slice()).slice(0,20),"treino","Refazendo erradas"));
+  $app.querySelector("#favs")?.addEventListener("click", ()=>startSess(shuffle(favs.slice()).slice(0,30),"treino","Favoritas"));
+  $app.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>startSess(shuffle(ids.filter(id=>BY[id].s===b.dataset.sub)).slice(0,20),"treino","Erradas: "+b.dataset.sub));
+  $app.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>startSess([b.dataset.id],"treino","Revisão"));
+}
+
+/* ---------- DESEMPENHO ---------- */
+function desempenho(){
+  const s = summary(), ids = Object.keys(S.ans);
+  const gs = Object.values(groupStats(q=>q.a+"|"+q.s)).map(g=>({...g, a:g.k.split("|")[0], s:g.k.split("|")[1]}));
+  const gn = groupStats(q=>q.a+"|"+(nivelOf(q)||"sem TRI"));
+  const days = []; for(let i=13;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); days.push(dayKey(d)); }
+  const perDay = days.map(k=>s.at.filter(a=>dayKey(a.t)===k).length), mx = Math.max(1,...perDay);
+  const secs = s.at.filter(a=>a.sec).map(a=>a.sec), avg = secs.length? secs.reduce((a,b)=>a+b,0)/secs.length : 0;
+  const weak = gs.filter(g=>g.n>=5).sort((a,b)=>a.ok/a.n-b.ok/b.n).slice(0,3);
+  const coer = ids.filter(id=>{ const q=BY[id]; const l=last(id); if(!q||!q.tri||l.ok) return false; const r = notaEstimada(q.a, ids); return r && r.n>=10 && triInfo(q).dif < r.nota - 100; });
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Desempenho</div><h1>Onde estão os pontos para chegar a ${S.meta}</h1></div>
+    <section class="card stack tight"><h2>Nota TRI estimada por área</h2>
+      ${Object.keys(AREAS).map(k=>{ const r = notaEstimada(k, ids); const a = AREAS[k]; return `<div class="hbar"><span class="row" style="gap:8px;flex-wrap:nowrap"><span class="area-dot" style="--c:${a.c}"></span>${a.nome}</span><span class="bar" style="--c:${a.c}"><i style="width:${r?Math.min(100,Math.max(0,(r.nota-300)/6)):0}%"></i></span><span class="num" style="text-align:right">${r&&r.n>=10?Math.round(r.nota):"–"}</span></div>`; }).join("")}
+      <p class="muted small">Mesmo método do INEP, com todas as questões de 2018–2025 que você respondeu (última tentativa de cada uma). Com mais questões, a margem de erro cai.</p>
+    </section>
+    <section class="card row between" style="gap:16px">
+      <div class="stack tight"><span class="eyebrow">Resolvidas</span><b class="num" style="font-size:1.3rem">${s.at.length}</b></div>
+      <div class="stack tight"><span class="eyebrow">Acerto</span><b class="num" style="font-size:1.3rem">${pct(s.ok,s.at.length)}%</b></div>
+      <div class="stack tight"><span class="eyebrow">Tempo médio</span><b class="num" style="font-size:1.3rem">${fmtT(avg)}</b></div>
+    </section>
+    ${coer.length?`<section class="card stack tight"><h2>Erros de incoerência</h2><p class="muted small">${coer.length} questões mais de 100 pontos abaixo do seu nível estimado que você errou. São os erros que mais tiram nota na TRI.</p><button class="btn primary" id="coer">Refazer essas ${Math.min(coer.length,20)}</button></section>`:""}
+    ${(()=>{ const d = dueIds(), tot = Object.keys(S.rev).filter(id=>BY[id]).length; return `<section class="card stack tight"><h2>Revisão espaçada</h2>
+      <p class="muted small">${tot} ${tot===1?"questão agendada":"questões agendadas"}. Errou: volta em 1 dia. Acertou com certeza: o intervalo sobe para 3, 7, 15 e 30 dias, e depois ela sai. Acertou no "acho" ou no chute: volta sem subir.</p>
+      ${d.length?`<button class="btn primary" id="revp">Revisar as ${d.length} de hoje</button>`:`<p class="small">Nada para hoje.</p>`}</section>`; })()}
+    ${(()=>{ const at = s.at, rowsC = [0,1,2].map(k=>{ const x = at.filter(a=>a.c===k); return {k, n:x.length, ok:x.filter(a=>a.ok).length}; });
+      if(!rowsC.some(r=>r.n)) return "";
+      const confW = ids.filter(id=>{ const l = last(id); return BY[id] && l.c===0 && !l.ok; });
+      const ideal = ["perto de 100%","entre 50% e 80%","perto de 20% (o chute)"];
+      return `<section class="card stack tight"><h2>Calibração da certeza</h2>
+        <p class="muted small">Acerto conforme o que você disse antes de ver o gabarito. Ideal: certeza ${ideal[0]}, acho ${ideal[1]}, chute ${ideal[2]}.</p>
+        ${rowsC.map(r=>`<div class="hbar"><span>${CONF[r.k]}</span><span class="bar" style="--c:${r.k===0?"var(--ok)":r.k===1?"var(--warn)":"var(--muted)"}"><i style="width:${pct(r.ok,r.n)}%"></i></span><span class="num" style="text-align:right">${r.n?pct(r.ok,r.n)+"%":"–"}</span></div>`).join("")}
+        ${rowsC[0].n>=10 && rowsC[0].ok/rowsC[0].n<.85 ? `<p class="small" style="color:var(--bad)">Sua certeza está alta demais: ${100-pct(rowsC[0].ok,rowsC[0].n)}% das respostas com certeza estavam erradas. Releia o comando antes de marcar.</p>`:""}
+        ${confW.length?`<button class="btn" id="confw">Refazer ${Math.min(confW.length,20)} que errei com certeza</button>`:""}</section>`; })()}
+    ${(()=>{ const ec = {}; let nE = 0; s.at.forEach(a=>{ if(a.ec){ ec[a.ec]=(ec[a.ec]||0)+1; nE++; } });
+      if(!nE) return "";
+      const top = Object.entries(ec).sort((a,b)=>b[1]-a[1])[0][0];
+      return `<section class="card stack tight"><h2>Por que você erra</h2>
+        ${CAUSES.filter(([k])=>ec[k]).sort((a,b)=>ec[b[0]]-ec[a[0]]).map(([k,t])=>`<div class="hbar"><span class="snip">${t}</span><span class="bar" style="--c:var(--bad)"><i style="width:${pct(ec[k],nE)}%"></i></span><span class="num" style="text-align:right">${pct(ec[k],nE)}%</span></div>`).join("")}
+        <p class="peso small"><b>${CAUSE_N[top]}:</b> ${CAUSE_TIP[top]}</p>
+        <p class="muted small">${nE} ${nE===1?"erro classificado":"erros classificados"}. Você marca a causa depois de errar, antes de abrir a explicação.</p></section>`; })()}
+    ${weak.length?`<section class="card stack tight"><h2>Prioridade de estudo</h2><p class="muted small">Matérias com menor acerto (mínimo de 5 questões).</p>
+      ${weak.map(g=>`<button class="li" data-weak="${esc(g.s)}"><span class="area-dot" style="--c:${AREAS[g.a].c}"></span><span>${esc(g.s)} <span class="muted">· ${AREAS[g.a].nome}</span></span><span class="num">${pct(g.ok,g.n)}%</span></button>`).join("")}</section>`:""}
+    <section class="card stack"><h2>Acerto por dificuldade TRI</h2>
+      ${Object.keys(AREAS).map(a=>{ const lv = ["Fácil","Média","Difícil","Muito difícil"].map(n=>gn[a+"|"+n]).filter(Boolean); if(!lv.length) return ""; return `<div class="stack tight"><div class="eyebrow" style="color:${AREAS[a].c}">${AREAS[a].nome}</div>${lv.map(g=>`<div class="hbar"><span>${g.k.split("|")[1]}</span><span class="bar" style="--c:${AREAS[a].c}"><i style="width:${pct(g.ok,g.n)}%"></i></span><span class="num muted" style="text-align:right">${g.ok}/${g.n}</span></div>`).join("")}</div>`; }).join("") || `<p class="muted">Responda algumas questões e o gráfico aparece aqui.</p>`}
+    </section>
+    <section class="card stack"><div class="row between"><h2>Últimos 14 dias</h2><span class="muted small">questões por dia</span></div>
+      <div class="days">${perDay.map((n,i)=>`<div title="${days[i]}: ${n}"><span>${n||""}</span><i style="height:${n?Math.max(4,100*n/mx):0}%"></i><span>${days[i].slice(8)}</span></div>`).join("")}</div></section>
+    <section class="card stack"><h2>Por matéria</h2>
+      ${gs.length? Object.keys(AREAS).map(a=>{ const l = gs.filter(g=>g.a===a).sort((x,y)=>x.ok/x.n-y.ok/y.n); if(!l.length) return ""; return `<div class="stack tight"><div class="eyebrow" style="color:${AREAS[a].c}">${AREAS[a].nome}</div>${l.map(g=>`<div class="hbar"><span class="snip">${esc(g.s)}</span><span class="bar" style="--c:${AREAS[a].c}"><i style="width:${pct(g.ok,g.n)}%"></i></span><span class="num muted" style="text-align:right">${pct(g.ok,g.n)}%</span></div>`).join("")}</div>`; }).join("") : `<p class="muted">Sem dados ainda.</p>`}
+    </section>
+    <section class="card stack"><div class="row between"><h2>Conquistas</h2><span class="muted small num">${medals().filter(m=>m.v>=m.m).length}/${medals().length}</span></div>
+      <p class="muted small">Elas premiam constância e método, não velocidade.</p>
+      <div class="medals">${medals().map(m=>{ const done = m.v>=m.m; return `<div class="medal ${done?"on":""}"><span class="mico" aria-hidden="true">${done?"★":"☆"}</span><span class="stack tight" style="gap:2px;min-width:0"><b>${m.t}</b><span class="muted small">${m.d}</span>${done?"":`<span class="bar"><i style="width:${m.num? Math.max(0,Math.min(100,(m.v-400)/(m.m-400)*100)) : Math.min(100,100*m.v/m.m)}%"></i></span><span class="muted small num">${m.num?(m.v?`melhor: ${m.v}`:"ainda não tentou"):`${Math.min(m.v,m.m)}/${m.m}`}</span>`}</span></div>`; }).join("")}</div></section>
+    <a class="btn block" href="#manual">? Manual de instruções</a>
+    <section class="card stack"><h2>Configurações</h2>
+      <label class="row between" for="meta"><span>Meta de nota (usada no peso TRI)</span><input id="meta" type="number" min="500" max="950" step="10" value="${S.meta}"></label>
+      <label class="row between" for="goal"><span>Meta diária de questões</span><input id="goal" type="number" min="5" max="300" step="5" value="${S.goal}"></label>
+      <label class="row between" for="lang"><span>Língua estrangeira</span><select id="lang"><option value="ingles" ${S.lang==="ingles"?"selected":""}>Inglês</option><option value="espanhol" ${S.lang==="espanhol"?"selected":""}>Espanhol</option></select></label>
+      <div class="stack tight"><div class="eyebrow">Backup do progresso</div>
+        <p class="muted small">O progresso fica salvo neste aparelho. Para levar para outro, copie o código e cole lá.</p>
+        <textarea id="bk" spellcheck="false" aria-label="Código de backup"></textarea>
+        <div class="row"><button class="btn small" id="copy">Copiar meu progresso</button><button class="btn small" id="imp">Importar código colado</button></div></div>
+    </section>
+  </div>`;
+  $app.querySelector("#coer")?.addEventListener("click", ()=>startSess(shuffle(coer).slice(0,20),"treino","Erros de incoerência"));
+  $app.querySelector("#revp")?.addEventListener("click", ()=>startSess(mixPick(dueIds(), 40),"treino","Revisão espaçada"));
+  $app.querySelector("#confw")?.addEventListener("click", ()=>startSess(shuffle(ids.filter(id=>{ const l = last(id); return BY[id] && l.c===0 && !l.ok; })).slice(0,20),"treino","Errei com certeza"));
+  $app.querySelectorAll("[data-weak]").forEach(b=>b.onclick=()=>{ S.filt = Object.assign(defFilt(), {subj:[b.dataset.weak], status:"todas"}); save(); go("#treinar"); });
+  $app.querySelector("#meta").onchange = e => { S.meta = Math.max(500, Math.min(950, Math.round((+e.target.value||800)/10)*10)); save(); toast("Meta salva."); };
+  $app.querySelector("#goal").onchange = e => { S.goal = Math.max(5, Math.min(300, +e.target.value||30)); save(); toast("Meta diária salva."); };
+  $app.querySelector("#lang").onchange = e => { S.lang = e.target.value; save(); toast("Língua salva."); };
+  const bk = $app.querySelector("#bk");
+  $app.querySelector("#copy").onclick = () => { bk.value = JSON.stringify({ans:S.ans, fav:S.fav, goal:S.goal, meta:S.meta, lang:S.lang, rev:S.rev, stats:S.stats, escBest:S.escBest, medals:S.medals, anki:S.anki}); bk.select(); (navigator.clipboard ? navigator.clipboard.writeText(bk.value).then(()=>toast("Copiado."), ()=>toast("Texto selecionado: copie manualmente.")) : toast("Texto selecionado: copie manualmente.")); };
+  $app.querySelector("#imp").onclick = () => { try{ const d = JSON.parse(bk.value); if(!d.ans) throw 0; for(const id in d.ans){ const mine = S.ans[id]||[]; const ts = new Set(mine.map(a=>a.t)); S.ans[id] = mine.concat(d.ans[id].filter(a=>!ts.has(a.t))).sort((a,b)=>a.t-b.t); } Object.assign(S.fav, d.fav||{}); for(const id in (d.rev||{})) if(!S.rev[id] || d.rev[id].due < S.rev[id].due) S.rev[id] = d.rev[id]; for(const a in (d.escBest||{})) S.escBest[a] = Math.max(S.escBest[a]||0, d.escBest[a]); S.stats = {revs: Math.max(S.stats.revs||0, (d.stats||{}).revs||0), provas: Math.max(S.stats.provas||0, (d.stats||{}).provas||0)}; Object.assign(S.medals, d.medals||{}); if(d.anki){ const A = ankiState(); for(const k in (d.anki.cards||{})) if(!A.cards[k] || (d.anki.cards[k].reps||0) > (A.cards[k].reps||0)) A.cards[k] = d.anki.cards[k]; Object.assign(A.mine, d.anki.mine||{}); } save(); toast("Progresso importado."); desempenho(); }catch(e){ toast("Código inválido. Cole o texto inteiro do backup."); } };
+}
+
+/* ---------- MÉTODO: revisão espaçada, certeza, causa do erro, mistura, escalada, conquistas ---------- */
+const DAY = 864e5, INT = [1, 3, 7, 15, 30];
+const CONF = ["Certeza", "Acho", "Chutei"];
+const CAUSES = [["conteudo","Não sabia o conteúdo"],["leitura","Interpretei errado"],["conta","Errei conta"],["distrator","Caí no distrator"],["tempo","Faltou tempo"]];
+const CAUSE_N = Object.fromEntries(CAUSES);
+const CAUSE_TIP = {
+  conteudo: "O problema é teoria. Antes de fazer mais questões do tema, revise o conteúdo (a explicação e a página de fórmulas ajudam) e use a busca para treinar só aquele assunto.",
+  leitura: "O problema é leitura. Leia o comando antes do texto, circule o que ele pede (a causa? a consequência? a incorreta?) e confira se a alternativa responde exatamente a isso.",
+  conta: "O problema é execução. Escreva as unidades, faça a conta no rascunho em vez de de cabeça e estime a ordem de grandeza antes de marcar.",
+  distrator: "O problema é eliminação. Antes de marcar, diga por que cada outra alternativa está errada. Use o Riscar alternativa e desconfie das que são verdadeiras, mas não respondem ao comando.",
+  tempo: "O problema é ritmo. Use a barra de ritmo e o botão Pular: questão longa demais vai para o fim, como na prova."
+};
+const endOfToday = () => { const d = new Date(); d.setHours(23,59,59,999); return d.getTime(); };
+function dueIds(){
+  const e = endOfToday();
+  return Object.keys(S.rev).filter(id => BY[id] && !isNull(BY[id]) && S.rev[id].due <= e && (!BY[id].lg || BY[id].lg === S.lang))
+    .sort((a,b) => S.rev[a].due - S.rev[b].due);
+}
+/* errou → volta amanhã; acertou com certeza → sobe um degrau (1, 3, 7, 15, 30 dias) e sai no fim;
+   acertou no "acho" ou no chute → volta mesmo assim, sem subir */
+function schedule(id, ok, c){
+  const r = S.rev[id], now = Date.now();
+  if(!ok){ S.rev[id] = {st:0, due: now + INT[0]*DAY}; return; }
+  if(c == null || c === 0){
+    if(!r) return;
+    const st = r.st + 1;
+    if(st >= INT.length) delete S.rev[id]; else S.rev[id] = {st, due: now + INT[st]*DAY};
+    return;
+  }
+  const st = r ? r.st : (c === 2 ? 0 : 1);
+  S.rev[id] = {st, due: now + INT[st]*DAY};
+}
+/* mistura inteligente: sorteio ponderado pela fraqueza da matéria e sem duas seguidas da mesma matéria */
+function mixPick(ids, n){
+  const gs = groupStats(q => q.a + "|" + q.s);
+  const w = id => { const q = BY[id], g = gs[q.a + "|" + q.s]; const acc = g && g.n >= 5 ? g.ok/g.n : .6; return .4 + (1 - acc)*1.6; };
+  const pick = ids.map(id => [Math.pow(Math.random(), 1/w(id)), id]).sort((a,b) => b[0]-a[0]).slice(0, n).map(x => x[1]);
+  const out = [], rest = pick.slice();
+  while(rest.length){
+    const prev = out.length ? BY[out[out.length-1]].s : null;
+    let i = rest.findIndex(id => BY[id].s !== prev); if(i < 0) i = 0;
+    out.push(rest.splice(i,1)[0]);
+  }
+  return out;
+}
+/* escalada TRI: a próxima questão é a de dificuldade mais próxima do nível atual */
+function escPick(a, L, used){
+  const u = new Set(used), now = Date.now();
+  let c = Q.filter(q => q.a === a && q.tri && !isNull(q) && !u.has(q.id) && (!q.lg || q.lg === S.lang));
+  const fresh = c.filter(q => { const l = last(q.id); return !l || now - l.t > 30*DAY; });
+  if(fresh.length >= 8) c = fresh;
+  c.sort((x,z) => Math.abs(triInfo(x).dif - L) - Math.abs(triInfo(z).dif - L));
+  const top = c.slice(0, 6);
+  return top.length ? top[Math.floor(Math.random()*top.length)].id : null;
+}
+function startEscalada(a, n, L0){
+  const first = escPick(a, L0, []);
+  if(!first) return toast("Sem questões com TRI nesta área.");
+  startSess([first], "treino", `Escalada TRI · ${AREAS[a].nome}`, {esc:{a, n, L:L0, step:60, path:[L0]}});
+}
+function escAdvance(s, q, ok){
+  const e = s.esc;
+  e.L = Math.max(300, Math.min(950, e.L + (ok ? 1 : -1)*e.step));
+  e.step = Math.max(25, Math.round(e.step*.85));
+  e.path.push(e.L);
+  if(s.ids.length < e.n){ const nx = escPick(e.a, e.L, s.ids); if(nx) s.ids.push(nx); else e.n = s.ids.length; }
+}
+function escResult(s){
+  const e = s.esc;
+  const items = s.ids.map(id => BY[id]).filter(q => q && q.tri && s.conf[q.id]).map(q => [q.tri[0], q.tri[1], q.tri[2], LET[s.pick[q.id]] === q.g]);
+  if(!items.length) return null;
+  const nota = toNota(e.a, eap(items).th);
+  S.escBest = S.escBest || {};
+  if(!S.escBest[e.a] || nota > S.escBest[e.a]) S.escBest[e.a] = Math.round(nota);
+  return nota;
+}
+function pathSvg(path, c){
+  const W = 300, H = 90, lo = 300, hi = 950, x = i => 6 + i*(W-12)/Math.max(1, path.length-1), y = v => H - 6 - (v-lo)*(H-12)/(hi-lo);
+  const pts = path.map((v,i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const g = [500,700,800].map(v => `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${W}" y="${y(v)-3}" text-anchor="end" font-size="9" fill="var(--muted)">${v}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Caminho do nível na escalada">${g}<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>${path.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="2.6" fill="${c}"/>`).join("")}</svg>`;
+}
+/* conquistas: só premiam constância e método, nunca velocidade sozinha */
+function maxStreak(){
+  const days = [...new Set(allAttempts().map(a => dayKey(a.t)))].sort();
+  let best = 0, cur = 0, prev = null;
+  for(const d of days){ const t = new Date(d + "T12:00").getTime(); cur = prev && Math.round((t-prev)/DAY) === 1 ? cur+1 : 1; best = Math.max(best, cur); prev = t; }
+  return best;
+}
+function medals(){
+  const at = allAttempts().sort((a,b) => a.t - b.t);
+  let base = 0, baseBest = 0, pace = 0, paceBest = 0;
+  for(const a of at){
+    const t = triInfo(a.q);
+    if(t && t.peso === "Base obrigatória"){ base = a.ok ? base+1 : 0; baseBest = Math.max(baseBest, base); }
+    if(a.sec && a.ok){ pace = a.sec <= 180 ? pace+1 : 0; paceBest = Math.max(paceBest, pace); } else if(a.sec) pace = 0;
+  }
+  const cert = at.filter(a => a.c === 0), certOk = cert.filter(a => a.ok).length, certPct = cert.length ? certOk/cert.length : 0;
+  const causes = at.filter(a => a.ec).length, st = S.stats || {}, ms = maxStreak();
+  const esc = Math.max(0, ...Object.values(S.escBest || {}));
+  return [
+    {k:"d7", t:"Uma semana firme", d:"7 dias seguidos estudando", v:ms, m:7},
+    {k:"d30", t:"Mês de foco", d:"30 dias seguidos estudando", v:ms, m:30},
+    {k:"base20", t:"Base sólida", d:"20 questões de Base obrigatória seguidas sem errar", v:baseBest, m:20},
+    {k:"calib", t:"Calibrada", d:`50 respostas com “Certeza” e 90% de acerto nelas (agora: ${Math.round(certPct*100)}%)`, v: certPct >= .9 ? Math.min(50, cert.length) : Math.min(49, cert.length), m:50},
+    {k:"rev50", t:"Revisão em dia", d:"50 revisões espaçadas feitas no dia certo", v:st.revs||0, m:50},
+    {k:"auto30", t:"Autocrítica", d:"30 erros com a causa registrada", v:causes, m:30},
+    {k:"ritmo20", t:"No ritmo do ENEM", d:"20 acertos seguidos em até 3 minutos cada", v:paceBest, m:20},
+    {k:"anki100", t:"Memória treinada", d:"100 cartas do Anki estudadas", v:st.anki||0, m:100},
+    {k:"prova", t:"Prova inteira", d:"Terminar uma prova real de 45 questões", v:st.provas||0, m:1},
+    {k:"esc700", t:"Acima de 700", d:"Sustentar nível 700 numa Escalada TRI", v:esc, m:700, num:1},
+    {k:"esc800", t:"Rumo ao 800", d:"Sustentar nível 800 numa Escalada TRI", v:esc, m:800, num:1}
+  ];
+}
+function checkMedals(){
+  S.medals = S.medals || {};
+  for(const m of medals()) if(m.v >= m.m && !S.medals[m.k]){ S.medals[m.k] = Date.now(); toast("Conquista: " + m.t); }
+  save();
+}
+function reflCard(q, pick){
+  return `<section class="card stack refl" id="refl">
+    <div class="eyebrow">Antes de ver a explicação</div>
+    <h3>O que aconteceu nesta questão?</h3>
+    <div class="row" role="group" aria-label="Causa do erro">${CAUSES.map(([k,t]) => `<button class="chip" data-ec="${k}" aria-pressed="false">${t}</button>`).join("")}</div>
+    <label class="stack tight" for="why"><span class="small">Por que você achou que era a <b>${pick!=null?LET[pick]:"–"}</b>? <span class="muted">(opcional, uma linha)</span></span></label>
+    <textarea id="why" rows="2" maxlength="280" placeholder="Ex.: confundi intemperismo físico com químico"></textarea>
+    <button class="btn primary block" id="seeexp">Ver explicação</button>
+    <p class="muted small">Tentar explicar o próprio erro antes de ler a resolução faz a correção fixar melhor. A causa vai para o Painel, e o que você escrever volta para você quando refizer a questão.</p>
+  </section>`;
+}
+function prevThought(hist){
+  const p = hist.slice(0, -1).reverse().find(a => a.why || a.ec);
+  if(!p) return "";
+  return `<div class="card prevthought small"><b>Da última vez</b> (${new Date(p.t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}) você marcou ${p.p!=null?LET[p.p]:"em branco"}${p.ec?` · ${CAUSE_N[p.ec]}`:""}${p.why?`: <i>“${esc(p.why)}”</i>`:""}</div>`;
+}
+
+/* ---------- ANKI: cartões com o agendamento do Anki (SM-2) ---------- */
+const MIN = 6e4, LSTEPS = [1, 10];   /* passos de aprendizado, em minutos (como no Anki) */
+const DECKS = [
+  {id:"f", t:"Fórmulas", d:"A fórmula, quando usar e as pegadinhas do ENEM", c:"var(--M)"},
+  {id:"x", t:"Ideias-chave do ENEM", d:"O tema de cada questão explicada e a resposta direta", c:"var(--L)"},
+  {id:"e", t:"Meus erros", d:"Toda questão que você já errou, com a imagem da prova", c:"var(--bad)"},
+  {id:"a", t:"Apostas 2026", d:"Os comentários das questões inéditas do curso", c:"var(--H)"},
+  {id:"c", t:"Minhas cartas", d:"Cartas que você mesma escreve", c:"var(--gold)"}
+];
+function ankiState(){ S.anki = S.anki || {}; const A = S.anki; A.cards = A.cards||{}; A.mine = A.mine||{}; A.nd = A.nd||{}; A.npd = A.npd||20; A.on = A.on||{f:1,x:1,e:1,a:0,c:1}; return A; }
+function deckCards(dk){
+  const A = ankiState();
+  if(dk==="f") return FORM.map(f=>"f:"+f.id);
+  if(dk==="x") return Q.filter(q=>EXP[q.id] && !isNull(q) && (!q.lg||q.lg===S.lang)).sort((a,b)=>b.y-a.y||a.n-b.n).map(q=>"x:"+q.id);
+  if(dk==="a") return AP.filter(q=>EXP[q.id]).map(q=>"a:"+q.id);
+  if(dk==="e") return Object.keys(S.ans).filter(id=>BY[id] && !isNull(BY[id]) && S.ans[id].some(a=>!a.ok)).sort((a,b)=>S.ans[a][0].t-S.ans[b][0].t).map(id=>"e:"+id);
+  if(dk==="c") return Object.keys(A.mine).sort().map(k=>"c:"+k);
+  return [];
+}
+function counts(dk){
+  const A = ankiState(), now = Date.now(), eod = endOfToday();
+  let nw = 0, lr = 0, rv = 0;
+  for(const cid of deckCards(dk)){ const c = A.cards[cid];
+    if(!c) nw++; else if(c.q==="l"){ if(c.due <= eod) lr++; } else if(c.due <= eod) rv++; }
+  const used = (A.nd[today()]||{})[dk]||0;
+  return {nw: Math.max(0, Math.min(nw, A.npd - used)), nwAll: nw, lr, rv};
+}
+function ankiQueue(decks){
+  const A = ankiState(), eod = endOfToday(), now = Date.now(), out = {learn:[], rev:[], nw:[]};
+  for(const dk of decks){
+    let left = Math.max(0, A.npd - ((A.nd[today()]||{})[dk]||0));
+    for(const cid of deckCards(dk)){ const c = A.cards[cid];
+      if(!c){ if(left > 0){ out.nw.push(cid); left--; } }
+      else if(c.q==="l"){ if(c.due <= eod) out.learn.push(cid); }
+      else if(c.due <= eod) out.rev.push(cid); }
+  }
+  out.rev = shuffle(out.rev);
+  return out;
+}
+/* o agendamento: 0 Errei, 1 Difícil, 2 Bom, 3 Fácil */
+function ankiNext(c, g){
+  const now = Date.now();
+  c = c ? Object.assign({}, c) : {q:"l", st:0, ivl:0, ef:2.5, reps:0, lapses:0};
+  c.reps++;
+  if(c.q==="l"){
+    if(g===0){ c.st = 0; c.due = now + LSTEPS[0]*MIN; }
+    else if(g===1){ c.due = now + (c.st===0 ? (LSTEPS[0]+LSTEPS[1])/2 : LSTEPS[c.st]*1.5)*MIN; }
+    else if(g===2){ if(c.st+1 < LSTEPS.length){ c.st++; c.due = now + LSTEPS[c.st]*MIN; } else { c.q="r"; c.ivl = c.lapses ? Math.max(1, c.ivl) : 1; c.due = now + c.ivl*DAY; } }
+    else { c.q="r"; c.ivl = Math.max(4, c.ivl||0); c.due = now + c.ivl*DAY; }
+  } else {
+    if(g===0){ c.lapses++; c.ef = Math.max(1.3, c.ef-.2); c.ivl = Math.max(1, Math.round(c.ivl*.5)); c.q="l"; c.st = 1; c.due = now + LSTEPS[1]*MIN; }
+    else if(g===1){ c.ef = Math.max(1.3, c.ef-.15); c.ivl = Math.max(c.ivl+1, Math.round(c.ivl*1.2)); c.due = now + c.ivl*DAY; }
+    else if(g===2){ c.ivl = Math.max(c.ivl+1, Math.round(c.ivl*c.ef)); c.due = now + c.ivl*DAY; }
+    else { c.ef += .15; c.ivl = Math.max(c.ivl+1, Math.round(c.ivl*c.ef*1.3)); c.due = now + c.ivl*DAY; }
+  }
+  return c;
+}
+const ivlTxt = c => { const ms = c.due - Date.now(); if(ms < 3600e3) return Math.max(1, Math.round(ms/MIN)) + " min"; if(ms < DAY) return Math.round(ms/3600e3) + " h"; const d = Math.round(ms/DAY); return d < 30 ? d + " d" : d < 365 ? (d/30).toFixed(d<60?1:0).replace(".",",") + " m" : (d/365).toFixed(1).replace(".",",") + " a"; };
+function cardFace(cid, back){
+  const [dk, ...r] = cid.split(":"), key = r.join(":");
+  if(dk==="f"){ const f = FBY[key]; if(!f) return null;
+    return {c:"var(--M)", tag:"Fórmula · "+f.materia, front:`<h2>${esc(f.nome)}</h2><p class="muted">Qual é a fórmula? Quando ela aparece no ENEM?</p>`,
+      back:`<div class="fexpr">${esc(f.expr)}</div><div class="exp small"><p>${esc(f.explica)}</p><p><b>Quando usar:</b> ${esc(f.quando)}</p><p><b>Pegadinhas:</b> ${esc(f.pegadinhas)}</p></div>`}; }
+  if(dk==="x" || dk==="a" || dk==="e"){ const q = BY[key]; if(!q) return null; const e = EXP[key] || {};
+    const direta = e.direta || String((e.alts||{})[q.g]||"").replace(/^\*\*Correta\.\*\*\s*/,"");
+    const ar = AREAS[q.a];
+    if(dk==="e"){ const wr = (S.ans[key]||[]).filter(a=>!a.ok), lw = wr[wr.length-1];
+      return {c: ar ? ar.c : "var(--bad)", tag:`Meus erros · ${label(q)} · ${q.s}`, img:q,
+        front:`<p class="muted small">Qual é a resposta e por quê?</p>`,
+        back:`<div class="direct"><span class="mark ok">${q.g}</span><div class="exp small">${direta?md(direta):"<p>Gabarito oficial: <b>"+q.g+"</b>.</p>"}</div></div>${e.dica?`<p class="peso small"><b>Para não errar de novo:</b> ${md(e.dica).replace(/^<p>|<\/p>$/g,"")}</p>`:""}${lw?`<p class="muted small">Você errou ${wr.length}× · última vez marcou ${lw.p!=null?LET[lw.p]:"em branco"}${lw.ec?" · "+CAUSE_N[lw.ec]:""}${lw.why?`: <i>“${esc(lw.why)}”</i>`:""}</p>`:""}`}; }
+    return {c: ar ? ar.c : "var(--pen)", tag:`${dk==="a"?"Aposta 2026":label(q)} · ${q.s}`, img:q, imgOpt:1,
+      front:`<h2>${esc(e.tema||q.s)}</h2><p class="muted">Qual é a ideia-chave desta questão?</p>`,
+      back:`<div class="direct"><span class="mark ok">${q.g}</span><div class="exp small">${md(direta)}</div></div>${e.dica?`<p class="peso small"><b>Para não errar de novo:</b> ${md(e.dica).replace(/^<p>|<\/p>$/g,"")}</p>`:""}`}; }
+  if(dk==="c"){ const m = ankiState().mine[key]; if(!m) return null;
+    return {c:"var(--gold)", tag:"Minhas cartas", front:`<div class="exp">${md(m.f)}</div>`, back:`<div class="exp">${md(m.b)}</div>`}; }
+  return null;
+}
+let AQ = null;
+function anki(){
+  const A = ankiState();
+  if(AQ && AQ.cur) return ankiStudy();
+  document.getElementById("tabs").hidden = false;
+  const tot = DECKS.map(d=>({...d, k:counts(d.id), n:deckCards(d.id).length}));
+  const on = tot.filter(d=>A.on[d.id]);
+  const due = on.reduce((s,d)=>s+d.k.nw+d.k.lr+d.k.rv, 0);
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Anki</div><h1>Cartões com repetição espaçada</h1>
+    <p class="muted small">Funciona como o Anki: você vê a frente, tenta lembrar, abre o verso e diz como foi. O intervalo até a carta voltar cresce a cada acerto (1 dia, 3, 8, 20…) e encolhe quando você erra.</p></div>
+    <button class="card resume row between" id="all" ${due?"":"disabled"}><div><div class="eyebrow">Estudar agora</div><h3 style="margin-top:4px">${due?`${due} ${due===1?"carta":"cartas"} para hoje`:"Nada pendente hoje"}</h3><div class="muted small">Baralhos marcados abaixo, misturados</div></div><span class="btn primary small">Estudar</span></button>
+    <section class="card"><div class="list">${tot.map(d=>`<div class="li deck" style="grid-template-columns:auto minmax(0,1fr) auto">
+      <button class="chip dk-on" data-on="${d.id}" aria-pressed="${!!A.on[d.id]}" title="Incluir no Estudar agora">${A.on[d.id]?"✓":"+"}</button>
+      <button class="dkname" data-deck="${d.id}"><b style="color:${d.c}">${d.t}</b><span class="muted small">${d.d} · ${d.n} cartas</span></button>
+      <span class="dkc num"><span class="n" title="Novas">${d.k.nw}</span><span class="l" title="Aprendendo">${d.k.lr}</span><span class="r" title="Revisar">${d.k.rv}</span></span></div>`).join("")}</div>
+      <p class="muted small" style="margin-top:10px"><span class="dkc"><span class="n">azul</span></span> novas · <span class="dkc"><span class="l">vermelho</span></span> aprendendo · <span class="dkc"><span class="r">verde</span></span> para revisar. Toque no nome de um baralho para estudar só ele.</p></section>
+    <section class="card stack tight"><h2>Nova carta</h2>
+      <label class="small" for="nf">Frente</label><textarea id="nf" rows="2" placeholder="Ex.: Qual a diferença entre clima e tempo?"></textarea>
+      <label class="small" for="nb">Verso</label><textarea id="nb" rows="3" placeholder="Ex.: Tempo é o estado momentâneo; clima é o padrão de décadas."></textarea>
+      <button class="btn primary" id="nadd">Adicionar em Minhas cartas</button>
+      ${Object.keys(A.mine).length?`<details><summary class="muted small">Ver minhas ${Object.keys(A.mine).length} cartas</summary><div class="list">${Object.entries(A.mine).map(([k,m])=>`<div class="li" style="grid-template-columns:minmax(0,1fr) auto"><span class="snip small">${esc(m.f)}</span><button class="btn ghost small" data-del="${k}">Apagar</button></div>`).join("")}</div></details>`:""}
+    </section>
+    <section class="card stack tight"><h2>Opções</h2>
+      <label class="row between" for="npd"><span>Cartas novas por dia, em cada baralho</span><input id="npd" type="number" min="0" max="200" step="5" value="${A.npd}"></label>
+      <p class="muted small">Um ritmo bom é 10 a 20 novas por baralho. As revisões não têm limite: elas são o que segura a memória.</p>
+    </section>
+    <section class="card stack tight"><h2>Levar para o Anki de verdade</h2>
+      <p class="muted small">Gera um arquivo de texto que o Anki (computador ou AnkiDroid) importa: no Anki, <b>Arquivo → Importar</b>, escolha o arquivo e confirme. Cada baralho vira <i>Rumo ao 800::nome</i>. Imagens das provas não vão junto (o texto vai).</p>
+      <div class="row">${DECKS.map(d=>`<button class="chip" data-exd="${d.id}" aria-pressed="${d.id!=="a"}">${d.t}</button>`).join("")}</div>
+      <div class="row"><button class="btn small" id="exdl">Baixar arquivo .txt</button><button class="btn small" id="excp">Copiar o texto</button></div>
+      <textarea id="extxt" rows="3" spellcheck="false" aria-label="Texto para importar no Anki" hidden></textarea>
+    </section>
+  </div>`;
+  $app.querySelector("#all").onclick = () => startAnki(DECKS.map(d=>d.id).filter(d=>A.on[d]), "Estudar agora");
+  $app.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>{ const d = DECKS.find(x=>x.id===b.dataset.deck); startAnki([d.id], d.t); });
+  $app.querySelectorAll("[data-on]").forEach(b=>b.onclick=()=>{ A.on[b.dataset.on] = A.on[b.dataset.on] ? 0 : 1; save(); anki(); });
+  $app.querySelector("#nadd").onclick = () => { const f = $app.querySelector("#nf").value.trim(), bk = $app.querySelector("#nb").value.trim(); if(!f||!bk) return toast("Escreva a frente e o verso."); A.mine[Date.now().toString(36)] = {f, b:bk}; save(); toast("Carta adicionada."); anki(); };
+  $app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ delete A.mine[b.dataset.del]; delete A.cards["c:"+b.dataset.del]; save(); anki(); });
+  $app.querySelector("#npd").onchange = e => { A.npd = Math.max(0, Math.min(200, +e.target.value||0)); save(); anki(); };
+  $app.querySelectorAll("[data-exd]").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")!=="true"));
+  const exText = () => ankiExport([...$app.querySelectorAll('[data-exd][aria-pressed="true"]')].map(b=>b.dataset.exd));
+  $app.querySelector("#exdl").onclick = async () => { const t = exText(); if(!t) return toast("Escolha ao menos um baralho.");
+    const blob = new Blob([t], {type:"text/plain;charset=utf-8"}), fn = "rumo-ao-800-anki.txt";
+    const dl = window.claude && window.claude.use ? await Promise.race([window.claude.use("downloads"), new Promise(r => setTimeout(() => r(null), 1500))]).catch(() => null) : null;
+    if(dl){ try{ await dl.save({filename: fn, data: blob}); toast("Arquivo salvo."); }
+      catch(e){ toast(e && e.code === "declined" ? "Download cancelado." : "Não deu para salvar aqui: use Copiar o texto."); } return; }
+    try{ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast("Arquivo gerado. Se não baixar, use Copiar o texto."); }catch(e){ toast("Seu navegador bloqueou o download: use Copiar o texto."); } };
+  $app.querySelector("#excp").onclick = () => { const t = exText(); if(!t) return toast("Escolha ao menos um baralho."); const ta = $app.querySelector("#extxt"); ta.hidden = false; ta.value = t; ta.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t).then(()=>toast("Copiado. Cole num arquivo .txt e importe no Anki."), ()=>toast("Texto selecionado: copie manualmente.")) : toast("Texto selecionado: copie manualmente.")); };
+}
+function ankiExport(decks){
+  if(!decks.length) return "";
+  const cell = h => String(h||"").replace(/\t/g," ").replace(/\r?\n/g,"<br>");
+  const txt = h => stripTags(h);
+  const L = ["#separator:tab", "#html:true", "#deck column:3", "#tags column:4"];
+  for(const dk of decks){ const d = DECKS.find(x=>x.id===dk);
+    for(const cid of deckCards(dk)){ const f = cardFace(cid); if(!f) continue;
+      const q = f.img; const front = (q && dk==="e" ? `<b>${esc(fullLabel(q))}</b><br>${esc((q.t||"").slice(0,600))}<br><br>` : q ? `<small>${esc(fullLabel(q))}</small><br>` : "") + f.front;
+      L.push([cell(front), cell(f.back), "Rumo ao 800::" + d.t, "rumo800 " + dk + (q ? " " + (q.ap ? "aposta" : "enem" + q.y) : "")].join("\t")); } }
+  return L.join("\n") + "\n";
+}
+function startAnki(decks, title){
+  const q = ankiQueue(decks);
+  if(!q.learn.length && !q.rev.length && !q.nw.length) return toast("Nada para estudar agora nesse baralho.");
+  AQ = {decks, title, learn:q.learn, rev:q.rev, nw:q.nw, cur:null, show:false, done:0, again:0};
+  ankiNextCard(); ankiStudy(); window.scrollTo(0,0);
+}
+function ankiNextCard(){
+  const A = ankiState(), now = Date.now();
+  AQ.learn.sort((a,b)=>A.cards[a].due - A.cards[b].due);
+  const ready = AQ.learn.find(c=>A.cards[c].due <= now);
+  /* ordem do Anki: aprendizado vencido, depois revisões e novas intercaladas; se só sobrou aprendizado, adianta (até 20 min) */
+  let cid = ready || null;
+  if(!cid){ const pickRev = AQ.rev.length && (!AQ.nw.length || Math.random() < AQ.rev.length/(AQ.rev.length+AQ.nw.length)); cid = pickRev ? AQ.rev.shift() : AQ.nw.shift() || null; }
+  else AQ.learn.splice(AQ.learn.indexOf(cid),1);
+  if(!cid && AQ.learn.length && A.cards[AQ.learn[0]].due - now < 20*MIN){ cid = AQ.learn.shift(); }
+  AQ.cur = cid; AQ.show = false;
+}
+function ankiStudy(){
+  const A = ankiState();
+  if(!AQ.cur){
+    document.getElementById("tabs").hidden = false; accent(null);
+    const pend = AQ.learn.length;
+    $app.innerHTML = `<div class="wrap stack"><div class="eyebrow">Anki · ${esc(AQ.title)}</div>
+      <section class="card stack tight"><h1>Pronto por agora</h1><p class="muted">${AQ.done} ${AQ.done===1?"carta estudada":"cartas estudadas"}${AQ.again?`, ${AQ.again} com Errei`:""}.${pend?` ${pend} ${pend===1?"carta ainda está":"cartas ainda estão"} em aprendizado e voltam em alguns minutos.`:" Volte amanhã para as próximas revisões."}</p>
+      <div class="quick"><button class="btn primary" id="aback">Voltar aos baralhos</button><a class="btn" href="#inicio">Início</a></div></section></div>`;
+    $app.querySelector("#aback").onclick = () => { AQ = null; anki(); };
+    return;
+  }
+  document.getElementById("tabs").hidden = true;
+  const cid = AQ.cur, f = cardFace(cid);
+  if(!f){ ankiNextCard(); return ankiStudy(); }
+  const c = A.cards[cid], isNew = !c, left = AQ.learn.length + AQ.rev.length + AQ.nw.length + 1;
+  const opts = [0,1,2,3].map(g=>({g, c:ankiNext(c, g)}));
+  const names = ["Errei","Difícil","Bom","Fácil"], cls = ["bad","warn","ok","easy"];
+  document.body.style.setProperty("--pen", f.c);
+  $app.innerHTML = `<div class="wrap stack" style="padding-top:0">
+    <div class="qbar"><div class="row between"><button class="btn ghost small" id="aexit">✕ Sair</button><span class="small muted num">${AQ.done} feitas · ${left} na fila</span><span class="tag">${isNew?"Nova":c.q==="l"?"Aprendendo":"Revisão"}</span></div></div>
+    <div class="eyebrow" style="color:${f.c}">${esc(f.tag)}</div>
+    <section class="card stack acard" style="border-top:5px solid ${f.c}">
+      ${f.img && !f.imgOpt ? `<div class="sheet-img loading" id="aimg">Carregando a questão…</div>` : ""}
+      ${f.front}
+      ${f.img && f.imgOpt ? `<details id="aimgd"><summary class="muted small">Ver a questão</summary><div class="sheet-img loading" id="aimg" style="margin-top:8px">Carregando…</div></details>` : ""}
+      ${AQ.show ? `<hr class="asep">${f.back}` : ""}
+    </section>
+  </div>
+  <div class="dock"><div class="in" style="grid-template-columns:1fr">
+    ${AQ.show ? `<div class="agrades">${opts.map(o=>`<button class="btn ag ${cls[o.g]}" data-g="${o.g}"><b>${names[o.g]}</b><small>${ivlTxt(o.c)}</small></button>`).join("")}</div>`
+      : `<button class="btn primary" id="ashow">Mostrar resposta</button>`}
+  </div></div>`;
+  const im = $app.querySelector("#aimg");
+  if(im){ if(f.imgOpt) $app.querySelector("#aimgd").addEventListener("toggle", ()=>{ if(im.classList.contains("loading")) qImage(f.img, im); }, {once:true}); else qImage(f.img, im); }
+  $app.querySelector("#aexit").onclick = () => { AQ = null; accent(null); anki(); };
+  $app.querySelector("#ashow")?.addEventListener("click", () => { AQ.show = true; const y = window.scrollY; ankiStudy(); window.scrollTo(0,y); });
+  $app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ const g = +b.dataset.g;
+    if(isNew){ const dk = cid.split(":")[0], t = today(); A.nd[t] = A.nd[t]||{}; A.nd[t][dk] = (A.nd[t][dk]||0)+1; for(const k in A.nd) if(k!==t) delete A.nd[k]; }
+    A.cards[cid] = opts[g].c; AQ.done++; if(g===0) AQ.again++;
+    if(A.cards[cid].q==="l") AQ.learn.push(cid);
+    S.stats = S.stats||{}; S.stats.anki = (S.stats.anki||0)+1;
+    save(); checkMedals(); ankiNextCard(); ankiStudy(); window.scrollTo(0,0); });
+}
+
+/* ---------- ARQUIVOS ---------- */
+let ARQ = null;
+function arquivos(){
+  if(!ARQ){
+    $app.innerHTML = `<div class="wrap stack"><div class="eyebrow">Arquivos</div><h1>Tudo o que foi usado</h1><p class="muted">Carregando a lista…</p></div>`;
+    getJSON("data/arquivos.json").then(d=>{ ARQ = d; if(location.hash==="#arquivos") arquivos(); }).catch(()=>{ $app.querySelector("p").textContent = "Não consegui carregar a lista de arquivos."; });
+    return;
+  }
+  const kb = k => k >= 1024 ? (k/1024).toFixed(1).replace(".",",") + " MB" : k + " KB";
+  const tot = ARQ.grupos.reduce((s,g)=>s+g.itens.length, 0);
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Arquivos</div><h1>Tudo o que foi usado para montar a plataforma</h1>
+    <p class="muted small">${tot} arquivos em ${ARQ.grupos.length} grupos: as fontes oficiais do INEP, o material que você enviou, o que foi escrito para cada questão e os dados que a plataforma carrega. Os arquivos do INEP têm link direto para o site oficial.</p></div>
+    <nav class="row" aria-label="Grupos de arquivos">${ARQ.grupos.map(g=>`<button class="chip" data-gj="${g.id}">${esc(g.t)} <span class="num muted">${g.itens.length}</span></button>`).join("")}</nav>
+    ${ARQ.grupos.map(g=>`<details class="card arq" id="g-${g.id}" ${["provas","enviados"].includes(g.id)?"open":""}>
+      <summary><span class="stack tight" style="gap:2px"><span>${esc(g.t)} <span class="num muted">· ${g.itens.length}</span></span><span class="muted small" style="font-weight:400">${esc(g.fonte)}${g.link?` · <a href="${g.link}" target="_blank" rel="noopener">página oficial</a>`:""}</span></span></summary>
+      <p class="muted small" style="margin-top:8px">${esc(g.sobre)}</p>
+      <div class="list">${g.itens.map(it=>`<div class="li arqi" style="grid-template-columns:minmax(0,1fr) auto">
+        <span class="stack tight" style="gap:3px;min-width:0"><b class="small">${esc(it.desc||it.nome)}</b><span class="mono small muted arqn">${esc(it.nome)}</span>${it.uso?`<span class="small">${esc(it.uso)}</span>`:""}</span>
+        <span class="stack tight" style="gap:4px;align-items:flex-end;text-align:right"><span class="num small muted">${kb(it.kb)}${it.pag?` · ${it.pag} p.`:""}</span>${it.url?`<a class="chip" href="${it.url}" target="_blank" rel="noopener">Abrir</a>`:""}</span></div>`).join("")}</div>
+    </details>`).join("")}
+    <p class="muted small">O código e o conteúdo escrito ficam no GitHub. O material do curso e os dados das Apostas ficam só aqui na plataforma.</p>
+  </div>`;
+  $app.querySelectorAll("[data-gj]").forEach(c=>c.onclick=()=>{ const d = document.getElementById("g-"+c.dataset.gj); d.open = true; d.scrollIntoView({behavior:"smooth", block:"start"}); });
+}
+
+/* ---------- BUSCAR ---------- */
+let FULL = null, IDX = null, FULL_P = null;
+/* minúsculas e sem acento, preservando a posição de cada caractere (para destacar o trecho achado) */
+const nrm = s => { s = String(s||""); let o = ""; for(let i=0;i<s.length;i++){ const c = s[i].normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(); o += c.length===1 ? c : s[i]; } return o; };
+const stripTags = h => String(h||"").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&#?\w+;/g," ").replace(/\s+/g," ").trim();
+function buildIdx(){
+  IDX = Q.concat(AP).map(q => {
+    const e = EXP[q.id] || {};
+    const body = q.ap ? stripTags(q.html) || q.t : (FULL && FULL[q.id]) || q.t || "";
+    const meta = [label(q), fullLabel(q), code(q), q.s, e.tema, (e.direta||"").replace(/\*/g,""), q.obj, q.sub, q.eixo,
+      (e.formulas||[]).map(f=>FBY[f] ? FBY[f].nome : "").join(" "), AREAS[q.a] ? AREAS[q.a].nome : ""].join(" · ");
+    return {q, body, nb: nrm(body), nm: nrm(meta), nt: nrm(e.tema||"")};
+  });
+}
+function parseQuery(s){
+  const out = {terms:[], y:null, n:null};
+  s = String(s||"").replace(/"([^"]+)"/g, (_, p) => { const t = nrm(p).trim(); if(t) out.terms.push(t); return " "; });
+  for(const tk of nrm(s).split(/[\s,;]+/).filter(Boolean)){
+    const yy = /^(20\d\d)$/.exec(tk), qn = /^(?:q|questao|n)?(\d{1,3})$/.exec(tk);
+    if(yy && +yy[1] >= 2009 && +yy[1] <= 2030) out.y = +yy[1];
+    else if(qn && (/^\D/.test(tk) || out.y)) out.n = +qn[1];
+    else out.terms.push(tk);
+  }
+  return out;
+}
+const busDef = () => ({q:"", areas:[], y:"", st:"todas", exp:false});
+function searchIds(b){
+  if(!IDX) buildIdx();
+  const p = parseQuery(b.q), res = [];
+  for(const it of IDX){
+    const q = it.q;
+    if(q.lg && q.lg !== S.lang) continue;
+    if(b.areas.length && !b.areas.includes(q.ap ? "AP" : q.a)) continue;
+    if(b.y && (b.y === "ap" ? !q.ap : q.ap || q.y !== +b.y)) continue;
+    if(p.y && (q.ap || q.y !== p.y)) continue;
+    if(p.n && q.n !== p.n) continue;
+    if(b.exp && !EXP[q.id]) continue;
+    const l = last(q.id);
+    if(b.st === "novas" && l) continue;
+    if(b.st === "erradas" && !(l && !l.ok)) continue;
+    if(b.st === "certas" && !(l && l.ok)) continue;
+    if(b.st === "favoritas" && !S.fav[q.id]) continue;
+    let score = 0, ok = true;
+    for(const t of p.terms){
+      const inM = it.nm.includes(t), inB = it.nb.includes(t);
+      if(!inM && !inB){ ok = false; break; }
+      score += (it.nt.includes(t) ? 6 : 0) + (inM ? 3 : 0) + (inB ? 1 + Math.min(4, it.nb.split(t).length - 2) : 0);
+    }
+    if(!ok) continue;
+    res.push({it, score});
+  }
+  res.sort((x,z) => z.score - x.score || (z.it.q.ap ? 0 : z.it.q.y) - (x.it.q.ap ? 0 : x.it.q.y) || x.it.q.n - z.it.q.n);
+  return {res, p};
+}
+function snippet(it, terms){
+  const src = it.body; if(!src) return "";
+  let pos = -1; for(const t of terms){ const i = it.nb.indexOf(t); if(i >= 0 && (pos < 0 || i < pos)) pos = i; }
+  const W = 210, st = pos < 0 ? 0 : Math.max(0, pos - 70), en = Math.min(src.length, st + W);
+  const seg = src.slice(st, en), ns = it.nb.slice(st, en);
+  const rg = [];
+  for(const t of terms){ let i = 0; while((i = ns.indexOf(t, i)) >= 0){ rg.push([i, i + t.length]); i += t.length; } }
+  rg.sort((a,b)=>a[0]-b[0]);
+  let h = "", cur = 0;
+  for(const [a,z] of rg){ if(a < cur) continue; h += esc(seg.slice(cur, a)) + "<mark>" + esc(seg.slice(a, z)) + "</mark>"; cur = z; }
+  h += esc(seg.slice(cur));
+  return (st > 0 ? "… " : "") + h + (en < src.length ? " …" : "");
+}
+function buscar(){
+  const b = S.bus = Object.assign(busDef(), S.bus || {});
+  const chip = (attr,val,on,txt) => `<button class="chip" data-${attr}="${esc(val)}" aria-pressed="${on}">${txt}</button>`;
+  const ex = ["Foucault", "estequiometria", "porcentagem", "Revolução Francesa", "variação linguística", "genética", "2025 q65", "\"função social\""];
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Buscar questões</div><h1>Ache qualquer questão do banco</h1>
+    <p class="muted small">Procura no enunciado completo, nas alternativas, no tema da explicação, na matéria e nas fórmulas. Acentos e maiúsculas não importam.</p></div>
+    <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Palavra, assunto, autor, ano…" value="${esc(b.q)}" aria-label="Buscar questões">
+      <button class="iconbtn" id="sclr" aria-label="Limpar busca" ${b.q?"":"hidden"}>✕</button></div>
+    <div class="row">${chip("sa","",!b.areas.length,"Todas")}${Object.entries(AREAS).map(([k,a])=>chip("sa",k,b.areas.includes(k),`<span class="area-dot" style="--c:${a.c}"></span> ${a.nome}`)).join("")}${AP.length?chip("sa","AP",b.areas.includes("AP"),"Apostas 2026"):""}</div>
+    <div class="row sfil">
+      <label><span class="sr">Ano</span><select id="sy"><option value="">Todos os anos</option>${YEARS.slice().reverse().map(y=>`<option value="${y}" ${String(b.y)===String(y)?"selected":""}>ENEM ${y}</option>`).join("")}${AP.length?`<option value="ap" ${b.y==="ap"?"selected":""}>Apostas 2026</option>`:""}</select></label>
+      <label><span class="sr">Situação</span><select id="sst">${[["todas","Todas as questões"],["novas","Só inéditas"],["erradas","Que errei"],["certas","Que acertei"],["favoritas","Favoritas"]].map(([k,t])=>`<option value="${k}" ${b.st===k?"selected":""}>${t}</option>`).join("")}</select></label>
+      ${chip("sexp","1",b.exp,"Com explicação")}
+    </div>
+    <div id="sres" class="stack" aria-live="polite"></div>
+  </div>`;
+  const inp = $app.querySelector("#sq"), clr = $app.querySelector("#sclr");
+  let tm = 0, lim = 30;
+  const run = () => {
+    const box = $app.querySelector("#sres"); if(!box) return;
+    const filtered = b.areas.length || b.y || b.st !== "todas" || b.exp;
+    if(!b.q.trim() && !filtered){
+      box.innerHTML = `<section class="card stack tight"><div class="eyebrow">Experimente</div><div class="row">${ex.map(t=>`<button class="chip" data-ex="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+        <p class="muted small">Dicas: use aspas para buscar uma expressão exata (<i>"efeito estufa"</i>). Escreva o ano e o número para ir direto a uma questão (<i>2023 q45</i>). Os filtros acima também funcionam sem digitar nada: por exemplo, todas as questões que você errou em Humanas.</p>
+        <p class="muted small"><a href="#manual" data-man="buscar">Como usar a busca</a></p></section>`;
+      box.querySelector("[data-man]").onclick = () => { S.manJump = "buscar"; save(); };
+      box.querySelectorAll("[data-ex]").forEach(c=>c.onclick=()=>{ inp.value = b.q = c.dataset.ex; clr.hidden = false; save(); lim = 30; run(); });
+      return;
+    }
+    const {res, p} = searchIds(b);
+    const ids = res.map(r=>r.it.q.id).filter(id=>!isNull(BY[id]));
+    const terms = p.terms;
+    box.innerHTML = `<div class="row between"><span><b class="num">${res.length}</b> ${res.length===1?"questão encontrada":"questões encontradas"}${!FULL?` <span class="muted small">· carregando o texto completo…</span>`:""}</span>
+      ${ids.length?`<button class="btn primary small" id="strain">Treinar ${Math.min(ids.length,60)}</button>`:""}</div>
+      ${res.length?`<section class="card"><div class="list">${res.slice(0,lim).map(({it})=>{ const q = it.q, l = last(q.id), t = triInfo(q), e = EXP[q.id], ar = AREAS[q.a];
+        return `<button class="li sr-item" data-id="${q.id}">
+          <span class="area-dot" style="--c:${ar?ar.c:"var(--gold)"}"></span>
+          <span class="stack tight" style="min-width:0;gap:4px">
+            <span class="small"><b>${esc(label(q))}</b> <span class="muted">· ${esc(q.s)}</span></span>
+            ${e&&e.tema?`<span class="small" style="color:${ar?ar.c:"var(--pen)"};font-weight:600">${esc(e.tema)}</span>`:""}
+            <span class="ssnip">${snippet(it, terms)}</span>
+            <span class="row" style="gap:6px">${t?`<span class="tag">TRI ${Math.round(t.dif)} · ${t.nivel}</span>`:""}${e?`<span class="tag">com explicação</span>`:""}${S.fav[q.id]?`<span class="tag">★ favorita</span>`:""}${isNull(q)?`<span class="tag warn">anulada</span>`:""}</span>
+          </span>
+          <span class="mark ${l?(l.ok?"ok":"bad"):"blank"}" title="${l?(l.ok?"Você acertou":"Você errou"):"Ainda não fez"}">${l?(l.ok?"✓":"✗"):"·"}</span>
+        </button>`; }).join("")}</div></section>
+        ${res.length>lim?`<button class="btn block" id="smore">Mostrar mais ${Math.min(30,res.length-lim)}</button>`:""}`
+      : `<section class="card stack tight"><h3>Nada encontrado</h3><p class="muted small">Tente uma palavra mais curta ou um sinônimo, tire algum filtro, ou procure pelo tema (ex.: <i>ecologia</i> em vez do nome de um animal).</p></section>`}`;
+    box.querySelectorAll("[data-id]").forEach(x=>x.onclick=()=>startSess([x.dataset.id], "treino", "Busca"));
+    box.querySelector("#strain")?.addEventListener("click", ()=>startSess(ids.slice(0,60), "treino", b.q.trim() ? `Busca: ${b.q.trim()}` : "Busca"));
+    box.querySelector("#smore")?.addEventListener("click", ()=>{ lim += 30; run(); });
+  };
+  inp.addEventListener("input", ()=>{ clearTimeout(tm); tm = setTimeout(()=>{ b.q = inp.value; clr.hidden = !b.q; save(); lim = 30; run(); }, 160); });
+  inp.addEventListener("keydown", e=>{ if(e.key==="Enter") inp.blur(); });
+  clr.onclick = () => { inp.value = b.q = ""; clr.hidden = true; save(); run(); inp.focus(); };
+  const toggle = (arr,v) => arr.includes(v) ? arr.filter(x=>x!==v) : arr.concat(v);
+  $app.querySelectorAll("[data-sa]").forEach(c=>c.onclick=()=>{ const v = c.dataset.sa; b.areas = v ? toggle(b.areas, v) : []; save();
+    $app.querySelectorAll("[data-sa]").forEach(x=>x.setAttribute("aria-pressed", x.dataset.sa ? b.areas.includes(x.dataset.sa) : !b.areas.length)); lim = 30; run(); });
+  $app.querySelector("#sy").onchange = e => { b.y = e.target.value; save(); lim = 30; run(); };
+  $app.querySelector("#sst").onchange = e => { b.st = e.target.value; save(); lim = 30; run(); };
+  $app.querySelector("[data-sexp]").onclick = e => { b.exp = !b.exp; e.currentTarget.setAttribute("aria-pressed", b.exp); save(); lim = 30; run(); };
+  run();
+  if(!FULL){
+    FULL_P = FULL_P || getJSON("data/busca.json").catch(()=>({}));
+    FULL_P.then(d => { FULL = d; IDX = null; if((location.hash||"") === "#buscar") run(); });
+  }
+}
+
+/* ---------- MANUAL ---------- */
+const MANUAL = [
+  {id:"comecar", t:"Primeiros passos", ico:"M5 12l5 5 9-11", items:[
+    ["1. Ajuste suas metas", "No **Painel → Configurações**, escolha a língua estrangeira (inglês ou espanhol), a meta de nota (padrão: 800) e quantas questões quer fazer por dia. A meta de nota muda como o peso de cada questão é explicado."],
+    ["2. Faça o primeiro bloco", "No **Início**, toque em **Bloco rápido · 10**. São 10 questões oficiais sorteadas de todas as áreas. Responda sem pressa: cada resposta alimenta a sua nota estimada."],
+    ["3. Use as explicações", "Errou? Leia primeiro a **resposta direta** e, depois, a **alternativa por alternativa** para entender por que a sua escolha parecia certa."],
+    ["4. Crie uma rotina", "Todo dia: a meta diária. Toda semana: o **Caderno de erros** e uma **Prova real** de uma área. Use o **Painel** para ver onde estão os pontos que faltam."]]},
+  {id:"metodo", t:"Método de estudo", ico:"M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z", items:[
+    ["Por que a plataforma funciona assim", "Cada recurso abaixo vem de técnicas com boa evidência em pesquisa sobre aprendizagem. Elas deixam o treino um pouco mais difícil na hora e muito mais eficaz no dia da prova."],
+    ["1. Revisão espaçada", "Rever quando você está quase esquecendo fixa muito mais do que rever logo depois. **Errou**: a questão volta em 1 dia. **Acertou com certeza**: o intervalo sobe para 3, 7, 15 e 30 dias, e depois ela sai. **Acertou no Acho ou no Chutei**: volta mesmo assim, sem subir. Acerto no chute parece domínio, mas não é."],
+    ["2. Certeza antes do gabarito", "Errar algo de que você tinha certeza e descobrir isso é o erro que mais ensina, e o que mais custa no ENEM. A calibração no Painel mostra se a sua certeza é confiável."],
+    ["3. Mistura inteligente", "Fazer 20 questões seguidas do mesmo assunto dá sensação de domínio. Misturar obriga você a reconhecer o tipo de problema, que é o que a prova exige. A mistura também puxa mais as matérias em que você erra."],
+    ["4. Explicar o erro antes da explicação", "Tentar dizer por que escolheu a sua letra ativa o raciocínio e faz a resolução fixar melhor. Uma linha basta."],
+    ["5. Causa do erro", "A nota sobe quando você ataca a causa. Se 40% dos erros são de leitura, o problema não é a matéria. O Painel mostra a distribuição e uma orientação para a principal."],
+    ["6. Ritmo de prova", "São cerca de 3 minutos por questão. Saber pular é uma habilidade: a barra de ritmo, o Pular e o relatório **Onde foi o tempo** (no fim de cada bloco) treinam isso."],
+    ["7. Escalada TRI", "Treinar perto do próprio limite rende mais do que fazer só fáceis ou só impossíveis. A escalada usa a dificuldade oficial das questões para manter você nessa faixa."],
+    ["8. Conquistas, com moderação", "Pontos e medalhas aumentam o engajamento, mas premiar velocidade incentiva o chute. Por isso as conquistas daqui premiam constância e método."],
+    ["Rotina sugerida", "- **Todo dia**: primeiro as revisões do dia, depois a meta diária com a mistura inteligente.\n- **2 vezes por semana**: uma Escalada TRI em cada área fraca.\n- **Toda semana**: uma prova real de uma área e uma olhada em *Por que você erra*."]]},
+  {id:"inicio", t:"Início", href:"#inicio", ico:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", items:[
+    ["Meta de hoje", "O anel conta as questões respondidas hoje. Ao lado aparecem o acerto do dia e quantos **dias seguidos** você estudou (a sequência zera se passar um dia inteiro sem responder nada)."],
+    ["Continuar de onde parou", "Se você saiu no meio de um treino, aparece um cartão para voltar exatamente à questão em que estava. Nada se perde ao fechar o navegador."],
+    ["Revisão espaçada", "Quando há questões para rever no dia, aparece o cartão **N questões voltam hoje**. Toque em **Revisar** para fazê-las misturadas. Veja em *Método de estudo* como os intervalos funcionam."],
+    ["Atalhos", "- **Bloco rápido · 10**: 10 questões inéditas, misturadas e puxando as matérias em que você mais erra.\n- **Escalada TRI**: abre o modo em que a dificuldade acompanha você.\n- **Prova real completa**: abre o simulado de um ano inteiro.\n- **Refazer erradas**: até 20 questões que você errou."],
+    ["Apostas ENEM 2026", "Cartão de atalho para as questões inéditas do curso, com quantas você já fez."],
+    ["Nota TRI estimada", "Uma nota por área, calculada como o INEP calcula. Aparece depois de **10 questões** daquela área com parâmetros TRI. O número **±** é a margem de erro: quanto mais questões, menor. Toque numa área para treinar só ela."]]},
+  {id:"treinar", t:"Treinar", href:"#treinar", ico:"M12 6h8M12 12h8M12 18h8M4 6h2M4 12h2M4 18h2", items:[
+    ["Quatro modos", "- **Treino**: corrige na hora e abre a explicação logo depois de cada resposta. Ideal para aprender.\n- **Simulado**: cronômetro ligado e correção só no fim, como no dia da prova.\n- **Prova real**: as 45 questões de uma área de um ano, na ordem do caderno azul, com 3 minutos por questão. No fim você recebe a **nota TRI** daquela prova.\n- **Escalada TRI**: escolha a área e o tamanho (10, 15 ou 25). Cada acerto sobe a dificuldade da próxima questão; cada erro desce. No fim aparece o nível que você sustentou, o caminho percorrido e o seu recorde por área."],
+    ["Filtros", "- **Área** e **Matéria** (pode marcar várias).\n- **Dificuldade na TRI**: Fácil (< 600), Média (600–700), Difícil (700–800), Muito difícil (≥ 800).\n- **Ano da prova**: 2018 a 2026.\n- **Quais questões**: só inéditas, todas, **revisões de hoje**, as que errou ou as favoritas.\n- **Só com explicação**: limita às questões já comentadas.\n- **Quantidade**: 10 a 90.\n- **Mistura inteligente** (ligada por padrão): alterna as matérias e sorteia mais questões das matérias em que você acerta menos."],
+    ["Contador", "A barra de baixo mostra quantas questões vão entrar e quantas existem com aqueles filtros. Os filtros ficam salvos para a próxima vez."],
+    ["Língua estrangeira", "As questões 1 a 5 de Linguagens aparecem só na língua que você escolheu (troque no Painel ou na Prova real)."]]},
+  {id:"questao", t:"Tela da questão", ico:"M4 4h16v16H4zM8 9h8M8 13h8M8 17h5", items:[
+    ["Cabeçalho", "A tela assume a **cor da área** (como os cadernos). As etiquetas mostram área, matéria, dificuldade TRI e se a questão tem explicação. Abaixo vem a identificação: ano, dia, caderno, número e a habilidade (H) da Matriz de Referência."],
+    ["A questão", "É a imagem oficial do caderno azul do INEP, com textos, gráficos e figuras. Nas Apostas, o texto aparece digitado (mais legível no celular) e a página original fica em **Ver como está no caderno**."],
+    ["Responder com certeza", "Toque na letra. No lugar do botão Responder aparecem três: **Certeza**, **Acho** e **Chutei**. Toque no que descreve você naquele momento: ele já confirma a resposta. No Simulado, a certeza é marcada (opcional) logo abaixo das alternativas. No teclado: letras A–E escolhem, 1, 2 e 3 respondem."],
+    ["Quando você erra", "A explicação não abre direto. Antes aparece **O que aconteceu nesta questão?**: escolha a causa (não sabia o conteúdo, interpretei errado, errei conta, caí no distrator, faltou tempo) e, se quiser, escreva em uma linha por que achou que era a sua letra. Depois toque em **Ver explicação**. Na próxima vez que refizer a questão, o que você escreveu aparece em **Da última vez**."],
+    ["Ritmo e Pular", "A barra fina abaixo do progresso enche com o tempo da questão: verde até 3 minutos, amarela até 4, vermelha depois. O botão **Pular ↷** manda a questão para o fim da lista, como você faria na prova."],
+    ["Riscar alternativa", "Ative **Riscar alternativa** e toque nas letras que quer eliminar, como se riscasse no papel. Toque de novo para desfazer."],
+    ["Explicação (sempre nesta ordem)", "1. **Resposta direta**: a alternativa certa e o porquê em uma ou duas frases.\n2. **Tema** e **Resolução completa**: o raciocínio, com contexto teórico, autores, fórmulas e contas.\n3. **Alternativa por alternativa**: o erro de cada distrator; a sua resposta vem marcada.\n4. **Para não errar de novo**: o macete daquele tipo de questão.\n\nQuando a questão usa fórmulas, elas aparecem com link para a página de Fórmulas."],
+    ["Peso na TRI", "Mostra os três parâmetros oficiais da questão: **dificuldade** (na escala de notas do ENEM), **discriminação** (o quanto ela separa quem sabe de quem não sabe) e **chance de acerto no chute**. A curva mostra a chance de acerto para cada nota, com destaque na sua meta. A etiqueta resume a importância:\n- **Base obrigatória**: muito abaixo da sua meta; errar derruba a nota.\n- **Peso alto para a sua meta**: um pouco abaixo da meta; é aqui que a nota se sustenta.\n- **Diferencial da sua meta**: perto da meta; acertar empurra a nota para cima.\n- **Teto**: acima da meta; bom bônus, mas não é prioridade."],
+    ["Botões de baixo", "Setas para voltar e avançar, **estrela** para favoritar (as favoritas vão para o Caderno de erros e para o filtro Favoritas) e **✕ Sair** no topo. Sair salva tudo."],
+    ["Código da questão", "No rodapé fica um código como **ENEM2025-CH-Q065**. Ele também funciona na busca."]]},
+  {id:"buscar", t:"Buscar", href:"#buscar", ico:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4", items:[
+    ["O que a busca procura", "O **texto completo** do enunciado, as **alternativas**, o **tema** e a resposta direta da explicação, a **matéria**, os **nomes das fórmulas** e, nas Apostas, o objeto de conhecimento. Acentos e maiúsculas não fazem diferença."],
+    ["Como escrever", "- Várias palavras: aparecem só as questões que têm **todas** elas (ex.: *Vargas suicídio*).\n- Expressão exata: use aspas (ex.: *\"função social\"*).\n- Ano e número: *2023 q45* vai direto à questão 45 de 2023. Só o ano (*2021*) mostra a prova inteira.\n- Código: *ENEM2025-CH-Q065*."],
+    ["Filtros", "Área (incluindo Apostas 2026), ano, situação (inéditas, que errei, que acertei, favoritas) e **com explicação**. Funcionam também sem digitar nada."],
+    ["Resultados", "Os mais relevantes vêm primeiro (tema da explicação vale mais que uma palavra solta no texto). Cada resultado mostra o trecho com a palavra destacada, a dificuldade TRI e o seu histórico: **✓** acertou, **✗** errou, **·** ainda não fez. Toque para abrir a questão, ou em **Treinar** para fazer até 60 resultados em sequência."]]},
+  {id:"anki", t:"Anki", href:"#anki", ico:"M7 3h13v16H7zM4 7v12a2 2 0 0 0 2 2h10", items:[
+    ["O que é", "Cartões de memorização com o mesmo agendamento do Anki. Você vê a frente, tenta lembrar, toca em **Mostrar resposta** e diz como foi: **Errei**, **Difícil**, **Bom** ou **Fácil**. Embaixo de cada botão aparece quando a carta volta."],
+    ["Baralhos", "- **Fórmulas**: nome da fórmula na frente; expressão, quando usar e pegadinhas no verso.\n- **Ideias-chave do ENEM**: o tema de cada questão explicada; no verso, a resposta direta e a dica. Dá para abrir a questão em **Ver a questão**.\n- **Meus erros**: toda questão que você já errou, com a imagem da prova na frente e, no verso, o gabarito, a explicação e o que você pensou quando errou. Cresce sozinho.\n- **Apostas 2026**: os comentários das questões do curso (desligado por padrão).\n- **Minhas cartas**: as que você escreve em **Nova carta**."],
+    ["Os números", "Ao lado de cada baralho: **azul** = novas de hoje, **vermelho** = em aprendizado, **verde** = revisões vencidas. Marque ✓ nos baralhos que entram no **Estudar agora**, ou toque no nome para estudar só um."],
+    ["Como os intervalos funcionam", "Carta nova passa por dois passos curtos (1 e 10 minutos). Depois de **Bom**, volta em 1 dia; **Fácil** pula para 4 dias. A cada revisão certa o intervalo multiplica (cerca de 2,5×): 1, 3, 8, 20 dias… **Difícil** cresce pouco; **Errei** faz a carta reaprender e encurta o intervalo."],
+    ["Limite de novas", "Em **Opções**, escolha quantas cartas novas por dia entram em cada baralho (padrão 20). Revisões não têm limite."],
+    ["Levar para o Anki de verdade", "Em **Levar para o Anki de verdade**, marque os baralhos e toque em **Baixar arquivo .txt** (ou **Copiar o texto** e salve num .txt). No Anki do computador ou no AnkiDroid: **Arquivo → Importar**. Os baralhos aparecem como *Rumo ao 800::nome*. As imagens das provas não vão junto; o texto da questão vai."]]},
+  {id:"arquivos", t:"Arquivos", href:"#arquivos", ico:"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z", items:[
+    ["O que tem", "A lista de todos os arquivos usados para montar a plataforma, em 7 grupos: provas do INEP, gabaritos do INEP, microdados do INEP (parâmetros TRI e notas de candidatos), material enviado por você, conteúdo escrito (explicações e fórmulas), arquivos de dados e scripts."],
+    ["Cada arquivo", "Mostra o nome, o tamanho, o número de páginas (PDFs) e **para que foi usado**. Os arquivos do INEP têm o botão **Abrir**, que leva ao arquivo no site oficial: dá para conferir qualquer questão ou gabarito na fonte."]]},
+  {id:"apostas", t:"Apostas 2026", href:"#apostas", ico:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z", items:[
+    ["O que são", "Questões **inéditas** do Curso Edcley Teixeira (Natureza e Humanas), organizadas por **objeto de conhecimento**, com gabarito e comentário do curso no mesmo formato das explicações."],
+    ["Navegar", "Escolha **Natureza** ou **Humanas** e, se quiser, uma disciplina. Cada objeto de conhecimento abre e mostra os subtópicos: toque num subtópico para treinar só ele. A barra mostra o seu progresso."],
+    ["Atalhos", "**10 inéditas** sorteia questões que você ainda não fez; **Refazer erradas** traz as que errou nas Apostas."],
+    ["Questões reais relacionadas", "Como as apostas nunca foram aplicadas, não têm TRI. No lugar do peso TRI aparecem as **questões reais do ENEM com tema parecido**, cada uma com o seu peso, e o botão para treiná-las."],
+    ["Na nota", "As Apostas contam na meta do dia e no Caderno de erros, mas **não entram na nota TRI estimada**."]]},
+  {id:"formulas", t:"Fórmulas", href:"#formulas", ico:"M17 4H7l6 8-6 8h10", items:[
+    ["Recorrência", "Cada fórmula mostra em quantas questões e em quantas provas (2018–2026) ela foi usada, com um selo de recorrência (Altíssima, Alta, Média, Baixa). Ordene por **Mais recorrentes** ou **A–Z**."],
+    ["Dentro de cada fórmula", "A expressão, a explicação, **quando usar** e as **pegadinhas do ENEM**. Abaixo, as questões reais em que caiu (✓ = já tem explicação)."],
+    ["Treinar a fórmula", "Toque numa questão para abri-la, ou em **Treinar as N questões desta fórmula** para fazer todas."]]},
+  {id:"erros", t:"Caderno de erros", href:"#erros", ico:"M4 4h12l4 4v12H4zM9 11l6 6M15 11l-6 6", items:[
+    ["Como funciona", "Toda questão que você erra entra aqui automaticamente. Quando você a acerta numa nova tentativa, ela sai."],
+    ["Revisar", "- **Refazer erradas**: até 20 em ordem aleatória.\n- Etiquetas por matéria: refaz só os erros daquela matéria.\n- Lista: toque numa questão para revê-la com a explicação.\n- **Treinar favoritas**: as questões marcadas com estrela."]]},
+  {id:"painel", t:"Painel", href:"#desempenho", ico:"M4 20V10M10 20V4M16 20v-7M22 20H2", items:[
+    ["Nota TRI por área", "As mesmas notas do Início, lado a lado, usando a última tentativa de cada questão."],
+    ["Números gerais", "Questões resolvidas, porcentagem de acerto e tempo médio por questão (na prova real você tem cerca de 3 minutos)."],
+    ["Erros de incoerência", "Questões fáceis para o seu nível (mais de 100 pontos abaixo da sua nota) que você errou. São os erros que **mais derrubam a nota** na TRI: refaça-os primeiro."],
+    ["Prioridade de estudo", "As três matérias com menor acerto (mínimo de 5 questões). Toque para montar um treino só dela."],
+    ["Revisão, calibração e causas", "- **Revisão espaçada**: quantas questões estão agendadas e as de hoje.\n- **Calibração da certeza**: seu acerto quando disse Certeza, Acho e Chutei. Se a certeza erra muito, aparece o aviso e um botão para refazer o que você errou com certeza.\n- **Por que você erra**: a porcentagem de cada causa e uma orientação para a principal."],
+    ["Conquistas", "Onze medalhas por constância e método: dias seguidos, cartas do Anki, Base obrigatória sem erro, certeza calibrada, revisões em dia, causas registradas, ritmo de prova, prova inteira e níveis 700 e 800 na Escalada. Cada uma mostra o progresso até ser liberada."],
+    ["Gráficos", "Acerto por dificuldade TRI, questões por dia nos últimos 14 dias e acerto por matéria."],
+    ["Configurações e backup", "Meta de nota, meta diária e língua estrangeira. O progresso fica salvo **neste aparelho e navegador**: para levar para outro, toque em **Copiar meu progresso**, cole o código no outro aparelho e toque em **Importar**. A importação soma os históricos, não apaga nada."]]},
+  {id:"tri", t:"Como a nota TRI funciona", ico:"M3 18c4 0 5-12 9-12s5 12 9 12", items:[
+    ["Não é só contar acertos", "O ENEM usa a **Teoria de Resposta ao Item**. Cada questão tem três parâmetros, calculados pelo INEP com as respostas de milhões de candidatos: dificuldade, discriminação e chance de chute."],
+    ["Coerência", "A TRI espera que quem acerta questões difíceis também acerte as fáceis. Acertar difíceis e errar fáceis é lido como **chute**, e a nota sobe menos. Por isso as questões de **Base obrigatória** importam tanto."],
+    ["Como a plataforma calcula", "Com os parâmetros oficiais dos microdados do INEP e o mesmo método de estimativa (EAP). A escala de cada área foi conferida com notas reais: a diferença é menor que 0,1 ponto."],
+    ["Estratégia para 800", "1. Não errar Base obrigatória (refaça os erros de incoerência).\n2. Dominar as questões de **Peso alto**.\n3. Só depois investir nas de **Teto**."]]},
+  {id:"cores", t:"Cores e dúvidas", ico:"M12 3a9 9 0 1 0 0 18c1 0 2-1 2-2s-1-2 0-3 3 0 4 0 3-2 3-4c0-5-4-9-9-9z", items:[
+    ["Cores das áreas", "As mesmas dos cadernos: **Linguagens** azul, **Humanas** terracota, **Natureza** verde e **Matemática** roxo. A tela da questão e a explicação assumem a cor da área."],
+    ["De onde vêm as questões", "Provas e gabaritos **oficiais do INEP** (caderno azul), de 2018 a 2026. Questões **anuladas** pelo INEP não entram nos treinos nem na nota."],
+    ["ENEM 2026", "As questões e o gabarito já estão aqui. Os parâmetros TRI só saem com os microdados, normalmente no ano seguinte; até lá, elas aparecem sem peso TRI."],
+    ["Explicações", "Todas as questões de 2025 têm explicação completa. Os outros anos estão sendo comentados; use o filtro **Só com explicação** para treinar apenas as comentadas."],
+    ["Preciso de internet?", "Para abrir a plataforma e carregar as imagens das provas, sim. Depois de carregado, o progresso é salvo no aparelho a cada resposta."]]}
+];
+function manual(){
+  const ico = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const open = S.manOpen || "comecar";
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="stack tight"><div class="eyebrow">Manual</div><h1>Como usar o Rumo ao 800</h1>
+    <p class="muted">Cada recurso da plataforma, explicado. Toque num tópico para abrir.</p></div>
+    <nav class="row" aria-label="Tópicos do manual">${MANUAL.map(s=>`<button class="chip" data-mj="${s.id}">${esc(s.t)}</button>`).join("")}</nav>
+    ${MANUAL.map(s=>`<details class="card man" id="m-${s.id}" ${open===s.id?"open":""}>
+      <summary><span class="row" style="flex-wrap:nowrap;gap:12px"><span class="manico">${ico(s.ico)}</span><span>${esc(s.t)}</span></span></summary>
+      <div class="stack" style="margin-top:12px">${s.items.map(([h,tx])=>`<div class="stack tight"><h3>${esc(h)}</h3><div class="exp small">${md(tx)}</div></div>`).join("")}
+      ${s.href?`<a class="btn block" href="${s.href}">Abrir ${esc(s.t)}</a>`:""}</div>
+    </details>`).join("")}
+  </div>`;
+  $app.querySelectorAll("details.man").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open){ S.manOpen = d.id.slice(2); save(); } }));
+  $app.querySelectorAll("[data-mj]").forEach(c=>c.onclick=()=>{ const d = document.getElementById("m-"+c.dataset.mj); d.open = true; d.scrollIntoView({behavior:"smooth", block:"start"}); });
+  if(S.manJump){ const d = document.getElementById("m-"+S.manJump); S.manJump = null; save(); if(d){ d.open = true; setTimeout(()=>d.scrollIntoView({block:"start"}), 30); } }
+}
+
+/* ---------- carga ---------- */
+async function getJSON(url, onProgress){
+  const r = await fetch(url); if(!r.ok) throw new Error(url+" "+r.status);
+  if(!onProgress || !r.body || !r.body.getReader) return r.json();
+  const rd = r.body.getReader(), ch = []; let got = 0;
+  for(;;){ const {done, value} = await rd.read(); if(done) break; ch.push(value); got += value.length; onProgress(got); }
+  return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));
+}
+async function boot(){
+  load();
+  const msg = document.getElementById("loadmsg");
+  try{
+    const [qs, ex, fo, ap] = await Promise.all([
+      getJSON("data/questoes.json", got => msg.textContent = `Carregando as provas oficiais… ${(got/1e6).toFixed(1)} MB`),
+      getJSON("data/explicacoes.json").catch(()=>({})),
+      getJSON("data/formulas.json").catch(()=>[]),
+      getJSON("data/apostas.json").catch(()=>({questoes:[]}))]);
+    Q = qs.questoes; EXP = ex; FORM = fo;
+    AP_SRC = (ap.fonte||"").split(" · ")[0];
+    AP = ap.questoes.map(x => ({id:x.id, ap:1, ar:x.ar, a:x.a, n:x.n, g:x.g, w:x.w, h:x.h, t:x.t, html:x.html, obj:x.obj, sub:x.sub, eixo:x.eixo, disc:x.disc, rel:x.rel,
+      s:(x.ar==="CN" ? x.disc : "Humanas") + " (aposta)"}));
+    ap.questoes.forEach(x => { if(x.x) EXP[x.id] = Object.assign({tema: x.sub || x.obj}, x.x); });
+  }catch(e){ msg.textContent = "Não consegui carregar o banco de questões. Verifique a conexão e recarregue a página."; return; }
+  Q.forEach(q=>{ BY[q.id]=q; }); AP.forEach(q=>{ BY[q.id]=q; }); FORM.forEach(f=>{ FBY[f.id]=f; });
+  YEARS = [...new Set(Q.map(q=>q.y))].sort();
+  window.addEventListener("hashchange", route);
+  route();
+}
+boot();
+})();
+</script>
+
+</body></html>
