@@ -277,6 +277,19 @@ details.man summary{font-size:1.02rem;display:flex;align-items:center;justify-co
 @media (min-width:560px){.moregrid{grid-template-columns:1fr 1fr}}
 .morei{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;text-decoration:none;color:inherit}
 .morei:hover{border-color:var(--pen)}
+.bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.bcell{border:1px solid var(--line);border-radius:8px;padding:6px 4px;font-size:.72rem;font-weight:600;text-align:center;min-height:44px;display:grid;place-items:center;background:var(--card);line-height:1.2;overflow-wrap:anywhere}
+.bcell.mk{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.bcell.free{background:var(--gold);border-color:var(--gold);color:var(--card)}
+.bcell.hit{border:2px dashed var(--pen);color:var(--pen);background:var(--pen-soft)}
+.wheelbox{position:relative;width:min(84vw,320px);margin:6px auto 0}
+.wheelbox svg.wh{width:100%;height:auto;display:block;transition:transform 3s cubic-bezier(.17,.67,.12,1)}
+.wheelbox .ptr{position:absolute;left:50%;top:-8px;transform:translateX(-50%);border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid var(--ink);z-index:2}
+.mis{display:flex;gap:10px;align-items:center}
+.mis .mico{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--card);flex:none}
+.mis.on .mico{background:var(--ok);border-color:var(--ok)}
+.rdots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.rdots i{width:12px;height:12px;border-radius:50%;background:var(--pen)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -325,7 +338,10 @@ const label = q => q.ap ? apLabel(q) : `ENEM ${q.y} · Questão ${q.n}` + (q.lg 
 const fullLabel = q => q.ap ? `Apostas ENEM 2026 · ${AP_AREA[q.ar]} · Questão ${q.n}` : `ENEM ${q.y} · ${q.d}º dia · Caderno Azul · Questão ${q.n}` + (q.lg ? ` (${lgName(q)})` : "");
 const code = q => q.ap ? `APOSTA2026-${q.ar}-Q${String(q.n).padStart(3,"0")}` : `ENEM${q.y}-${AREAS[q.a].sg}-Q${String(q.n).padStart(3,"0")}${q.lg?"-"+q.lg.slice(0,3).toUpperCase():""}`;
 const isNull = q => q.g === "X";
-function toast(msg){ const t = document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2400); }
+/* avisos em fila: um de cada vez, nunca sobrepostos */
+const toastQ = []; let toastOn = false;
+function toast(msg){ toastQ.push(msg); if(!toastOn) nextToast(); }
+function nextToast(){ const m = toastQ.shift(); if(m==null){ toastOn = false; return; } toastOn = true; const t = document.createElement("div"); t.className="toast pop"; t.setAttribute("role","status"); t.textContent = m; document.body.appendChild(t); setTimeout(()=>{ t.remove(); nextToast(); }, toastQ.length ? 1800 : 2400); }
 
 function md(src){
   if(!src) return "";
@@ -474,7 +490,7 @@ function inicio(){
     </section>
     ${(()=>{ const d = dueIds(); return d.length ? `<button class="card resume row between" id="revtoday" style="--c:var(--warn)"><div><div class="eyebrow">Revisão espaçada</div><h3 style="margin-top:4px">${d.length} ${d.length===1?"questão volta":"questões voltam"} hoje</h3><div class="muted small">Erros e acertos no chute, no dia certo de rever.</div></div><span class="btn primary small">Revisar</span></button>` : ""; })()}
     ${(()=>{ const A = ankiState(); const n = DECKS.filter(d=>A.on[d.id]).reduce((t,d)=>{ const k = counts(d.id); return t+k.nw+k.lr+k.rv; }, 0); return n ? `<a class="card resume row between" href="#anki" style="text-decoration:none;color:inherit"><div><div class="eyebrow">Anki</div><h3 style="margin-top:4px">${n} ${n===1?"carta":"cartas"} para hoje</h3><div class="muted small">Fórmulas, ideias-chave e os seus erros.</div></div><span class="btn small">Abrir</span></a>` : ""; })()}
-    ${(()=>{ const g = gState(); return `<a class="card resume row between" href="#jogos" style="text-decoration:none;color:inherit;--pen:var(--gold)"><div><div class="eyebrow">Jogos · nível ${gLevel(g.xp)}</div><h3 style="margin-top:4px">Sobrevivência, Duelo TRI e Jornada dos anos</h3><div class="muted small">Questões reais do ENEM, com o ano de cada uma.</div></div><span class="btn small">Jogar</span></a>`; })()}
+    ${(()=>{ const g = gState(), ms = missoesHoje(), nd = ms.filter(m=>m.val>=m.m).length; return `<a class="card resume row between" href="#jogos" style="text-decoration:none;color:inherit;--pen:var(--gold)"><div><div class="eyebrow">Jogos · nível ${gLevel(g.xp)}</div><h3 style="margin-top:4px">Missões de hoje: ${nd}/3</h3><div class="muted small">${nd<3?`Próxima: ${esc(ms.find(m=>m.val<m.m).t)} (${ms.find(m=>m.val<m.m).val}/${ms.find(m=>m.val<m.m).m})`:"Todas cumpridas. Respeito."} · Maratona, Bingo, Roleta e mais.</div></div><span class="btn small">Jogar</span></a>`; })()}
     <div class="quick">
       <button class="btn primary" data-quick="10">Bloco rápido · 10</button>
       <button class="btn" data-quick="esc">Escalada TRI</button>
@@ -1146,6 +1162,7 @@ function medals(){
 }
 function checkMedals(){
   S.medals = S.medals || {};
+  if(Q.length) checkMissoes();
   for(const m of medals()) if(m.v >= m.m && !S.medals[m.k]){ S.medals[m.k] = Date.now(); toast("Conquista: " + m.t); }
   save();
 }
@@ -1531,6 +1548,11 @@ function buscar(){
 /* ---------- MANUAL ---------- */
 const MANUAL = [
   {id:"jogos", t:"Jogos", ico:"M6 9v6M3 12h6M15 10h.01M18 13h.01M7 5h10a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5v-4a5 5 0 0 1 5-5z", href:"#jogos", items:[
+    ["Feito para muitas questões (e para quem tem TDAH)", "Os jogos usam blocos curtos, recompensa na hora, variedade e um botão **Pular** que não tira nada. Se uma questão travar você, pule: ela não conta como erro e volta outro dia. As pausas são opcionais e curtas."],
+    ["Missões de hoje", "Três metas pequenas por dia (por exemplo, fazer 20 questões, acertar 5 seguidas, acertar uma difícil). Valem **+50 XP** cada e **+100** com as três. Contam questões de qualquer parte do app."],
+    ["Maratona em rodadas", "Rodadas de **5 questões**, nunca duas seguidas da mesma matéria. No fim de cada rodada aparece o placar e uma pausa de 20 segundos com uma dica (beber água, alongar). Faça quantas rodadas quiser."],
+    ["Bingo do ENEM", "Uma cartela 3×3 com casas como *Natureza*, *ENEM 2021*, *Genética* ou *TRI 650+*. Antes de responder, o app mostra quais casas aquela questão marca. Linha completa: **+250**; cartela cheia: **+500** e fim de jogo."],
+    ["Roleta de desafios", "Gire a roleta para sortear um desafio de 3 questões: uma área, uma matéria, um ano, só difíceis, aquecimento ou **revanche** das que você já errou. Acertar as 3 vale **+200**."],
     ["Sobrevivência", "Você tem **3 vidas**. Cada questão certa vale pontos pela dificuldade TRI oficial; acertos seguidos multiplicam os pontos (até ×3) e responder em até 90 segundos dá bônus. Cada erro custa uma vida."],
     ["Duelo TRI", "Duas questões reais da mesma área, lado a lado: escolha a que foi **mais difícil** no ENEM. O gabarito é a dificuldade TRI do INEP. Serve para aprender a reconhecer, só de ler, o que pesa mais na nota."],
     ["Jornada dos anos", "Um mapa com as provas de cada ano. Cada ano tem 3 fases (Fácil, Média, Difícil) de 5 questões daquele ENEM. Acerte 3 para ganhar 1 estrela, 4 para 2 e 5 para 3. A estrela abre a próxima fase; a fase Fácil abre o ano seguinte."],
@@ -1690,8 +1712,21 @@ function jogos(){
         <div class="bar" style="height:8px"><i style="width:${pct(g.xp-x0, x1-x0)}%"></i></div>
         <span class="muted small">${g.played} ${g.played===1?"partida":"partidas"} · ${totSt}/${YEARS.length*9} estrelas na Jornada</span></div>
     </section>
-    <fieldset><legend class="eyebrow">Área (Sobrevivência e Duelo)</legend><div class="row">${chip("",!area,"Todas")}${Object.entries(AREAS).map(([k,a])=>chip(k,area===k,`<span class="area-dot" style="--c:${a.c}"></span> ${a.nome}`)).join("")}</div></fieldset>
+    ${missoesCard()}
+    <fieldset><legend class="eyebrow">Área (Maratona, Sobrevivência e Duelo)</legend><div class="row">${chip("",!area,"Todas")}${Object.entries(AREAS).map(([k,a])=>chip(k,area===k,`<span class="area-dot" style="--c:${a.c}"></span> ${a.nome}`)).join("")}</div></fieldset>
     <div class="games">
+      <button class="gcard" data-game="maratona" style="--c:var(--N);--cs:var(--N-soft)">
+        <span class="gico" aria-hidden="true">5·5</span><span class="stack tight"><b>Maratona em rodadas</b>
+        <span class="muted small">Blocos de 5 questões com uma pausa curta entre eles. Sem vidas, sem fim: faça quantas rodadas quiser. Travou numa questão? Pule sem perder nada.</span>
+        <span class="small num">${g.best.maratona?`Recorde: ${g.best.maratona} pts`:"Sem recorde ainda"}</span></span></button>
+      <button class="gcard" data-game="bingo" style="--c:var(--gold);--cs:var(--warn-soft)">
+        <span class="gico" aria-hidden="true">▦</span><span class="stack tight"><b>Bingo do ENEM</b>
+        <span class="muted small">Uma cartela 3×3 com áreas, matérias, anos e TRI. Cada acerto marca as casas que a questão cumpre. Linha completa vale +250; cartela cheia, +500.</span>
+        <span class="small num">${g.best.bingo?`Recorde: ${g.best.bingo} pts`:"Sem recorde ainda"}</span></span></button>
+      <button class="gcard" data-game="roleta" style="--c:var(--M);--cs:var(--M-soft)">
+        <span class="gico" aria-hidden="true">◔</span><span class="stack tight"><b>Roleta de desafios</b>
+        <span class="muted small">Gire e descubra o próximo desafio de 3 questões: uma área, uma matéria, um ano, só difíceis, aquecimento ou revanche das que você errou.</span>
+        <span class="small num">${g.best.roleta?`Recorde: ${g.best.roleta} pts`:"Sem recorde ainda"}</span></span></button>
       <button class="gcard" data-game="surv" style="--c:var(--bad);--cs:var(--bad-soft)">
         <span class="gico" aria-hidden="true">♥♥♥</span><span class="stack tight"><b>Sobrevivência</b>
         <span class="muted small">3 vidas. Cada acerto vale pela dificuldade TRI, com bônus de sequência e de rapidez. Até onde você chega?</span>
@@ -1709,6 +1744,9 @@ function jogos(){
   </div>`;
   $app.querySelectorAll("[data-ga]").forEach(b=>b.onclick=()=>{ S.garea = b.dataset.ga; save(); jogos(); });
   $app.querySelector('[data-game="surv"]').onclick = () => startSurv(area);
+  $app.querySelector('[data-game="maratona"]').onclick = () => startMaratona(area);
+  $app.querySelector('[data-game="bingo"]').onclick = () => startBingo();
+  $app.querySelector('[data-game="roleta"]').onclick = () => startRoleta();
   $app.querySelector('[data-game="duelo"]').onclick = () => startDuelo(area);
   $app.querySelectorAll("[data-tri]").forEach(b=>b.onclick=()=>{ const [y,k] = b.dataset.tri.split("|").map(Number); startTrilha(y,k); });
 }
@@ -1747,12 +1785,17 @@ function jogo(){
   if(!G) return go("#jogos");
   if(G.over) return gameOver();
   if(G.kind==="duelo") return duelo();
+  if(G.brk) return pausa();
+  if(G.kind==="roleta" && G.stage==="spin") return roleta();
   const q = BY[G.ids[G.i]]; accent(q.a);
   const t = triInfo(q), r = G.ans!=null ? G.res[G.res.length-1] : null;
   const tot = G.kind==="trilha" ? G.ids.length : null;
   const hud = G.kind==="surv"
     ? `<span class="hearts" aria-label="${G.lives} vidas">${[0,1,2].map(k=>`<i class="${k<G.lives?"":"off"}">♥</i>`).join("")}</span>`
-    : `<span class="num" style="font-weight:600">${G.i+1}<span class="muted">/${tot}</span></span>`;
+    : G.kind==="trilha" ? `<span class="num" style="font-weight:600">${G.i+1}<span class="muted">/${tot}</span></span>`
+    : G.kind==="maratona" ? (()=>{ const k = G.res.length-(r?1:0); return `<span class="num small" style="font-weight:600">Rodada ${Math.floor(k/5)+1} · ${k%5+1}/5</span>`; })()
+    : G.kind==="roleta" ? `<span class="num small" style="font-weight:600">Desafio ${Math.min(3,(G.rq||0)+(r?0:1))}/3</span>`
+    : `<span class="num small" style="font-weight:600">${G.mk.filter(Boolean).length}/9 casas</span>`;
   const ansHtml = LET.split("").map((L,k)=>{ let c = "ans";
     if(r){ if(L===q.g) c+=" right"; else if(G.ans===k) c+=" wrong"; }
     return `<button class="${c}" data-gk="${k}" ${r?"disabled":""} aria-label="Alternativa ${L}"><span class="bub">${L}</span></button>`; }).join("");
@@ -1764,17 +1807,20 @@ function jogo(){
       ${r?"":`<div class="pace" id="gpace"><i></i></div>`}
     </div>
     <div class="row between"><span class="eyebrow">${esc(G.title)}</span><span class="num muted small" id="gclock">0:00</span></div>
+    ${G.kind==="bingo"?bingoCard(r?null:q)+(r?"":`<p class="muted small">Acertando, marca: <b>${G.cells.filter((c,i)=>!G.mk[i]&&c.f(q)).map(c=>esc(c.t)).join(", ")||"nenhuma casa nova"}</b></p>`):""}
+    ${G.kind==="roleta"?`<div class="row"><span class="tag ap">Desafio: ${esc(G.ch.t)}</span></div>`:""}
     <div class="row">${yearBadge(q, true)}<span class="tag areatag">${AREAS[q.a].nome}</span><span class="tag">${esc(q.s)}</span>${t?`<span class="tag">TRI ${Math.round(t.dif)} · ${t.nivel}</span>`:""}</div>
     <div class="sheet-img loading" id="gimg">Carregando a questão do ENEM ${q.y}…</div>
     <div class="answers ${r&&!r.ok?"shake":""}">${ansHtml}</div>
-    ${r?`<div class="verdict ${r.ok?"ok":"bad"} pop">${r.ok?`Certa! <span class="num">+${r.pts}</span>${r.mult>1?` <span class="tag">×${r.mult} sequência</span>`:""}${r.fast?` <span class="tag">rápida</span>`:""}`:`Gabarito: ${q.g}.${G.kind==="surv"?` Você perdeu uma vida${G.lives?"":" e o jogo acabou"}.`:""}`}<span class="muted num" style="margin-left:auto;font-weight:500">${fmtT(r.sec)}</span></div>
+    ${r?`<div class="verdict ${r.ok?"ok":"bad"} pop">${r.ok?`Certa! <span class="num">+${r.pts}</span>${r.mult>1?` <span class="tag">×${r.mult} sequência</span>`:""}${r.fast?` <span class="tag">rápida</span>`:""}${r.bnm&&r.bnm.length?` <span class="tag">marcou ${r.bnm.map(esc).join(", ")}</span>`:""}${r.bnl?` <span class="tag ap">BINGO! +${250*r.bnl}</span>`:""}${r.full?` <span class="tag ap">Cartela cheia! +500</span>`:""}${r.perfect?` <span class="tag ap">Desafio perfeito +200</span>`:""}`:`Gabarito: ${q.g}.${G.kind==="surv"?` Você perdeu uma vida${G.lives?"":" e o jogo acabou"}.`:""}`}<span class="muted num" style="margin-left:auto;font-weight:500">${fmtT(r.sec)}</span></div>
       <details class="card"><summary>Ver explicação da questão (ENEM ${q.y} · Q${q.n})</summary><div style="margin-top:12px">${expCard(q, G.ans)}</div></details>`:""}
   </div>
   <div class="dock"><div class="in" style="grid-template-columns:1fr">
-    ${r?`<button class="btn primary" id="gnext">${gEnds()?"Ver resultado":"Próxima questão"}</button>`:`<button class="btn primary" disabled>Toque numa alternativa</button>`}
+    ${r?`<button class="btn primary" id="gnext">${gEnds()?"Ver resultado":G.kind==="maratona"&&G.res.length%5===0?"Fim da rodada":G.kind==="roleta"&&G.rq>=3?"Girar de novo":"Próxima questão"}</button>`:FLEX.includes(G.kind)?`<button class="btn" id="gskip">Pular esta ↷ <span class="muted small">sem perder nada</span></button>`:`<button class="btn primary" disabled>Toque numa alternativa</button>`}
   </div></div>`;
   qImage(q, $app.querySelector("#gimg"));
-  $app.querySelector("#gexit").onclick = () => { if(G.res.length && !confirm("Sair da partida? O que já respondeu fica salvo.")) return; G = null; go("#jogos"); };
+  $app.querySelector("#gexit").onclick = () => { if(G.res.length){ if(confirm("Encerrar a partida e ver o resultado? O que você respondeu fica salvo.")) gFinish(); return; } G = null; go("#jogos"); };
+  $app.querySelector("#gskip")?.addEventListener("click", () => { gStop(); G.skip.push(G.ids[G.i]); const nx = gMore(); if(!nx) return toast("Não há outra questão para trocar."); G.ids[G.i] = nx; G.qt = 0; jogo(); window.scrollTo(0,0); });
   $app.querySelectorAll("[data-gk]").forEach(b=>b.onclick=()=>gAnswer(q, +b.dataset.gk));
   $app.querySelector("#gnext")?.addEventListener("click", gNext);
   if(!r){
@@ -1784,7 +1830,7 @@ function jogo(){
     tick(); gTimer = setInterval(tick, 1000);
   } else $app.querySelector("#gclock").textContent = fmtT(r.sec);
 }
-const gEnds = () => G.kind==="surv" ? (!G.lives || G.i>=G.ids.length-1) : G.i>=G.ids.length-1;
+const gEnds = () => G.kind==="surv" ? (!G.lives || G.i>=G.ids.length-1) : G.kind==="trilha" ? G.i>=G.ids.length-1 : G.kind==="bingo" ? bingoFull() : false;
 function gAnswer(q, k){
   gStop();
   const sec = (Date.now()-(G.qt||Date.now()))/1000, ok = LET[k]===q.g, t = triInfo(q);
@@ -1797,13 +1843,21 @@ function gAnswer(q, k){
     pts = Math.round(((t ? Math.max(50, Math.round(t.dif/5)) : 120) * mult + (fast?50:sec<=180?20:0)));
     G.score += pts;
   } else { G.combo = 0; if(G.kind==="surv") G.lives--; }
-  G.ans = k; G.res.push({id:q.id, ok, pts, mult, fast, sec:Math.round(sec), p:k});
+  const ex = {};
+  if(G.kind==="bingo" && ok){ const l0 = bingoLines(); ex.bnm = []; G.cells.forEach((c,i)=>{ if(!G.mk[i] && c.f(q)){ G.mk[i] = 1; ex.bnm.push(c.t); } }); ex.bnl = bingoLines()-l0; if(ex.bnl){ G.score += 250*ex.bnl; pts += 250*ex.bnl; } if(bingoFull()){ ex.full = 1; G.score += 500; pts += 500; } }
+  if(G.kind==="roleta"){ G.rq = (G.rq||0)+1; if(G.rq===3 && ok && G.res.slice(-2).every(x=>x.ok)){ ex.perfect = 1; G.score += 200; pts += 200; } }
+  G.ans = k; G.res.push(Object.assign({id:q.id, ok, pts, mult, fast, sec:Math.round(sec), p:k}, ex));
   save(); checkMedals(); const y = window.scrollY; jogo(); window.scrollTo(0,y);
   setTimeout(()=>document.querySelector(".verdict")?.scrollIntoView({behavior:"smooth", block:"center"}), 60);
 }
 function gNext(){
   if(gEnds()) return gFinish();
-  G.i++; G.ans = null; G.qt = 0; jogo(); window.scrollTo(0,0);
+  G.ans = null; G.qt = 0;
+  if(G.kind==="maratona" && G.res.length%5===0){ G.brk = 1; jogo(); window.scrollTo(0,0); return; }
+  if(G.kind==="roleta" && G.rq>=3){ G.stage = "spin"; G.ch = null; jogo(); window.scrollTo(0,0); return; }
+  if(FLEX.includes(G.kind)){ const nx = gMore(); if(!nx) return gFinish(); G.ids.push(nx); G.i = G.ids.length-1; }
+  else G.i++;
+  jogo(); window.scrollTo(0,0);
 }
 function gFinish(){
   const g = gState(), lv0 = gLevel(g.xp);
@@ -1861,7 +1915,7 @@ function gameOver(){
   const isT = G.kind==="trilha";
   const head = isT
     ? `<div class="big">${stars(G.stars)}</div><p>${G.stars ? (G.stars===3?"Fase perfeita!":"Fase concluída.") : "Faltou pouco: acerte 3 de 5 para ganhar a estrela."} ${okN}/${n} certas.</p>`
-    : `<div class="big num">${G.score}</div><p class="muted">pontos · ${okN}/${n} ${G.kind==="duelo"?"duelos certos":"certas"}${G.kind==="surv"?` · melhor sequência: ${G.maxCombo}`:` · melhor sequência: ${G.maxStreak}`}</p>`;
+    : `<div class="big num">${G.score}</div><p class="muted">pontos · ${okN}/${n} ${G.kind==="duelo"?"duelos certos":"certas"} · melhor sequência: ${G.kind==="duelo"?G.maxStreak:G.maxCombo}${G.kind==="maratona"?` · ${Math.floor(n/5)} ${Math.floor(n/5)===1?"rodada completa":"rodadas completas"}`:""}${G.kind==="roleta"?` · ${G.spins} ${G.spins===1?"giro":"giros"}`:""}${G.kind==="bingo"?` · ${bingoLines()} ${bingoLines()===1?"linha":"linhas"}${bingoFull()?" · cartela cheia!":""}`:""}</p>`;
   const list = G.kind==="duelo"
     ? G.res.map(r=>{ const [a,b] = r.pair.map(id=>BY[id]); return `<div class="li" style="grid-template-columns:auto 1fr"><span class="mark ${r.ok?"ok":"bad"}">${r.ok?"✓":"✕"}</span><span class="row" style="gap:6px">${yearBadge(a)}<span class="muted small">vs</span>${yearBadge(b)}</span></div>`; }).join("")
     : G.res.map(r=>{ const q = BY[r.id]; return `<button class="li" data-gq="${r.id}"><span class="mark ${r.ok?"ok":"bad"}">${LET[r.p]}</span><span class="stack tight" style="min-width:0;gap:4px">${yearBadge(q)}<span class="snip muted">${esc(q.s)}</span></span><span class="num muted">${r.ok?"+"+r.pts:q.g}</span></button>`; }).join("");
@@ -1871,6 +1925,7 @@ function gameOver(){
       ${head}
       <div class="row" style="justify-content:center"><span class="tag">+${G.xp} XP</span>${G.newBest&&(G.score||G.stars)?`<span class="tag ap">Novo recorde!</span>`:""}${G.lvUp?`<span class="tag areatag">Nível ${G.lvUp}!</span>`:""}</div>
     </section>
+    ${G.kind==="bingo"?`<section class="card stack tight"><h3>Sua cartela</h3>${bingoCard(null)}</section>`:""}
     <section class="card"><h2 style="margin-bottom:8px">${G.kind==="duelo"?"Os duelos":"As questões, com o ano de cada uma"}</h2><div class="list">${list}</div></section>
     ${wrong.length?`<button class="btn block" id="gwrong">Revisar as ${wrong.length} erradas com explicação</button>`:""}
     <div class="quick"><button class="btn primary" id="gagain">${isT&&G.stars&&G.k<2?"Próxima fase":"Jogar de novo"}</button><a class="btn" href="#jogos">Jogos</a></div>
@@ -1881,6 +1936,7 @@ function gameOver(){
   $app.querySelector("#gagain").onclick = () => {
     const g = G;
     if(g.kind==="surv") startSurv(g.area); else if(g.kind==="duelo") startDuelo(g.area);
+    else if(g.kind==="maratona") startMaratona(g.area); else if(g.kind==="bingo") startBingo(); else if(g.kind==="roleta") startRoleta();
     else if(g.stars && g.k<2) startTrilha(g.y, g.k+1); else startTrilha(g.y, g.k);
   };
 }
@@ -1903,6 +1959,173 @@ function mais(){
     <div class="moregrid">${MORE.map(m=>`<a class="card morei" href="#${m.id}"><span class="manico">${m.svg}</span><span class="stack tight" style="gap:2px;min-width:0"><b>${m.t}</b><span class="muted small">${m.d}</span>${extra[m.id]?`<span class="tag" style="align-self:flex-start">${extra[m.id]}</span>`:""}</span></a>`).join("")}</div>
   </div>`;
 }
+/* ---------- JOGOS PARA MUITAS QUESTÕES: Maratona em rodadas, Bingo, Roleta e Missões do dia ---------- */
+const FLEX = ["maratona","bingo","roleta"];
+function startMaratona(area){
+  G = {kind:"maratona", title:"Maratona em rodadas"+(area?" · "+AREAS[area].nome:""), area, ids:[], i:0, score:0, combo:0, maxCombo:0, res:[], skip:[]};
+  const nx = gMore(); if(!nx){ G = null; return toast("Nenhuma questão disponível."); }
+  G.ids.push(nx); go("#jogo");
+}
+function startBingo(){
+  G = {kind:"bingo", title:"Bingo do ENEM", cells:bingoCells(), mk:[0,0,0,0,1,0,0,0,0], ids:[], i:0, score:0, combo:0, maxCombo:0, res:[], skip:[]};
+  const nx = gMore(); if(!nx){ G = null; return toast("Nenhuma questão disponível."); }
+  G.ids.push(nx); go("#jogo");
+}
+function startRoleta(){
+  G = {kind:"roleta", title:"Roleta de desafios", segs:roletaSegs(), stage:"spin", rot:0, ids:[], i:-1, score:0, combo:0, maxCombo:0, res:[], skip:[], spins:0};
+  go("#jogo");
+}
+/* próxima questão dos jogos sem fim: prefere inéditas e nunca repete a matéria anterior na Maratona */
+function gMore(){
+  const out = new Set(G.ids.concat(G.skip||[]));
+  const pick = pool => { pool = pool.filter(q=>!out.has(q.id)); const nv = pool.filter(q=>!S.ans[q.id]); if(nv.length) pool = nv;
+    if(G.ids.length){ const prev = BY[G.ids[G.ids.length-1]]; const d = pool.filter(q=>q.s!==prev.s); if(d.length) pool = d; }
+    return pool.length ? pool[Math.floor(Math.random()*pool.length)].id : null; };
+  if(G.kind==="bingo"){
+    const open = shuffle(G.cells.map((c,i)=>i).filter(i=>!G.mk[i]));
+    for(const ci of open){ const id = pick(gPool().filter(G.cells[ci].f)); if(id) return id; }
+    return null;
+  }
+  if(G.kind==="roleta") return pick(gPool().filter(G.ch.f));
+  return pick(gPool(G.area));
+}
+
+/* ---------- Bingo ---------- */
+const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const bingoLines = () => LINES.filter(l=>l.every(i=>G.mk[i])).length;
+const bingoFull = () => !!(G && G.kind==="bingo" && G.mk.every(Boolean));
+function bingoCells(){
+  const pool = gPool(), cnt = f => pool.filter(f).length;
+  const subj = shuffle([...new Set(pool.map(q=>q.s))].filter(s=>cnt(q=>q.s===s)>=20));
+  const ys = shuffle(YEARS.slice()), ar = shuffle(Object.keys(AREAS));
+  const cells = [
+    {t:AREAS[ar[0]].nome, f:q=>q.a===ar[0]}, {t:AREAS[ar[1]].nome, f:q=>q.a===ar[1]},
+    ...subj.slice(0,3).map(s=>({t:s, f:q=>q.s===s})),
+    {t:"ENEM "+ys[0], f:q=>q.y===ys[0]}, {t:"ENEM "+ys[1], f:q=>q.y===ys[1]},
+    {t:"TRI 650+", f:q=>!!q.tri && triInfo(q).dif>=650}];
+  const sh = shuffle(cells).slice(0,8); sh.splice(4, 0, {t:"Livre", f:()=>false, free:1}); return sh;
+}
+function bingoCard(q){
+  return `<div class="bingo" role="img" aria-label="Cartela do bingo: ${G.mk.filter(Boolean).length} de 9 casas marcadas">${G.cells.map((c,i)=>{
+    const cls = c.free ? "free" : G.mk[i] ? "mk" : q && c.f(q) ? "hit" : "";
+    return `<span class="bcell ${cls}">${c.free?"★ Livre":esc(c.t)}</span>`; }).join("")}</div>`;
+}
+
+/* ---------- Roleta ---------- */
+function roletaSegs(){
+  const pool = gPool(), cnt = f => pool.filter(f).length;
+  const subj = shuffle([...new Set(pool.map(q=>q.s))].filter(s=>cnt(q=>q.s===s)>=15));
+  const ys = shuffle(YEARS.slice()), ar = shuffle(Object.keys(AREAS)), wr = new Set(wrongIds());
+  const segs = [
+    {t:AREAS[ar[0]].nome, d:"3 questões da área", f:q=>q.a===ar[0]},
+    {t:subj[0], d:"3 questões da matéria", f:q=>q.s===subj[0]},
+    {t:"ENEM "+ys[0], d:"3 questões desse ano", f:q=>q.y===ys[0]},
+    {t:"Difícil", d:"3 questões de TRI 700 ou mais. Vale muitos pontos", f:q=>!!q.tri && triInfo(q).dif>=700},
+    {t:subj[1], d:"3 questões da matéria", f:q=>q.s===subj[1]},
+    {t:"Aquecer", d:"3 questões fáceis (TRI abaixo de 600)", f:q=>!!q.tri && triInfo(q).dif<600},
+    wr.size>=3 ? {t:"Revanche", d:"3 questões que você já errou", f:q=>wr.has(q.id)} : {t:"ENEM "+ys[1], d:"3 questões desse ano", f:q=>q.y===ys[1]},
+    {t:AREAS[ar[1]].nome, d:"3 questões da área", f:q=>q.a===ar[1]}];
+  const cores = ["var(--L)","var(--H)","var(--N)","var(--M)"];
+  return segs.map((s,i)=>Object.assign(s, {c:cores[i%4]}));
+}
+function wheelSvg(segs){
+  const n = segs.length, ang = 360/n, R = 145, P = a => { const r = (a-90)*Math.PI/180; return `${(R*Math.cos(r)).toFixed(2)} ${(R*Math.sin(r)).toFixed(2)}`; };
+  const short = t => t.length>11 ? t.slice(0,10)+"…" : t;
+  return `<svg class="wh" id="wh" viewBox="-150 -150 300 300" style="transform:rotate(${G.rot}deg)" aria-hidden="true">
+    ${segs.map((s,i)=>`<path d="M0 0 L${P(i*ang)} A${R} ${R} 0 0 1 ${P((i+1)*ang)} Z" fill="${s.c}" stroke="var(--card)" stroke-width="3"/>
+      <g transform="rotate(${i*ang+ang/2})"><text y="-86" text-anchor="middle" font-size="11" font-weight="700" fill="var(--card)" font-family="var(--f-body)">${esc(short(s.t))}</text></g>`).join("")}
+    <circle r="26" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text y="5" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)" font-family="var(--f-display)">GIRA</text></svg>`;
+}
+function roleta(){
+  accent(null);
+  const ch = G.ch;
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="hud"><button class="btn ghost small" id="gexit">✕ ${G.res.length?"Encerrar":"Sair"}</button><span class="num small muted">${G.spins} ${G.spins===1?"giro":"giros"} · ${G.res.length} questões</span><span class="gscore num">${G.score}</span></div>
+    <div class="stack tight" style="text-align:center"><div class="eyebrow">Roleta de desafios</div><h1>${ch?"Seu desafio":"Gire e veja o que vem"}</h1>
+      <p class="muted small">Cada giro sorteia um desafio de 3 questões. Acertar as 3 vale +200 pontos.</p></div>
+    <div class="wheelbox"><span class="ptr" aria-hidden="true"></span>${wheelSvg(G.segs)}</div>
+    <div aria-live="polite">${ch?`<section class="card stack tight pop" style="text-align:center;align-items:center;border-top:4px solid ${ch.c}"><div class="eyebrow">Desafio</div><h2>${esc(ch.t)}</h2><p class="muted small">${esc(ch.d)}</p></section>`:""}</div>
+  </div>
+  <div class="dock"><div class="in" style="grid-template-columns:1fr">
+    ${ch?`<button class="btn primary" id="rgo">Começar o desafio</button>`:`<button class="btn primary" id="rspin">Girar a roleta</button>`}
+  </div></div>`;
+  $app.querySelector("#gexit").onclick = () => { if(G.res.length) return gFinish(); G = null; go("#jogos"); };
+  $app.querySelector("#rspin")?.addEventListener("click", e => {
+    e.target.disabled = true;
+    const n = G.segs.length, ang = 360/n, idx = Math.floor(Math.random()*n), c = idx*ang + ang/2;
+    const base = G.rot; G.rot = base + 1800 + (((360 - c) - (base % 360)) % 360 + 360) % 360;
+    $app.querySelector("#wh").style.transform = `rotate(${G.rot}deg)`;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(()=>{ if(!G || G.kind!=="roleta") return; G.ch = G.segs[idx]; G.spins++; roleta(); }, reduce ? 300 : 3150);
+  });
+  $app.querySelector("#rgo")?.addEventListener("click", () => {
+    G.rq = 0; const nx = gMore();
+    if(!nx){ toast("Acabaram as questões desse desafio. Gire de novo."); G.ch = null; return roleta(); }
+    G.stage = "quiz"; G.ids.push(nx); G.i = G.ids.length-1; G.ans = null; G.qt = 0; jogo(); window.scrollTo(0,0);
+  });
+}
+
+/* ---------- Pausa entre rodadas da Maratona ---------- */
+const DICAS = ["Levante e estique os braços para cima.", "Beba um copo de água.", "Olhe para algo longe da tela.", "Respire fundo 3 vezes, bem devagar.", "Solte os ombros e gire o pescoço devagar.", "Ande até a janela e volte."];
+function pausa(){
+  accent(null);
+  const rd = Math.round(G.res.length/5), last5 = G.res.slice(-5), ok5 = last5.filter(r=>r.ok).length, okAll = G.res.filter(r=>r.ok).length;
+  const C = 2*Math.PI*38, T = 20;
+  $app.innerHTML = `<div class="wrap stack">
+    <div class="eyebrow">${esc(G.title)}</div>
+    <section class="card hero stack tight pop" style="text-align:center;align-items:center">
+      <div class="eyebrow">Rodada ${rd} concluída</div><div class="big num">${ok5}/5</div>
+      <p class="muted">${ok5===5?"Rodada perfeita!":ok5>=3?"Boa rodada.":"Rodada difícil. A próxima começa do zero."}</p>
+      <div class="rdots" aria-label="${rd} rodadas">${Array.from({length:rd},(_,k)=>`<i title="Rodada ${k+1}"></i>`).join("")}</div>
+      <p class="small num">${G.res.length} questões · ${okAll} certas · ${G.score} pts</p>
+    </section>
+    <section class="card stack tight" style="text-align:center;align-items:center">
+      <div class="eyebrow">Pausa de ${T} segundos (opcional)</div>
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="38"/><circle class="fg" id="pring" cx="50" cy="50" r="38" stroke-dasharray="${C}" stroke-dashoffset="0" transform="rotate(-90 50 50)"/><text x="50" y="50" id="pnum">${T}</text></svg>
+      <p><b>${DICAS[(rd-1)%DICAS.length]}</b></p>
+      <p class="muted small">Pausas curtas entre blocos ajudam a manter o foco por mais tempo. Pode pular quando quiser.</p>
+    </section>
+  </div>
+  <div class="dock"><div class="in" style="grid-template-columns:1fr auto">
+    <button class="btn primary" id="gmore">Mais uma rodada (5)</button><button class="btn" id="gend">Encerrar</button>
+  </div></div>`;
+  const t0 = Date.now(), ring = $app.querySelector("#pring"), num = $app.querySelector("#pnum");
+  gTimer = setInterval(()=>{ const s = Math.max(0, T - (Date.now()-t0)/1000); num.textContent = s>0 ? Math.ceil(s) : "✓"; ring.style.strokeDashoffset = C*(1-s/T); if(!s) gStop(); }, 250);
+  $app.querySelector("#gend").onclick = () => gFinish();
+  $app.querySelector("#gmore").onclick = () => { const nx = gMore(); if(!nx) return gFinish(); G.brk = 0; G.ids.push(nx); G.i = G.ids.length-1; G.ans = null; G.qt = 0; jogo(); window.scrollTo(0,0); };
+}
+
+/* ---------- Missões do dia ---------- */
+function missoesHoje(){
+  let h = 7; for(const ch of today()) h = (h*31 + ch.charCodeAt(0)) >>> 0;
+  const rnd = () => { h = (Math.imul(h, 1103515245) + 12345) >>> 0; return h/4294967296; };
+  const ar = Object.keys(AREAS)[Math.floor(rnd()*4)];
+  const lista = [
+    {k:"q20", t:"Faça 20 questões", m:20, v:at=>at.length},
+    {k:"seq5", t:"Acerte 5 seguidas", m:5, v:at=>{ let b=0, c=0; for(const a of at){ c = a.ok ? c+1 : 0; b = Math.max(b,c); } return b; }},
+    {k:"dif", t:"Acerte uma questão difícil (TRI 700+)", m:1, v:at=>at.filter(a=>a.ok && a.q.tri && triInfo(a.q).dif>=700).length},
+    {k:"rap", t:"Acerte 5 em até 2 minutos cada", m:5, v:at=>at.filter(a=>a.ok && a.sec && a.sec<=120).length},
+    {k:"anos", t:"Responda questões de 4 anos diferentes", m:4, v:at=>new Set(at.filter(a=>a.q.y).map(a=>a.q.y)).size},
+    {k:"a"+ar, t:`Acerte 4 de ${AREAS[ar].nome}`, m:4, v:at=>at.filter(a=>a.ok && a.q.a===ar).length}];
+  const rest = lista.slice(1), pick = [lista[0]];
+  while(pick.length<3) pick.push(rest.splice(Math.floor(rnd()*rest.length),1)[0]);
+  const td = summary().td.sort((a,b)=>a.t-b.t);
+  return pick.map(m=>Object.assign({}, m, {val:Math.min(m.m, m.v(td))}));
+}
+function checkMissoes(){
+  const g = gState(), d = today();
+  if(!g.mis || g.mis.d!==d) g.mis = {d, done:{}};
+  const ms = missoesHoje(), say = toast;
+  ms.forEach(m=>{ if(m.val>=m.m && !g.mis.done[m.k]){ g.mis.done[m.k] = 1; g.xp += 50; say(`Missão cumprida: ${m.t} · +50 XP`); } });
+  if(ms.every(m=>g.mis.done[m.k]) && !g.mis.all){ g.mis.all = 1; g.xp += 100; say("Todas as missões de hoje! +100 XP"); }
+}
+function missoesCard(){
+  const ms = missoesHoje();
+  return `<section class="card stack tight"><div class="row between"><h2>Missões de hoje</h2><span class="muted small">+50 XP cada · +100 com as 3</span></div>
+    ${ms.map(m=>{ const on = m.val>=m.m; return `<div class="mis ${on?"on":""}"><span class="mico" aria-hidden="true">${on?"✓":""}</span><span class="stack tight" style="flex:1;gap:4px;min-width:0"><span class="small">${m.t}</span><span class="bar"><i style="width:${pct(m.val,m.m)}%;${on?"background:var(--ok)":""}"></i></span></span><span class="num small">${m.val}/${m.m}</span></div>`; }).join("")}
+    <p class="muted small">Contam as questões de qualquer parte do app: treino, simulado ou jogos. Missões novas todo dia.</p></section>`;
+}
+
 /* ---------- carga ---------- */
 async function getJSON(url, onProgress){
   const r = await fetch(url); if(!r.ok) throw new Error(url+" "+r.status);
