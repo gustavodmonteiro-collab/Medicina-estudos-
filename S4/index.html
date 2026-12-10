@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plataforma S4</title>
+<meta name="claude:search" content="Painel de estudos do 4º semestre de Medicina com as aulas de cada módulo (Farmacoclínica, Anatomofisiopatologia, Psicopatologia) para marcar como estudadas e revisadas. Um mapa colorido do semestre mostra o progresso, com datas das aulas, contagem regressiva das provas e checklist do que levar ao hospital. Parece um prontuário ou planner de estudos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and dense
+   IDEA a ward chart / prontuário: each aula a cell on the semester's chart
+   PICTURE the mapa do semestre: one row of cells per module, filled as aulas are studied
+   COLOUR scrubs green ground on top, white below; coral = Farmaco, blue = AFP, mustard = Psicopato
+   TYPE Archivo 800 + Inter
+   LAYOUT green band (title, %, map) full width; tabs; list left + provas/checklist right; stacks under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1513);--ink:light-dark(#0f1a17,#e8f1ee);--mute:light-dark(#5a6b66,#93a8a1);--line:light-dark(#dfe7e4,#22312d);--soft:light-dark(#f2f7f5,#121f1c);--top:light-dark(#0d4f44,#0a2e28);--fc:#ef5a3c;--afp:#2f6fe0;--dp:#d39b0a;--ok:#14936b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--top);color:#eaf6f2}
+.head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+.head h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+.head p{margin:8px 0 0;color:#b5d6cc;max-width:60ch}
+.pct{text-align:right}
+.pct b{display:block;font:800 clamp(44px,7vw,72px)/1 Archivo,sans-serif}
+.pct span{color:#b5d6cc;font-size:14px}
+.map{display:grid;gap:14px}
+.mrow{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.6em;gap:12px;align-items:center}
+.mrow>strong{font:700 15px Archivo,sans-serif}
+.mrow>em{font-style:normal;font-size:14px;text-align:right;color:#b5d6cc;white-space:nowrap}
+.cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
+.cell{height:clamp(30px,5vw,46px);border-radius:5px;border:2px solid var(--c);background:transparent;cursor:pointer;padding:0;position:relative}
+.cell.d{background:color-mix(in srgb,var(--c) 70%,transparent)}
+.cell.r{background:var(--c)}
+.cell.r::after{content:"";position:absolute;inset:30% 38%;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-10%,-10%)}
+.cell:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:14px;color:#cfe5de}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(5vw,16px)}
+.tab{font:600 15px Inter,sans-serif;padding:10px 16px;min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--top);color:#fff;border-color:var(--top)}
+input,select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--afp);outline-offset:1px}
+#q{flex:1 1 180px;margin-left:auto}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.sec h2{font-size:26px;margin-bottom:6px}
+.note{color:var(--mute);font-size:14px;margin:0 0 16px}
+.les{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.les li{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.n{font:700 14px Archivo,sans-serif;color:var(--mute);width:1.8em;text-align:right}
+.chk{display:flex;gap:6px}
+.chk button{width:44px;height:44px;border-radius:10px;border:2px solid var(--c);background:transparent;cursor:pointer;font:700 12px Inter,sans-serif;color:var(--ink);padding:0}
+.chk button[aria-pressed=true]{background:var(--c);color:#fff}
+.t b{font-weight:600;display:block;line-height:1.3}
+.t small{color:var(--mute);font-size:13px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;color:#fff;background:var(--c);margin-right:6px}
+.les input[type=date]{width:9.6em;font-size:15px}
+.extra{grid-column:3/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.les li{grid-template-columns:auto minmax(0,1fr)}.n{display:none}.les input[type=date]{grid-column:2}.extra{grid-column:1/-1}}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
+.panel h3{font-size:20px;margin-bottom:12px}
+.exam{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.days{font:800 26px/1 Archivo,sans-serif;text-align:center;min-width:2.6em}
+.days small{display:block;font:500 11px Inter,sans-serif;color:var(--mute)}
+.exam .x{border:0;background:none;color:var(--mute);font-size:22px;width:44px;height:44px;cursor:pointer}
+form.add{display:grid;gap:8px;margin-top:12px}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--top);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.cl label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.cl input{width:20px;height:20px;min-height:0;accent-color:var(--ok)}
+.empty{color:var(--mute);font-size:15px;padding:12px 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.grid3 ul{margin:0;padding-left:18px}
+.grid3 li{margin:4px 0}
+.sync{font-size:13px;color:#b5d6cc;margin-top:10px}
+a{color:var(--afp)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.cell{transition:background .25s}}
+</style>
+</head>
+<body>
+<section class="band top"><div class="wrap">
+  <div class="head">
+    <div><h1>S4 · Medicina UFC Sobral</h1><p>O semestre da semiologia. Toque numa aula para marcar como estudada; toque de novo para revisada.</p></div>
+    <div class="pct"><b id="pct">0%</b><span id="pctTxt">das aulas estudadas</span></div>
+  </div>
+  <div class="map" id="map"></div>
+  <div class="legend"><span><i style="background:var(--fc)"></i>Farmacoclínica</span><span><i style="background:var(--afp)"></i>Anatomofisiopatologia</span><span><i style="background:var(--dp)"></i>Psicopatologia</span><span>Contorno = a estudar · meio cheio = estudada · cheio com ✓ = revisada</span></div>
+  <div class="sync" id="sync">Progresso salvo neste aparelho.</div>
+</div></section>
+
+<nav class="tabs" aria-label="Módulos"><div class="wrap" role="tablist" id="tabs"></div></nav>
+
+<main class="band"><div class="wrap main">
+  <section class="sec" id="list"></section>
+  <aside>
+    <div class="panel"><h3>Próximas provas</h3><div id="exams"></div>
+      <form class="add" id="addExam">
+        <input id="exName" placeholder="Ex.: AP1 M1 Farmacoclínica" required aria-label="Nome da prova">
+        <input id="exDate" type="date" required aria-label="Data da prova">
+        <button class="btn">Adicionar prova</button>
+      </form>
+    </div>
+    <div class="panel cl"><h3>Para o hospital</h3><div id="check"></div>
+      <p class="note" style="margin:10px 0 0">HRN, Santa Casa e Hospital do Coração. Leve o roteiro de anamnese impresso (Manual de Semiotécnica, p. 6–15).</p></div>
+  </aside>
+</div></main>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2 style="font-size:28px;margin-bottom:20px">Avaliações práticas e materiais</h2>
+  <div class="grid3">
+    <div><h3>OSCE</h3><ul><li>1º OSCE ao fim do M1 (anamnese e exame físico)</li><li>2º OSCE no M2</li><li>Estações antigas: 2023.1 (T34) e 2024.1 (T36)</li><li>Baralho Anki OSCE e “O que cai no OSCE com imagens”</li></ul></div>
+    <div><h3>CBCR</h3><ul><li>Relatório + apresentação em grupo</li><li>Exemplos de relatório e de slide</li><li>Sugestão de divisão de tarefas do grupo</li><li>Ir de jaleco e arrumado</li></ul></div>
+    <div><h3>Materiais gerais</h3><ul><li>Manual de Semiotécnica Médica</li><li>Exemplos de anamnese nota 10</li><li>Robbins — Perguntas e Respostas</li><li>Resumos e mapas mentais de AFP (Danielle Amaral, T38)</li><li><a href="https://majestic-lentil-dcc.notion.site/S4-Mario-s-Notion-1091193b50118067a828fa05bfea038f">Notion S4 do Mario</a> com slides e provas antigas</li></ul></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Aulas e professores tirados do material de turmas anteriores (2024.1/2025.1); a ordem pode mudar. Preencha as datas quando o cronograma oficial sair.</div></footer>
+
+<script>
+{
+const C={fc:'var(--fc)',afp:'var(--afp)',dp:'var(--dp)'};
+const A={fc:'Farmacoclínica',afp:'AFP',dp:'Psicopatologia'};
+const MOD=[
+ {id:'m1',name:'M1',full:'M1 — Sintomas e Sinais',sub:'Farmacoclínica, AFP e Semiologia. Práticas no hospital focadas em anamnese.',ls:[
+  ['fc','Prescrição Médica','Lissiana Magna'],['afp','Doenças da Cavidade Bucal e Esôfago','Veruska'],['fc','DAINEs (anti-inflamatórios)','Lissiana Magna'],['afp','Doenças Infecciosas e Parasitárias','Marcondes'],['afp','Doenças do Estômago','Veruska'],['fc','Analgésicos Opioides','Lissiana Magna'],['afp','Doenças do Intestino','Veruska'],['fc','Glicocorticoides','Lissiana Magna'],['afp','Doenças do Fígado e da Vesícula Biliar','Veruska'],['fc','Anti-hipertensivos','Lissiana Magna'],['afp','Doenças Cardíacas','Marcondes'],['afp','Doenças do Pâncreas','Veruska'],['fc','Drogas Usadas na Insuficiência Cardíaca','Lissiana Magna'],['afp','Doenças do Sistema Genital Masculino','Veruska'],['fc','Anticoagulantes e Antiplaquetários','Lissiana Magna'],['afp','Doenças Hematológicas (anemias)','Marcondes']]},
+ {id:'m2',name:'M2',full:'M2 — Grandes Síndromes',sub:'Farmacoclínica, AFP e Semiologia. Práticas com anamnese, exame físico e raciocínio clínico.',ls:[
+  ['fc','Betalactâmicos I e II','Lissiana'],['afp','Doenças do Sistema Genital Feminino','Veruska'],['afp','Doenças da Mama','Veruska'],['fc','Macrolídeos e Quinolonas','Lissiana'],['fc','Aminoglicosídeos e Outros Antibióticos','Lissiana'],['afp','Doenças Renais','Marcondes'],['afp','Doenças da Tireoide','Veruska'],['afp','Pâncreas Endócrino','Veruska'],['fc','Fármacos que Estimulam a Motilidade GI','Lissiana'],['fc','Drogas para Hiperacidez Gástrica','Lissiana'],['afp','Doenças do SNC','Marcondes'],['afp','Ossos, Articulações, Tecidos Moles e Pele','Veruska'],['fc','Anticoncepcionais','Lissiana'],['fc','Antiparkinsonianos','Lissiana'],['afp','Doenças do SNP','Marcondes']]},
+ {id:'dp',name:'DP4',full:'Psicologia Médica e Psicopatologia',sub:'2ª parte (Psicopatologia). Leitura base: Cheniaux; aprofundar no Dalgalarrondo. A 1ª parte ainda falta.',ls:[
+  ['dp','Sensopercepção e Afetividade','Rafael Nobre'],['dp','Pensamento e Juízo de Realidade','Rafael Nobre'],['dp','Volição e Psicomotricidade','Rafael Nobre'],['dp','Síndromes Psicóticas','Rafael Nobre'],['dp','Síndromes Depressivas e Maníacas','Rafael Nobre'],['dp','Síndromes Conversivo-dissociativas e Somatoformes','Rafael Nobre'],['dp','Síndromes Ansiosas','Rafael Nobre'],['dp','Transtornos de Personalidade','Rafael Nobre'],['dp','Linguagem e Memória','Rafael Nobre'],['dp','Delirium e Demências','Rafael Nobre']]},
+ {id:'abs',name:'ABS4',full:'Assistência Básica à Saúde',sub:'Ainda sem conteúdo: mande o plano de ABS4 que eu adiciono as aulas aqui.',ls:[]}
+];
+MOD.forEach(m=>m.ls=m.ls.map((l,i)=>({id:m.id+'-'+String(i+1).padStart(2,'0'),a:l[0],t:l[1],p:l[2]})));
+const CHECK=['Jaleco','Crachá','Máscara','Calça e sapato fechado','Estetoscópio','Martelo de reflexos','Lanterna, fita métrica e esfigmo','Roteiro de anamnese impresso'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='s4-state-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+let col=null;
+const get=k=>S[k]||{};
+function put(k,v){
+  S[k]=Object.assign({},get(k),v,{k});
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(col)col.doc(k).set(S[k]).catch(()=>setSync('Não consegui salvar na conta agora; ficou salvo neste aparelho.'));
+}
+function drop(k){delete S[k];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(col)col.doc(k).delete().catch(()=>{})}
+const lvl=k=>{const s=get(k);return s.r?2:s.d?1:0};
+let tab=MOD[0].id,q='';
+
+function renderMap(){
+  const all=MOD.flatMap(m=>m.ls),done=all.filter(l=>lvl(l.id)>0).length;
+  document.getElementById('pct').textContent=Math.round(all.length?done/all.length*100:0)+'%';
+  document.getElementById('pctTxt').textContent=done+' de '+all.length+' aulas estudadas · '+all.filter(l=>lvl(l.id)==2).length+' revisadas';
+  document.getElementById('map').innerHTML=MOD.filter(m=>m.ls.length).map(m=>{
+    const d=m.ls.filter(l=>lvl(l.id)>0).length;
+    return `<div class="mrow"><strong>${m.name}</strong><div class="cells" style="--n:${m.ls.length}">${m.ls.map(l=>{const v=lvl(l.id);return `<button class="cell${v==1?' d':v==2?' r':''}" style="--c:${C[l.a]}" data-cyc="${l.id}" title="${esc(l.t)}" aria-label="${esc(l.t)}: ${['a estudar','estudada','revisada'][v]}"></button>`}).join('')}</div><em>${d}/${m.ls.length}</em></div>`}).join('');
+}
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=MOD.map(m=>`<button class="tab" role="tab" aria-selected="${m.id==tab}" data-tab="${m.id}">${m.name}</button>`).join('')+'<input id="q" type="search" placeholder="Buscar aula ou professor" aria-label="Buscar aula" value="'+esc(q)+'">';
+}
+function renderList(){
+  const m=MOD.find(x=>x.id==tab),f=q.trim().toLowerCase();
+  const ls=m.ls.filter(l=>!f||(l.t+' '+l.p+' '+A[l.a]).toLowerCase().includes(f));
+  document.getElementById('list').innerHTML=`<h2>${esc(m.full)}</h2><p class="note">${esc(m.sub)}</p>`+
+   (ls.length?`<ul class="les">${ls.map(l=>{const s=get(l.id);return `<li style="--c:${C[l.a]}">
+     <span class="n">${+l.id.slice(-2)}</span>
+     <span class="chk"><button aria-pressed="${!!s.d}" data-set="${l.id}" data-f="d" title="Estudei">Est.</button><button aria-pressed="${!!s.r}" data-set="${l.id}" data-f="r" title="Revisei">Rev.</button></span>
+     <span class="t"><b>${esc(l.t)}</b><small><span class="chip">${A[l.a]}</span>${esc(l.p)}</small></span>
+     <input type="date" id="dt-${l.id}" data-date="${l.id}" value="${esc(s.dt||'')}" aria-label="Data da aula ${esc(l.t)}">
+     <span class="extra"><input id="nt-${l.id}" data-note="${l.id}" value="${esc(s.nt||'')}" placeholder="Anotação rápida (ex.: cair na AP1, revisar slide 12)" style="flex:1 1 220px;font-size:15px;min-height:38px" aria-label="Anotação"></span></li>`}).join('')}</ul>`
+   :`<p class="empty">${m.ls.length?'Nenhuma aula encontrada para essa busca.':'Nenhuma aula cadastrada ainda.'}</p>`);
+}
+function today(){const d=new Date();d.setHours(0,0,0,0);return d}
+function renderExams(){
+  const ex=Object.values(S).filter(x=>x.k&&x.k.startsWith('exam-')&&x.date).sort((a,b)=>a.date.localeCompare(b.date));
+  document.getElementById('exams').innerHTML=ex.length?ex.map(e=>{const[y,mo,d]=e.date.split('-').map(Number);const n=Math.round((new Date(y,mo-1,d)-today())/864e5);
+    return `<div class="exam"><div class="days">${n<0?'✓':n}<small>${n<0?'passou':n==1?'dia':'dias'}</small></div><div><b>${esc(e.name)}</b><br><small style="color:var(--mute)">${String(d).padStart(2,'0')}/${String(mo).padStart(2,'0')}/${y}</small></div><button class="x" data-del="${esc(e.k)}" aria-label="Remover ${esc(e.name)}">×</button></div>`}).join('')
+   :'<p class="empty">O cronograma ainda não saiu. Quando sair, adicione aqui as datas de AP1, AP2 e OSCE.</p>';
+}
+function renderCheck(){document.getElementById('check').innerHTML=CHECK.map((c,i)=>`<label><input type="checkbox" id="ck-${i}" data-ck="chk-${i}" ${get('chk-'+i).on?'checked':''}>${esc(c)}</label>`).join('')}
+function render(){renderMap();renderList();renderExams();renderCheck()}
+function setSync(t){document.getElementById('sync').textContent=t}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab){tab=b.dataset.tab;location.hash=tab;renderTabs();renderList();return}
+  if(b.dataset.cyc){const k=b.dataset.cyc,v=(lvl(k)+1)%3;put(k,{d:v>0,r:v==2});renderMap();renderList();return}
+  if(b.dataset.set){const k=b.dataset.set,f=b.dataset.f,s=get(k);const on=!s[f];put(k,f=='r'?{r:on,d:on||s.d}:{d:on,r:on?s.r:false});renderMap();renderList();return}
+  if(b.dataset.del){drop(b.dataset.del);renderExams()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.date)put(t.dataset.date,{dt:t.value});
+  if(t.dataset.note!==undefined)put(t.dataset.note,{nt:t.value});
+  if(t.dataset.ck)put(t.dataset.ck,{on:t.checked});
+});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;renderList()}});
+document.getElementById('addExam').addEventListener('submit',e=>{
+  e.preventDefault();const n=document.getElementById('exName'),d=document.getElementById('exDate');
+  if(!n.value.trim()||!d.value)return;put('exam-'+Date.now(),{name:n.value.trim(),date:d.value});n.value='';d.value='';renderExams();
+});
+function fromHash(){const h=location.hash.slice(1);if(MOD.some(m=>m.id==h)){tab=h;renderTabs();renderList()}}
+window.addEventListener('hashchange',fromHash);
+renderTabs();render();fromHash();
+
+(async()=>{
+  if(!window.claude?.use)return;
+  try{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    const c=db.collection('data/users/'+id);let first=true;
+    c.onSnapshot(snap=>{
+      if(snap.metadata?.fromCache&&!snap.docs.length)return;
+      const remote={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.k)remote[v.k]=v});
+      const live=!snap.metadata?.fromCache;
+      if(first&&live){first=false;col=c;
+        for(const k in S)if(!remote[k])c.doc(k).set(S[k]).catch(()=>{});
+      }else if(live&&col){
+        Object.keys(S).filter(k=>k.startsWith('exam-')&&!remote[k]).forEach(k=>delete S[k]);
+      }
+      Object.assign(S,remote);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+      const a=document.activeElement;if(!(a&&a.matches('input:not([type=checkbox])')))render();else{renderMap();renderExams()}
+      setSync('Progresso sincronizado com sua conta: aparece igual no celular e no computador.');
+    },()=>setSync('Sem sincronização agora; o progresso fica salvo neste aparelho.'));
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
