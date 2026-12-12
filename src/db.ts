@@ -182,6 +182,7 @@ export async function saveImport(questions: Question[], newTopics: Topic[], d: S
       if (velho) {
         q.criadaEm = velho.criadaEm;
         if (velho.anulada && q.anulada === undefined) q.anulada = true; // respeita "anulada" marcada à mão
+        if (velho.temaEditado) Object.assign(q, { topicId: velho.topicId, area: velho.area, temaEditado: true });
         if (velho.topicId !== q.topicId || velho.area !== q.area) {
           await d.attempts.where('questionId').equals(q.id).modify({ topicId: q.topicId, area: q.area });
           await d.cards.where('questionId').equals(q.id).modify({ topicId: q.topicId });
@@ -225,6 +226,16 @@ export async function saveImport(questions: Question[], newTopics: Topic[], d: S
   });
   emit(mexeuHistorico ? { kind: 'all' } : { kind: 'questions' });
   return r;
+}
+
+/** Troca o tema (e a área) de uma questão; o histórico vai junto. */
+export async function setTema(id: string, topic: Topic, d: StudyDB = db) {
+  await d.transaction('rw', [d.questions, d.attempts, d.cards], async () => {
+    await d.questions.update(id, { topicId: topic.id, area: topic.area, temaEditado: true });
+    await d.attempts.where('questionId').equals(id).modify({ topicId: topic.id, area: topic.area });
+    await d.cards.where('questionId').equals(id).modify({ topicId: topic.id });
+  });
+  emit({ kind: 'all' });
 }
 
 export async function setAnulada(id: string, anulada: boolean, d: StudyDB = db) {

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import Figura from '../components/Figura';
 import { recordAnswer } from '../db';
 import { AREAS } from '../data/taxonomy';
 import { pct, useNow, useStudyData, type StudyData } from '../hooks';
@@ -215,6 +216,7 @@ function Prova({ a, questionById, onChange, onEntregar }: {
             <span className="tag subtle">{a.titulo} · questão {a.idx + 1}</span>
           </div>
           <p className="enunciado">{q.enunciado}</p>
+          <Figura chave={q.imagem} />
           <ol className="alts">
             {(Object.keys(q.alternativas) as Letra[]).sort().map((L) => (
               <li key={L}>
@@ -312,6 +314,7 @@ function Resultado({ e, questionById, onNovo }: { e: Entregue; questionById: Map
                 </button>
                 {aberta === q.id && (
                   <div className="qdetail">
+                    <Figura chave={q.imagem} />
                     <ol className="alts compact">
                       {(Object.keys(q.alternativas) as Letra[]).sort().map((L) => (
                         <li key={L} className={L === q.gabarito ? 'certa' : ''}><strong>{L})</strong> {q.alternativas[L]}</li>

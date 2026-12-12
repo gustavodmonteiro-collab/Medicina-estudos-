@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ConfirmButton from '../components/ConfirmButton';
+import Figura from '../components/Figura';
 import { deleteQuestion, setAnulada } from '../db';
 import { AREA_IDS, AREAS } from '../data/taxonomy';
 import { useStudyData } from '../hooks';
@@ -117,6 +118,7 @@ export default function Questoes() {
               </button>
               {aberta === q.id && (
                 <div className="qdetail">
+                  <Figura chave={q.imagem} />
                   <ol className="alts compact">
                     {Object.entries(q.alternativas).map(([L, t]) => (
                       <li key={L} className={L === q.gabarito ? 'certa' : ''}><strong>{L})</strong> {t}</li>

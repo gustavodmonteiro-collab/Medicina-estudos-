@@ -92,6 +92,13 @@ export function contentId(enunciado: string, alternativas: Partial<Record<Letra,
   return hashId(normalizeForHash(enunciado) + '|' + letras.map((L) => normalizeForHash(alternativas[L]!)).join('|'));
 }
 
+function readFlash(r: Raw): Question['flash'] {
+  const f = (r.flash && typeof r.flash === 'object' ? r.flash : {}) as Raw;
+  const frente = str(f.frente ?? r.flash_frente);
+  const verso = str(f.verso ?? r.flash_verso);
+  return frente && verso ? { frente, verso } : undefined;
+}
+
 function rowToQuestion(
   raw: Raw,
   linha: number,
@@ -135,6 +142,8 @@ function rowToQuestion(
     alternativas,
     gabarito,
     comentario: str(r.comentario) || undefined,
+    flash: readFlash(r),
+    imagem: str(r.imagem) || undefined,
     estilo: ESTILOS.includes(estiloRaw) ? estiloRaw : undefined,
     anulada: anulada || undefined,
     criadaEm: now,

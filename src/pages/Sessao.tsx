@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import Figura from '../components/Figura';
 import { recordAnswer, refineAnswer, type Registro } from '../db';
 import { AREAS } from '../data/taxonomy';
 import { useStudyData } from '../hooks';
@@ -168,6 +169,7 @@ function QuestionView({
         {jaVista && <span className="tag review">revisão</span>}
       </div>
       <p className="enunciado">{q.enunciado}</p>
+      <Figura chave={q.imagem} />
       <ol className="alts">
         {letras.map((L) => {
           let cls = 'alt';

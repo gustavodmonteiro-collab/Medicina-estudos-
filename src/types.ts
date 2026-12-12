@@ -20,7 +20,7 @@ export interface Topic {
 }
 
 export interface Question {
-  /** Hash estável do enunciado: reimportar a mesma questão não duplica. */
+  /** Id fixo (ex.: enare-2023-014) ou hash do conteúdo: reimportar não duplica. */
   id: string;
   instituicao: string;
   ano?: number;
@@ -31,6 +31,12 @@ export interface Question {
   alternativas: Partial<Record<Letra, string>>;
   gabarito: Letra;
   comentario?: string;
+  /** Ponto-chave em formato de flashcard (usado quando você erra a questão). */
+  flash?: { frente: string; verso: string };
+  /** Figura: chave do banco de imagens oficial ou URL/data URL própria. */
+  imagem?: string;
+  /** Tema trocado à mão: reimportações não sobrescrevem. */
+  temaEditado?: boolean;
   estilo?: Estilo;
   /** Questão anulada pela banca: fica fora da fila. */
   anulada?: boolean;

@@ -216,7 +216,7 @@ describe('raio-X e simulado', () => {
     expect([...porArea.values()]).toEqual([10, 10, 10, 10, 10]);
 
     const prova = montarSimulado(qs, [], DEFAULT_SETTINGS.pesoAreas, { fonte: 'ENAMED 2026', n: 0, soNovas: false });
-    expect(prova).toHaveLength(90);
+    expect(prova).toHaveLength(qs.filter((q) => q.instituicao === 'ENAMED' && q.ano === 2026 && !q.anulada).length);
     expect(prova[0]).toBe('enamed-2026-001');
     expect(provasDisponiveis(qs).map((p) => p.chave)[0]).toMatch(/2026/);
 
