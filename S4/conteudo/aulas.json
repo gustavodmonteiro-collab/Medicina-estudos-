@@ -940,5 +940,842 @@
     "r": "LDH e bilirrubina indireta altos, haptoglobina baixa, reticulócitos altos; Coombs direto positivo na autoimune."
    }
   ]
+ },
+ "m2-01": {
+  "fonte": "Slides Antibióticos Betalactâmicos I e II 2024.1 (Profa. Lissiana).",
+  "secoes": [
+   {
+    "h": "Mecanismo e resistência",
+    "itens": [
+     "Anel β-lactâmico liga-se às PBPs (transpeptidases) e inibe a síntese da parede → bactericidas. Penicilinas, cefalosporinas, carbapenêmicos e monobactâmicos.",
+     "Resistência: β-lactamases (ESBL em gram-negativos; AmpC em Enterobacter, Serratia, Citrobacter; KPC = carbapenemase), alteração das PBPs (MRSA), bombas de efluxo e perda de porinas.",
+     "Mais ativos em bactérias em multiplicação (fase log); biofilme reduz a eficácia."
+    ]
+   },
+   {
+    "h": "Penicilinas",
+    "itens": [
+     "Naturais: cristalina (IV), procaína (IM, 12–24 h), benzatina (IM, 15–30 dias), V (oral). Cocos gram+ sensíveis, Treponema, Leptospira, meningococo. Usos: sífilis, profilaxia de febre reumática e de erisipela.",
+     "Aminopenicilinas (ampicilina, amoxicilina): espectro maior (H. influenzae, E. coli). Faringoamigdalite, otite, sinusite, PAC, H. pylori, estreptococo do grupo B no parto.",
+     "Resistentes à penicilinase (oxacilina): estafilococo sensível à meticilina (MSSA) — celulite, osteomielite, endocardite.",
+     "Antipseudomonas (piperacilina, ticarcilina): sempre com inibidor de β-lactamase; infecções hospitalares.",
+     "Inibidores suicidas da β-lactamase: clavulanato (amoxicilina), sulbactam (ampicilina), tazobactam (piperacilina)."
+    ]
+   },
+   {
+    "h": "Cefalosporinas (por geração)",
+    "itens": [
+     "1ª (cefalexina, cefadroxil, cefazolina): gram+ (MSSA, estreptococo); pele e partes moles; ITU na gestação; cefazolina = profilaxia cirúrgica. Não entram no SNC.",
+     "2ª (cefuroxima, cefaclor, cefoxitina): mais gram− (H. influenzae, Moraxella); vias respiratórias (2ª escolha); cefoxitina pega anaeróbios (profilaxia colorretal).",
+     "3ª (ceftriaxona, cefotaxima, ceftazidima): gram− potentes, entram no SNC → meningite. Ceftazidima: anti-Pseudomonas.",
+     "4ª (cefepima): gram− incluindo Pseudomonas + gram+; neutropenia febril, IRAS.",
+     "5ª (ceftarolina, ceftobiprol): ativas contra MRSA.",
+     "Nenhuma cobre enterococo; MRSA resiste a 1ª–4ª geração. Alergia cruzada com penicilina em 5–16% de quem tem história de alergia."
+    ]
+   },
+   {
+    "h": "Carbapenêmicos e monobactâmicos",
+    "itens": [
+     "Imipenem-cilastatina, meropenem, ertapenem: espectro amplíssimo (inclui anaeróbios e B. fragilis); escolha para ESBL. Ertapenem NÃO cobre Pseudomonas e Acinetobacter.",
+     "Imipenem reduz o limiar convulsivo; meropenem para SNC. KPC → polimixinas.",
+     "Aztreonam: só gram− aeróbios (espectro parecido com aminoglicosídeo); sem reação cruzada relevante com penicilinas."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Qual penicilina é usada na sífilis e na profilaxia da febre reumática?",
+    "r": "Penicilina G benzatina (IM, ação de 15–30 dias)."
+   },
+   {
+    "q": "Cefalosporina para profilaxia cirúrgica e geração?",
+    "r": "Cefazolina, 1ª geração."
+   },
+   {
+    "q": "Qual a cefalosporina de 3ª geração com ação anti-Pseudomonas?",
+    "r": "Ceftazidima."
+   },
+   {
+    "q": "Qual carbapenêmico não cobre Pseudomonas?",
+    "r": "Ertapenem (nem Acinetobacter)."
+   },
+   {
+    "q": "Bactéria que nenhuma cefalosporina cobre?",
+    "r": "Enterococo (e MRSA, exceto as de 5ª geração)."
+   },
+   {
+    "q": "Droga de escolha para enterobactéria produtora de ESBL?",
+    "r": "Carbapenêmico."
+   }
+  ]
+ },
+ "m2-04": {
+  "fonte": "Slides Macrolídeos e Quinolonas 2024.1 (Profa. Lissiana).",
+  "secoes": [
+   {
+    "h": "Macrolídeos",
+    "itens": [
+     "Eritromicina, azitromicina, claritromicina, espiramicina. Ligam-se à subunidade 50S (inibem a translocação) → bacteriostáticos.",
+     "Concentram-se em fagócitos; azitromicina tem meia-vida ~10× maior (dose única diária, esquemas curtos).",
+     "1ª escolha nas pneumonias atípicas (Mycoplasma, Legionella, Chlamydia). Alternativa em alérgicos à penicilina (faringite, PAC, profilaxia de febre reumática e endocardite).",
+     "Eritromicina: coqueluche. Espiramicina: toxoplasmose na gestação sem infecção fetal. Claritromicina: H. pylori, Mycobacterium avium. Azitromicina: ISTs (clamídia).",
+     "Efeitos: gastrointestinais (eritromicina é procinética), hepatite colestática com estolato de eritromicina (gestantes), prolongamento do QT, inibição da CYP3A4 (eritro e claritromicina) → interações."
+    ]
+   },
+   {
+    "h": "Quinolonas",
+    "itens": [
+     "Inibem DNA girase (topoisomerase II) e topoisomerase IV → bactericidas. Boa absorção oral.",
+     "Ciprofloxacino: gram− (inclusive Pseudomonas), ITU complicada/pielonefrite, prostatite, diarreia bacteriana. Norfloxacino: profilaxia de PBE.",
+     "Respiratórias (levofloxacino, moxifloxacino): pegam pneumococo e atípicos → PAC, sinusite; TB resistente.",
+     "Cistite não complicada em mulher jovem: preferir nitrofurantoína, fosfomicina ou cefuroxima (quinolonas foram substituídas).",
+     "Efeitos: GI, SNC (cefaleia, convulsão com teofilina/AINE, idosos), fototoxicidade, QT longo, TENDINITE e ruptura de tendão, neuropatia, disglicemia; lesão de cartilagem em animais jovens → evitar em crianças e gestantes. Alerta FDA/EMA 2018."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Antibiótico de 1ª escolha para pneumonia por Mycoplasma?",
+    "r": "Macrolídeo (azitromicina ou claritromicina)."
+   },
+   {
+    "q": "Mecanismo das fluoroquinolonas?",
+    "r": "Inibem a DNA girase (topoisomerase II) e a topoisomerase IV."
+   },
+   {
+    "q": "Efeito adverso musculoesquelético típico das quinolonas?",
+    "r": "Tendinite e ruptura de tendão (sobretudo Aquiles, idosos e uso com corticoide)."
+   },
+   {
+    "q": "Macrolídeo para toxoplasmose na gestação sem infecção fetal?",
+    "r": "Espiramicina."
+   },
+   {
+    "q": "Quais macrolídeos inibem a CYP3A4?",
+    "r": "Eritromicina e claritromicina (azitromicina quase não)."
+   }
+  ]
+ },
+ "m2-05": {
+  "fonte": "Slides Aminoglicosídeos e Outros ATB 2024.1 (Profa. Lissiana).",
+  "secoes": [
+   {
+    "h": "Aminoglicosídeos",
+    "itens": [
+     "Gentamicina, amicacina, tobramicina, estreptomicina, neomicina (tópica). Polares: não absorvidos por VO → IM/IV.",
+     "Ligam-se à subunidade 30S → proteínas defeituosas; bactericidas concentração-dependentes, com efeito pós-antibiótico → dose única diária.",
+     "Entrada depende de O2: sem ação em anaeróbios, abscessos e pH ácido.",
+     "Espectro: bacilos gram− aeróbios (inclusive Pseudomonas). Gram+ só em sinergia com β-lactâmico ou vancomicina (enterococo, endocardite). Não usar como monoterapia para gram+.",
+     "Estreptomicina: TB alternativa. Amicacina: maior espectro, gram− resistentes à gentamicina, micobactérias.",
+     "Toxicidade: NEFROTOXICIDADE (NTA não oligúrica após 7–10 dias, reversível; piora com vancomicina, anfotericina, cisplatina, idade, hipovolemia), OTOTOXICIDADE (coclear e vestibular, irreversível), bloqueio neuromuscular (raro). Monitorar nível sérico; excreção renal."
+    ]
+   },
+   {
+    "h": "Outros antibióticos",
+    "itens": [
+     "Metronidazol: anaeróbios (Bacteroides, Clostridium) e protozoários; vaginose, tricomoníase, infecção intra-abdominal, abscesso cerebral. Efeito dissulfiram com álcool, gosto metálico, neuropatia.",
+     "Vancomicina: liga D-Ala-D-Ala; só gram+; MRSA, pneumococo resistente. VO só para C. difficile grave. Síndrome do homem vermelho (infusão rápida → histamina), nefro e ototoxicidade.",
+     "Teicoplanina: como vancomicina, IM/IV, meia-vida longa, menos nefrotóxica.",
+     "Linezolida: 50S, oral ou IV, gram+ multirresistentes (MRSA, VRE); trombocitopenia em uso prolongado.",
+     "Daptomicina: despolariza a membrana; MRSA, VRE, endocardite; NÃO serve para pneumonia (surfactante inativa); miopatia — dosar CPK semanal."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Por que aminoglicosídeos não funcionam em abscessos?",
+    "r": "A captação pela bactéria depende de oxigênio e pH alcalino; abscesso é anaeróbio e ácido."
+   },
+   {
+    "q": "Principais toxicidades dos aminoglicosídeos?",
+    "r": "Nefrotoxicidade (NTA, reversível), ototoxicidade (irreversível) e bloqueio neuromuscular."
+   },
+   {
+    "q": "Antibiótico que não serve para pneumonia porque é inativado pelo surfactante?",
+    "r": "Daptomicina."
+   },
+   {
+    "q": "Rubor e prurido durante infusão rápida de vancomicina: o que é?",
+    "r": "Síndrome do homem vermelho (liberação de histamina, não é alergia verdadeira); reduzir a velocidade de infusão."
+   },
+   {
+    "q": "Interação do metronidazol com álcool?",
+    "r": "Efeito semelhante ao dissulfiram (náusea, rubor, vômitos)."
+   }
+  ]
+ },
+ "m2-09": {
+  "fonte": "Slides Drogas que agem no Intestino (Profa. Lissiana) + monitoria Fármacos do TGI 2024.1 (Guilherme Bento, T36).",
+  "secoes": [
+   {
+    "h": "Constipação — escada",
+    "itens": [
+     "Fibras e água → formadores de bolo (psyllium, metilcelulose; efeito em 12–72 h, sempre com água) → osmóticos (lactulose, PEG, leite de magnésia) → estimulantes (bisacodil, sene, óleo de rícino; cólica) → secretores (linaclotida, lubiprostona) → procinéticos (prucaloprida).",
+     "Emolientes: glicerina, docusato (amolecem as fezes)."
+    ]
+   },
+   {
+    "h": "Procinéticos",
+    "itens": [
+     "Antagonistas D2: metoclopramida (atravessa a BHE → sintomas extrapiramidais, discinesia tardia, hiperprolactinemia) e domperidona (menos central). Também antieméticos (zona de gatilho).",
+     "Agonistas 5-HT4: prucaloprida, tegaserode, cisaprida (restrita por arritmias).",
+     "Motilídeos: eritromicina (tolerância e efeito antibiótico limitam o uso)."
+    ]
+   },
+   {
+    "h": "Diarreia",
+    "itens": [
+     "Base: reidratação oral (SRO; soro caseiro = 1 L água + 1 colher de café de sal + 1 colher de sopa de açúcar).",
+     "Loperamida e difenoxilato: opioides que não atravessam a BHE (sem analgesia nem dependência); reduzem o trânsito.",
+     "Racecadotril: inibe a encefalinase (antissecretor). Subsalicilato de bismuto: antissecretor.",
+     "CONTRAINDICAÇÃO dos antidiarreicos: diarreia invasiva (sangue, muco, pus, febre, toxemia) — risco de megacólon tóxico e síndrome hemolítico-urêmica.",
+     "Antibiótico quando: disenteria com febre e dor intensa, desidratação grave, ≥ 8 evacuações/dia, imunodeprimido, necessidade de internar."
+    ]
+   },
+   {
+    "h": "Síndrome do intestino irritável",
+    "itens": [
+     "Dor que melhora com a evacuação + alteração do hábito, sem sinais de alarme e com investigação negativa.",
+     "Dor: antiespasmódicos (hioscina, diciclomina) de 1ª linha; tricíclico em dose baixa ou ISRS se grave. Evitar opioides.",
+     "SII-C: fibras, lactulose, linaclotida, lubiprostona. SII-D: loperamida, alosetrona (antagonista 5-HT3; risco de colite isquêmica), rifaximina (antibiótico que não é absorvido)."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Por que a loperamida não causa dependência nem analgesia?",
+    "r": "É um opioide que não atravessa a barreira hematoencefálica; age só nos plexos entéricos."
+   },
+   {
+    "q": "Quando NÃO usar antidiarreico?",
+    "r": "Na diarreia invasiva/disenteria (sangue, muco, febre, toxemia): risco de megacólon tóxico e SHU."
+   },
+   {
+    "q": "Procinético com mais efeitos extrapiramidais: metoclopramida ou domperidona?",
+    "r": "Metoclopramida (atravessa a BHE)."
+   },
+   {
+    "q": "Constipação refratária com hipocontratilidade: qual procinético agonista 5-HT4?",
+    "r": "Prucaloprida."
+   },
+   {
+    "q": "Laxante de escolha na encefalopatia hepática?",
+    "r": "Lactulose (osmótico; acidifica o cólon e retém amônia)."
+   }
+  ]
+ },
+ "m2-10": {
+  "fonte": "Slides Drogas usadas na Hiperacidez Gástrica e Protetores da Mucosa (Profa. Lissiana).",
+  "secoes": [
+   {
+    "h": "DRGE",
+    "itens": [
+     "Principal mecanismo: relaxamento transitório do esfíncter esofágico inferior (distensão do fundo). Também hipotonia, obesidade, gestação, estrogênio.",
+     "Complicações: esôfago de Barrett (metaplasia colunar com células caliciformes → adenocarcinoma), estenose péptica, hemorragia.",
+     "Diagnóstico principalmente clínico. Medidas comportamentais: perder peso, elevar a cabeceira, evitar refeição volumosa antes de deitar."
+    ]
+   },
+   {
+    "h": "Inibidores da bomba de prótons (1ª escolha)",
+    "itens": [
+     "Omeprazol, esomeprazol, pantoprazol, lansoprazol: pró-fármacos ativados no meio ácido; inibem irreversivelmente a H+/K+-ATPase (até 95% do ácido; efeito até nova síntese de bombas, ~36 h). Tomar em jejum, 30 min antes do café.",
+     "Sintomas atípicos (tosse, asma, laringite): IBP em dose dobrada por 2–6 meses.",
+     "Efeitos: cefaleia, diarreia; uso crônico → má absorção de B12, ferro, cálcio e magnésio, fraturas, hipomagnesemia, infecção por C. difficile e pneumonia, nefrite intersticial, pólipos de glândulas fúndicas, hipergastrinemia, rebote ácido na suspensão.",
+     "Interações: omeprazol inibe CYP2C19 → reduz ativação do clopidogrel; altera varfarina, diazepam, fenitoína; reduz absorção de cetoconazol, ferro."
+    ]
+   },
+   {
+    "h": "Outros",
+    "itens": [
+     "Antagonistas H2 (famotidina, cimetidina): 2ª linha; cimetidina causa ginecomastia, impotência e inibe o citocromo P450. Ranitidina retirada do mercado em 2020.",
+     "Procinéticos (metoclopramida, domperidona, bromoprida): se houver gastroparesia.",
+     "Antiácidos, alginato, sucralfato (gel protetor com alumínio), bismuto: alívio passageiro/proteção da mucosa.",
+     "Gestante: medidas comportamentais → antiácidos (exceto bicarbonato e trissilicato de Mg) → anti-H2 → IBP.",
+     "Profilaxia de úlcera de estresse: coagulopatia, ventilação mecânica > 48 h, úlcera/HDA no último ano, UTI com várias comorbidades, falência orgânica."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Por que o IBP deve ser tomado em jejum antes da refeição?",
+    "r": "É pró-fármaco ativado em meio ácido e age nas bombas ativas, que são estimuladas pela refeição."
+   },
+   {
+    "q": "Cite 3 efeitos do uso crônico de IBP.",
+    "r": "Deficiência de B12/ferro/magnésio, fraturas, infecção por C. difficile, pneumonia, nefrite intersticial, pólipos fúndicos."
+   },
+   {
+    "q": "Qual interação do omeprazol preocupa no pós-IAM?",
+    "r": "Inibe a CYP2C19 e reduz a ativação do clopidogrel (pró-fármaco)."
+   },
+   {
+    "q": "Anti-H2 que causa ginecomastia e interações pelo P450?",
+    "r": "Cimetidina."
+   }
+  ]
+ },
+ "m2-13": {
+  "fonte": "Slides Anticoncepcionais 2024.1 (Profa. Lissiana) + lista de questões com gabarito (monitor Paulo Roberto).",
+  "secoes": [
+   {
+    "h": "Conceitos",
+    "itens": [
+     "Índice de Pearl: falhas por 100 mulheres em 1 ano — quanto menor, mais eficaz (OMS: < 4).",
+     "Critérios de elegibilidade da OMS: categoria 1 (sem restrição), 2 (benefício supera risco), 3 (risco supera benefício), 4 (contraindicado)."
+    ]
+   },
+   {
+    "h": "Mecanismo",
+    "itens": [
+     "Combinados (pílula, adesivo, anel, injetável mensal): anovulação por bloqueio do eixo (↓ LH e FSH) + muco espesso + endométrio atrófico + alteração tubária.",
+     "Minipílula (só progestagênio): ovula em ~40%; age no muco e no endométrio. Desogestrel isolado inibe a ovulação em 97% (ok na amamentação).",
+     "Como usar a pílula de 21: começar no 1º dia da menstruação, 21 dias + 7 de pausa. Se iniciar em outro dia: excluir gravidez e usar preservativo por 7 dias."
+    ]
+   },
+   {
+    "h": "Riscos e contraindicações",
+    "itens": [
+     "Trombose: o estrogênio é o principal responsável (> 35 mcg aumenta risco); progestagênio de maior risco: desogestrel; menor: levonorgestrel. Risco existe durante o uso e 3 meses após.",
+     "Categoria 4 para combinados: fumante ≥ 35 anos com ≥ 15 cigarros/dia, HAS ≥ 160/100 ou com doença vascular, TVP/TEP prévio ou atual, mutação trombogênica, cirurgia com imobilização prolongada, ENXAQUECA COM AURA, câncer de mama atual, DM com lesão de órgão-alvo, tumor hepático, LES com SAF.",
+     "Interações: rifampicina e anticonvulsivantes indutores (fenitoína, carbamazepina, fenobarbital, topiramato, oxcarbazepina) e alguns antirretrovirais reduzem a eficácia."
+    ]
+   },
+   {
+    "h": "Benefícios e efeitos",
+    "itens": [
+     "Benefícios: regula o ciclo, reduz dismenorreia, fluxo, TPM, acne e hirsutismo, DIP, gravidez ectópica, câncer de ovário e endométrio, cistos funcionais.",
+     "Efeitos do estrogênio: náusea, cefaleia, edema, cloasma. Do progestagênio: acne, ganho de peso, depressão, alteração da libido, amenorreia.",
+     "Sangramento de escape com pílulas de baixa dose: comum, não reduz a eficácia, melhora com o tempo."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Mulher de 28 anos com enxaqueca com aura quer pílula combinada. Pode?",
+    "r": "Não: enxaqueca com aura é categoria 4 (contraindicação) para estrogênio, em qualquer idade. Opções: progestagênio isolado, DIU."
+   },
+   {
+    "q": "Qual componente da pílula é o principal responsável pela trombose?",
+    "r": "O estrogênio (etinilestradiol); entre os progestagênios, desogestrel tem mais risco e levonorgestrel menos."
+   },
+   {
+    "q": "Antibiótico clássico que reduz a eficácia do ACO?",
+    "r": "Rifampicina (indutor enzimático)."
+   },
+   {
+    "q": "Método hormonal oral compatível com amamentação?",
+    "r": "Progestagênio isolado (minipílula/desogestrel)."
+   }
+  ]
+ },
+ "m2-14": {
+  "fonte": "Slides Antiparkinsonianos (Profa. Lissiana).",
+  "secoes": [
+   {
+    "h": "Doença de Parkinson",
+    "itens": [
+     "Morte de neurônios dopaminérgicos da substância negra. Início ~55 anos.",
+     "Diagnóstico: bradicinesia + rigidez e/ou tremor de repouso (4–6 Hz, \"contar dinheiro\"). Apoiam: início unilateral, assimetria persistente, boa resposta à levodopa, discinesia induzida por levodopa.",
+     "Diferencial: parkinsonismo por fármacos (neurolépticos, metoclopramida, cinarizina, flunarizina), Wilson, PSP, hidrocefalia de pressão normal."
+    ]
+   },
+   {
+    "h": "Fármacos",
+    "itens": [
+     "Levodopa + carbidopa/benserazida (inibidor da descarboxilase periférica, 4:1): o mais eficaz; melhor na bradicinesia e rigidez, pior no tremor. Curto prazo: náusea, hipotensão postural; longo prazo: flutuações (wearing-off, on-off) e discinesias.",
+     "Agonistas dopaminérgicos (pramipexol, rotigotina): monoterapia inicial, adiam a levodopa; sonolência, alucinações, transtorno do controle de impulsos. Ergóticos (bromocriptina, cabergolina, pergolida): fibrose valvar e serosa — evitar.",
+     "IMAO-B (selegilina, rasagilina, safinamida): inibem degradação da dopamina; doença inicial, prolongam a levodopa.",
+     "Inibidores da COMT (entacapona): só com levodopa, para flutuações; ineficazes sozinhos.",
+     "Amantadina: libera dopamina e é antiglutamatérgica; útil contra discinesias; livedo reticular, alucinações.",
+     "Anticolinérgicos (biperideno, triexifenidil): jovens com tremor predominante; evitar > 65 anos e em déficit cognitivo; não suspender abruptamente."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Por que a levodopa é dada com carbidopa?",
+    "r": "A carbidopa inibe a dopa-descarboxilase periférica: mais levodopa chega ao SNC e há menos náusea/hipotensão."
+   },
+   {
+    "q": "Qual fármaco é usado contra as discinesias induzidas pela levodopa?",
+    "r": "Amantadina."
+   },
+   {
+    "q": "Por que evitar anticolinérgicos no idoso com Parkinson?",
+    "r": "Pioram cognição (confusão, delirium), retenção urinária, constipação."
+   },
+   {
+    "q": "Entacapona funciona em monoterapia?",
+    "r": "Não. Inibe a COMT e só prolonga o efeito da levodopa (útil no wearing-off)."
+   },
+   {
+    "q": "Efeito adverso comportamental típico dos agonistas dopaminérgicos?",
+    "r": "Transtorno do controle de impulsos (jogo, compras, hipersexualidade) e sonolência súbita."
+   }
+  ]
+ },
+ "m2-02": {
+  "fonte": "Slides Doenças do Corpo e Colo Uterino e Doenças do Ovário 2024.1 (Profa. Veruska).",
+  "secoes": [
+   {
+    "h": "Colo uterino",
+    "itens": [
+     "Epitélio escamoso rico em glicogênio; lactobacilos mantêm pH ~4,5.",
+     "Cervicite crônica: praticamente universal; aguda tem neutrófilos. Pólipo endocervical.",
+     "HPV de alto risco (16 e 18) infecta células basais imaturas da zona de transformação. E6 inibe p53 (e ativa a telomerase); E7 inibe RB (e p21/p27).",
+     "Lesão intraepitelial escamosa: coilócitos (atipia coilocítica); área acetobranca na colposcopia.",
+     "Carcinoma invasor: escamoso (mais comum), adenocarcinoma, adenoescamoso, neuroendócrino."
+    ]
+   },
+   {
+    "h": "Corpo uterino",
+    "itens": [
+     "Sangramento disfuncional: ciclo anovulatório (endométrio proliferativo persistente) ou fase lútea inadequada.",
+     "Adenomiose: endométrio no miométrio. Endometriose: endométrio fora do útero (teorias regurgitante, metaplásica, metastática benigna, células-tronco); associa-se a carcinoma de células claras e endometrioide do ovário.",
+     "Hiperplasia endometrial (estrogênio sem oposição) e pólipo endometrial.",
+     "Carcinoma tipo I (endometrioide): 55–65 anos, estrogênio sem oposição, obesidade, DM, HAS, a partir de hiperplasia. Tipo II (seroso): 65–75 anos, endométrio atrófico, magras, agressivo (p53).",
+     "Miométrio: leiomioma (benigno, muito comum) x leiomiossarcoma (raro)."
+    ]
+   },
+   {
+    "h": "Ovário",
+    "itens": [
+     "Cistos funcionais: foliculares e lúteos; ovários policísticos.",
+     "Tumores epiteliais (serosos, mucinosos, endometrioides, células claras, Brenner), de células germinativas (teratoma, disgerminoma, saco vitelino) e do estroma/cordões sexuais (granulosa, fibroma, tecoma, Sertoli-Leydig).",
+     "80% benignos. 20–45 anos: benignos; > 45 anos: adenocarcinomas. Cistadenocarcinoma seroso = 40% dos cânceres de ovário, diagnóstico tardio, ascite, mau prognóstico.",
+     "Crianças e jovens: teratomas e disgerminomas (75% dos disgerminomas na 2ª–3ª década). Teratoma cístico maduro: dermoide (pelos, dentes)."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Quais proteínas do HPV inibem p53 e RB?",
+    "r": "E6 inibe p53; E7 inibe RB."
+   },
+   {
+    "q": "Diferencie carcinoma de endométrio tipo I e tipo II.",
+    "r": "Tipo I endometrioide: 55–65 anos, hiperestrogenismo, obesidade, a partir de hiperplasia, melhor prognóstico. Tipo II seroso: 65–75 anos, endométrio atrófico, magras, p53, agressivo."
+   },
+   {
+    "q": "Câncer de ovário maligno mais comum?",
+    "r": "Cistadenocarcinoma seroso (~40%)."
+   },
+   {
+    "q": "Adenomiose x endometriose?",
+    "r": "Adenomiose: endométrio dentro do miométrio. Endometriose: endométrio fora do útero (ovário, peritônio)."
+   }
+  ]
+ },
+ "m2-03": {
+  "fonte": "Slides Doenças da Mama 2024.1 (Profa. Veruska).",
+  "secoes": [
+   {
+    "h": "Lesões benignas e risco",
+    "itens": [
+     "Inflamatórias: mastite aguda (S. aureus, lactação), necrose gordurosa (trauma), mastite granulomatosa.",
+     "Não proliferativas (cistos, fibrose, adenose): NÃO aumentam risco.",
+     "Proliferativas sem atipia (hiperplasia epitelial, adenose esclerosante, lesão esclerosante complexa, papiloma): risco 1,5–2×.",
+     "Proliferativas com atipia (hiperplasia ductal ou lobular atípica): risco 4–5×.",
+     "Fibroadenoma: tumor benigno mais comum da jovem. Tumor filoides: estroma celular, pode ser maligno."
+    ]
+   },
+   {
+    "h": "Carcinoma",
+    "itens": [
+     "Fatores de risco: BRCA1/2, TP53, CHEK2, parente de 1º grau, idade, menarca precoce, 1º filho tardio, exposição estrogênica, densidade mamária, radiação, obesidade; amamentação protege.",
+     "Investigar mutação: câncer < 45 anos, triplo negativo ≤ 60, câncer de mama masculino, câncer de ovário na família, vários parentes com mama/pâncreas/próstata.",
+     "In situ: ductal (CDIS — mais comum, aparece na mamografia como microcalcificações; comedo ou não) x lobular (LCIS — não aparece na mamografia).",
+     "Subtipos moleculares: Luminal A (RE+, HER2−, Ki-67 baixo — melhor), Luminal B (RE+, Ki-67 alto), HER2+ (jovens, metástase precoce), triplo negativo/basal (jovens, afrodescendentes, BRCA1, pior).",
+     "Carcinoma inflamatório: pele em casca de laranja (invasão dos linfáticos dérmicos). Doença de Paget: eczema do mamilo com carcinoma subjacente. Lobular invasivo: células em fila indiana (perda de E-caderina)."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Qual lesão benigna aumenta 4–5× o risco de câncer de mama?",
+    "r": "Hiperplasia atípica (ductal ou lobular)."
+   },
+   {
+    "q": "Qual carcinoma in situ não é visto na mamografia?",
+    "r": "Carcinoma lobular in situ."
+   },
+   {
+    "q": "Pele em casca de laranja na mama: mecanismo?",
+    "r": "Carcinoma inflamatório: êmbolos tumorais nos linfáticos da derme causam edema."
+   },
+   {
+    "q": "Subtipo molecular de melhor prognóstico?",
+    "r": "Luminal A (RE+, HER2−, Ki-67 baixo)."
+   }
+  ]
+ },
+ "m2-07": {
+  "fonte": "Slides Doenças da Tireoide 2024.1 (Profa. Veruska) + resumo da Acd. Amandha Trés (T30).",
+  "secoes": [
+   {
+    "h": "Fisiologia e clínica",
+    "itens": [
+     "Células foliculares: T3, T4, tireoglobulina, TPO. Células C (parafoliculares): calcitonina.",
+     "Hipertireoidismo: hipermetabolismo e hiperatividade simpática — calor, sudorese, perda de peso, tremor, taquicardia, FA, diarreia, fraqueza proximal, osteoporose.",
+     "Hipotireoidismo: cretinismo na infância (déficit de iodo; baixa estatura, retardo mental, macroglossia, hérnia umbilical); mixedema no adulto (fadiga, frio, ganho de peso, constipação, bradicardia, hipercolesterolemia, edema duro por GAGs, rouquidão). Primário: TSH ↑, T4 livre ↓."
+    ]
+   },
+   {
+    "h": "Tireoidites e Graves",
+    "itens": [
+     "Hashimoto: causa mais comum de hipotireoidismo onde há iodo; mulheres 45–65; bócio indolor; anti-TPO e antitireoglobulina; infiltrado linfoide com centros germinativos e células de Hürthle; risco de linfoma B da zona marginal; \"hashitoxicose\" transitória.",
+     "Linfocítica subaguda (indolor): pós-parto; hiper leve que pode virar hipo.",
+     "De Quervain (granulomatosa subaguda): pós-viral, a causa mais comum de DOR na tireoide; hiper transitório; células gigantes ao redor do coloide.",
+     "Graves: causa mais comum de hipertireoidismo endógeno; 20–40 anos, mulheres; TRAb (imunoglobulina estimulante do receptor de TSH). Tríade: bócio difuso hiperfuncionante, oftalmopatia (exoftalmia) e dermopatia (mixedema pré-tibial). Captação de iodo difusamente aumentada; coloide pálido com bordas recortadas."
+    ]
+   },
+   {
+    "h": "Bócio e nódulos",
+    "itens": [
+     "Bócio difuso/multinodular: déficit de iodo ou bociógenos (mandioca — tiocianato). Maioria eutireoidea; nódulo autônomo = bócio multinodular tóxico (Plummer).",
+     "Puncionar: nódulo > 1 cm, ou < 1 cm com alta suspeita (hipoecoico + microcalcificações, margens irregulares, sem halo, hipervascular). Classificação de Bethesda.",
+     "Sugerem malignidade: solitário, jovem, homem, nódulo frio, radiação prévia.",
+     "Adenoma folicular: encapsulado, cápsula intacta; diferenciar do carcinoma folicular só pela invasão de cápsula/vasos (cirurgia)."
+    ]
+   },
+   {
+    "h": "Carcinomas",
+    "itens": [
+     "Papilífero (> 85%): 25–50 anos, radiação; núcleos em vidro fosco (\"órfã Annie\"), pseudoinclusões e fendas nucleares, corpos psamomatosos; metástase LINFÁTICA cervical; prognóstico excelente.",
+     "Folicular (5–15%): invasão capsular/vascular, metástase HEMATOGÊNICA (osso, pulmão); associado a déficit de iodo.",
+     "Medular (5%): células C, calcitonina, amiloide; RET (NEM 2A e 2B).",
+     "Anaplásico (< 5%): idosos, muito agressivo."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Qual a causa mais comum de dor na tireoide?",
+    "r": "Tireoidite de De Quervain (granulomatosa subaguda), geralmente pós-viral."
+   },
+   {
+    "q": "Achados nucleares típicos do carcinoma papilífero?",
+    "r": "Núcleos em vidro fosco, pseudoinclusões e fendas (sulcos) nucleares; corpos psamomatosos."
+   },
+   {
+    "q": "Qual carcinoma de tireoide produz calcitonina e qual gene?",
+    "r": "Medular (células C), mutação do RET (NEM 2)."
+   },
+   {
+    "q": "Tríade da doença de Graves?",
+    "r": "Hipertireoidismo com bócio difuso, oftalmopatia infiltrativa e dermopatia (mixedema pré-tibial)."
+   },
+   {
+    "q": "Papilífero x folicular: via de metástase?",
+    "r": "Papilífero: linfática (linfonodos cervicais). Folicular: hematogênica (osso, pulmão)."
+   }
+  ]
+ },
+ "m2-08": {
+  "fonte": "Slides Pâncreas Endócrino 2024.1 (Profa. Veruska).",
+  "secoes": [
+   {
+    "h": "Fisiologia",
+    "itens": [
+     "Células β: insulina; α: glucagon. Liberação de insulina: GLUT2 → oxidação da glicose → ATP fecha canais de K+ → despolarização → abre canais de Ca2+ → exocitose.",
+     "Insulina é anabólica: músculo e tecido adiposo dependem dela (GLUT4, via IRS → PI3K/AKT).",
+     "Incretinas: GIP (células K, duodeno) e GLP-1 (células L, íleo/cólon) aumentam a insulina de forma glicose-dependente, reduzem glucagon e esvaziamento gástrico; degradadas pela DPP-4."
+    ]
+   },
+   {
+    "h": "Diagnóstico",
+    "itens": [
+     "DM: glicemia de jejum ≥ 126; HbA1c ≥ 6,5%; TOTG 2 h ≥ 200 (ou 1 h ≥ 209); glicemia ao acaso ≥ 200 com sintomas (essa basta sozinha; as outras confirmar).",
+     "Pré-diabetes: jejum 100–125; HbA1c 5,7–6,4%; TOTG 2 h 140–199."
+    ]
+   },
+   {
+    "h": "Tipos e patogênese",
+    "itens": [
+     "DM1: destruição autoimune das células β por linfócitos T (insulite) → deficiência absoluta.",
+     "DM2: resistência à insulina (obesidade, ácidos graxos livres, ↓ adiponectina, inflamação) + falha secretória; amiloide nas ilhotas.",
+     "MODY (monogênico, MODY 3 o mais comum) e LADA (autoimune lento do adulto)."
+    ]
+   },
+   {
+    "h": "Complicações",
+    "itens": [
+     "Agudas: cetoacidose (mais no DM1), estado hiperosmolar hiperglicêmico (DM2), hipoglicemia.",
+     "Macrovasculares: aterosclerose acelerada → IAM, AVC, gangrena.",
+     "Microangiopatia: espessamento da membrana basal → retinopatia, nefropatia (glomeruloesclerose, nódulos de Kimmelstiel-Wilson), neuropatia (pé diabético). Também catarata e glaucoma."
+    ]
+   },
+   {
+    "h": "Tratamento (visão da aula)",
+    "itens": [
+     "Secretagogos: sulfonilureias (glibenclamida, gliclazida) — hipoglicemia.",
+     "Metformina: não aumenta insulina; reduz gliconeogênese hepática.",
+     "Análogos de GLP-1 (liraglutida) e inibidores da DPP-4 (gliptinas): efeito incretínico; liraglutida também emagrece (saciedade). Bypass em Y de Roux aumenta GLP-1.",
+     "iSGLT2 (dapagliflozina): glicosúria."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Critérios diagnósticos de DM?",
+    "r": "Jejum ≥ 126, HbA1c ≥ 6,5%, TOTG 2 h ≥ 200 (confirmar com 2ª medida) ou glicemia ao acaso ≥ 200 com sintomas."
+   },
+   {
+    "q": "Por que a liraglutida não serve no DM1?",
+    "r": "Seu efeito é aumentar a secreção de insulina pelas células β, que no DM1 foram destruídas."
+   },
+   {
+    "q": "Lesão renal clássica do diabetes?",
+    "r": "Glomeruloesclerose nodular (Kimmelstiel-Wilson) e espessamento da membrana basal."
+   },
+   {
+    "q": "Qual a complicação aguda típica do DM1 e do DM2?",
+    "r": "DM1: cetoacidose. DM2: estado hiperosmolar hiperglicêmico."
+   }
+  ]
+ },
+ "m2-06": {
+  "fonte": "Resumo AFP Doenças Renais (Danielle Amaral, T38). As anotações da aula do Prof. Marcondes são escaneadas — confira na aula o que ele enfatizou.",
+  "secoes": [
+   {
+    "h": "Lesão renal aguda",
+    "itens": [
+     "Creatinina ↑ ≥ 0,3 mg/dL em 48 h ou ≥ 50% em 7 dias, ou diurese < 0,5 mL/kg/h por 6 h.",
+     "Pré-renal (a mais comum): hipoperfusão (desidratação, hemorragia, choque). Renal: lesão tubular aguda (principal), glomerulonefrite, nefrite intersticial, vasculite. Pós-renal: obstrução (HPB, tumor, cálculo bilateral).",
+     "Lesão tubular aguda: isquêmica (choque, sepse) ou nefrotóxica (aminoglicosídeo, contraste, metais); cilindros granulares (\"marrom-lamacentos\")."
+    ]
+   },
+   {
+    "h": "Cálculos",
+    "itens": [
+     "Oxalato/fosfato de cálcio: os mais comuns; hipercalciúria; pouca água, dieta rica em sal e proteína.",
+     "Estruvita (fosfato-amônio-magnésio): bactérias produtoras de urease (Proteus, Klebsiella) alcalinizam a urina → cálculo coraliforme.",
+     "Ácido úrico: urina ácida (pH < 5,5), gota, quimioterapia; radiotransparente. Cistina: cistinúria.",
+     "Obstrução não tratada → hidronefrose e atrofia."
+    ]
+   },
+   {
+    "h": "Glomerulopatias",
+    "itens": [
+     "Mecanismos: imunocomplexos circulantes (tipo III, padrão granular) ou anti-membrana basal (tipo II, padrão linear — Goodpasture).",
+     "Síndrome nefrítica: hematúria (dismórfica, cilindros hemáticos), proteinúria < 3,5 g, HAS, edema, azotemia, oligúria. GNDA pós-estreptocócica: imunocomplexos, \"corcovas\" subepiteliais, criança evolui bem. GN rapidamente progressiva: crescentes.",
+     "Síndrome nefrótica: proteinúria > 3,5 g/dia, albumina < 3 g/dL, edema/anasarca, hiperlipidemia e lipidúria. Criança: lesão mínima (fusão de podócitos, ótima resposta a corticoide). Adulto: GESF (negros, HIV, obesidade), nefropatia membranosa (hepatite B, idiopática — anti-PLA2R), membranoproliferativa (hepatite C).",
+     "Nefropatia por IgA (Berger): a GN mais comum no mundo; hematúria logo após infecção respiratória; depósito mesangial de IgA. Vasculite por IgA (Henoch-Schönlein): criança, púrpura palpável em MMII, dor abdominal, artralgia, hematúria."
+    ]
+   },
+   {
+    "h": "Túbulo-intersticiais, vasculares e císticas",
+    "itens": [
+     "Pielonefrite aguda: E. coli ascendente; febre, dor lombar, calafrios, piúria, cilindros leucocitários. Complicações: abscesso, pionefrose, necrose papilar (diabéticos).",
+     "Nefrite intersticial por fármacos (penicilinas, AINE, IBP, diuréticos): 1–2 semanas após, febre, rash, eosinofilia e eosinofilúria.",
+     "Hipertensão maligna (> 180/120): necrose fibrinoide arteriolar, arteriolosclerose hiperplásica \"em casca de cebola\".",
+     "Microangiopatia trombótica: anemia hemolítica com esquizócitos + plaquetopenia + insuficiência renal. SHU (criança, E. coli produtora de toxina Shiga) x PTT (deficiência de ADAMTS13).",
+     "Cistos simples: lisos, avasculares. Doença policística autossômica dominante (adulto, PKD1/PKD2, aneurismas cerebrais)."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Síndrome nefrótica mais comum em criança e como responde?",
+    "r": "Doença de lesões mínimas (fusão de podócitos na microscopia eletrônica); ótima resposta a corticoide."
+   },
+   {
+    "q": "Hematúria macroscópica 1–2 dias após IVAS em adulto jovem. Hipótese?",
+    "r": "Nefropatia por IgA (Berger). Na GNDA pós-estreptocócica o intervalo é de 1–3 semanas."
+   },
+   {
+    "q": "Cálculo coraliforme associado a Proteus: composição?",
+    "r": "Estruvita (fosfato de amônio e magnésio), por urease que alcaliniza a urina."
+   },
+   {
+    "q": "Nefrótica associada a hepatite B e a hepatite C?",
+    "r": "Hepatite B: nefropatia membranosa. Hepatite C: glomerulonefrite membranoproliferativa."
+   },
+   {
+    "q": "Febre, rash, eosinofilúria e piora renal após iniciar omeprazol. Diagnóstico?",
+    "r": "Nefrite tubulointersticial aguda induzida por fármaco."
+   }
+  ]
+ },
+ "m2-11": {
+  "fonte": "Resumo Anatomofisiopatologia do SNC (Carlos Vinícius, T35). As anotações de aula do Prof. Marcondes são escaneadas.",
+  "secoes": [
+   {
+    "h": "Edema, hidrocefalia e herniação",
+    "itens": [
+     "Edema vasogênico (quebra da BHE — tumor, inflamação) x citotóxico (lesão celular — hipóxia, toxinas). Giros achatados, sulcos apagados.",
+     "Hidrocefalia não comunicante (obstrução) x comunicante (falha de absorção nas granulações aracnoides). Antes do fechamento das suturas, a cabeça cresce.",
+     "Herniação subfalcina (cíngulo sob a foice → artéria cerebral anterior); transtentorial/uncal (comprime o III par → midríase ipsilateral; cerebral posterior); tonsilar (forame magno → compressão do bulbo, fatal)."
+    ]
+   },
+   {
+    "h": "Doença cerebrovascular e trauma",
+    "itens": [
+     "Isquemia global (PAS < 50, parada): necrose laminar, neurônios vermelhos; pode levar à morte encefálica.",
+     "Isquemia focal: embolia (cardíaca) > trombose; território mais afetado: artéria cerebral média.",
+     "Hemorragia hipertensiva: putâmen, tálamo, ponte, cerebelo; microaneurismas de Charcot-Bouchard; lacunas.",
+     "HSA por aneurisma sacular (círculo de Willis anterior, comunicante): \"pior cefaleia da vida\".",
+     "MAV: a malformação vascular mais comum; convulsões e hemorragia.",
+     "Hematoma extradural (peridural): artéria meníngea média, fratura temporal, intervalo lúcido. Subdural: veias-ponte, idosos e bebês, sintomas após ~48 h ou crônico.",
+     "Contusão (golpe e contragolpe) x concussão (alteração transitória da consciência sem lesão estrutural)."
+    ]
+   },
+   {
+    "h": "Infecções",
+    "itens": [
+     "Meningite bacteriana: neonato — E. coli e estreptococo B; adolescente/adulto — meningococo; idoso — pneumococo e Listeria. LCR com neutrófilos, proteína ↑, glicose ↓.",
+     "Viral (asséptica): enterovírus (80%); linfócitos, proteína pouco ↑, glicose normal; autolimitada.",
+     "Tuberculosa: crônica, base do cérebro; linfomononucleares, proteína muito ↑, glicose ↓.",
+     "Neurossífilis: meningovascular, parética (demência), tabes dorsalis (coluna posterior: ataxia, articulação de Charcot, arreflexia).",
+     "Encefalite herpética (HSV-1): lobo temporal/frontal, alteração de comportamento. CMV: congênito (calcificações periventriculares) e imunossuprimido. Pólio: 2º neurônio motor, paralisia flácida. Raiva: corpúsculos de Negri. Toxoplasmose: lesões anelares nos núcleos da base em imunossuprimido; congênita com coriorretinite, hidrocefalia e calcificações."
+    ]
+   },
+   {
+    "h": "Desmielinizantes, metabólicas e degenerativas",
+    "itens": [
+     "Esclerose múltipla: autoimune, mulheres 2:1, surtos e remissões, placas na substância branca, bandas oligoclonais (IgG ↑ no LCR).",
+     "Tiamina: encefalopatia de Wernicke (confusão, ataxia, oftalmoplegia) → Korsakoff (memória). B12: degeneração combinada subaguda da medula. Encefalopatia hepática: asterixis. Hipoglicemia: hipocampo é o mais sensível.",
+     "Alzheimer: demência mais comum; placas de β-amiloide e emaranhados neurofibrilares (tau); atrofia cortical.",
+     "Parkinson: perda de neurônios da substância negra (via nigroestriatal), corpos de Lewy (α-sinucleína).",
+     "Huntington: autossômica dominante (repetição CAG), atrofia do caudado e putâmen, coreia e demência.",
+     "ELA: 1º e 2º neurônios motores — atrofia, fasciculações + hiper-reflexia, Babinski; sem alteração sensitiva; óbito por falência respiratória."
+    ]
+   },
+   {
+    "h": "Tumores",
+    "itens": [
+     "Astrocitoma difuso (pode progredir a glioblastoma) x pilocítico (benigno, criança, cerebelo). Oligodendroglioma: 4ª–5ª década, melhor prognóstico. Ependimoma: ventrículos, crianças, NF2.",
+     "Meduloblastoma: criança, cerebelo, maligno, mas radiossensível.",
+     "Meningioma: adulto, aderido à dura, geralmente benigno, NF2; corpos psamomatosos."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Herniação uncal: qual nervo é comprimido e o sinal?",
+    "r": "Nervo oculomotor (III): midríase ipsilateral."
+   },
+   {
+    "q": "Hematoma com intervalo lúcido após trauma temporal: tipo e vaso?",
+    "r": "Hematoma extradural (peridural), artéria meníngea média."
+   },
+   {
+    "q": "Agente mais comum de meningite bacteriana no neonato e no idoso?",
+    "r": "Neonato: estreptococo do grupo B e E. coli. Idoso: pneumococo (e Listeria)."
+   },
+   {
+    "q": "Lesões anelares nos núcleos da base em paciente com HIV: 1ª hipótese?",
+    "r": "Neurotoxoplasmose."
+   },
+   {
+    "q": "Locais típicos da hemorragia intraparenquimatosa hipertensiva?",
+    "r": "Putâmen (mais comum), tálamo, ponte e cerebelo."
+   }
+  ]
+ },
+ "m2-12": {
+  "fonte": "Slides Osso e Articulação 2024.1 e Pele 2025.1 (Profa. Veruska).",
+  "secoes": [
+   {
+    "h": "Osso",
+    "itens": [
+     "Osteoblastos (formam matriz), osteócitos, osteoclastos (reabsorvem; ativados via RANKL, inibidos pela OPG). Osso reticular (fetal, reparo) x lamelar (adulto).",
+     "Acondroplasia: autossômica dominante, ganho de função do FGFR3 → inibe ossificação endocondral. Osteogênese imperfeita: defeito do colágeno tipo I (escleras azuis, fraturas).",
+     "Osteomielite piogênica: S. aureus; criança por via hematogênica na METÁFISE; adulto por fratura, cirurgia, pé diabético. Sequestro (osso necrótico), invólucro, abscesso de Brodie. Mal de Pott: TB vertebral (cifose).",
+     "Osteoporose: pós-menopausa (↓ estrogênio → ↑ RANKL e ↓ OPG) e senil. Raquitismo/osteomalácia: déficit de vitamina D, matriz não mineralizada.",
+     "Osteonecrose: fraturas e corticoides; infarto em cunha; lacunas vazias.",
+     "Hiperparatireoidismo: PTH ↑ RANKL, reabsorção (osteíte fibrosa cística).",
+     "Fratura: hematoma → tecido de granulação → calo mole → calo ósseo → remodelação. Atrapalham: imobilização ruim, infecção, desnutrição."
+    ]
+   },
+   {
+    "h": "Tumores ósseos",
+    "itens": [
+     "Osteoma osteoide: homem jovem, < 2 cm, dor noturna que melhora com AINE (PGE2). Osteoblastoma: vértebras, > 2 cm.",
+     "Osteossarcoma: maligno primário mais comum; bimodal (< 20 anos e idosos — Paget, radiação); metáfise de ossos longos (joelho); células tumorais produzindo osteoide; RB, TP53; triângulo de Codman.",
+     "Cartilagem: condroma, osteocondroma (o benigno mais comum), condrossarcoma. Sarcoma de Ewing: criança, diáfise, células pequenas redondas azuis, t(11;22).",
+     "Tumor de células gigantes: epífise, adulto jovem. Displasia fibrosa: trabéculas em \"letras chinesas\".",
+     "Metástases ósseas são mais comuns que tumores primários (próstata, mama, pulmão, rim, tireoide)."
+    ]
+   },
+   {
+    "h": "Articulações",
+    "itens": [
+     "Osteoartrite: degenerativa; cartilagem fissura e perde proteoglicanos; eburnação, osteófitos, cistos subcondrais; nódulos de Heberden (IFD) em mulheres; imagem não se correlaciona com a clínica.",
+     "Artrite reumatoide: autoimune, mulheres 3:1, 20–40 anos, poliartrite simétrica de pequenas articulações; anti-CCP (mais específico) e fator reumatoide; pannus, anquilose; nódulos reumatoides (necrose fibrinoide central).",
+     "Espondiloartrites soronegativas (HLA-B27): espondilite anquilosante, artrite reativa, enteropática, psoriásica. Gota: cristais de urato (birrefringência negativa), tofos."
+    ]
+   },
+   {
+    "h": "Pele",
+    "itens": [
+     "Lesões: mácula < 5 mm / mancha ≥ 5 mm; pápula/nódulo; vesícula/bolha; pústula; placa; liquenificação.",
+     "Microscopia: acantose, hiperceratose, paraceratose (núcleos na córnea — psoríase), espongiose (edema intercelular — eczema), acantólise.",
+     "Melanoma — ABCDE; prognóstico pela espessura de Breslow, mitoses, ulceração. Nevo displásico pode ser precursor.",
+     "Ceratose actínica (sol, pode virar CEC), carcinoma basocelular (o câncer de pele mais comum, raramente metastatiza), espinocelular.",
+     "Psoríase (paraceratose, microabscessos de Munro), líquen plano (estrias de Wickham, corpos de Civatte, dermatite de interface), eritema multiforme (infecção/fármaco).",
+     "Bolhosas: pênfigo vulgar (suprabasal, anti-desmogleína, Nikolsky +, mucosas), penfigoide bolhoso (subepidérmico, idosos, anti-hemidesmossomo), dermatite herpetiforme (doença celíaca, IgA nas papilas).",
+     "Infecções: impetigo, molusco contagioso (pápula umbilicada), verrugas (HPV), pitiríase versicolor (Malassezia), tinhas, escabiose (prurido noturno, poupa a cabeça; norueguesa em imunossuprimidos), tungíase, larva migrans."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Dor óssea noturna que alivia com AINE em homem jovem, lesão < 2 cm: diagnóstico?",
+    "r": "Osteoma osteoide."
+   },
+   {
+    "q": "Onde a osteomielite hematogênica se localiza na criança?",
+    "r": "Na metáfise dos ossos longos."
+   },
+   {
+    "q": "Pênfigo vulgar x penfigoide bolhoso: nível da bolha?",
+    "r": "Pênfigo: suprabasal (intraepidérmico), anti-desmogleína, Nikolsky positivo. Penfigoide: subepidérmico, anti-hemidesmossomo, bolhas tensas."
+   },
+   {
+    "q": "Principal fator prognóstico do melanoma?",
+    "r": "Espessura de Breslow."
+   },
+   {
+    "q": "Autoanticorpo mais específico da artrite reumatoide?",
+    "r": "Anti-CCP (antipeptídeo citrulinado cíclico)."
+   }
+  ]
+ },
+ "m2-15": {
+  "fonte": "As anotações da aula do Prof. Marcondes são escaneadas (fotos, sem texto). O conteúdo abaixo é base geral escrita por mim — NÃO é do professor; confira na aula.",
+  "secoes": [
+   {
+    "h": "Nervo periférico",
+    "itens": [
+     "Padrões de lesão: degeneração walleriana (secção do axônio; distal degenera), axonopatia (neuropatia comprimento-dependente, \"em bota e luva\") e desmielinização segmentar (condução lenta).",
+     "Polineuropatia diabética: a mais comum; sensitiva distal simétrica → pé diabético. Outras: álcool, B12, hanseníase (nervos espessados, a principal causa infecciosa no Brasil), fármacos (quimioterápicos, isoniazida).",
+     "Guillain-Barré: desmielinizante inflamatória aguda pós-infecção (Campylobacter); paralisia flácida ascendente, arreflexia; LCR com dissociação albuminocitológica; risco de falência respiratória."
+    ]
+   },
+   {
+    "h": "Junção neuromuscular e músculo",
+    "itens": [
+     "Miastenia gravis: anticorpos contra o receptor de acetilcolina; fraqueza que piora com o uso (ptose, diplopia); associada a timoma/hiperplasia tímica.",
+     "Lambert-Eaton: anticorpos contra canais de cálcio pré-sinápticos; paraneoplásica (carcinoma de pequenas células); melhora com o uso repetido.",
+     "Distrofia muscular de Duchenne: ligada ao X, ausência de distrofina; sinal de Gowers, pseudo-hipertrofia de panturrilhas, CK muito alta.",
+     "Miopatias inflamatórias: polimiosite, dermatomiosite (heliótropo, pápulas de Gottron; associação com neoplasias)."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Paralisia flácida ascendente com arreflexia após diarreia, LCR com proteína alta e células normais. Diagnóstico?",
+    "r": "Síndrome de Guillain-Barré (dissociação albuminocitológica)."
+   },
+   {
+    "q": "Miastenia x Lambert-Eaton: o que acontece com a força ao repetir o movimento?",
+    "r": "Miastenia piora (fadiga); Lambert-Eaton melhora (facilitação)."
+   },
+   {
+    "q": "Proteína ausente na distrofia de Duchenne?",
+    "r": "Distrofina."
+   }
+  ]
  }
 }
