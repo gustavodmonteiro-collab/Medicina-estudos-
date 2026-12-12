@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { db, onChange, replaceAll, type Change } from './db';
 import { reviveCard } from './lib/srs';
 import { bucketOf, dayKey, dayRange, N_BUCKETS } from './lib/syncKeys';
-import type { Attempt, Question, ReviewCard, Settings, Topic } from './types';
+import type { Attempt, Flashcard, Question, ReviewCard, Settings, Topic } from './types';
 
 /**
  * Sincronização com a nuvem quando o app roda como artefato no Claude
@@ -15,7 +15,7 @@ import type { Attempt, Question, ReviewCard, Settings, Topic } from './types';
  *   topics          { topics }
  *   qs-<n>          { questions }   blocos do banco de questões
  *   att-<aaaa-mm-dd>{ attempts }    respostas de um dia
- *   cards-<0..15>   { cards }       estado FSRS, agrupado por hash
+ *   cards-<0..15>   { cards, flash } estado FSRS e flashcards, agrupados por hash
  *
  * O IndexedDB local continua sendo a fonte de leitura da interface; a
  * nuvem é a cópia durável. Ao abrir: se a nuvem já tem dados, ela vence;
@@ -107,7 +107,8 @@ async function pushDay(c: CollRef, key: string) {
 
 async function pushBucket(c: CollRef, b: number) {
   const cards = (await db.cards.toArray()).filter((x) => bucketOf(x.questionId) === b);
-  await c.doc(`cards-${b}`).set({ cards: plain(cards) });
+  const flash = (await db.flashcards.toArray()).filter((x) => bucketOf(x.questionId) === b);
+  await c.doc(`cards-${b}`).set({ cards: plain(cards), flash: plain(flash) });
 }
 
 async function pushSettings(c: CollRef) {
@@ -141,6 +142,7 @@ async function pullAll(c: CollRef) {
   const questions: Question[] = [];
   const attempts: Attempt[] = [];
   const cards: ReviewCard[] = [];
+  const flashcards: Flashcard[] = [];
   let topics: Topic[] = [];
   let settings: Settings[] = [];
   for (const d of docs) {
@@ -150,10 +152,13 @@ async function pullAll(c: CollRef) {
     else if (d.id === 'topics') topics = x.topics as Topic[];
     else if (d.id.startsWith('qs-')) questions.push(...((x.questions as Question[]) ?? []));
     else if (d.id.startsWith('att-')) attempts.push(...((x.attempts as Attempt[]) ?? []));
-    else if (d.id.startsWith('cards-')) cards.push(...((x.cards as ReviewCard[]) ?? []).map((k) => ({ ...k, card: reviveCard(k.card) })));
+    else if (d.id.startsWith('cards-')) {
+      cards.push(...((x.cards as ReviewCard[]) ?? []).map((k) => ({ ...k, card: reviveCard(k.card) })));
+      flashcards.push(...((x.flash as Flashcard[]) ?? []));
+    }
   }
   attempts.sort((a, b) => a.em - b.em);
-  await replaceAll({ questions, topics, attempts, cards, settings }, { silent: true });
+  await replaceAll({ questions, topics, attempts, cards, settings, flashcards }, { silent: true });
 }
 
 /* ---------- Fila de envio ---------- */
@@ -166,6 +171,7 @@ function queue(ch: Change) {
   if (ch.kind === 'all') pend.all = true;
   else if (ch.kind === 'questions') pend.questions = true;
   else if (ch.kind === 'settings') pend.settings = true;
+  else if (ch.kind === 'flash') pend.buckets.add(ch.bucket);
   else {
     pend.days.add(ch.day);
     pend.buckets.add(ch.bucket);

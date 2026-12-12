@@ -109,6 +109,7 @@ function Config({ data, onStart }: { data: StudyData; onStart: (titulo: string, 
   return (
     <>
       <header className="page-head">
+        <p className="eyebrow">Modo prova</p>
         <h1>Simulado</h1>
         <p className="muted">Prova cronometrada, sem gabarito até o fim, como no dia.</p>
       </header>

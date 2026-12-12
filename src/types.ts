@@ -70,6 +70,18 @@ export interface ReviewCard {
   card: Card;
 }
 
+/** Flashcard criado automaticamente quando você erra uma questão. */
+export interface Flashcard {
+  /** Uma por questão: o id da questão de origem. */
+  questionId: string;
+  topicId: string;
+  area: AreaId;
+  frente: string;
+  verso: string;
+  card: Card;
+  criadoEm: number;
+}
+
 export interface Settings {
   id: 'singleton';
   provaNome: string;
@@ -84,4 +96,6 @@ export interface Settings {
   retencaoAlvo: number;
   /** Pesos das áreas na prova (ENARE: 20% cada). */
   pesoAreas: Record<AreaId, number>;
+  /** Versão do banco oficial já aplicada (atualização automática). */
+  bancoVersao?: number;
 }

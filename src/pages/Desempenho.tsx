@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import PrevisaoCard from '../components/PrevisaoCard';
 import { AREA_IDS, AREAS } from '../data/taxonomy';
 import { pct, useNow, useStudyData, type StudyData } from '../hooks';
 import { rankTopics } from '../lib/priority';
@@ -38,7 +39,7 @@ function RaioX({ data }: { data: StudyData }) {
             {a.temas.map(([id, n]) => (
               <li key={id}>
                 <span>{data.topicById.get(id)?.nome ?? id}</span>
-                <div className="bar inline"><span style={{ width: `${(n / a.temas[0][1]) * 100}%` }} /></div>
+                <div className={`bar inline area-${a.area}`}><span style={{ width: `${(n / a.temas[0][1]) * 100}%` }} /></div>
                 <span className="muted small">{Math.round((n / a.n) * 100)}%</span>
               </li>
             ))}
@@ -99,7 +100,7 @@ export default function Desempenho() {
   if (stats.total === 0)
     return (
       <>
-        <header className="page-head"><h1>Desempenho</h1></header>
+        <header className="page-head"><p className="eyebrow">Progresso</p><h1>Seu desempenho</h1></header>
         <p className="card muted">Resolva algumas questões e suas estatísticas aparecem aqui.</p>
         <RaioX data={data} />
       </>
@@ -110,7 +111,9 @@ export default function Desempenho() {
 
   return (
     <>
-      <header className="page-head"><h1>Desempenho</h1></header>
+      <header className="page-head"><p className="eyebrow">Progresso</p><h1>Seu desempenho</h1></header>
+
+      <PrevisaoCard data={data} now={now} />
 
       <section className="card kpis wrap">
         <div className="kpi"><span className="kpi-n">{stats.total}</span><span className="kpi-l">questões</span></div>
@@ -141,7 +144,7 @@ export default function Desempenho() {
                 <td>{AREAS[a.area]}</td>
                 <td>{a.n}</td>
                 <td>
-                  <div className="bar inline"><span style={{ width: `${(a.acc ?? 0) * 100}%` }} /></div>
+                  <div className={`bar inline area-${a.area}`}><span style={{ width: `${(a.acc ?? 0) * 100}%` }} /></div>
                   {pct(a.acc)}
                 </td>
               </tr>

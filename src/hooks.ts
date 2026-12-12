@@ -3,13 +3,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { db, DEFAULT_SETTINGS } from './db';
 import { reviveCard } from './lib/srs';
 import { buildToday, type TodayPlan } from './lib/today';
-import type { Attempt, Question, ReviewCard, Settings, Topic } from './types';
+import type { Attempt, Flashcard, Question, ReviewCard, Settings, Topic } from './types';
 
 export interface StudyData {
   questions: Question[];
   topics: Topic[];
   attempts: Attempt[];
   cards: ReviewCard[];
+  flashcards: Flashcard[];
   settings: Settings;
   topicById: Map<string, Topic>;
   questionById: Map<string, Question>;
@@ -18,20 +19,22 @@ export interface StudyData {
 /** Carrega tudo do IndexedDB e re-renderiza quando algo muda. `undefined` enquanto carrega. */
 export function useStudyData(): StudyData | undefined {
   const raw = useLiveQuery(async () => {
-    const [questions, topics, attempts, cards, settings] = await Promise.all([
+    const [questions, topics, attempts, cards, settings, flashcards] = await Promise.all([
       db.questions.toArray(),
       db.topics.toArray(),
       db.attempts.toArray(),
       db.cards.toArray(),
       db.settings.get('singleton'),
+      db.flashcards.toArray(),
     ]);
-    return { questions, topics, attempts, cards, settings };
+    return { questions, topics, attempts, cards, settings, flashcards };
   });
   return useMemo(() => {
     if (!raw) return undefined;
     return {
       ...raw,
       cards: raw.cards.map((c) => ({ ...c, card: reviveCard(c.card) })),
+      flashcards: raw.flashcards.map((f) => ({ ...f, card: reviveCard(f.card) })),
       settings: raw.settings ?? DEFAULT_SETTINGS,
       topicById: new Map(raw.topics.map((t) => [t.id, t])),
       questionById: new Map(raw.questions.map((q) => [q.id, q])),

@@ -160,7 +160,7 @@ function QuestionView({
   return (
     <article className="card question">
       <div className="q-meta">
-        <span className="tag">{AREAS[q.area]}</span>
+        <span className={`tag area-${q.area}`}>{AREAS[q.area]}</span>
         <span className="tag">{temaNome}</span>
         <span className="tag subtle">
           {q.instituicao}

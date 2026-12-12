@@ -38,6 +38,7 @@ export default function Importar() {
   return (
     <>
       <header className="page-head">
+        <p className="eyebrow">Banco de questões</p>
         <h1>Importar questões</h1>
         <p className="muted">CSV (vírgula ou ponto e vírgula) ou JSON.</p>
       </header>
@@ -111,8 +112,9 @@ export default function Importar() {
         <h2>Provas oficiais ENARE e ENAMED</h2>
         <p className="muted small">
           {TOTAL_OFICIAIS} questões com gabarito definitivo: ENARE 2020/21 a 2024/25 (acesso direto, EBSERH) e ENAMED 2025 e 2026
-          (INEP, usado pelo ENARE no acesso direto desde 2025/26). Ficaram de fora as anuladas e as que dependem de imagem
-          (ECG, foto, gráfico). Área e tema foram classificados automaticamente. Carregar de novo não duplica nem apaga seu histórico.
+          (INEP, usado pelo ENARE no acesso direto desde 2025/26). Inclui as 20 com figura (ECG, radiografia,
+          foto); ficaram de fora só as anuladas. As 163 de Clínica Médica têm tema revisado, comentário e flashcard; as demais
+          áreas foram classificadas automaticamente. Carregar de novo atualiza o banco sem duplicar nem apagar seu histórico.
         </p>
         <button className="btn primary" disabled={carregando} onClick={async () => {
           setCarregando(true);

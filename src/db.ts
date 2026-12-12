@@ -1,9 +1,11 @@
 import Dexie, { type DexieOptions, type EntityTable } from 'dexie';
 import type { Card } from 'ts-fsrs';
 import { DEFAULT_TOPICS } from './data/taxonomy';
-import { newCard, review, reviveCard } from './lib/srs';
+import { makeScheduler, newCard, review, reviveCard } from './lib/srs';
 import { bucketOf, dayKey } from './lib/syncKeys';
-import type { Attempt, Confianca, Letra, Question, ReviewCard, Settings, TipoErro, Topic } from './types';
+import { textoFlash } from './lib/flash';
+import type { Attempt, Confianca, Flashcard, Letra, Question, ReviewCard, Settings, TipoErro, Topic } from './types';
+import type { Grade } from 'ts-fsrs';
 
 /**
  * Banco local (IndexedDB). Tudo funciona offline. Quando o app roda como
@@ -15,6 +17,7 @@ export class StudyDB extends Dexie {
   attempts!: EntityTable<Attempt, 'id'>;
   cards!: EntityTable<ReviewCard, 'questionId'>;
   settings!: EntityTable<Settings, 'id'>;
+  flashcards!: EntityTable<Flashcard, 'questionId'>;
 
   constructor(name = 'residencia-estudos', options?: DexieOptions) {
     super(name, options);
@@ -25,6 +28,7 @@ export class StudyDB extends Dexie {
       cards: 'questionId, topicId',
       settings: 'id',
     });
+    this.version(2).stores({ flashcards: 'questionId, topicId, area' });
   }
 }
 
@@ -63,6 +67,7 @@ export type Change =
   | { kind: 'answer'; day: string; bucket: number }
   | { kind: 'questions' }
   | { kind: 'settings' }
+  | { kind: 'flash'; bucket: number }
   | { kind: 'all' };
 
 const listeners = new Set<(c: Change) => void>();
@@ -114,7 +119,7 @@ export async function recordAnswer(r: Resposta, d: StudyDB = db): Promise<Regist
   const now = r.now ?? new Date();
   const correta = r.marcada === r.question.gabarito;
   const settings = await getSettings(d);
-  const rc = await d.transaction('rw', d.attempts, d.cards, async () => {
+  const rc = await d.transaction('rw', [d.attempts, d.cards, d.flashcards], async () => {
     const attemptId = await d.attempts.add({
       questionId: r.question.id,
       topicId: r.question.topicId,
@@ -134,6 +139,16 @@ export async function recordAnswer(r: Resposta, d: StudyDB = db): Promise<Regist
       card: review(base, correta, r.confianca, now, settings.retencaoAlvo),
     };
     await d.cards.put(card);
+    if (!correta && !(await d.flashcards.get(r.question.id))) {
+      await d.flashcards.add({
+        questionId: r.question.id,
+        topicId: r.question.topicId,
+        area: r.question.area,
+        ...textoFlash(r.question),
+        card: newCard(now),
+        criadoEm: now.getTime(),
+      });
+    }
     return { ...card, attemptId: attemptId as number, base, em: now.getTime() };
   });
   emit({ kind: 'answer', day: dayKey(now.getTime()), bucket: bucketOf(r.question.id) });
@@ -172,7 +187,7 @@ export interface SaveImportOptions {
  */
 export async function saveImport(questions: Question[], newTopics: Topic[], d: StudyDB = db, opts: SaveImportOptions = {}) {
   let mexeuHistorico = false;
-  const r = await d.transaction('rw', [d.questions, d.topics, d.attempts, d.cards], async () => {
+  const r = await d.transaction('rw', [d.questions, d.topics, d.attempts, d.cards, d.flashcards], async () => {
     const ids = questions.map((q) => q.id);
     const antes = new Map((await d.questions.bulkGet(ids)).filter((q): q is Question => !!q).map((q) => [q.id, q]));
     let migradas = 0;
@@ -186,6 +201,7 @@ export async function saveImport(questions: Question[], newTopics: Topic[], d: S
         if (velho.topicId !== q.topicId || velho.area !== q.area) {
           await d.attempts.where('questionId').equals(q.id).modify({ topicId: q.topicId, area: q.area });
           await d.cards.where('questionId').equals(q.id).modify({ topicId: q.topicId });
+          await d.flashcards.where('questionId').equals(q.id).modify({ topicId: q.topicId, area: q.area });
           mexeuHistorico = true;
         }
         continue;
@@ -201,6 +217,11 @@ export async function saveImport(questions: Question[], newTopics: Topic[], d: S
           await d.cards.delete(antigo.id);
           await d.cards.put({ ...card, questionId: q.id, topicId: q.topicId });
         }
+        const fc = await d.flashcards.get(antigo.id);
+        if (fc) {
+          await d.flashcards.delete(antigo.id);
+          await d.flashcards.put({ ...fc, questionId: q.id, topicId: q.topicId, area: q.area });
+        }
         await d.questions.delete(antigo.id);
         migradas++;
         mexeuHistorico = true;
@@ -215,6 +236,7 @@ export async function saveImport(questions: Question[], newTopics: Topic[], d: S
         if ((await d.attempts.where('questionId').equals(q.id).count()) === 0) {
           await d.questions.delete(q.id);
           await d.cards.delete(q.id);
+          await d.flashcards.delete(q.id);
           removidas++;
         }
       }
@@ -230,10 +252,11 @@ export async function saveImport(questions: Question[], newTopics: Topic[], d: S
 
 /** Troca o tema (e a área) de uma questão; o histórico vai junto. */
 export async function setTema(id: string, topic: Topic, d: StudyDB = db) {
-  await d.transaction('rw', [d.questions, d.attempts, d.cards], async () => {
+  await d.transaction('rw', [d.questions, d.attempts, d.cards, d.flashcards], async () => {
     await d.questions.update(id, { topicId: topic.id, area: topic.area, temaEditado: true });
     await d.attempts.where('questionId').equals(id).modify({ topicId: topic.id, area: topic.area });
     await d.cards.where('questionId').equals(id).modify({ topicId: topic.id });
+    await d.flashcards.where('questionId').equals(id).modify({ topicId: topic.id, area: topic.area });
   });
   emit({ kind: 'all' });
 }
@@ -245,9 +268,10 @@ export async function setAnulada(id: string, anulada: boolean, d: StudyDB = db) 
 
 /** Exclui a questão e todo o histórico dela. */
 export async function deleteQuestion(id: string, d: StudyDB = db) {
-  await d.transaction('rw', d.questions, d.cards, d.attempts, async () => {
+  await d.transaction('rw', [d.questions, d.cards, d.attempts, d.flashcards], async () => {
     await d.questions.delete(id);
     await d.cards.delete(id);
+    await d.flashcards.delete(id);
     await d.attempts.where('questionId').equals(id).delete();
   });
   emit({ kind: 'all' });
@@ -262,6 +286,8 @@ export interface Backup {
   attempts: Attempt[];
   cards: ReviewCard[];
   settings: Settings[];
+  /** Ausente em backups antigos. */
+  flashcards?: Flashcard[];
 }
 
 export async function exportBackup(d: StudyDB = db): Promise<Backup> {
@@ -274,6 +300,7 @@ export async function exportBackup(d: StudyDB = db): Promise<Backup> {
     attempts: await d.attempts.toArray(),
     cards: await d.cards.toArray(),
     settings: await d.settings.toArray(),
+    flashcards: await d.flashcards.toArray(),
   };
 }
 
@@ -286,13 +313,14 @@ export async function replaceAll(
   { silent = false } = {},
   d: StudyDB = db,
 ): Promise<void> {
-  await d.transaction('rw', [d.questions, d.topics, d.attempts, d.cards, d.settings], async () => {
-    await Promise.all([d.questions.clear(), d.topics.clear(), d.attempts.clear(), d.cards.clear(), d.settings.clear()]);
+  await d.transaction('rw', [d.questions, d.topics, d.attempts, d.cards, d.settings, d.flashcards], async () => {
+    await Promise.all([d.questions.clear(), d.topics.clear(), d.attempts.clear(), d.cards.clear(), d.settings.clear(), d.flashcards.clear()]);
     await d.questions.bulkAdd(b.questions);
     await d.topics.bulkAdd(b.topics.length ? b.topics : DEFAULT_TOPICS);
     await d.attempts.bulkAdd(b.attempts.map(({ id: _id, ...a }) => a));
     await d.cards.bulkAdd(b.cards.map((c) => ({ ...c, card: reviveCard(c.card) })));
     await d.settings.bulkAdd(b.settings.length ? b.settings : [DEFAULT_SETTINGS]);
+    await d.flashcards.bulkAdd((b.flashcards ?? []).map((f) => ({ ...f, card: reviveCard(f.card) })));
   });
   if (!silent) emit({ kind: 'all' });
 }
@@ -304,9 +332,10 @@ export async function restoreBackup(b: Backup, d: StudyDB = db): Promise<void> {
 
 /** Apaga só o histórico de estudo (mantém questões e temas). */
 export async function resetProgress(d: StudyDB = db): Promise<void> {
-  await d.transaction('rw', d.attempts, d.cards, async () => {
+  await d.transaction('rw', [d.attempts, d.cards, d.flashcards], async () => {
     await d.attempts.clear();
     await d.cards.clear();
+    await d.flashcards.clear();
   });
   emit({ kind: 'all' });
 }
@@ -314,4 +343,44 @@ export async function resetProgress(d: StudyDB = db): Promise<void> {
 /** Volta ao estado inicial: sem questões, sem histórico, ajustes padrão. */
 export async function wipeAll(d: StudyDB = db): Promise<void> {
   await replaceAll({ questions: [], topics: DEFAULT_TOPICS, attempts: [], cards: [], settings: [DEFAULT_SETTINGS] }, {}, d);
+}
+
+/* ---------- Flashcards ---------- */
+
+/** Revisa um flashcard (1 = errei, 2 = difícil, 3 = bom, 4 = fácil). */
+export async function reviewFlash(questionId: string, nota: Grade, now = new Date(), d: StudyDB = db): Promise<void> {
+  const settings = await getSettings(d);
+  const f = await d.flashcards.get(questionId);
+  if (!f) return;
+  const card = makeScheduler(settings.retencaoAlvo).next(reviveCard(f.card), now, nota).card;
+  await d.flashcards.update(questionId, { card });
+  emit({ kind: 'flash', bucket: bucketOf(questionId) });
+}
+
+export async function updateFlash(questionId: string, texto: { frente: string; verso: string }, d: StudyDB = db) {
+  await d.flashcards.update(questionId, texto);
+  emit({ kind: 'flash', bucket: bucketOf(questionId) });
+}
+
+export async function deleteFlash(questionId: string, d: StudyDB = db) {
+  await d.flashcards.delete(questionId);
+  emit({ kind: 'flash', bucket: bucketOf(questionId) });
+}
+
+/** Cria flashcards para as questões que você errou na última tentativa e ainda não têm um. */
+export async function criarFlashDosErros(d: StudyDB = db): Promise<number> {
+  const n = await d.transaction('rw', [d.questions, d.attempts, d.flashcards], async () => {
+    const ultima = new Map<string, Attempt>();
+    for (const a of await d.attempts.orderBy('em').toArray()) ultima.set(a.questionId, a);
+    const ja = new Set((await d.flashcards.toCollection().primaryKeys()) as string[]);
+    const ids = [...ultima.values()].filter((a) => !a.correta && !ja.has(a.questionId)).map((a) => a.questionId);
+    const qs = (await d.questions.bulkGet(ids)).filter((q): q is Question => !!q);
+    const now = new Date();
+    await d.flashcards.bulkAdd(
+      qs.map((q) => ({ questionId: q.id, topicId: q.topicId, area: q.area, ...textoFlash(q), card: newCard(now), criadoEm: now.getTime() })),
+    );
+    return qs.length;
+  });
+  if (n) emit({ kind: 'all' });
+  return n;
 }

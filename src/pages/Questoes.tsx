@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ConfirmButton from '../components/ConfirmButton';
 import Figura from '../components/Figura';
-import { deleteQuestion, setAnulada } from '../db';
+import { deleteQuestion, setAnulada, setTema as trocarTema } from '../db';
 import { AREA_IDS, AREAS } from '../data/taxonomy';
 import { useStudyData } from '../hooks';
 import type { AreaId } from '../types';
@@ -67,6 +67,7 @@ export default function Questoes() {
   return (
     <>
       <header className="page-head">
+        <p className="eyebrow">Banco de questões</p>
         <h1>Questões</h1>
         <p className="muted">{data.questions.length} no banco</p>
       </header>
@@ -125,6 +126,24 @@ export default function Questoes() {
                     ))}
                   </ol>
                   {q.comentario && <div className="comentario">{q.comentario}</div>}
+                  <label className="mudar-tema">
+                    <span className="muted small">Tema{q.temaEditado ? ' (ajustado por você)' : ''}</span>
+                    <select
+                      value={q.topicId}
+                      onChange={(e) => {
+                        const t = data.topicById.get(e.target.value);
+                        if (t) trocarTema(q.id, t);
+                      }}
+                    >
+                      {AREA_IDS.map((a) => (
+                        <optgroup key={a} label={AREAS[a]}>
+                          {data.topics.filter((t) => t.area === a).sort((x, y) => x.nome.localeCompare(y.nome)).map((t) => (
+                            <option key={t.id} value={t.id}>{t.nome}</option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                  </label>
                   <div className="row">
                     <button className="btn small" onClick={() => setAnulada(q.id, !q.anulada)}>
                       {q.anulada ? 'Desmarcar anulada' : 'Marcar como anulada'}

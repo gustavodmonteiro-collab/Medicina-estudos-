@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { atualizarBancoOficialSeNecessario } from './actions';
 import App from './App';
 import { startCloud } from './cloud';
 import { ensureSeed, openDb } from './db';
@@ -24,7 +25,10 @@ async function boot() {
       <App />
     </StrictMode>,
   );
-  startCloud();
+  // Depois de trazer os dados da nuvem, aplica a versão nova do banco oficial (se houver).
+  startCloud()
+    .then(() => atualizarBancoOficialSeNecessario())
+    .catch((e) => console.error(e));
 }
 
 boot();

@@ -35,7 +35,7 @@ export default function Ajustes() {
 
   return (
     <>
-      <header className="page-head"><h1>Ajustes</h1></header>
+      <header className="page-head"><p className="eyebrow">Configurações</p><h1>Ajustes</h1></header>
 
       <section className="card form">
         <h2>Prova</h2>

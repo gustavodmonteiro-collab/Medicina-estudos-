@@ -86,3 +86,79 @@ describe('correções de histórico', () => {
     expect((await d.cards.get(q.id))!.card.due.getTime()).toBeLessThanOrEqual(okDue);
   });
 });
+
+describe('flashcards e previsão', () => {
+  it('errar cria flashcard (uma vez), revisar reagenda, trocar tema acompanha, backup preserva', async () => {
+    const { reviewFlash, setTema, criarFlashDosErros } = await import('../src/db');
+    const d = freshDb();
+    await ensureSeed(d);
+    const r = parseImport(exemplos, 'exemplos.json', DEFAULT_TOPICS);
+    await saveImport(r.questions, r.newTopics, d);
+    const [q1, q2] = r.questions;
+    const errada = (q: typeof q1) => (q.gabarito === 'A' ? 'B' : 'A');
+    await recordAnswer({ question: q1, marcada: q1.gabarito, tempoSeg: 5 }, d);
+    expect(await d.flashcards.count()).toBe(0);
+    await recordAnswer({ question: q1, marcada: errada(q1), tempoSeg: 5 }, d);
+    await recordAnswer({ question: q1, marcada: errada(q1), tempoSeg: 5 }, d);
+    expect(await d.flashcards.count()).toBe(1);
+    const f = (await d.flashcards.get(q1.id))!;
+    expect(f.verso).toContain(q1.alternativas[q1.gabarito]!);
+
+    await reviewFlash(q1.id, 3, new Date(), d);
+    expect(new Date((await d.flashcards.get(q1.id))!.card.due).getTime()).toBeGreaterThan(Date.now());
+
+    const outro = DEFAULT_TOPICS.find((t) => t.area === 'prev')!;
+    await setTema(q1.id, outro, d);
+    expect((await d.flashcards.get(q1.id))!).toMatchObject({ topicId: outro.id, area: 'prev' });
+
+    // Erro registrado antes de existir flashcard (versões antigas): cria sob demanda.
+    await d.attempts.add({ questionId: q2.id, topicId: q2.topicId, area: q2.area, marcada: errada(q2), correta: false, tempoSeg: 3, em: Date.now() });
+    expect(await criarFlashDosErros(d)).toBe(1);
+    expect(await criarFlashDosErros(d)).toBe(0);
+
+    const d2 = freshDb();
+    await restoreBackup(JSON.parse(JSON.stringify(await exportBackup(d))), d2);
+    expect(await d2.flashcards.count()).toBe(2);
+    expect((await d2.flashcards.get(q1.id))!.card.due).toBeInstanceOf(Date);
+  });
+
+  it('usa o ponto-chave revisado do banco oficial no flashcard', async () => {
+    const { textoFlash } = await import('../src/lib/flash');
+    const banco = JSON.parse(readFileSync(new URL('../src/data/enare-oficial.json', import.meta.url), 'utf8'));
+    const qs = parseImport(JSON.stringify(banco), 'b.json', DEFAULT_TOPICS).questions;
+    const q = qs.find((x) => x.id === 'enare-2023-001')!;
+    expect(q.comentario).toMatch(/MELD/);
+    expect(textoFlash(q).frente).toMatch(/Child-Pugh/);
+    const semFlash = qs.find((x) => !x.flash)!;
+    expect(textoFlash(semFlash).verso.startsWith(`${semFlash.gabarito})`)).toBe(true);
+  });
+
+  it('prevê a nota pela primeira tentativa e mostra evolução', async () => {
+    const { preverNota, evolucaoSemanal } = await import('../src/lib/previsao');
+    const { DEFAULT_SETTINGS } = await import('../src/db');
+    const qs = parseImport(exemplos, 'exemplos.json', DEFAULT_TOPICS).questions;
+    const now = new Date('2026-06-01T12:00:00');
+    const mk = (i: number, correta: boolean, diasAtras: number) => ({
+      questionId: `q${i}`, topicId: qs[i % qs.length].topicId, area: qs[i % qs.length].area,
+      marcada: 'A' as const, correta, tempoSeg: 60, em: now.getTime() - diasAtras * 86_400_000,
+    });
+    expect(preverNota(DEFAULT_TOPICS, [mk(1, true, 1)], DEFAULT_SETTINGS, qs, now.getTime())).toBeNull();
+    // Mês passado: 40% de acerto; última semana: 90%.
+    const atts = [
+      ...Array.from({ length: 30 }, (_, i) => mk(i, i % 5 < 2, 30)),
+      ...Array.from({ length: 30 }, (_, i) => mk(100 + i, i % 10 < 9, 2)),
+      // Revisão acertada de questão já vista não conta.
+      ...Array.from({ length: 30 }, (_, i) => mk(i, true, 1)),
+    ];
+    const p = preverNota(DEFAULT_TOPICS, atts, DEFAULT_SETTINGS, qs, now.getTime())!;
+    expect(p.questoes).toBe(60);
+    expect(p.nota).toBeGreaterThan(0.55);
+    expect(p.nota).toBeLessThan(0.8);
+    expect(p.min).toBeLessThan(p.nota);
+    expect(p.max).toBeGreaterThan(p.nota);
+    const evo = evolucaoSemanal(DEFAULT_TOPICS, atts, DEFAULT_SETTINGS, qs, now, 8);
+    expect(evo).toHaveLength(8);
+    expect(evo[0].nota).toBeNull();
+    expect(evo[7].nota!).toBeGreaterThan(evo[5].nota!);
+  });
+});

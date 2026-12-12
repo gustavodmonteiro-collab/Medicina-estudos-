@@ -1,6 +1,7 @@
 import { getDownloads } from './cloud';
 import exemplos from './data/exemplos.json';
-import { db, saveImport } from './db';
+import { BANCO_VERSAO } from './data/oficial';
+import { db, getSettings, saveImport, saveSettings } from './db';
 import { contentId, parseImport } from './lib/importer';
 import type { Question } from './types';
 
@@ -19,7 +20,20 @@ export async function carregarBancoOficial() {
   // Versões antigas do banco usavam id derivado do texto: migra o histórico para o id fixo.
   const migrar = new Map(r.questions.map((q) => [q.id, contentId(q.enunciado, q.alternativas)]));
   const orfa = (q: Question) => (q.instituicao === 'ENARE' || q.instituicao === 'ENAMED') && !/^(enare|enamed)-\d{4}-\d{3}$/.test(q.id);
-  return saveImport(r.questions, r.newTopics, undefined, { migrar, orfa });
+  const res = await saveImport(r.questions, r.newTopics, undefined, { migrar, orfa });
+  const s = await getSettings();
+  if (s.bancoVersao !== BANCO_VERSAO) await saveSettings({ ...s, bancoVersao: BANCO_VERSAO });
+  return res;
+}
+
+/** Quem já carregou o banco oficial recebe as correções e novidades sem precisar recarregar. */
+export async function atualizarBancoOficialSeNecessario(): Promise<boolean> {
+  const s = await getSettings();
+  if ((s.bancoVersao ?? 0) >= BANCO_VERSAO) return false;
+  const temOficial = await db.questions.where('instituicao').anyOf('ENARE', 'ENAMED').count();
+  if (!temOficial) return false;
+  await carregarBancoOficial();
+  return true;
 }
 
 /**
