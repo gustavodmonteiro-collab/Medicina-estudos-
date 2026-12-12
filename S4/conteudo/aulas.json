@@ -1,0 +1,944 @@
+{
+ "m1-01": {
+  "fonte": "Slides Prescrição Médica 2024.1 (Profa. Lissiana Magna).",
+  "secoes": [
+   {
+    "h": "Partes da receita",
+    "itens": [
+     "Cabeçalho: nome, endereço, telefone e CRM do médico.",
+     "Superinscrição: nome e endereço do paciente.",
+     "Inscrição: medicamento (nome genérico por lei), concentração e quantidade total (ex.: Ciprofloxacino 500 mg — 14 comprimidos).",
+     "Subscrição/orientação: dose, via, intervalo e duração por extenso (\"Tomar 1 comprimido, por via oral, a cada 12 horas, por 7 dias\").",
+     "Data, assinatura e número do CRM. Recomendações podem ir no verso.",
+     "Ordem dos itens: do mais importante para o tratamento (ex.: na pneumonia, antibiótico → antitérmico → antiemético). Sempre escrever a quantidade total, senão o paciente compra uma caixa só."
+    ]
+   },
+   {
+    "h": "Genérico, referência e similar",
+    "itens": [
+     "Genérico regulamentado pela Lei 9.787/99; a troca da marca pelo genérico na farmácia é autorizada pela RDC 135/03 (vale também para controlados).",
+     "Similar só pode substituir o de referência se estiver na lista de similares intercambiáveis.",
+     "Se o médico não quer a troca, escreve na receita: \"Não autorizo a substituição\"."
+    ]
+   },
+   {
+    "h": "Tipos de receita",
+    "itens": [
+     "Receita simples: medicamentos anódinos e tarja vermelha \"venda sob prescrição médica\" (Lei 5.991/73). Escrita à tinta, legível, por extenso.",
+     "Receita de controle especial (2 vias, lista C): tarja vermelha com retenção da receita — antidepressivos, imunossupressores, antirretrovirais, retinoides tópicos e antibióticos.",
+     "Antimicrobianos (RDC 471/2021): validade de 10 dias, em 2 vias, com dados completos do médico e do paciente."
+    ]
+   },
+   {
+    "h": "Notificações de receita",
+    "itens": [
+     "Notificação A (amarela): listas A1 e A2 (entorpecentes: morfina, codeína) e A3 (anfetaminas). Validade 30 dias em todo o país; até 30 dias de tratamento; máximo 5 ampolas; 1 produto por notificação. Talonário fornecido pela Vigilância Sanitária.",
+     "Notificação B (azul): B1, psicotrópicos (diazepam, lorazepam, midazolam). Validade 30 dias só no estado emitente; até 60 dias de tratamento. Impressão paga pelo médico com numeração da Vigilância municipal.",
+     "Notificação B2 (azul): anorexígenos. 30 dias, só no estado, até 30 dias de tratamento (RDC 58/2007).",
+     "Notificação especial de retinoides sistêmicos (branca, lista C2): 30 dias, só no estado, com termo de conhecimento de risco e consentimento.",
+     "C3 = imunossupressores (ex.: talidomida). Toda notificação: legível, quantidade em algarismos e por extenso, sem rasura, uma substância, retida na farmácia."
+    ]
+   },
+   {
+    "h": "Ética e segurança",
+    "itens": [
+     "CEM art. 11: é vedado receitar de forma ilegível ou sem identificação do CRM, ou assinar receituário em branco.",
+     "Lei 5.991/73 art. 43: receita de controlado não pode ter rasura ou emenda.",
+     "Carimbo: mínimo nome, CRM e UF; não é obrigatório se os dados já estão impressos. Carimbo ilegível equivale a letra ilegível.",
+     "CEM art. 52: não alterar a prescrição de outro médico, salvo benefício indiscutível ao paciente, avisando o responsável.",
+     "Erro de medicação: qualquer evento evitável (medicamento, dose, via, horário, forma farmacêutica ou técnica errados, omissão de dose, fármaco deteriorado)."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Qual a cor, a validade e o limite de tratamento da notificação de receita para diazepam?",
+    "r": "Notificação B (azul), lista B1: validade de 30 dias, só no estado que emitiu, até 60 dias de tratamento."
+   },
+   {
+    "q": "Morfina e codeína: que documento e quais regras?",
+    "r": "Notificação A (amarela), listas A1/A2: válida 30 dias em todo o território nacional, até 30 dias de tratamento, no máximo 5 ampolas, um produto por notificação."
+   },
+   {
+    "q": "Quanto tempo vale a receita de um antibiótico e em quantas vias?",
+    "r": "10 dias a partir da emissão, em 2 vias (RDC 471/2021)."
+   },
+   {
+    "q": "O médico não quer que a farmácia troque a marca pelo genérico. O que faz?",
+    "r": "Escreve na receita \"Não autorizo a substituição\"."
+   }
+  ]
+ },
+ "m1-02": {
+  "fonte": "Slides Doenças da Cavidade Oral 2024.1 e Doenças Esofágicas 2025.1 (Profa. Ana Veruska Bastos).",
+  "secoes": [
+   {
+    "h": "Cavidade oral",
+    "itens": [
+     "Lesões mais comuns: cárie, gengivite, periodontite, aftas.",
+     "Infecções: herpes (gengivoestomatite na primoinfecção), mão-pé-boca, sarampo (manchas de Koplik), candidíase.",
+     "Leucoplasia pilosa: EBV, em imunocomprometidos.",
+     "Leucoplasia (placa branca) e eritroplasia (mancha vermelho-vivo, aveludada; diagnóstico de exclusão): lesões pré-malignas. Eritroplasia tem maior risco.",
+     "Nódulos benignos: granuloma piogênico, granuloma periférico, fibroma."
+    ]
+   },
+   {
+    "h": "Pescoço e glândulas salivares",
+    "itens": [
+     "Cisto do ducto tireoglosso: linha média anterior. Cisto branquial (2º arco): látero-anterior.",
+     "Caxumba (paramixovírus): parotidite; vacina tetraviral.",
+     "Outras: sialadenite, mucocele, sialolitíase.",
+     "Adenoma pleomórfico: tumor mais comum, sobretudo na parótida; células epiteliais e mioepiteliais; pode malignizar (carcinoma ex-adenoma pleomórfico).",
+     "Tumor de Warthin: quase só na parótida, homens de 50–70 anos, tabagismo aumenta 8×.",
+     "Carcinoma mucoepidermoide: tumor maligno mais comum das salivares (60% na parótida); células escamosas, mucinosas e intermediárias."
+    ]
+   },
+   {
+    "h": "Obstruções do esôfago",
+    "itens": [
+     "Divertículo de Zenker: no triângulo de Killian (parede posterior, entre constritor inferior e cricofaríngeo). Epifrênico: por aumento da pressão intraesofágica, acima do diafragma.",
+     "Plummer-Vinson: anemia ferropriva + glossite atrófica + membrana esofágica (disfagia sideropênica); risco de carcinoma epidermoide.",
+     "Anel de Schatzki: anel no esôfago distal.",
+     "Acalásia: tríade ↑ tônus do EEI, relaxamento incompleto do EEI e aperistalse. Disfagia para sólidos e líquidos desde o início, dor torácica. Primária (perda de células ganglionares do plexo mioentérico) ou secundária, principalmente doença de Chagas. Tratamento: miotomia, dilatação pneumática, toxina botulínica.",
+     "Esclerose sistêmica: atrofia e fibrose do músculo liso do esôfago → refluxo e estenose. Raynaud em quase todos; disfagia em mais de 50%."
+    ]
+   },
+   {
+    "h": "Lacerações e varizes",
+    "itens": [
+     "Mallory-Weiss: laceração longitudinal da mucosa na junção gastroesofágica após vômitos intensos → hematêmese.",
+     "Boerhaave: ruptura transmural do esôfago distal → mediastinite. Tríade de Mackler: vômito, dor torácica, enfisema subcutâneo. Diagnóstico diferencial: IAM.",
+     "Varizes esofágicas: hipertensão portal (cirrose alcoólica, esquistossomose). Presentes em ~50% dos cirróticos; 25–40% sangram; ~30% morrem na hemorragia; mais de 50% voltam a sangrar em 1 ano."
+    ]
+   },
+   {
+    "h": "Esofagites",
+    "itens": [
+     "Causas: refluxo, pílulas, química (álcool, cáusticos, líquidos quentes), rádio e quimioterapia, infecção.",
+     "Infecciosa: HSV (úlceras em saca-bocado), CMV e Candida em imunossuprimidos.",
+     "DRGE: relaxamento transitório do EEI. Micro: eosinófilos e neutrófilos, hiperplasia da zona basal, alongamento das papilas. Clínica: azia, regurgitação, disfagia; atípicos como tosse, rouquidão, asma. Tratamento: IBP, estilo de vida, fundoplicatura de Nissen.",
+     "Esofagite eosinofílica: atópicos; endoscopia com anéis (\"traquealização\") e sulcos; muitos eosinófilos intraepiteliais; NÃO melhora com IBP; trata-se com dieta e corticoide."
+    ]
+   },
+   {
+    "h": "Barrett e câncer de esôfago",
+    "itens": [
+     "Barrett: metaplasia intestinal (células caliciformes) na mucosa escamosa por DRGE crônica. Homens brancos de 40–60 anos. Precursor do adenocarcinoma. Segmento curto <3 cm, longo ≥3 cm.",
+     "Displasia de alto grau é tratada como carcinoma intramucoso; baixo grau ou sem displasia: seguimento endoscópico.",
+     "Tumor benigno mais comum: leiomioma.",
+     "Adenocarcinoma: terço distal, surge do Barrett; fatores: DRGE, tabagismo, obesidade. Incidência crescendo no Ocidente.",
+     "Carcinoma epidermoide (CEC): mais comum no mundo; terço médio em 50%; fatores: álcool, tabaco, bebidas muito quentes, cáusticos, acalásia, Plummer-Vinson, HPV, pobreza.",
+     "Clínica: disfagia progressiva, odinofagia, perda de peso. Sobrevida em 5 anos menor que 20–25%."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Qual a tríade da acalásia e a principal causa secundária no Brasil?",
+    "r": "Aumento do tônus do EEI, relaxamento incompleto do EEI e aperistalse. Causa secundária: doença de Chagas."
+   },
+   {
+    "q": "Diferencie Mallory-Weiss de Boerhaave.",
+    "r": "Mallory-Weiss: laceração da mucosa na junção gastroesofágica, causa hematêmese. Boerhaave: ruptura transmural do esôfago distal, causa mediastinite, com vômito, dor torácica e enfisema subcutâneo (tríade de Mackler)."
+   },
+   {
+    "q": "Qual a lesão precursora do adenocarcinoma de esôfago e o que se vê na biópsia?",
+    "r": "Esôfago de Barrett: metaplasia intestinal com células caliciformes no esôfago distal."
+   },
+   {
+    "q": "Esofagite com anéis concêntricos na endoscopia, paciente atópico, sem resposta a IBP. Diagnóstico?",
+    "r": "Esofagite eosinofílica."
+   },
+   {
+    "q": "Qual o tumor maligno mais comum das glândulas salivares? E o mais comum no geral?",
+    "r": "Maligno: carcinoma mucoepidermoide. Mais comum no geral (benigno): adenoma pleomórfico da parótida."
+   }
+  ]
+ },
+ "m1-03": {
+  "fonte": "Slides AINEs 2024.1 (Profa. Lissiana Magna).",
+  "secoes": [
+   {
+    "h": "Mecanismo",
+    "itens": [
+     "Inibem as ciclo-oxigenases (COX), que convertem o ácido araquidônico em prostaglandinas e tromboxano (Vane, 1971).",
+     "COX-1: constitutiva (estômago, plaquetas → TXA2, rim). COX-2: induzida na inflamação (citocinas), mas também constitutiva na mácula densa e no endotélio (PGI2). COX-3/1b: SNC, febre e dor.",
+     "Efeitos: anti-inflamatório (↓ vasodilatação e edema), antipirético (↓ PGE2 no hipotálamo, abaixa o ponto de ajuste) e analgésico para dor leve a moderada (periférico e na medula)."
+    ]
+   },
+   {
+    "h": "Classes e particularidades",
+    "itens": [
+     "AAS: inibidor IRREVERSÍVEL de COX-1 e COX-2. Antiplaquetário por 8–10 dias (vida da plaqueta). Altas doses: salicismo (zumbido, surdez, tontura). Tóxico: acidose metabólica, depressão respiratória. Síndrome de Reye em crianças com virose.",
+     "Paracetamol: analgésico e antipirético, quase sem ação anti-inflamatória, poupa o estômago. Intoxicação: metabólito NAPQI esgota o glutationa → necrose hepática (dose tóxica 10–15 g, menor em alcoolistas). Antídoto: N-acetilcisteína nas primeiras 10 h; carvão ativado até 4 h.",
+     "Diclofenaco: mais seletivo para COX-2 (parecido com celecoxibe) → risco cardiovascular dose-dependente. Cetorolaco: analgésico potente no pós-operatório, poupador de opioide.",
+     "Propiônicos: ibuprofeno, cetoprofeno, naproxeno.",
+     "Oxicans (piroxicam, tenoxicam): meia-vida longa, dose única diária.",
+     "Dipirona: AINE atípico, pouco anti-inflamatório; risco de discrasias sanguíneas (agranulocitose); proibida em vários países, como os EUA.",
+     "Coxibes (celecoxibe, etoricoxibe, parecoxibe): seletivos COX-2, sem efeito antitrombótico, menos lesão gástrica mas MAIS risco cardiovascular; evitar em cardiopatas e doença cerebrovascular."
+    ]
+   },
+   {
+    "h": "Usos",
+    "itens": [
+     "Antitrombótico: AAS em alto risco de trombose arterial.",
+     "Dor aguda curta: AAS, paracetamol, ibuprofeno. Dor crônica: naproxeno, piroxicam, às vezes com opioide fraco.",
+     "Anti-inflamatório: osteoartrite, artrite reumatoide, gota (naproxeno, diclofenaco, cetoprofeno).",
+     "Febre: paracetamol, dipirona, ibuprofeno. Na suspeita de dengue, evitar AAS e AINEs."
+    ]
+   },
+   {
+    "h": "Efeitos adversos",
+    "itens": [
+     "TGI: dispepsia, úlcera e sangramento (perda da proteção da mucosa pela COX-1). Reduz o risco: dose baixa e associar IBP.",
+     "Rim: lesão renal aguda em suscetíveis (perda da vasodilatação por PGE2/PGI2), retenção de sódio, nefropatia analgésica (necrose de papila).",
+     "Cardiovascular: hipertensão, IAM, insuficiência cardíaca e AVC (↓ PGI2 com TXA2 mantido).",
+     "Doença respiratória exacerbada por aspirina: asma, rinite e pólipos nasais.",
+     "Prolongam o trabalho de parto (↓ motilidade uterina)."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Por que o efeito antiplaquetário do AAS dura 8–10 dias?",
+    "r": "Porque a inibição da COX-1 é irreversível e a plaqueta não tem núcleo para sintetizar nova enzima; o efeito dura a vida da plaqueta."
+   },
+   {
+    "q": "Qual o antídoto da intoxicação por paracetamol e qual o metabólito tóxico?",
+    "r": "N-acetilcisteína (repõe o glutationa). O metabólito tóxico é o NAPQI (N-acetil-p-benzoquinona imina)."
+   },
+   {
+    "q": "Por que os coxibes aumentam o risco cardiovascular?",
+    "r": "Inibem a COX-2 do endotélio (↓ prostaciclina, vasodilatadora e antiagregante) sem inibir o TXA2 plaquetário (COX-1): o balanço fica pró-trombótico."
+   },
+   {
+    "q": "Asma, rinite crônica e pólipos nasais após AAS: nome do quadro?",
+    "r": "Doença respiratória exacerbada pela aspirina (tríade de Samter)."
+   }
+  ]
+ },
+ "m1-05": {
+  "fonte": "Slides Doenças do Estômago 2025.1 (Profa. Ana Veruska Bastos).",
+  "secoes": [
+   {
+    "h": "Fisiologia que cai",
+    "itens": [
+     "Corpo e fundo: células parietais (HCl e fator intrínseco) e principais (pepsinogênio). Antro: células G (gastrina).",
+     "Proteção da mucosa: muco, epitélio com junções firmes (renova em 3–7 dias), bicarbonato e fluxo sanguíneo, prostaglandinas (↑ muco, ↓ ácido).",
+     "Agressores: AINEs, H. pylori e uremia (amônia inibe o bicarbonato), idade, altitude, álcool, tabaco, quimio e radioterapia."
+    ]
+   },
+   {
+    "h": "Gastrite por H. pylori x autoimune",
+    "itens": [
+     "H. pylori: antro; neutrófilos e plasmócitos; ácido normal ou aumentado; gastrina normal ou baixa; associa-se a baixo nível socioeconômico.",
+     "Fatores da bactéria: flagelos, urease (amônia), adesinas, toxina CagA. Do hospedeiro: ↑ TNF e IL-1, ↓ IL-10.",
+     "Sequelas do H. pylori: úlcera péptica, atrofia com metaplasia intestinal, adenocarcinoma e linfoma MALT.",
+     "Autoimune: corpo; linfócitos e macrófagos; anticorpos anticélulas parietais e antifator intrínseco; ácido baixo e gastrina ALTA (hiperplasia neuroendócrina).",
+     "Sequelas da autoimune: atrofia difusa, anemia perniciosa (B12), tumor carcinoide, adenocarcinoma."
+    ]
+   },
+   {
+    "h": "Tumores malignos",
+    "itens": [
+     "Adenocarcinoma intestinal (Lauren): áreas de alto risco, surge de gastrite atrófica e metaplasia intestinal, homens 2:1, incidência caindo.",
+     "Adenocarcinoma difuso: células em anel de sinete, sem lesão precursora, H = M, incidência uniforme (linite plástica).",
+     "Linfoma MALT: ~5% dos malignos gástricos, ligado ao H. pylori; endoscopia inespecífica.",
+     "GIST: sarcoma mais comum do TGI; origem nas células intersticiais de Cajal; mutação do KIT (CD117). Clínica: massa, sangramento, anemia. Tratamento: cirurgia e imatinibe."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Gastrite com anticorpo anticélula parietal, gastrina alta e anemia megaloblástica. Qual a localização e o tipo?",
+    "r": "Gastrite autoimune, no corpo e fundo, com anemia perniciosa (deficiência de B12 por falta de fator intrínseco)."
+   },
+   {
+    "q": "Quais neoplasias o H. pylori aumenta o risco?",
+    "r": "Adenocarcinoma gástrico (tipo intestinal) e linfoma MALT."
+   },
+   {
+    "q": "Qual a célula de origem e o gene mutado no GIST? Qual o tratamento-alvo?",
+    "r": "Células intersticiais de Cajal, mutação do KIT; imatinibe."
+   },
+   {
+    "q": "Adenocarcinoma gástrico com células em anel de sinete e sem lesão precursora: qual tipo de Lauren?",
+    "r": "Difuso."
+   }
+  ]
+ },
+ "m1-06": {
+  "fonte": "Slides Opioides 2024.1 parte 2 (Profa. Lissiana Magna) e resumo de Paulo Roberto (T30).",
+  "secoes": [
+   {
+    "h": "Receptores e mecanismo",
+    "itens": [
+     "μ (mu): tronco e tálamo; analgesia, sedação, depressão respiratória, euforia, constipação, dependência. É o principal.",
+     "δ (delta): cérebro; analgesia e modulação de neurotransmissores. κ (kappa): medula e límbico; analgesia, efeitos psicotomiméticos (disforia).",
+     "Acoplados à proteína G: fecham canais de cálcio pré-sinápticos (↓ glutamato e substância P no corno dorsal) e abrem canais de potássio pós-sinápticos (hiperpolarização).",
+     "Morfina gera M6G (analgésico, acumula na insuficiência renal) e M3G (neuroexcitatório, convulsões)."
+    ]
+   },
+   {
+    "h": "Efeitos",
+    "itens": [
+     "SNC: analgesia, euforia ou disforia, sedação, depressão respiratória (↑ PaCO2), supressão da tosse (codeína), miose (pista da intoxicação), náuseas e vômitos (zona do gatilho), rigidez de tronco com fentanil em bolus rápido.",
+     "Periféricos: constipação (não há tolerância a ela nem à miose), retenção urinária, liberação de histamina (prurido, hipotensão com morfina), bradicardia. Meperidina causa taquicardia (antimuscarínica)."
+    ]
+   },
+   {
+    "h": "Potência relativa (morfina = 1)",
+    "itens": [
+     "Meperidina 0,1 · morfina 1 · oxicodona 1,5 · hidromorfona 5–10 · alfentanil 10–20 · remifentanil 50–100 · fentanil 100–150 · sufentanil 500–1000.",
+     "Rotação de opioides: troca de um por outro para reduzir tolerância ou efeitos adversos, usando a tabela de equivalência."
+    ]
+   },
+   {
+    "h": "Tolerância, dependência e abstinência",
+    "itens": [
+     "Tolerância aparece em 2–3 semanas de uso frequente; para reduzir: doses menores com intervalos maiores, rotação, associar não opioides e adjuvantes (cetamina).",
+     "Abstinência: rinorreia, lacrimejamento, bocejos, piloereção, midríase, dores musculares, vômitos, diarreia, ansiedade. Morfina/heroína: começa 6–10 h após a última dose e dura ~5 dias; metadona: mais longa e mais leve.",
+     "Abstinência precipitada por antagonista (naloxona) começa em ~3 min, pico em 10–20 min.",
+     "Overdose: tríade coma + miose + depressão respiratória. Naloxona 0,4–0,8 mg EV, repetindo se preciso (reverte opioide, não outros depressores)."
+    ]
+   },
+   {
+    "h": "Uso clínico",
+    "itens": [
+     "Escada de dor: leve (EVN 1–3) não opioide; moderada (4–6) opioide fraco — codeína, tramadol (também inibe recaptação de serotonina e noradrenalina); intensa (7–10) opioide forte — morfina, oxicodona, metadona, fentanil.",
+     "Dor aguda intensa: morfina 2 mg EV/SC ou 5 mg VO a cada 10–20 min até alívio ou sedação.",
+     "Dor neuropática: tricíclicos (amitriptilina) e anticonvulsivantes (gabapentina, pregabalina, carbamazepina).",
+     "Cuidados: não associar agonista parcial (pentazocina) com agonista total; cautela no trauma craniano (CO2 alto → vasodilatação cerebral → ↑ PIC), idosos, gestantes, DPOC.",
+     "Sucesso: redução de pelo menos 50% na escala de dor. Opioide prolongado não é indicado na dor nociceptiva crônica (artrose, lombalgia). Preferir início com liberação imediata e menor dose eficaz; 3 dias costumam bastar na dor aguda."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Quais os dois efeitos dos opioides para os quais não há tolerância?",
+    "r": "Miose e constipação."
+   },
+   {
+    "q": "Paciente em coma, com miose puntiforme e bradipneia. Diagnóstico e tratamento?",
+    "r": "Intoxicação por opioide; naloxona 0,4–0,8 mg EV, repetindo se necessário."
+   },
+   {
+    "q": "Por que evitar morfina em dose alta no paciente com insuficiência renal?",
+    "r": "Acumula M6G (prolonga depressão respiratória e sedação) e M3G (neuroexcitatório, convulsões)."
+   },
+   {
+    "q": "Qual opioide fraco também inibe a recaptação de serotonina?",
+    "r": "Tramadol."
+   }
+  ]
+ },
+ "m1-07": {
+  "fonte": "Slides Intestino 1 e 2, 2025.1 (Profa. Veruska Bastos).",
+  "secoes": [
+   {
+    "h": "Obstrução e doença vascular",
+    "itens": [
+     "Obstrução: dor, distensão, vômitos, parada de eliminação. Causas: hérnias (inguinal, umbilical, incisional, Spiegel, interna), aderências (cirurgia, inflamação, endometriose), vólvulo, intussuscepção (associada à vacina do rotavírus).",
+     "Hérnia umbilical: mais em mulheres, obesas e multíparas; em bebês, espera-se até 3 anos se redutível.",
+     "Isquemia intestinal: >70 anos. Infarto da mucosa e mural por hipoperfusão; transmural por oclusão arterial aguda. A maior parte da lesão vem da reperfusão.",
+     "Zonas vertentes (watershed): flexura esplênica e retossigmoide. Clínica da isquemia colônica: cólica, dor em FIE, urgência e diarreia com sangue."
+    ]
+   },
+   {
+    "h": "Divertículos, pólipos e apêndice",
+    "itens": [
+     "Doença diverticular: herniação de mucosa e submucosa onde os vasos atravessam a muscular + ↑ pressão; 20% têm sintomas; pode inflamar e perfurar.",
+     "Divertículo de Meckel: anomalia congênita mais comum; persistência do ducto onfalomesentérico, borda antimesentérica do íleo a ~90 cm da válvula ileocecal.",
+     "Pólipo hiperplásico: cólon esquerdo e reto, 60–70 anos, NÃO é pré-maligno. Inflamatório: sangramento, muco e lesão na parede retal anterior. Hamartomatoso/juvenil: crianças <5 anos, sangramento retal; síndromes de polipose podem ser pré-malignas. Adenomatoso: pré-maligno.",
+     "Apendicite: adolescentes e adultos jovens, obstrução por fecalito → hipóxia e proliferação bacteriana. Dor que começa epigástrica/periumbilical e migra para FID, inapetência."
+    ]
+   },
+   {
+    "h": "Diarreia",
+    "itens": [
+     "Alta (delgado): grande volume, restos alimentares, cessa com jejum, esteatorreia. Baixa (cólon): pequeno volume, muco, muitas evacuações, não cessa com jejum.",
+     "Mecanismos: secretória (toxinas: ETEC, cólera), osmótica (lactulose, deficiência de dissacaridases), má absorção (celíaca, Crohn, insuficiência pancreática), inflamatória e funcional.",
+     "Doença celíaca: gliadina (trigo, centeio, cevada) → IL-15 ativa linfócitos CD8 intraepiteliais; transglutaminase desamida a gliadina, que se liga a HLA-DQ2/DQ8. Associa-se à dermatite herpetiforme."
+    ]
+   },
+   {
+    "h": "Enterocolites infecciosas",
+    "itens": [
+     "Virais: norovírus, rotavírus, adenovírus.",
+     "C. difficile (colite pseudomembranosa): após antibiótico, idoso hospitalizado. Pseudomembranas \"em erupção vulcânica\". Diagnóstico pela toxina nas fezes; tratamento com vancomicina oral ou metronidazol, transplante fecal na recorrência (~40%).",
+     "Campylobacter: mais comum em países desenvolvidos, frango mal cozido e leite cru. Complicações: artrite reativa (HLA-B27), eritema nodoso, Guillain-Barré.",
+     "Shigella: diarreia com sangue, crianças <5 anos, cólon esquerdo; complicações: artrite reativa, SHU, megacólon tóxico. Evitar antidiarreicos.",
+     "Salmonella: suporte, evitar antibiótico (exceto imunossuprimidos, falciforme etc.).",
+     "E. coli: ETEC = diarreia do viajante (secretória); EPEC = crianças <2 anos; EHEC (O157:H7, toxina Shiga) = carne mal passada, diarreia com sangue e SHU, NÃO dar antibiótico; EIEC parecida com Shigella; EAEC também diarreia do viajante.",
+     "Artrite reativa: artrite assimétrica de membros inferiores + uretrite + conjuntivite, \"dedo em salsicha\", >80% HLA-B27, após Chlamydia ou infecção intestinal.",
+     "Tuberculose intestinal: região ileocecal, úlceras e estenoses, granulomas caseosos."
+    ]
+   },
+   {
+    "h": "Doença inflamatória intestinal",
+    "itens": [
+     "Crohn: qualquer parte do TGI (íleo ± cólon), lesões salteadas, inflamação transmural, granulomas, úlceras longitudinais e aspecto em \"pedra de calçamento\", gordura trepadeira, estenoses e FÍSTULAS (inclusive perianais).",
+     "Retocolite ulcerativa: só cólon, começa no reto e é contínua, limitada à mucosa, pseudopólipos acentuados, sem estenose ou espessamento; complicação temida: megacólon tóxico. Até 30% precisam de colectomia nos primeiros 3 anos."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Lesões salteadas, inflamação transmural, granulomas e fístula perianal: Crohn ou RCU?",
+    "r": "Doença de Crohn."
+   },
+   {
+    "q": "Diarreia com sangue após hambúrguer mal passado, evolui com anemia hemolítica e insuficiência renal. Agente e conduta quanto a antibiótico?",
+    "r": "E. coli entero-hemorrágica (O157:H7, toxina Shiga) com síndrome hemolítico-urêmica. Evitar antibiótico."
+   },
+   {
+    "q": "Onde fica o divertículo de Meckel e qual a sua origem?",
+    "r": "Persistência do ducto onfalomesentérico na borda antimesentérica do íleo, cerca de 60–90 cm da válvula ileocecal (a aula cita ~90 cm); é a anomalia congênita mais comum do TGI."
+   },
+   {
+    "q": "Quais as zonas vertentes mais suscetíveis à isquemia colônica?",
+    "r": "Flexura esplênica (entre mesentérica superior e inferior) e retossigmoide."
+   },
+   {
+    "q": "Pólipo hiperplásico do reto é pré-maligno?",
+    "r": "Não. O pré-maligno é o adenoma."
+   }
+  ]
+ },
+ "m1-08": {
+  "fonte": "Slides Glicocorticoides partes 1 e 2 (Profa. Lissiana Magna).",
+  "secoes": [
+   {
+    "h": "Fisiologia e mecanismo",
+    "itens": [
+     "Cortisol: eixo hipotálamo (CRH) → hipófise (ACTH) → córtex adrenal; pico pela manhã (ritmo circadiano). Regula metabolismo, resposta ao estresse e homeostase.",
+     "Ação genômica: complexo GC–receptor no núcleo. Induz lipocortina (anexina A1, inibe fosfolipase A2) e REPRIME fatores de transcrição AP-1 e NF-κB (↓ IL-1, IL-2, IL-6, TNF, COX-2, NOS induzível, moléculas de adesão). Há também ação não genômica rápida.",
+     "Efeitos: ↓ permeabilidade e vasodilatação, ↓ quimiotaxia e fagocitose, ↓ proliferação de leucócitos e fibroblastos; antialérgico (inibe mastócitos e basófilos).",
+     "Duração: curta até 12 h (hidrocortisona), intermediária 12–36 h (prednisona), longa >36 h (dexametasona)."
+    ]
+   },
+   {
+    "h": "Efeitos adversos",
+    "itens": [
+     "Principal: supressão do eixo HHA (insuficiência adrenal secundária por atrofia do córtex).",
+     "Cushing iatrogênico: face em lua cheia, pletora, giba, obesidade central com membros finos, estrias, equimoses, pele fina.",
+     "Metabólicos: hiperglicemia e diabetes, dislipidemia, esteatose, ↑ apetite. Crescimento ↓ em crianças.",
+     "Musculoesquelético: miopatia, osteoporose, necrose asséptica (cabeça do fêmur).",
+     "Hipertensão, úlcera e sangramento digestivo, alterações de humor (euforia, mania, depressão), glaucoma e catarata, acne, retardo de cicatrização, ↑ infecções.",
+     "Tópico: atrofia e despigmentação da pele, estrias. Inalatório: ficar na orofaringe → candidíase oral; usar espaçador e enxaguar a boca. Fluticasona é ~99% metabolizada na primeira passagem (menos sistêmica)."
+    ]
+   },
+   {
+    "h": "Suspensão e desmame",
+    "itens": [
+     "Risco de supressão do eixo: ≥10 mg/dia de prednisona (ou equivalente) por mais de 3 semanas, ≥5 mg à noite por mais de 3 semanas, ou aparência cushingoide. Até 7,5–10 mg/dia por mais de 3 semanas já pode suprimir.",
+     "Recuperação do eixo pode levar 6–12 meses.",
+     "Crise adrenal na suspensão abrupta: confusão, vômitos, hipoglicemia, taquicardia, febre, desidratação, hipotensão e choque. Emergência.",
+     "Síndrome de retirada: eixo não suprimido, mas fadiga, náuseas, mialgia, artralgia, cefaleia.",
+     "Desmame (prednisona): dose alta por mais de 3 meses → reduzir 20% a cada 2 semanas; uso curto (<2 semanas) em dose média ou baixa não precisa de desmame. Regra prática da aula: prednisona 20 mg por mais de 2 semanas ou 5 mg por mais de 30 dias → retirada gradual."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Quais fatores de transcrição os glicocorticoides reprimem para ter efeito anti-inflamatório?",
+    "r": "AP-1 e NF-κB."
+   },
+   {
+    "q": "Que dose e tempo de prednisona indicam risco de supressão do eixo HHA?",
+    "r": "10 mg/dia ou mais por mais de 3 semanas (ou ≥5 mg à noite por mais de 3 semanas, ou paciente cushingoide)."
+   },
+   {
+    "q": "Paciente para prednisona de uso crônico abruptamente e chega com hipotensão, vômitos e hipoglicemia. Diagnóstico?",
+    "r": "Crise adrenal (insuficiência adrenal aguda secundária)."
+   },
+   {
+    "q": "Como reduzir a candidíase oral do corticoide inalatório?",
+    "r": "Usar espaçador e enxaguar a boca após a inalação."
+   }
+  ]
+ },
+ "m1-09": {
+  "fonte": "Slides Fígado, Vesícula e Pâncreas 2025.1 (Profa. Veruska). Os pontos marcados como 'PROVA' e 'SLIDE TESTE' pela professora estão sinalizados.",
+  "secoes": [
+   {
+    "h": "Hepatites virais e autoimune",
+    "itens": [
+     "Icterícia + colúria + acolia: falha na captação, conjugação ou excreção da bilirrubina (bilirrubina direta vai para a urina e falta no intestino).",
+     "Hepatite A: aguda, não cronifica, raramente fulminante.",
+     "Hepatite B: 5 evoluções — aguda com cura, crônica progressiva para cirrose, crônica não progressiva, fulminante (necrose maciça) e portador são.",
+     "Hepatite C: aguda assintomática, a maioria cronifica.",
+     "Histologia aguda: hepatócitos tumefeitos, corpúsculos de Councilman (acidófilos), infiltrado mononuclear, colestase, células de Kupffer hipertrofiadas.",
+     "Hepatite crônica (>6 meses): marcada como PROVA — necrose em saca-bocado (periportal, mais leve) x necrose em ponte (liga espaço porta a outro ou à veia central, mais grave). Graduação 1–4 da atividade e estadiamento 1–4 da fibrose (4 = cirrose).",
+     "Autoimune: mulher, hepatite de interface proeminente com PLASMÓCITOS, necrose em ponte, evolução rápida."
+    ]
+   },
+   {
+    "h": "Cirrose, insuficiência e hipertensão portal",
+    "itens": [
+     "Cirrose (SLIDE TESTE): nódulos regenerativos envoltos por septos fibrosos. Descompensação por sepse, hemorragia, IC, lesão tóxica.",
+     "Consequências: encefalopatia hepática (confusão, inversão do sono, flapping), ascite e circulação colateral (cabeça de medusa), varizes, edema (↓ albumina), sangramento (↓ fatores de coagulação).",
+     "Insuficiência hepática aguda: necrose maciça por paracetamol, álcool, hepatites A, B e autoimune; fígado diminuído; encefalopatia, coagulopatia e síndrome hepatorrenal.",
+     "Hipertensão portal (PROVA): pré-hepática (trombose ou compressão da porta), intra-hepática pré-sinusoidal (esquistossomose: fibrose periportal de Symmers, fígado aumentado à custa do lobo esquerdo, eosinofilia, sem insuficiência hepática), sinusoidal (cirrose) e pós-sinusoidal; pós-hepática (Budd-Chiari, IC direita).",
+     "Congestão passiva crônica (ICC): necrose centrolobular, fígado em noz-moscada."
+    ]
+   },
+   {
+    "h": "Doença hepática gordurosa",
+    "itens": [
+     "Esteatose: álcool ou síndrome metabólica (obesidade, diabetes).",
+     "Esteato-hepatite alcoólica: balonização e necrose, corpúsculos de Mallory-Denk com neutrófilos ao redor, fibrose perivenular \"em tela de arame\" da veia central ao espaço porta.",
+     "Não alcoólica: menos neutrófilos e menos Mallory-Denk; principal consequência é progressão para cirrose."
+    ]
+   },
+   {
+    "h": "Fígado na gravidez",
+    "itens": [
+     "HELLP: hemólise, enzimas hepáticas altas, plaquetas baixas — complicação grave da pré-eclâmpsia; risco de hematoma e rotura hepática.",
+     "Esteatose aguda da gravidez: microgoticular, 3º trimestre, pode ser fatal.",
+     "Colestase intra-hepática da gravidez: benigna, 3º trimestre, prurido, colúria e icterícia."
+    ]
+   },
+   {
+    "h": "Vesícula e vias biliares",
+    "itens": [
+     "Colelitíase: fatores — idade, sexo feminino (estrogênio), obesidade e síndrome metabólica, perda rápida de peso, estase, hemólise crônica (cálculos pigmentares), Crohn ileal. Dor em hipocôndrio direito/epigástrio irradiando para ombro direito ou escápula.",
+     "Complicações: colecistite, colangite, pancreatite, empiema, fístula, colestase obstrutiva.",
+     "Colecistite aguda: 90% por cálculo impactado no colo/cístico; febre baixa, náuseas, vômitos. Acalculosa: paciente grave, isquemia.",
+     "Colecistite crônica: >90% com cálculos; vesícula em porcelana (parede calcificada) → risco de câncer.",
+     "Adenocarcinoma de vesícula: cálculos e inflamação crônica, mulheres, asiáticos."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Qual a diferença entre necrose em saca-bocado e necrose em ponte?",
+    "r": "Saca-bocado: necrose de hepatócitos periportais na interface (mais leve). Ponte: necrose que une espaço porta a outro espaço porta ou à veia centrolobular (mais grave)."
+   },
+   {
+    "q": "Que célula no infiltrado sugere hepatite autoimune?",
+    "r": "Plasmócitos, com hepatite de interface proeminente."
+   },
+   {
+    "q": "Hipertensão portal com fígado aumentado à custa do lobo esquerdo, eosinofilia e função hepática preservada. Causa e tipo?",
+    "r": "Esquistossomose mansônica: hipertensão portal intra-hepática pré-sinusoidal (fibrose periportal de Symmers)."
+   },
+   {
+    "q": "O que define cirrose na histologia?",
+    "r": "Nódulos regenerativos de hepatócitos separados por septos fibrosos, com perda da arquitetura lobular."
+   },
+   {
+    "q": "Gestante de 30 semanas com pré-eclâmpsia, TGO alta, LDH alto e plaquetas 40.000. Diagnóstico?",
+    "r": "Síndrome HELLP."
+   }
+  ]
+ },
+ "m1-12": {
+  "fonte": "Slides Fígado, Vesícula e Pâncreas 2025.1 (Profa. Veruska).",
+  "secoes": [
+   {
+    "h": "Anomalias",
+    "itens": [
+     "Pâncreas divisum (mais comum), pâncreas anular (pode obstruir o duodeno), pâncreas ectópico (estômago, duodeno, jejuno)."
+    ]
+   },
+   {
+    "h": "Pancreatites",
+    "itens": [
+     "Aguda: emergência. Causas principais: cálculo biliar e álcool; também hipertrigliceridemia, hipercalcemia, fármacos, trauma, CPRE, hereditária.",
+     "Fisiopatologia: ativação intrapancreática de tripsina → autodigestão, necrose gordurosa e hemorragia.",
+     "Clínica: dor epigástrica em barra que alivia ao inclinar o tronco para frente, vômitos. Amilase e lipase elevadas; TC de abdome. Tratamento inicial: jejum e suporte.",
+     "Crônica: irreversível; destruição do parênquima exócrino e depois do endócrino (diabetes). Causas: álcool, autoimune, hereditária."
+    ]
+   },
+   {
+    "h": "Cistos e neoplasias",
+    "itens": [
+     "Pseudocisto: ~75% dos cistos pancreáticos; sem epitélio; após pancreatite alcoólica ou trauma.",
+     "Neoplasia cística serosa: benigna, cauda, cistos pequenos (favo de mel), mulheres idosas.",
+     "Neoplasia cística mucinosa (SLIDE TESTE): corpo/cauda, mulheres, estroma tipo ovariano, potencial maligno.",
+     "Neoplasia intraductal papilar mucinosa (IPMN): cabeça, homens, sem estroma denso, comunica com ducto pancreático.",
+     "Adenocarcinoma ductal: lesão precursora PanIN; mutação de KRAS (principal); fatores: tabagismo (principal modificável), dieta gordurosa, pancreatite crônica, diabetes, negros e judeus asquenazes. Alta mortalidade."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Qual o gene mais mutado no adenocarcinoma de pâncreas e a lesão precursora?",
+    "r": "KRAS (mutação pontual); lesão precursora PanIN (neoplasia intraepitelial pancreática)."
+   },
+   {
+    "q": "Cisto pancreático sem revestimento epitelial após pancreatite alcoólica: o que é?",
+    "r": "Pseudocisto."
+   },
+   {
+    "q": "Diferencie neoplasia cística mucinosa de IPMN.",
+    "r": "Mucinosa: mulheres, corpo e cauda, estroma tipo ovariano, não comunica com ducto. IPMN: homens, cabeça, sem estroma ovariano, comunica com o ducto pancreático."
+   },
+   {
+    "q": "Posição que alivia a dor da pancreatite aguda?",
+    "r": "Tronco inclinado para frente (dor em barra no abdome superior)."
+   }
+  ]
+ },
+ "m1-10": {
+  "fonte": "Slides Anti-hipertensivos 2024.1 (Profa. Lissiana) + resumo do Acd. Paulo Roberto (T30).",
+  "secoes": [
+   {
+    "h": "Metas e princípios",
+    "itens": [
+     "HA: PA ≥ 140/90 mmHg persistente. Meta geral < 140/90 e não abaixo de 120/70; jovens sem fatores de risco < 130/80.",
+     "Primeira linha: diurético tiazídico, BCC di-hidropiridínico, IECA ou BRA (BB em situações específicas). Doses baixas, dose única, reavaliar após ~4 semanas."
+    ]
+   },
+   {
+    "h": "Diuréticos",
+    "itens": [
+     "Tiazídicos (HCTZ, clortalidona, indapamida): inibem o simporte Na+/Cl- no túbulo distal; aumentam reabsorção de Ca2+ (úteis na nefrolitíase por hipercalciúria). Efeitos: ↓K, ↓Mg, hiperglicemia, hiperuricemia (gota), dislipidemia, disfunção erétil.",
+     "Alça (furosemida): DRC avançada (TFG < 30) e edema; ototoxicidade, alcalose hipocalêmica.",
+     "Poupadores de K (espironolactona, amilorida): hipercalemia; ginecomastia (espironolactona). Espironolactona é o 4º fármaco na HA resistente."
+    ]
+   },
+   {
+    "h": "BCC, IECA e BRA",
+    "itens": [
+     "Di-hidropiridínicos (anlodipino, nifedipino): vasodilatação; edema maleolar, cefaleia, rubor, hiperplasia gengival.",
+     "Não di-hidropiridínicos (verapamil, diltiazem): bradicardia e bloqueio AV; evitar na ICFEr.",
+     "IECA (captopril, enalapril): bloqueiam a ECA e a degradação da bradicinina → TOSSE seca e angioedema; hipercalemia; nefroprotetores (dilatam a arteríola eferente); IRA na estenose bilateral de artéria renal; contraindicados na gravidez.",
+     "BRA (losartana etc.): bloqueiam AT1, sem tosse. Losartana é uricosúrica (bom na gota). Também contraindicados na gravidez. Não associar IECA + BRA."
+    ]
+   },
+   {
+    "h": "Simpatolíticos e vasodilatadores",
+    "itens": [
+     "Metildopa (agonista α2 central): escolha na gestação; reações autoimunes (anemia hemolítica, hepatite).",
+     "Clonidina: rebote se suspensa abruptamente (retirada gradual).",
+     "Betabloqueadores: não seletivos (propranolol), cardiosseletivos (atenolol, metoprolol, bisoprolol), vasodilatadores (carvedilol α1, nebivolol NO). Indicados em IC, pós-IAM, angina, controle de FC. Contraindicações: asma, BAV 2º/3º grau. Retirada gradual.",
+     "Alfabloqueadores (doxazosina, prazosina): feocromocitoma, HPB; hipotensão de primeira dose.",
+     "Hidralazina: vasodilatador direto (HAS grave, gestação); taquicardia reflexa, síndrome lupus-like. Nitroprussiato: emergência hipertensiva (risco de intoxicação por cianeto)."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Por que o IECA causa tosse e o BRA não?",
+    "r": "A ECA também degrada bradicinina e substância P. O IECA acumula esses peptídeos (tosse, angioedema); o BRA bloqueia o receptor AT1 sem mexer na bradicinina."
+   },
+   {
+    "q": "Hipertenso com gota: qual BRA tem vantagem e que diurético evitar?",
+    "r": "Losartana (uricosúrica). Evitar tiazídico (hiperuricemia)."
+   },
+   {
+    "q": "Anti-hipertensivo de escolha para gestante e classes proibidas?",
+    "r": "Metildopa (também hidralazina, nifedipino). IECA e BRA são contraindicados."
+   },
+   {
+    "q": "Edema maleolar com anlodipino: mecanismo?",
+    "r": "Vasodilatação predominantemente arteriolar aumenta a pressão capilar → transudação."
+   },
+   {
+    "q": "Qual o 4º fármaco na HA resistente?",
+    "r": "Espironolactona."
+   }
+  ]
+ },
+ "m1-11": {
+  "fonte": "Slides Anatomofisiopatologia do Coração (Prof. Marcondes), organizados por casos clínicos.",
+  "secoes": [
+   {
+    "h": "Mecanismos de doença cardíaca",
+    "itens": [
+     "Falha de bomba, obstrução ao fluxo, regurgitação, desvio (shunt), ruptura e distúrbio de condução.",
+     "Compensação: Frank-Starling, ativação neuro-humoral (noradrenalina, SRAA, peptídeo natriurético) e hipertrofia → depois descompensa."
+    ]
+   },
+   {
+    "h": "Insuficiência cardíaca",
+    "itens": [
+     "IC esquerda: dispneia, ortopneia, tosse, B3, estertores em bases. IC direita: edema, hepatoesplenomegalia, turgência jugular.",
+     "Causas: HAS, DAC/IAM, valvopatias, miocardiopatias (amiloidose). Cor pulmonale: IC direita por doença pulmonar, HAP primária, TEP, apneia do sono."
+    ]
+   },
+   {
+    "h": "Cardiopatias congênitas",
+    "itens": [
+     "Formação entre a 3ª e a 8ª semana. Três grupos: shunt E→D, shunt D→E, obstruções.",
+     "Shunt E→D (CIA, CIV, PCA): cianose TARDIA; com o tempo, hipertensão pulmonar inverte o fluxo → síndrome de Eisenmenger.",
+     "Shunt D→E: cianose PRECOCE, policitemia, baqueteamento/osteoartropatia hipertrófica, embolia paradoxal.",
+     "Tetralogia de Fallot (a cianótica mais comum): CIV, aorta cavalgando a CIV, obstrução da saída do VD, hipertrofia de VD. Crise de cianose ao chorar ou mamar."
+    ]
+   },
+   {
+    "h": "Isquemia, valvas e miocárdio",
+    "itens": [
+     "DAC: angina, IAM (SCA), morte súbita, cardiopatia isquêmica crônica. Sintomas com obstrução ≥70% (estável) e ≥90% no repouso.",
+     "Dor típica (tipo A) = 3 características: aperto retroesternal com irradiação, desencadeada por esforço, melhora com repouso/nitrato. ECG em até 10 minutos.",
+     "Febre reumática: estreptococo β-hemolítico do grupo A, hipersensibilidade tipo II (mimetismo molecular); principal sequela: estenose mitral (sopro diastólico em foco mitral, FA).",
+     "Endocardite infecciosa: critérios de Duke. \"Febre + sopro → afaste endocardite\".",
+     "Cardiomiopatias: dilatada, hipertrófica, restritiva; infecciosas (Chagas) ou não."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Qual a diferença de cianose entre shunt E→D e D→E?",
+    "r": "E→D (CIA, CIV, PCA) dá cianose tardia, quando surge Eisenmenger. D→E (Fallot) dá cianose precoce."
+   },
+   {
+    "q": "Quais os 4 componentes da tetralogia de Fallot?",
+    "r": "CIV, dextroposição da aorta (cavalga a CIV), estenose da via de saída do VD, hipertrofia do VD."
+   },
+   {
+    "q": "Mecanismo da cardite reumática e principal valvopatia?",
+    "r": "Hipersensibilidade tipo II por mimetismo molecular após faringite por estreptococo do grupo A; estenose mitral."
+   },
+   {
+    "q": "Sinais de IC esquerda x direita?",
+    "r": "Esquerda: dispneia, ortopneia, estertores, B3. Direita: edema de MMII, hepatomegalia, turgência jugular, ascite."
+   }
+  ]
+ },
+ "m1-13": {
+  "fonte": "Slides Fármacos na Insuficiência Cardíaca (Profa. Lissiana) — Diretriz Brasileira de IC 2021.",
+  "secoes": [
+   {
+    "h": "Base",
+    "itens": [
+     "IC: o coração não supre a demanda ou só o faz com altas pressões de enchimento. Causas principais: HAS e doença coronariana; também Chagas, álcool, valvopatias.",
+     "Remodelamento pela ativação neuro-humoral (noradrenalina, angiotensina II, aldosterona) → tratamento é bloquear esse sistema.",
+     "NYHA: I sem limitação; II sintomas nas atividades habituais; III sintomas em atividades leves; IV sintomas em repouso."
+    ]
+   },
+   {
+    "h": "Reduzem mortalidade na ICFEr (os 4 pilares)",
+    "itens": [
+     "IECA/BRA ou sacubitril-valsartana: começar com dose baixa (hipotensão, ↑K, piora renal). Não associar IECA + BRA.",
+     "Sacubitril-valsartana: inibe a neprilisina (↑ peptídeos natriuréticos). Suspender IECA ≥ 36 h antes (angioedema). PARADIGM-HF.",
+     "Betabloqueadores: só carvedilol, bisoprolol e succinato de metoprolol (e nebivolol > 70 anos). Iniciar em paciente compensado, dose baixa, aumentar a cada 2–4 semanas.",
+     "Antagonistas da aldosterona (espironolactona, eplerenona): NYHA II–IV; contraindicação K > 5,5. RALES: −30% mortalidade.",
+     "iSGLT2 (dapagliflozina, empagliflozina): benefício mesmo sem diabetes."
+    ]
+   },
+   {
+    "h": "Outros",
+    "itens": [
+     "Hidralazina + nitrato: negros, ou intolerância/contraindicação a IECA/BRA (hipercalemia, IR).",
+     "Ivabradina: inibe a corrente If do nó sinusal; ritmo sinusal com FC ≥ 70 apesar do BB.",
+     "Diuréticos de alça: melhoram a congestão, NÃO a mortalidade.",
+     "Digoxina: melhora sintomas e internações, não mortalidade; janela terapêutica estreita (intoxicação: náuseas, visão amarelada, arritmias; agravada por hipocalemia).",
+     "Medidas gerais: sal 4–6 g/dia, exercício na IC compensada, vacinas, controlar fatores de descompensação."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Quais betabloqueadores reduzem mortalidade na ICFEr?",
+    "r": "Carvedilol, bisoprolol e succinato de metoprolol."
+   },
+   {
+    "q": "Por que suspender o IECA 36 h antes do sacubitril-valsartana?",
+    "r": "Ambos aumentam bradicinina (IECA e inibição da neprilisina): risco de angioedema."
+   },
+   {
+    "q": "Qual fármaco da IC alivia congestão mas não muda mortalidade?",
+    "r": "Diurético de alça (furosemida). Digoxina também não reduz mortalidade."
+   },
+   {
+    "q": "Contraindicação formal à espironolactona na IC?",
+    "r": "Potássio > 5,5 mEq/L (e insuficiência renal avançada)."
+   }
+  ]
+ },
+ "m1-14": {
+  "fonte": "Slides Bexiga e Próstata / Pênis, Testículo e Epidídimo 2025.1 (Profa. Veruska).",
+  "secoes": [
+   {
+    "h": "Bexiga",
+    "itens": [
+     "Malformações: refluxo vesicoureteral (a mais comum; favorece infecção), divertículos, extrofia (risco de adenocarcinoma), anomalias do úraco.",
+     "Cistites: E. coli, Proteus, Klebsiella. Cistite intersticial: mulheres, dor, hematúria, fissuras.",
+     "Malacoplaquia: infecção crônica por E. coli com defeito dos macrófagos; corpos de Michaelis-Gutmann (lisossomos calcificados).",
+     "Metaplasias: cistite glandular, metaplasia escamosa, adenoma nefrogênico.",
+     "Tumores uroteliais (90%): homens 3:1, TABAGISMO, ciclofosfamida, analgésicos crônicos. Do papiloma ao carcinoma papilar de baixo e alto grau, in situ e invasivo. Hematúria indolor."
+    ]
+   },
+   {
+    "h": "Próstata",
+    "itens": [
+     "Prostatite aguda, crônica bacteriana, não bacteriana e granulomatosa.",
+     "HPB: muito comum; DHT (5-alfa-redutase do estroma) e menor morte celular; zona de transição; obstrução urinária.",
+     "Adenocarcinoma: > 50 anos, ZONA PERIFÉRICA (palpável ao toque retal), dependente de andrógenos; BRCA2, fusão TMPRSS2-ETS, hipermetilação da GSTP1. Histologia: glândulas pequenas, sem células basais, nucléolo evidente; graduação de Gleason.",
+     "PSA: tecido-específico, não tumor-específico (VPP ~33%). Metástases ósseas osteoblásticas: coluna lombar, fêmur, pelve. \"Morrer com e não de\"."
+    ]
+   },
+   {
+    "h": "Pênis e testículo",
+    "itens": [
+     "Hipospadia/epispadia (correção 6–18 meses), fimose, balanopostite. Condiloma acuminado (HPV). Carcinoma espinocelular.",
+     "Criptorquidia: infertilidade e câncer de testículo; orquidopexia entre 6 e 12 meses.",
+     "Orquite/epididimite: gram-negativos (com ITU), gonorreia, TB, sífilis, caxumba.",
+     "Torção testicular: infarto hemorrágico; no adulto ligada a defeito anatômico (mobilidade aumentada). Emergência.",
+     "Tumores: 95% de células germinativas, 15–34 anos; o mais comum é o seminoma; também carcinoma embrionário, coriocarcinoma, teratoma."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Principal fator de risco do carcinoma urotelial de bexiga?",
+    "r": "Tabagismo (também ciclofosfamida e aminas aromáticas)."
+   },
+   {
+    "q": "HPB x adenocarcinoma: zona da próstata?",
+    "r": "HPB na zona de transição (periuretral); adenocarcinoma na zona periférica (posterior, palpável no toque retal)."
+   },
+   {
+    "q": "O que são os corpos de Michaelis-Gutmann?",
+    "r": "Lisossomos calcificados em macrófagos na malacoplaquia (infecção crônica por E. coli com defeito de macrófagos)."
+   },
+   {
+    "q": "Tumor testicular mais comum e faixa etária?",
+    "r": "Seminoma (tumor de células germinativas), entre 15 e 34 anos."
+   },
+   {
+    "q": "Achado histológico típico do adenocarcinoma de próstata?",
+    "r": "Glândulas pequenas sem camada de células basais e com nucléolos evidentes."
+   }
+  ]
+ },
+ "m1-15": {
+  "fonte": "Slides Anticoagulantes e Antiagregantes 2024.1 (Profa. Lissiana) + monitoria do Acd. Paulo Roberto (T30).",
+  "secoes": [
+   {
+    "h": "Antiplaquetários",
+    "itens": [
+     "AAS: inibe irreversivelmente a COX-1 → ↓ tromboxano A2.",
+     "Inibidores de P2Y12: clopidogrel (pró-fármaco, alternativa a quem não tolera AAS), prasugrel (mais potente), ticagrelor (reversível). Diretriz 2021 prefere ticagrelor/prasugrel.",
+     "Dupla antiagregação (AAS + P2Y12) é regra na SCA."
+    ]
+   },
+   {
+    "h": "Heparinas",
+    "itens": [
+     "HNF: potencializa a antitrombina; monitorar TTPa; reversão com sulfato de protamina; usada no TEP grave/instável e na insuficiência renal.",
+     "HBPM (enoxaparina): SC, pouca monitorização, menos TIH. Segura na gestação.",
+     "Trombocitopenia induzida por heparina (TIH): anticorpo contra heparina-fator 4 plaquetário; contraindica HNF e HBPM."
+    ]
+   },
+   {
+    "h": "Varfarina e DOACs",
+    "itens": [
+     "Varfarina: antagoniza a vitamina K (fatores II, VII, IX, X, proteínas C e S); monitorar INR (alvo 2–3). Atravessa a placenta (embriopatia): evitar no 1º trimestre e após 36 semanas.",
+     "Reversão da varfarina: suspender; vitamina K; complexo protrombínico ou plasma em sangramento grave/cirurgia de urgência. Cirurgia eletiva: suspender 5 dias antes (INR < 1,5).",
+     "DOACs: rivaroxabana, apixabana, edoxabana (anti-Xa) e dabigatrana (antitrombina direta). Não usar na gestação, na prótese valvar mecânica ou na estenose mitral moderada/grave.",
+     "Antídotos: dabigatrana → idarucizumabe; anti-Xa → andexanet alfa ou complexo protrombínico."
+    ]
+   },
+   {
+    "h": "Casos da monitoria",
+    "itens": [
+     "Prótese mecânica + gravidez: enoxaparina no 1º tri → varfarina no 2º tri → enoxaparina após 36 semanas.",
+     "AVC + FA não valvar: anticoagular (CHA2DS2-VASc ≥ 2 em homem, ≥ 3 em mulher) — DOAC como apixabana.",
+     "TEP: grave → HNF IV; intermediário → enoxaparina/fondaparinux; leve → rivaroxabana ou apixabana VO.",
+     "Paciente acamado (fratura, aguardando enxerto): profilaxia com enoxaparina SC 1x/dia."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Qual exame monitora a HNF e qual monitora a varfarina?",
+    "r": "HNF: TTPa (via intrínseca). Varfarina: TP/INR (via extrínseca)."
+   },
+   {
+    "q": "Antídoto da dabigatrana?",
+    "r": "Idarucizumabe."
+   },
+   {
+    "q": "Gestante com prótese mitral metálica: esquema de anticoagulação?",
+    "r": "Enoxaparina no 1º trimestre, varfarina no 2º e enoxaparina de novo após 36 semanas."
+   },
+   {
+    "q": "Paciente em varfarina com INR 3 vai para amputação de urgência. Conduta?",
+    "r": "Suspender a varfarina, dar vitamina K e ter plasma ou complexo protrombínico disponível."
+   },
+   {
+    "q": "Mecanismo da TIH e conduta?",
+    "r": "Anticorpos IgG contra o complexo heparina-PF4 ativam plaquetas (trombose + plaquetopenia). Suspender toda heparina e usar anticoagulante não heparínico (ex.: argatroban)."
+   }
+  ]
+ },
+ "m1-04": {
+  "fonte": "Resumo manuscrito 'Hemocultura' (Larissa, T36, a partir do podcast TdC). Não há slides em texto do Prof. Marcondes para esta aula; a seção 'Base geral' é minha, sem material do professor — confira na aula.",
+  "secoes": [
+   {
+    "h": "Hemocultura (resumo da Larissa)",
+    "itens": [
+     "Objetivo: detectar bacteriemia durante a infecção.",
+     "Bacteriemia transitória (ex.: escovação, extração dentária), intermitente (abscessos, pielonefrite, pneumonia) ou persistente (prótese valvar infectada, endocardite — tudo em contato com o sangue).",
+     "Probabilidade de positivar — alta (>50%): osteomielite, discite, abscesso epidural, meningite, infecção de cateter, choque séptico. Intermediária (10–50%): sepse, pneumonia grave, pielonefrite, colangite, celulite com sinais sistêmicos. Baixa (<10%): pneumonia comum, ITU, celulite não grave, febre pós-operatória imediata.",
+     "Quanto mais grave o quadro, maior a chance de positivar. Sempre procurar o foco primário.",
+     "Febre isolada não indica hemocultura; com calafrios, a chance de positivar aumenta.",
+     "Em alguns casos (ex.: pielonefrite) pedir urocultura primeiro."
+    ]
+   },
+   {
+    "h": "Base geral (não é do professor)",
+    "itens": [
+     "Febre: elevação do ponto de ajuste hipotalâmico por pirógenos (IL-1, IL-6, TNF) via prostaglandina E2.",
+     "Sepse: disfunção orgânica ameaçadora à vida por resposta desregulada à infecção; choque séptico = vasopressor para PAM ≥ 65 + lactato > 2 apesar de volume.",
+     "Coleta: 2 pares de sítios diferentes, antes do antibiótico, com antissepsia."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Cite um exemplo de bacteriemia transitória, intermitente e persistente.",
+    "r": "Transitória: escovação ou extração dentária. Intermitente: abscesso, pielonefrite. Persistente: endocardite ou prótese valvar infectada."
+   },
+   {
+    "q": "Em quais situações a hemocultura tem alta chance de positivar?",
+    "r": "Choque séptico, infecção de cateter, meningite, osteomielite/discite, abscesso epidural (>50%)."
+   },
+   {
+    "q": "Febre isolada é indicação de hemocultura?",
+    "r": "Não. Calafrios, gravidade e suspeita de infecção endovascular aumentam a indicação."
+   }
+  ]
+ },
+ "m1-16": {
+  "fonte": "As anotações dessa aula (Prof. Marcondes) são fotos dos slides, sem texto. O conteúdo abaixo é base geral de anemias escrita por mim — NÃO é do professor; use para revisar e confira na aula.",
+  "secoes": [
+   {
+    "h": "Classificação",
+    "itens": [
+     "Anemia: Hb < 13 g/dL (homem) ou < 12 g/dL (mulher).",
+     "Pela origem: hipoproliferativa (reticulócitos baixos — produção) x hiperproliferativa (reticulócitos altos — hemólise ou sangramento agudo).",
+     "Pelo VCM: microcítica (<80 fL: ferropriva, talassemia, doença crônica, sideroblástica), normocítica (doença crônica, DRC, aguda), macrocítica (>100 fL: B12, folato, álcool, hepatopatia, hipotireoidismo)."
+    ]
+   },
+   {
+    "h": "Principais anemias",
+    "itens": [
+     "Ferropriva (a mais comum): ferritina baixa, ferro baixo, transferrina/TIBC alta, RDW alto. No adulto (homem, mulher pós-menopausa) investigar sangramento gastrointestinal.",
+     "Doença crônica (inflamatória): hepcidina alta retém o ferro; ferritina normal/alta, TIBC baixa.",
+     "Talassemias: microcitose intensa com RDW normal e eletroforese de Hb alterada (β: HbA2 aumentada).",
+     "Megaloblásticas: B12 (sintomas neurológicos, gastrite atrófica/anemia perniciosa, metformina) e folato (sem sintomas neurológicos); neutrófilos hipersegmentados.",
+     "Hemolíticas: LDH alto, bilirrubina indireta alta, haptoglobina baixa, reticulocitose. Hereditárias (esferocitose, G6PD, falciforme) ou adquiridas (autoimune — Coombs direto positivo)."
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Ferritina baixa, TIBC alta e RDW alto: qual anemia?",
+    "r": "Ferropriva."
+   },
+   {
+    "q": "Anemia macrocítica com parestesia e perda de propriocepção: qual deficiência?",
+    "r": "Vitamina B12 (ex.: anemia perniciosa); o folato não causa sintomas neurológicos."
+   },
+   {
+    "q": "Que exames sugerem hemólise?",
+    "r": "LDH e bilirrubina indireta altos, haptoglobina baixa, reticulócitos altos; Coombs direto positivo na autoimune."
+   }
+  ]
+ }
+}

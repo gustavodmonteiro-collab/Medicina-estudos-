@@ -77,6 +77,20 @@ details.panel summary h3{display:inline}
 details.panel summary::after{content:' +';color:var(--mute);font-weight:700}
 details[open].panel summary::after{content:' −'}
 @media(max-width:900px){aside{order:-1}}
+.cbtn{font:600 14px Inter,sans-serif;min-height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--c);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.cbtn[aria-expanded=true]{background:var(--c);color:#fff}
+.cont{grid-column:1/-1;background:var(--soft);border-left:4px solid var(--c);border-radius:0 10px 10px 0;padding:14px 18px;font-size:15.5px}
+.cont h4{font:700 16px Archivo,sans-serif;margin:14px 0 6px}
+.cont h4:first-child{margin-top:0}
+.cont ul{margin:0;padding-left:20px}
+.cont li{margin:3px 0;padding:0;border:0;display:list-item}
+.cont .src{color:var(--mute);font-size:13px;margin-top:12px}
+.qz{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;background:var(--bg)}
+.qz .qi{color:var(--mute);font-size:14px;font-style:italic;margin:4px 0}
+.qz .qa{margin-top:10px;padding:10px 12px;background:var(--soft);border-radius:8px}
+.qz .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qz .ok{border-color:var(--ok)}.qz .bad{border-color:var(--fc)}
+.score{font:700 15px Archivo,sans-serif}
 .extra{grid-column:3/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
 @media(max-width:600px){.les li{grid-template-columns:auto minmax(0,1fr)}.n{display:none}.les input[type=date]{grid-column:2}.extra{grid-column:1/-1}}
 .panel{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
@@ -242,6 +256,7 @@ function put(k,v){
 function drop(k){delete S[k];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(col)col.doc(k).delete().catch(()=>{})}
 const lvl=k=>{const s=get(k);return s.r?2:s.d?1:0};
 let tab=MOD[0].id,q='',fil='all';
+let CONT={},TREINOS=[];const OPEN=new Set(),SHOW=new Set();
 
 function renderMap(){
   const all=MOD.flatMap(m=>m.all),done=all.filter(l=>lvl(l.id)>0).length;
@@ -253,15 +268,42 @@ function renderMap(){
     return `<div class="mrow"><strong>${name}</strong><div class="cells" style="--n:${ls.length}">${ls.map(l=>{const v=lvl(l.id);return `<button class="cell${v==1?' d':v==2?' r':''}" style="--c:${C[l.a]}" data-cyc="${l.id}" title="${esc(l.t)}" aria-label="${esc(l.t)}: ${['a estudar','estudada','revisada'][v]}"></button>`}).join('')}</div><em>${d}/${ls.length}</em></div>`}).join('');
 }
 function renderTabs(){
-  document.getElementById('tabs').innerHTML=MOD.map(m=>`<button class="tab" role="tab" aria-selected="${m.id==tab}" data-tab="${m.id}">${m.name}</button>`).join('')+'<input id="q" type="search" placeholder="Buscar aula, professor ou material" aria-label="Buscar aula" value="'+esc(q)+'">';
+  document.getElementById('tabs').innerHTML=MOD.map(m=>`<button class="tab" role="tab" aria-selected="${m.id==tab}" data-tab="${m.id}">${m.name}</button>`).join('')+`<button class="tab" role="tab" aria-selected="${tab=='treino'}" data-tab="treino">Treino</button>`+'<input id="q" type="search" placeholder="Buscar aula, professor ou material" aria-label="Buscar aula" value="'+esc(q)+'">';
 }
 function row(l){const s=get(l.id);return `<li style="--c:${C[l.a]}">
      <span class="n">${l.a=='sm'?'S'+l.n:l.n}</span>
      <span class="chk"><button aria-pressed="${!!s.d}" data-set="${l.id}" data-f="d" title="Estudei">Est.</button><button aria-pressed="${!!s.r}" data-set="${l.id}" data-f="r" title="Revisei">Rev.</button></span>
      <span class="t"><b>${esc(l.t)}</b><small><span class="chip">${A[l.a]}</span>${esc(l.p)}</small><span class="mat">${esc(l.m||'')}</span></span>
      <input type="date" id="dt-${l.id}" data-date="${l.id}" value="${esc(s.dt||'')}" aria-label="Data da aula ${esc(l.t)}">
-     <span class="extra"><input id="nt-${l.id}" data-note="${l.id}" value="${esc(s.nt||'')}" placeholder="Anotação rápida (ex.: cai na AP1, revisar slide 12)" style="flex:1 1 220px;font-size:15px;min-height:38px" aria-label="Anotação"></span></li>`}
+     <span class="extra"><input id="nt-${l.id}" data-note="${l.id}" value="${esc(s.nt||'')}" placeholder="Anotação rápida (ex.: cai na AP1, revisar slide 12)" style="flex:1 1 220px;font-size:15px;min-height:38px" aria-label="Anotação">${CONT[l.id]?`<button class="cbtn" data-open="${l.id}" aria-expanded="${OPEN.has(l.id)}">${OPEN.has(l.id)?'Fechar conteúdo':'Ver conteúdo'}</button>`:''}</span>${CONT[l.id]&&OPEN.has(l.id)?contHtml(CONT[l.id]):''}</li>`}
+function contHtml(c){
+  let h='<div class="cont">';
+  for(const sec of c.secoes||[])h+=`<h4>${esc(sec.h)}</h4><ul>${(sec.itens||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;
+  if(c.questoes&&c.questoes.length)h+=`<h4>Para testar</h4>`+c.questoes.map((x,i)=>quizCard('c-'+c.id,i+1,x)).join('');
+  if(c.fonte)h+=`<p class="src">Fonte: ${esc(c.fonte)}</p>`;
+  return h+'</div>';
+}
+function quizCard(set,n,x){
+  const key='tq-'+set+'-'+n,st=get(key),sh=SHOW.has(key);
+  return `<div class="qz${st.v===1?' ok':st.v===0?' bad':''}"><b>${n}. ${esc(x.q)}</b>${x.img?`<p class="qi">Imagem: ${esc(x.img)}</p>`:''}
+   ${sh?`<div class="qa">${esc(x.r)}</div><div class="row"><button class="f" data-grade="${key}" data-v="1" aria-pressed="${st.v===1}">Acertei</button><button class="f" data-grade="${key}" data-v="0" aria-pressed="${st.v===0}">Errei</button></div>`
+   :`<div class="row"><button class="f" data-show="${key}">Mostrar resposta</button></div>`}</div>`;
+}
+function renderTreino(){
+  let h=`<h2>Treino</h2><p class="note">Responda de cabeça, abra a resposta e marque se acertou. O placar fica salvo.</p>`;
+  if(!TREINOS.length)h+='<p class="empty">Carregando os treinos…</p>';
+  for(const t of TREINOS){
+    const done=t.questoes.filter((x,i)=>get('tq-'+t.id+'-'+(i+1)).v!==undefined).length,ok=t.questoes.filter((x,i)=>get('tq-'+t.id+'-'+(i+1)).v===1).length;
+    h+=`<div class="grp">${esc(t.titulo)}<span class="score">${ok}/${t.questoes.length} acertos${done?` · ${done} respondidas`:''}</span></div><p class="note">${esc(t.aviso||'')} ${esc(t.fonte||'')}</p>`;
+    h+=t.questoes.map((x,i)=>quizCard(t.id,i+1,x)).join('');
+    h+=`<div class="row" style="display:flex;margin:8px 0 24px"><button class="btn ghost" data-reset="${esc(t.id)}">Zerar placar deste treino</button></div>`;
+  }
+  document.getElementById('list').innerHTML=h;
+  document.getElementById('pvT').textContent='Provas antigas e treinos';
+  document.getElementById('pv').innerHTML=MOD.flatMap(m=>m.pv.slice(0,2).map(([t,d,u])=>`<li><a href="${u}">${esc(t)}</a><span>${esc(d)}</span></li>`)).join('');
+}
 function renderList(){
+  if(tab=='treino')return renderTreino();
   const m=MOD.find(x=>x.id==tab),f=q.trim().toLowerCase();
   const areas=[...new Set(m.all.map(l=>l.a))];
   if(fil!='all'&&!areas.includes(fil))fil='all';
@@ -291,6 +333,10 @@ function setSync(t){document.getElementById('sync').textContent=t}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.fil){fil=b.dataset.fil;renderList();return}
+  if(b.dataset.open){const k=b.dataset.open;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);renderList();return}
+  if(b.dataset.show){SHOW.add(b.dataset.show);renderList();return}
+  if(b.dataset.grade){put(b.dataset.grade,{v:+b.dataset.v});renderList();return}
+  if(b.dataset.reset){Object.keys(S).filter(k=>k.startsWith('tq-'+b.dataset.reset+'-')).forEach(drop);[...SHOW].filter(k=>k.startsWith('tq-'+b.dataset.reset+'-')).forEach(k=>SHOW.delete(k));renderList();return}
   if(b.dataset.tab){tab=b.dataset.tab;fil='all';location.hash=tab;renderTabs();renderList();return}
   if(b.dataset.cyc){const k=b.dataset.cyc,v=(lvl(k)+1)%3;put(k,{d:v>0,r:v==2});renderMap();renderList();return}
   if(b.dataset.set){const k=b.dataset.set,f=b.dataset.f,s=get(k);const on=!s[f];put(k,f=='r'?{r:on,d:on||s.d}:{d:on,r:on?s.r:false});renderMap();renderList();return}
@@ -307,9 +353,11 @@ document.getElementById('addExam').addEventListener('submit',e=>{
   e.preventDefault();const n=document.getElementById('exName'),d=document.getElementById('exDate');
   if(!n.value.trim()||!d.value)return;put('exam-'+Date.now(),{name:n.value.trim(),date:d.value});n.value='';d.value='';renderExams();
 });
-function fromHash(){const h=location.hash.slice(1);if(MOD.some(m=>m.id==h)){tab=h;renderTabs();renderList()}}
+function fromHash(){const h=location.hash.slice(1);if(h=='treino'||MOD.some(m=>m.id==h)){tab=h;renderTabs();renderList()}}
 window.addEventListener('hashchange',fromHash);
 renderTabs();render();fromHash();
+fetch('conteudo/aulas.json').then(r=>r.ok?r.json():{}).then(j=>{CONT=j&&typeof j=='object'?j:{};for(const k in CONT)CONT[k].id=k;renderList()}).catch(()=>{});
+fetch('conteudo/treinos.json').then(r=>r.ok?r.json():[]).then(j=>{TREINOS=Array.isArray(j)?j.filter(t=>t&&t.id&&Array.isArray(t.questoes)):[];if(tab=='treino')renderList()}).catch(()=>{});
 
 (async()=>{
   if(!window.claude?.use)return;
