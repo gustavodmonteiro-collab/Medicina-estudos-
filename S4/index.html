@@ -130,6 +130,11 @@ form.add{display:grid;gap:8px;margin-top:12px}
 .sync{font-size:13px;color:var(--mute);margin-top:10px}
 footer{color:var(--mute);font-size:13.5px}
 @media(prefers-reduced-motion:no-preference){.cell{transition:background .25s}}
+#deco{position:absolute;inset:0 0 auto 0;height:100%;overflow:hidden;pointer-events:none;z-index:0}
+#deco img{position:absolute;height:auto;user-select:none;filter:saturate(1.15)}
+body{position:relative}body>*:not(#deco){position:relative;z-index:1}.tabs{z-index:6!important;position:sticky!important}
+.frame,.top .wrap,.panel,.sec,.band[style] .wrap{background:rgba(13,13,16,.76)}
+.cont,.qz{background:rgba(9,9,11,.9)}
 </style>
 
 </head>
@@ -401,6 +406,16 @@ fetch('conteudo/treinos.json').then(r=>r.ok?r.json():[]).then(j=>{TREINOS=Array.
   }catch(e){}
 })();
 }
+
+/* decoração: cérebros espalhados ao acaso a cada abertura */
+(()=>{const imgs=['lateral','homunculo','coronal','limbico','sagital'],L=document.createElement('div');L.id='deco';L.setAttribute('aria-hidden','true');document.body.prepend(L);
+let filled=0,side=Math.random()<.5,bag=[];const pick=()=>{if(!bag.length)bag=imgs.slice().sort(()=>Math.random()-.5);return bag.pop()};
+const fill=()=>{const H=document.body.scrollHeight,W=document.documentElement.clientWidth,mob=W<700;
+while(filled<H-150){const im=new Image(),w=Math.round((mob?120:180)+Math.random()*(mob?70:150));im.src='deco/'+pick()+'.webp';im.alt='';im.width=w;im.decoding='async';
+const mid=Math.random()<.3;const x=mid?(W*.25+Math.random()*(W*.5-w)):side?(-w*.3+Math.random()*w*.35):(W-w*.7-Math.random()*w*.35);if(!mid)side=!side;
+im.style.cssText='left:'+Math.round(x)+'px;top:'+Math.round(filled+Math.random()*120)+'px;transform:rotate('+(Math.random()*24-12).toFixed(1)+'deg);opacity:'+(.5+Math.random()*.3).toFixed(2);
+L.appendChild(im);filled+=(mob?260:330)+Math.random()*160}};
+fill();new ResizeObserver(fill).observe(document.body)})();
 </script>
 </body>
 </html>
