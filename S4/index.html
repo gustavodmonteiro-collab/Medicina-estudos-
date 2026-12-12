@@ -135,6 +135,28 @@ footer{color:var(--mute);font-size:13.5px}
 body{position:relative}body>*:not(#deco){position:relative;z-index:1}.tabs{z-index:6!important;position:sticky!important}
 .frame,.top .wrap,.panel,.sec,.band[style] .wrap{background:rgba(13,13,16,.76)}
 .cont,.qz{background:rgba(9,9,11,.9)}
+.snd-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0}
+.snd-bar label{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px}.snd-bar input[type=range]{min-height:0;padding:0;accent-color:var(--dp)}
+.snd-now{font-size:14px;color:var(--mute)}
+.snd-cv{display:block;width:100%;height:90px;border:1.5px solid var(--frame);border-radius:4px;background:#050506;margin:6px 0 4px}
+.snd-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.snd-big{font:700 17px Kalam,cursive;min-height:64px;border-radius:12px;border:2px solid var(--c);color:var(--c);background:transparent;cursor:pointer;padding:6px}
+.snd-big:nth-child(1){--c:var(--pu)}.snd-big:nth-child(2){--c:var(--afp)}.snd-big:nth-child(3){--c:var(--dp)}.snd-big:nth-child(4){--c:var(--or)}.snd-big:nth-child(5){--c:var(--fc)}
+.snd-big:active{background:var(--c);color:#060607}
+@media(max-width:600px){.snd-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.snd-tbl{display:grid;gap:8px;margin-bottom:8px}.snd-tbl div{border-left:3px solid var(--dp);padding:4px 10px;font-size:14px}
+.snd-tbl b{display:block;color:var(--dp);font-family:Kalam,cursive;font-size:17px}.snd-tbl span{display:block}.snd-tbl em{display:block;color:var(--mute);font-style:normal;font-size:13px}
+.snd-tbl div:nth-child(2){border-color:var(--afp)}.snd-tbl div:nth-child(2) b{color:var(--afp)}.snd-tbl div:nth-child(3){border-color:var(--pu)}.snd-tbl div:nth-child(3) b{color:var(--pu)}.snd-tbl div:nth-child(4){border-color:var(--or)}.snd-tbl div:nth-child(4) b{color:var(--or)}.snd-tbl div:nth-child(5){border-color:var(--fc)}.snd-tbl div:nth-child(5) b{color:var(--fc)}
+.snd-body{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:600px){.snd-body{grid-template-columns:minmax(0,1fr)}.snd-body svg{max-width:300px;margin:0 auto}}
+.snd-body svg{width:100%;height:auto;display:block}
+.reg{fill:rgba(74,168,255,.12);stroke:rgba(255,255,255,.4);stroke-width:1;cursor:pointer;transition:fill .15s}
+.reg:hover,.reg:focus{fill:rgba(255,210,63,.3);outline:none}.reg.on{fill:rgba(63,224,139,.45);stroke:#3fe08b}
+.snd-body .rl{fill:#f1f1f3;font:600 10px Inter,sans-serif;text-anchor:middle;pointer-events:none;opacity:.85}.snd-body .rs{fill:var(--dp);font:700 16px Kalam,cursive;text-anchor:middle}
+.snd-res h3{font-size:22px;margin:6px 0}
+.snd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.snd-card{border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;background:rgba(9,9,11,.9)}
+.snd-card .cbtn{white-space:normal;text-align:left;min-height:40px}.snd-card p{margin:8px 0 0;font-size:13.5px;color:#cfcfd6}
 </style>
 
 </head>
@@ -178,6 +200,7 @@ body{position:relative}body>*:not(#deco){position:relative;z-index:1}.tabs{z-ind
 
 <footer class="band"><div class="wrap">Aulas e professores tirados do material de turmas anteriores (2024.1/2025.1); a ordem pode mudar. Preencha as datas quando o cronograma oficial sair.</div></footer>
 
+<script src="sons.js"></script>
 <script>
 {
 const C={fc:'var(--fc)',afp:'var(--afp)',sm:'var(--sm)',dp:'var(--dp)'};
@@ -292,7 +315,7 @@ function renderMap(){
     return `<div class="mrow"><strong>${name}</strong><div class="cells" style="--n:${ls.length}">${ls.map(l=>{const v=lvl(l.id);return `<button class="cell${v==1?' d':v==2?' r':''}" style="--c:${C[l.a]}" data-cyc="${l.id}" title="${esc(l.t)}" aria-label="${esc(l.t)}: ${['a estudar','estudada','revisada'][v]}"></button>`}).join('')}</div><em>${d}/${ls.length}</em></div>`}).join('');
 }
 function renderTabs(){
-  document.getElementById('tabs').innerHTML=MOD.map(m=>`<button class="tab" role="tab" aria-selected="${m.id==tab}" data-tab="${m.id}">${m.name}</button>`).join('')+`<button class="tab" role="tab" aria-selected="${tab=='treino'}" data-tab="treino">Treino</button>`+'<input id="q" type="search" placeholder="Buscar aula, professor ou material" aria-label="Buscar aula" value="'+esc(q)+'">';
+  document.getElementById('tabs').innerHTML=MOD.map(m=>`<button class="tab" role="tab" aria-selected="${m.id==tab}" data-tab="${m.id}">${m.name}</button>`).join('')+`<button class="tab" role="tab" aria-selected="${tab=='treino'}" data-tab="treino">Treino</button><button class="tab" role="tab" aria-selected="${tab=='sons'}" data-tab="sons">Sons 🔊</button>`+'<input id="q" type="search" placeholder="Buscar aula, professor ou material" aria-label="Buscar aula" value="'+esc(q)+'">';
 }
 function row(l){const s=get(l.id);return `<li style="--c:${C[l.a]}">
      <span class="n">${l.a=='sm'?'S'+l.n:l.n}</span>
@@ -326,7 +349,15 @@ function renderTreino(){
   document.getElementById('pvT').textContent='Provas antigas e treinos';
   document.getElementById('pv').innerHTML=MOD.flatMap(m=>m.pv.slice(0,2).map(([t,d,u])=>`<li><a href="${u}">${esc(t)}</a><span>${esc(d)}</span></li>`)).join('');
 }
+function renderSons(){
+  const el=document.getElementById('list');
+  if(window.SONS)SONS.render(el);else el.innerHTML='<p class="empty">Carregando o simulador…</p>';
+  document.getElementById('pvT').textContent='Dicas de ausculta';
+  document.getElementById('pv').innerHTML=[['Use fone de ouvido','Os sons cardíacos são graves (25–150 Hz); alto-falante de celular quase não reproduz.'],['Diafragma x campânula','Diafragma: sons agudos (B1, B2, sopros de regurgitação, sibilos). Campânula, encostada de leve: sons graves (B3, B4, ruflar da estenose mitral).'],['Focos cardíacos','Aórtico (2º EIC D), pulmonar (2º EIC E), tricúspide (borda esternal E baixa), mitral (5º EIC E, linha hemiclavicular).'],['Percussão','Dedo plexímetro bem apoiado, golpe de punho (não de cotovelo), dois golpes rápidos, compare lados simétricos.'],['Do grave ao agudo','Hipersonoro → claro pulmonar → timpânico → submaciço → maciço.']].map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
+}
 function renderList(){
+  if(tab!='sons'&&window.SONS)SONS.stop();
+  if(tab=='sons')return renderSons();
   if(tab=='treino')return renderTreino();
   const m=MOD.find(x=>x.id==tab),f=q.trim().toLowerCase();
   const areas=[...new Set(m.all.map(l=>l.a))];
@@ -377,7 +408,7 @@ document.getElementById('addExam').addEventListener('submit',e=>{
   e.preventDefault();const n=document.getElementById('exName'),d=document.getElementById('exDate');
   if(!n.value.trim()||!d.value)return;put('exam-'+Date.now(),{name:n.value.trim(),date:d.value});n.value='';d.value='';renderExams();
 });
-function fromHash(){const h=location.hash.slice(1);if(h=='treino'||MOD.some(m=>m.id==h)){tab=h;renderTabs();renderList()}}
+function fromHash(){const h=location.hash.slice(1);if(h=='treino'||h=='sons'||MOD.some(m=>m.id==h)){tab=h;renderTabs();renderList()}}
 window.addEventListener('hashchange',fromHash);
 renderTabs();render();fromHash();
 fetch('conteudo/aulas.json').then(r=>r.ok?r.json():{}).then(j=>{CONT=j&&typeof j=='object'?j:{};for(const k in CONT)CONT[k].id=k;renderList()}).catch(()=>{});
