@@ -1,0 +1,110 @@
+[
+ {
+  "titulo": "Slide Test 1 — Prof. Geison (QuickSemio)",
+  "fonte": "Slide Teste Geison 1-1.pdf (Notion S4, Semiologia M1). Prints de 18 questões de resposta curta; as imagens originais não foram copiadas.",
+  "aviso": "Gabarito escrito por Claude a partir dos livros de semiologia, não do professor. Onde a resposta depende da imagem, está marcado 'confira na imagem'.",
+  "questoes": [
+   {
+    "n": 1,
+    "img": "Pé com estímulo na planta (setas no hálux)",
+    "q": "Que sinal é esse? Qual é o seu significado semiológico?",
+    "r": "Sinal de Babinski: extensão do hálux (com abertura em leque dos dedos) ao estímulo da borda lateral da planta. Indica lesão do trato corticoespinhal (1º neurônio motor)."
+   },
+   {
+    "n": 2,
+    "img": "Examinador percutindo o cotovelo do paciente sentado, braço semifletido",
+    "q": "Que raiz(es) nervosa(s) está(ão) sendo testada(s)?",
+    "r": "Se for o reflexo bicipital (martelo sobre o tendão do bíceps, na fossa cubital): C5–C6. Se for o tricipital (tendão acima do olécrano): C6–C8, principalmente C7. Confira na imagem onde o martelo bate."
+   },
+   {
+    "n": 3,
+    "img": "Paciente em pé com a examinadora logo atrás",
+    "q": "Que tipo de marcha está sendo testado na imagem? Com que objetivo?",
+    "r": "Provavelmente a marcha em tandem (pé ante pé), com a examinadora atrás para proteger contra queda. Avalia o equilíbrio dinâmico, sensível a ataxia cerebelar e a déficit proprioceptivo. Confira na imagem."
+   },
+   {
+    "n": 4,
+    "q": "Na aferição da pressão arterial de um paciente com batimentos audíveis até 0 mmHg, que som de Korotkoff determina a PA diastólica?",
+    "r": "O 4º som de Korotkoff (abafamento). Quando os sons não desaparecem (fase V em 0), usa-se a fase IV."
+   },
+   {
+    "n": 5,
+    "q": "Num paciente com valvopatia cardíaca apresentando pulso tardus e parvus, que tipo de sopro será auscultado no seu precórdio?",
+    "r": "Sopro sistólico ejetivo (em diamante, crescendo-decrescendo) no foco aórtico, irradiando para as carótidas: estenose aórtica. Atenção: não é diastólico."
+   },
+   {
+    "n": 6,
+    "img": "Abdome com veias superficiais dilatadas ao redor do umbigo",
+    "q": "Paciente apresenta o sinal ilustrado na imagem. Que síndrome ele apresenta?",
+    "r": "Circulação colateral tipo cabeça de medusa: síndrome de hipertensão portal."
+   },
+   {
+    "n": 7,
+    "img": "Examinador elevando passivamente o braço do paciente, com o ombro estabilizado",
+    "q": "Que teste é ilustrado na imagem? Qual é o seu significado semiológico?",
+    "r": "Teste de Neer (elevação passiva do braço em rotação interna). Dor indica síndrome do impacto subacromial / lesão do manguito rotador (principalmente supraespinhal)."
+   },
+   {
+    "n": 8,
+    "img": "Mão com dedos pálidos e arroxeados",
+    "q": "Paciente queixa-se de disfagia, associada a microstomia e ao sinal ilustrado na imagem. Apenas com base nesses dados, qual é a principal hipótese diagnóstica?",
+    "r": "Esclerose sistêmica (esclerodermia). O sinal é o fenômeno de Raynaud; disfagia por dismotilidade esofágica e microstomia completam o quadro."
+   },
+   {
+    "n": 9,
+    "img": "Tórax masculino em perfil",
+    "q": "A imagem ilustra um tórax típico. Como ele é denominado?",
+    "r": "Pectus excavatum (tórax de sapateiro) se o esterno está afundado; pectus carinatum (tórax de pombo) se o esterno se projeta para frente. Confira na imagem."
+   },
+   {
+    "n": 10,
+    "q": "Homem fuma 36 cigarros por dia por 5 anos. Qual é a carga tabágica do paciente?",
+    "r": "9 maços-ano: 36 ÷ 20 = 1,8 maço por dia × 5 anos."
+   },
+   {
+    "n": 11,
+    "q": "Paciente apresenta ângulo de Charpy de cerca de 70 graus. Qual é o biotipo do paciente?",
+    "r": "Longilíneo (ângulo agudo, menor que 90°). Normolíneo ≈ 90°; brevilíneo, maior que 90°."
+   },
+   {
+    "n": 12,
+    "q": "Homem de 62 anos, tem perda de peso importante associada a disfagia rapidamente progressiva. Apenas com base nesses dados, qual é a principal hipótese diagnóstica?",
+    "r": "Câncer de esôfago. Disfagia progressiva (primeiro para sólidos, depois líquidos) com emagrecimento em idoso. Acalásia costuma ter evolução longa e disfagia para sólidos e líquidos desde o início."
+   },
+   {
+    "n": 13,
+    "q": "Paciente apresenta sopro de Austin Flint. Qual é o significado semiológico desse sinal?",
+    "r": "Insuficiência aórtica importante: ruflar diastólico no foco mitral causado pelo jato regurgitante que limita a abertura da valva mitral (estenose mitral funcional)."
+   },
+   {
+    "n": 14,
+    "img": "Paciente tentando fechar os olhos com força; um lado não fecha completamente",
+    "q": "Que nervo craniano está lesado?",
+    "r": "Nervo facial (VII par): paralisia facial periférica, com fraqueza do orbicular do olho do lado afetado."
+   },
+   {
+    "n": 15,
+    "q": "Paciente apresenta sopro diastólico em ruflar no foco mitral e ritmo cardíaco irregularmente irregular. Qual é a causa desse ritmo alterado?",
+    "r": "Fibrilação atrial, complicação frequente da estenose mitral pelo aumento do átrio esquerdo."
+   },
+   {
+    "n": 16,
+    "q": "Paciente apresenta dispneia quando aperta o passo ou quando sobe escadas. Qual é a classificação dessa dispneia segundo o Medical Research Council?",
+    "r": "MRC grau 2 (na escala modificada, mMRC 1): falta de ar ao apressar o passo no plano ou ao subir ladeira leve."
+   },
+   {
+    "n": 17,
+    "img": "Paciente deitado com quadril em flexão, abdução e rotação externa, examinador pressionando joelho e pelve",
+    "q": "Durante o teste ilustrado, o paciente refere dor na articulação coxofemoral à esquerda. Qual é a principal hipótese diagnóstica?",
+    "r": "Teste de Patrick (FABERE). Dor na região inguinal / coxofemoral sugere doença da articulação do quadril, como osteoartrose coxofemoral. Dor na região sacroilíaca sugeriria sacroiliíte."
+   },
+   {
+    "n": 18,
+    "img": "Olhos em três posições do olhar: um olho não se desloca para fora",
+    "q": "Que nervo craniano está lesado?",
+    "r": "Nervo abducente (VI par): o olho afetado não faz abdução (paralisia do reto lateral)."
+   }
+  ],
+  "id": "geison-st1"
+ }
+]
