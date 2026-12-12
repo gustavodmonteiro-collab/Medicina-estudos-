@@ -1,7 +1,8 @@
 import { getDownloads } from './cloud';
 import exemplos from './data/exemplos.json';
 import { db, saveImport } from './db';
-import { parseImport } from './lib/importer';
+import { contentId, parseImport } from './lib/importer';
+import type { Question } from './types';
 
 export async function carregarExemplos() {
   const topics = await db.topics.toArray();
@@ -15,7 +16,10 @@ export { TOTAL_OFICIAIS } from './data/oficial';
 export async function carregarBancoOficial() {
   const [{ default: banco }, topics] = await Promise.all([import('./data/enare-oficial.json'), db.topics.toArray()]);
   const r = parseImport(JSON.stringify(banco), 'enare-oficial.json', topics);
-  return saveImport(r.questions, r.newTopics);
+  // Versões antigas do banco usavam id derivado do texto: migra o histórico para o id fixo.
+  const migrar = new Map(r.questions.map((q) => [q.id, contentId(q.enunciado, q.alternativas)]));
+  const orfa = (q: Question) => (q.instituicao === 'ENARE' || q.instituicao === 'ENAMED') && !/^(enare|enamed)-\d{4}-\d{3}$/.test(q.id);
+  return saveImport(r.questions, r.newTopics, undefined, { migrar, orfa });
 }
 
 /**

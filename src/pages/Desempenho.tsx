@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { AREA_IDS, AREAS } from '../data/taxonomy';
-import { pct, useNow, useStudyData } from '../hooks';
+import { pct, useNow, useStudyData, type StudyData } from '../hooks';
 import { rankTopics } from '../lib/priority';
 import { startOfDay } from '../lib/today';
 import type { TipoErro } from '../types';
@@ -10,6 +10,44 @@ const ERRO_LABEL: Record<TipoErro, string> = {
   leitura: 'Leitura / distração',
   'duvida-entre-duas': 'Dúvida entre duas',
 };
+
+/** O que mais cai: temas mais frequentes nas provas oficiais, por área. */
+function RaioX({ data }: { data: StudyData }) {
+  const porArea = useMemo(() => {
+    const oficiais = data.questions.filter((q) => (q.instituicao === 'ENARE' || q.instituicao === 'ENAMED') && !q.anulada);
+    return AREA_IDS.map((area) => {
+      const xs = oficiais.filter((q) => q.area === area);
+      const c = new Map<string, number>();
+      for (const q of xs) c.set(q.topicId, (c.get(q.topicId) ?? 0) + 1);
+      const temas = [...c.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+      return { area, n: xs.length, temas };
+    }).filter((a) => a.n > 0);
+  }, [data]);
+  if (porArea.length === 0) return null;
+  return (
+    <section className="card">
+      <h2>Raio-X: o que mais cai</h2>
+      <p className="muted small">
+        Temas mais frequentes nas provas oficiais carregadas (ENARE 2020–2024 e ENAMED 2025–2026). A fila usa essa incidência
+        real, com peso maior para o ENAMED, o formato atual do acesso direto.
+      </p>
+      {porArea.map((a) => (
+        <div key={a.area} className="raiox-area">
+          <h3>{AREAS[a.area]} <span className="muted small">· {a.n} questões</span></h3>
+          <ul className="raiox">
+            {a.temas.map(([id, n]) => (
+              <li key={id}>
+                <span>{data.topicById.get(id)?.nome ?? id}</span>
+                <div className="bar inline"><span style={{ width: `${(n / a.temas[0][1]) * 100}%` }} /></div>
+                <span className="muted small">{Math.round((n / a.n) * 100)}%</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  );
+}
 
 export default function Desempenho() {
   const data = useStudyData();
@@ -29,11 +67,14 @@ export default function Desempenho() {
       const doDia = attempts.filter((a) => a.em >= ini && a.em < ini + 86_400_000);
       return { ini, n: doDia.length, ok: doDia.filter((a) => a.correta).length };
     });
+    // Sequência de dias seguidos com estudo (hoje ainda pode estudar, então não quebra).
+    const diasComEstudo = new Set(attempts.map((a) => startOfDay(new Date(a.em))));
     let streak = 0;
-    for (let i = dias.length - 1; i >= 0; i--) {
-      if (dias[i].n > 0) streak++;
-      else if (i === dias.length - 1) continue; // hoje ainda pode estudar
-      else break;
+    let d = startOfDay(now);
+    if (!diasComEstudo.has(d)) d = startOfDay(new Date(d - 12 * 3_600_000));
+    while (diasComEstudo.has(d)) {
+      streak++;
+      d = startOfDay(new Date(d - 12 * 3_600_000));
     }
 
     const porArea = AREA_IDS.map((area) => {
@@ -50,7 +91,7 @@ export default function Desempenho() {
 
     return {
       total, acertos, ult7, dias, streak, porArea, porErro, nErros: erros.length, tempoMedio,
-      ranking: rankTopics(data.topics, data.attempts, data.cards, data.settings, now),
+      ranking: rankTopics(data.topics, data.attempts, data.cards, data.settings, now, data.questions),
     };
   }, [data, now]);
 
@@ -60,6 +101,7 @@ export default function Desempenho() {
       <>
         <header className="page-head"><h1>Desempenho</h1></header>
         <p className="card muted">Resolva algumas questões e suas estatísticas aparecem aqui.</p>
+        <RaioX data={data} />
       </>
     );
 
@@ -144,6 +186,8 @@ export default function Desempenho() {
         </table>
         <p className="muted small">Acerto considera as últimas 30 tentativas de cada tema. Retenção = chance estimada (FSRS) de lembrar hoje.</p>
       </section>
+
+      <RaioX data={data} />
     </>
   );
 }

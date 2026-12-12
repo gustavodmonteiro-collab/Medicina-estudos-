@@ -1,4 +1,5 @@
 import Dexie, { type DexieOptions, type EntityTable } from 'dexie';
+import type { Card } from 'ts-fsrs';
 import { DEFAULT_TOPICS } from './data/taxonomy';
 import { newCard, review, reviveCard } from './lib/srs';
 import { bucketOf, dayKey } from './lib/syncKeys';
@@ -101,13 +102,20 @@ export interface Resposta {
   now?: Date;
 }
 
+export interface Registro extends ReviewCard {
+  attemptId: number;
+  /** Estado FSRS antes desta resposta (para reavaliar se a confiança mudar). */
+  base: Card;
+  em: number;
+}
+
 /** Registra a tentativa e reagenda a questão no FSRS. */
-export async function recordAnswer(r: Resposta, d: StudyDB = db): Promise<ReviewCard> {
+export async function recordAnswer(r: Resposta, d: StudyDB = db): Promise<Registro> {
   const now = r.now ?? new Date();
   const correta = r.marcada === r.question.gabarito;
   const settings = await getSettings(d);
   const rc = await d.transaction('rw', d.attempts, d.cards, async () => {
-    await d.attempts.add({
+    const attemptId = await d.attempts.add({
       questionId: r.question.id,
       topicId: r.question.topicId,
       area: r.question.area,
@@ -126,21 +134,96 @@ export async function recordAnswer(r: Resposta, d: StudyDB = db): Promise<Review
       card: review(base, correta, r.confianca, now, settings.retencaoAlvo),
     };
     await d.cards.put(card);
-    return card;
+    return { ...card, attemptId: attemptId as number, base, em: now.getTime() };
   });
   emit({ kind: 'answer', day: dayKey(now.getTime()), bucket: bucketOf(r.question.id) });
   return rc;
 }
 
-/** Salva questões importadas. Questões já existentes (mesmo id) são atualizadas, sem perder o histórico. */
-export async function saveImport(questions: Question[], newTopics: Topic[], d: StudyDB = db) {
-  const r = await d.transaction('rw', d.questions, d.topics, async () => {
-    const existentes = new Set((await d.questions.bulkGet(questions.map((q) => q.id))).filter(Boolean).map((q) => q!.id));
+/**
+ * Completa uma resposta já salva com a confiança (acerto) ou o tipo de erro.
+ * A resposta é gravada assim que o gabarito aparece, para não se perder se
+ * você sair da tela; este passo só refina o agendamento.
+ */
+export async function refineAnswer(reg: Registro, extra: { confianca?: Confianca; tipoErro?: TipoErro }, d: StudyDB = db): Promise<void> {
+  const settings = await getSettings(d);
+  await d.transaction('rw', d.attempts, d.cards, async () => {
+    const a = await d.attempts.get(reg.attemptId);
+    if (!a) return;
+    await d.attempts.update(reg.attemptId, a.correta ? { confianca: extra.confianca } : { tipoErro: extra.tipoErro });
+    if (a.correta && extra.confianca) {
+      const card = review(reviveCard(reg.base), true, extra.confianca, new Date(reg.em), settings.retencaoAlvo);
+      await d.cards.put({ questionId: reg.questionId, topicId: reg.topicId, card });
+    }
+  });
+  emit({ kind: 'answer', day: dayKey(reg.em), bucket: bucketOf(reg.questionId) });
+}
+
+export interface SaveImportOptions {
+  /** Ids antigos a migrar: novoId → idAntigo. O histórico do antigo passa para o novo. */
+  migrar?: Map<string, string>;
+  /** Questões antigas que podem ser removidas se nunca foram respondidas. */
+  orfa?: (q: Question) => boolean;
+}
+
+/**
+ * Salva questões importadas. Questões já existentes (mesmo id) são atualizadas
+ * sem perder o histórico; se o tema mudou, o histórico acompanha o novo tema.
+ */
+export async function saveImport(questions: Question[], newTopics: Topic[], d: StudyDB = db, opts: SaveImportOptions = {}) {
+  let mexeuHistorico = false;
+  const r = await d.transaction('rw', [d.questions, d.topics, d.attempts, d.cards], async () => {
+    const ids = questions.map((q) => q.id);
+    const antes = new Map((await d.questions.bulkGet(ids)).filter((q): q is Question => !!q).map((q) => [q.id, q]));
+    let migradas = 0;
+
+    for (const q of questions) {
+      const velho = antes.get(q.id);
+      if (velho) {
+        q.criadaEm = velho.criadaEm;
+        if (velho.anulada && q.anulada === undefined) q.anulada = true; // respeita "anulada" marcada à mão
+        if (velho.topicId !== q.topicId || velho.area !== q.area) {
+          await d.attempts.where('questionId').equals(q.id).modify({ topicId: q.topicId, area: q.area });
+          await d.cards.where('questionId').equals(q.id).modify({ topicId: q.topicId });
+          mexeuHistorico = true;
+        }
+        continue;
+      }
+      const idAntigo = opts.migrar?.get(q.id);
+      const antigo = idAntigo && idAntigo !== q.id ? await d.questions.get(idAntigo) : undefined;
+      if (antigo) {
+        q.criadaEm = antigo.criadaEm;
+        if (antigo.anulada) q.anulada = true;
+        await d.attempts.where('questionId').equals(antigo.id).modify({ questionId: q.id, topicId: q.topicId, area: q.area });
+        const card = await d.cards.get(antigo.id);
+        if (card) {
+          await d.cards.delete(antigo.id);
+          await d.cards.put({ ...card, questionId: q.id, topicId: q.topicId });
+        }
+        await d.questions.delete(antigo.id);
+        migradas++;
+        mexeuHistorico = true;
+      }
+    }
+
+    let removidas = 0;
+    if (opts.orfa) {
+      const novos = new Set(ids);
+      const candidatas = (await d.questions.toArray()).filter((q) => !novos.has(q.id) && opts.orfa!(q));
+      for (const q of candidatas) {
+        if ((await d.attempts.where('questionId').equals(q.id).count()) === 0) {
+          await d.questions.delete(q.id);
+          await d.cards.delete(q.id);
+          removidas++;
+        }
+      }
+    }
+
     if (newTopics.length) await d.topics.bulkPut(newTopics);
     await d.questions.bulkPut(questions);
-    return { novas: questions.length - existentes.size, atualizadas: existentes.size };
+    return { novas: questions.length - antes.size - migradas, atualizadas: antes.size + migradas, removidas };
   });
-  emit({ kind: 'questions' });
+  emit(mexeuHistorico ? { kind: 'all' } : { kind: 'questions' });
   return r;
 }
 

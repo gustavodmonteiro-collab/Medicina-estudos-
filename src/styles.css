@@ -271,6 +271,7 @@ label.btn { flex-direction: row; }
 }
 .bottom-nav a {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -279,8 +280,9 @@ label.btn { flex-direction: row; }
   justify-content: center;
   color: var(--muted);
   text-decoration: none;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   border-radius: 10px;
+  white-space: nowrap;
 }
 .bottom-nav a span { font-size: 1.2rem; line-height: 1; }
 .bottom-nav a.active { color: var(--primary); font-weight: 700; }
@@ -306,3 +308,23 @@ label.btn { flex-direction: row; }
 }
 .row.tight { margin-top: 0; }
 .btn.danger-solid { background: var(--nok); border-color: var(--nok); color: var(--on-warn); }
+
+/* Raio-X */
+.raiox-area h3 { font-size: 0.95rem; margin: 14px 0 6px; }
+.raiox { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.raiox li { display: grid; grid-template-columns: 1fr 70px 38px; gap: 8px; align-items: center; font-size: 0.9rem; }
+.raiox .bar.inline { width: 100%; margin: 0; }
+
+/* Simulado */
+.simu-clock { font-variant-numeric: tabular-nums; font-weight: 700; }
+.simu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }
+.simu-cell {
+  min-height: 40px; border-radius: 8px; border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 0.85rem; cursor: pointer;
+}
+.simu-cell.feita { background: var(--primary-soft); border-color: var(--primary); }
+.simu-cell.depois { border-color: var(--warn); border-width: 2.5px; }
+.simu-cell.atual { outline: 2px solid var(--text); outline-offset: 1px; }
+.btn.depois-on { border-color: var(--warn); color: var(--warn); }
+.check { flex-direction: row !important; align-items: center; gap: 10px !important; font-weight: 400 !important; }
+.check input { width: 22px; height: 22px; min-height: 0; }

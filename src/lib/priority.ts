@@ -1,4 +1,4 @@
-import type { AreaId, Attempt, ReviewCard, Settings, Topic } from '../types';
+import type { AreaId, Attempt, Question, ReviewCard, Settings, Topic } from '../types';
 import { retrievability } from './srs';
 
 /**
@@ -23,7 +23,28 @@ import { retrievability } from './srs';
 export const PRIORITY_CONFIG = {
   piso: 0.2,
   janela: 30,
+  /** Quanto a incidência real das provas oficiais pesa contra a estimativa inicial (0–1). */
+  pesoRaioX: 0.6,
+  /** Mínimo de questões oficiais numa área para confiar na incidência real. */
+  minRaioX: 30,
 };
+
+/** Instituições cujas provas definem a incidência real ("raio-X"). */
+const OFICIAIS: Record<string, number> = { ENAMED: 2, ENARE: 1 }; // ENAMED pesa mais: é o formato atual do acesso direto
+
+/**
+ * Raio-X das provas: quantas questões oficiais caíram por tema (ENAMED com
+ * peso maior, por ser o formato usado pelo ENARE desde 2025/26).
+ */
+export function raioX(questions: Question[]): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const q of questions) {
+    const w = OFICIAIS[q.instituicao];
+    if (!w || q.anulada) continue;
+    out.set(q.topicId, (out.get(q.topicId) ?? 0) + w);
+  }
+  return out;
+}
 
 export interface TopicStats {
   topicId: string;
@@ -44,14 +65,23 @@ export interface TopicPriority extends TopicStats {
   prioridade: number;
 }
 
-export function incidencias(topics: Topic[], pesoAreas: Record<AreaId, number>): Map<string, number> {
+export function incidencias(topics: Topic[], pesoAreas: Record<AreaId, number>, observadas?: Map<string, number>): Map<string, number> {
   const somaAreas = Object.values(pesoAreas).reduce((a, b) => a + b, 0) || 1;
   const somaPorArea = new Map<AreaId, number>();
-  for (const t of topics) somaPorArea.set(t.area, (somaPorArea.get(t.area) ?? 0) + t.peso);
+  const obsPorArea = new Map<AreaId, number>();
+  for (const t of topics) {
+    somaPorArea.set(t.area, (somaPorArea.get(t.area) ?? 0) + t.peso);
+    obsPorArea.set(t.area, (obsPorArea.get(t.area) ?? 0) + (observadas?.get(t.id) ?? 0));
+  }
   const out = new Map<string, number>();
   for (const t of topics) {
     const area = (pesoAreas[t.area] ?? 0) / somaAreas;
-    const dentro = t.peso / (somaPorArea.get(t.area) || 1);
+    let dentro = t.peso / (somaPorArea.get(t.area) || 1);
+    const obsArea = obsPorArea.get(t.area) ?? 0;
+    if (observadas && obsArea >= PRIORITY_CONFIG.minRaioX) {
+      const real = (observadas.get(t.id) ?? 0) / obsArea;
+      dentro = (1 - PRIORITY_CONFIG.pesoRaioX) * dentro + PRIORITY_CONFIG.pesoRaioX * real;
+    }
     out.set(t.id, area * dentro);
   }
   return out;
@@ -105,8 +135,9 @@ export function rankTopics(
   cards: ReviewCard[],
   settings: Pick<Settings, 'pesoAreas' | 'retencaoAlvo'>,
   now: Date,
+  questions?: Question[],
 ): TopicPriority[] {
-  const inc = incidencias(topics, settings.pesoAreas);
+  const inc = incidencias(topics, settings.pesoAreas, questions ? raioX(questions) : undefined);
   const stats = topicStats(topics, attempts, cards, now, settings.retencaoAlvo);
   return topics
     .map((topic) => {

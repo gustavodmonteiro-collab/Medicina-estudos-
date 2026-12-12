@@ -9,11 +9,13 @@ import Hoje from './pages/Hoje';
 import Importar from './pages/Importar';
 import Questoes from './pages/Questoes';
 import Sessao from './pages/Sessao';
+import Simulado from './pages/Simulado';
 
 const NAV = [
   { to: '/', label: 'Hoje', icon: '◉' },
   { to: '/questoes', label: 'Questões', icon: '☰' },
-  { to: '/desempenho', label: 'Desempenho', icon: '▤' },
+  { to: '/simulado', label: 'Simulado', icon: '⏱' },
+  { to: '/desempenho', label: 'Progresso', icon: '▤' },
   { to: '/importar', label: 'Importar', icon: '⇪' },
   { to: '/ajustes', label: 'Ajustes', icon: '⚙' },
 ];
@@ -53,6 +55,7 @@ export default function App() {
           <Route path="/" element={<Hoje />} />
           <Route path="/sessao" element={<Sessao />} />
           <Route path="/questoes" element={<Questoes />} />
+          <Route path="/simulado" element={<Simulado />} />
           <Route path="/desempenho" element={<Desempenho />} />
           <Route path="/importar" element={<Importar />} />
           <Route path="/ajustes" element={<Ajustes />} />

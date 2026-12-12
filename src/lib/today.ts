@@ -43,7 +43,7 @@ export interface TodayInput {
  *     então a fila mistura temas em vez de despejar 20 questões de um só.
  */
 export function buildToday({ questions, cards, attempts, topics, settings, now }: TodayInput): TodayPlan {
-  const ranking = rankTopics(topics, attempts, cards, settings, now);
+  const ranking = rankTopics(topics, attempts, cards, settings, now, questions);
   const prio = new Map(ranking.map((r) => [r.topic.id, r.prioridade]));
   const ativas = new Map(questions.filter((q) => !q.anulada).map((q) => [q.id, q]));
   const hoje = startOfDay(now);

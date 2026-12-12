@@ -192,3 +192,36 @@ describe('tema da taxonomia ausente no banco', () => {
     expect(r.newTopics[0].peso).toBe(DEFAULT_TOPICS.find((t) => t.nome === 'Psiquiatria')!.peso);
   });
 });
+
+describe('raio-X e simulado', () => {
+  it('a incidência real puxa o tema que mais cai para cima', async () => {
+    const { raioX } = await import('../src/lib/priority');
+    const topics = DEFAULT_TOPICS.filter((t) => t.area === 'cm');
+    const qs = Array.from({ length: 40 }, (_, i) => ({ id: `q${i}`, instituicao: 'ENAMED', area: 'cm', topicId: 'cm.reumatologia' }) as never);
+    const sem = incidencias(topics, DEFAULT_SETTINGS.pesoAreas).get('cm.reumatologia')!;
+    const com = incidencias(topics, DEFAULT_SETTINGS.pesoAreas, raioX(qs)).get('cm.reumatologia')!;
+    expect(com).toBeGreaterThan(sem * 3);
+  });
+
+  it('monta simulado misto proporcional às áreas e corrige', async () => {
+    const { montarSimulado, corrigir, provasDisponiveis } = await import('../src/lib/simulado');
+    const { default: banco } = await import('../src/data/enare-oficial.json');
+    const qs = parseImport(JSON.stringify(banco), 'b.json', DEFAULT_TOPICS).questions;
+    const ids = montarSimulado(qs, [], DEFAULT_SETTINGS.pesoAreas, { fonte: 'misto', n: 50, soNovas: true });
+    expect(ids).toHaveLength(50);
+    expect(new Set(ids).size).toBe(50);
+    const byId = new Map(qs.map((q) => [q.id, q]));
+    const porArea = new Map<string, number>();
+    for (const id of ids) porArea.set(byId.get(id)!.area, (porArea.get(byId.get(id)!.area) ?? 0) + 1);
+    expect([...porArea.values()]).toEqual([10, 10, 10, 10, 10]);
+
+    const prova = montarSimulado(qs, [], DEFAULT_SETTINGS.pesoAreas, { fonte: 'ENAMED 2026', n: 0, soNovas: false });
+    expect(prova).toHaveLength(90);
+    expect(prova[0]).toBe('enamed-2026-001');
+    expect(provasDisponiveis(qs).map((p) => p.chave)[0]).toMatch(/2026/);
+
+    const questoes = prova.slice(0, 3).map((id) => byId.get(id)!);
+    const r = corrigir(questoes, { [questoes[0].id]: questoes[0].gabarito, [questoes[1].id]: questoes[1].gabarito === 'A' ? 'B' : 'A' });
+    expect(r).toMatchObject({ total: 3, acertos: 1, brancos: 1, erradas: [questoes[1].id] });
+  });
+});

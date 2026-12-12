@@ -13,7 +13,11 @@ Funciona no celular como app instalável (PWA) e **100% offline**: os dados fica
 - **Repetição espaçada FSRS** (o algoritmo do Anki moderno) por questão: errou → volta logo;
   acertou no chute → volta cedo; acertou fácil → intervalo longo.
 - **Diagnóstico de erro**: a cada erro você marca se foi conteúdo, leitura ou dúvida entre duas.
-- **Banco de questões**: filtros por área, tema, situação e busca; marcar como anulada; excluir.
+- **Simulado cronometrado**: refaça uma prova oficial inteira ou um misto sorteado (20/50/100), 3 min por questão,
+  grade de navegação, "voltar depois", entrega automática ao fim do tempo e resultado por área. Continua de onde parou se o app fechar.
+- **Raio-X das provas**: temas que mais caem nas provas oficiais (Progresso). A fila mistura essa incidência real (ENAMED com
+  peso maior) com a estimativa inicial (`PRIORITY_CONFIG.pesoRaioX`).
+- **Banco de questões**: filtros por área, tema, prova, situação e busca; o bloco prioriza as nunca feitas e as erradas; marcar como anulada; excluir.
 - **Importação CSV/JSON** com prévia e relatório de erros por linha, sem duplicar ao reimportar.
 - **Desempenho**: acerto geral e por área, questões por dia, sequência de dias, padrão de erros, temas.
 - **Ajustes**: data da prova, ritmo diário, retenção desejada, peso das áreas, backup e restauração.
@@ -21,8 +25,7 @@ Funciona no celular como app instalável (PWA) e **100% offline**: os dados fica
   ENARE 2020/21 a 2024/25 (acesso direto) e ENAMED 2025 e 2026, usado pelo ENARE no acesso direto desde 2025/26.
 - **26 questões de exemplo** (fictícias) para testar.
 
-> Os pesos dos temas (`src/data/taxonomy.ts`) são **estimativas iniciais**. Na Fase 2, o raio-X das
-> bancas recalcula esses pesos a partir das provas reais que você importar.
+> Os pesos dos temas (`src/data/taxonomy.ts`) são **estimativas iniciais**, corrigidas pelo raio-X quando há provas oficiais carregadas.
 
 ## Rodar
 

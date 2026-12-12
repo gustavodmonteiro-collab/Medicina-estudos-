@@ -15,6 +15,7 @@ export default function Questoes() {
   const [tema, setTema] = useState('');
   const [status, setStatus] = useState<Status>('todas');
   const [busca, setBusca] = useState('');
+  const [prova, setProva] = useState('');
   const [aberta, setAberta] = useState<string | null>(null);
 
   const ultima = useMemo(() => {
@@ -29,18 +30,38 @@ export default function Questoes() {
     return data.questions.filter((q) => {
       if (area && q.area !== area) return false;
       if (tema && q.topicId !== tema) return false;
+      if (prova && `${q.instituicao} ${q.ano ?? ''}`.trim() !== prova) return false;
       if (status === 'novas' && ultima.has(q.id)) return false;
       if (status === 'vistas' && !ultima.has(q.id)) return false;
       if (status === 'erradas' && ultima.get(q.id) !== false) return false;
       if (b && !q.enunciado.toLowerCase().includes(b) && !(q.subtema ?? '').toLowerCase().includes(b)) return false;
       return true;
     });
-  }, [data, area, tema, status, busca, ultima]);
+  }, [data, area, tema, status, busca, ultima, prova]);
+
+  const provas = useMemo(() => {
+    if (!data) return [];
+    const c = new Map<string, number>();
+    for (const q of data.questions) {
+      const k = `${q.instituicao} ${q.ano ?? ''}`.trim();
+      c.set(k, (c.get(k) ?? 0) + 1);
+    }
+    return [...c.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+  }, [data]);
 
   if (!data) return <p className="muted">Carregando…</p>;
 
   const temas = data.topics.filter((t) => !area || t.area === area).sort((a, b) => a.nome.localeCompare(b.nome));
-  const bloco = filtradas.filter((q) => !q.anulada).slice(0, 20);
+  // Bloco: primeiro as nunca feitas, depois as erradas, depois as demais, em ordem aleatória.
+  const bloco = (() => {
+    const ordem = (id: string) => (!ultima.has(id) ? 0 : ultima.get(id) === false ? 1 : 2);
+    return filtradas
+      .filter((q) => !q.anulada)
+      .map((q) => ({ q, k: ordem(q.id), r: Math.random() }))
+      .sort((a, b) => a.k - b.k || a.r - b.r)
+      .slice(0, 20)
+      .map((x) => x.q);
+  })();
 
   return (
     <>
@@ -63,6 +84,10 @@ export default function Questoes() {
           <option value="novas">Nunca feitas</option>
           <option value="vistas">Já feitas</option>
           <option value="erradas">Errei na última vez</option>
+        </select>
+        <select value={prova} onChange={(e) => setProva(e.target.value)} aria-label="Prova">
+          <option value="">Todas as provas</option>
+          {provas.map(([k, n]) => <option key={k} value={k}>{k} ({n})</option>)}
         </select>
         <input type="search" placeholder="Buscar no enunciado…" value={busca} onChange={(e) => setBusca(e.target.value)} />
         <button

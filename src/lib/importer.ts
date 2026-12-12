@@ -86,6 +86,12 @@ function readAlternativas(r: Raw): Partial<Record<Letra, string>> {
   return alts;
 }
 
+/** Id derivado do conteúdo (usado quando a linha não traz `id`). */
+export function contentId(enunciado: string, alternativas: Partial<Record<Letra, string>>): string {
+  const letras = Object.keys(alternativas) as Letra[]; // mesma ordem de antes: ids antigos continuam iguais
+  return hashId(normalizeForHash(enunciado) + '|' + letras.map((L) => normalizeForHash(alternativas[L]!)).join('|'));
+}
+
 function rowToQuestion(
   raw: Raw,
   linha: number,
@@ -116,8 +122,10 @@ function rowToQuestion(
   const estiloRaw = slug(str(r.estilo)) as Estilo;
   const anulada = ['sim', 's', 'true', '1', 'x'].includes(slug(str(r.anulada)));
 
+  // Um `id` explícito (ex.: "enare-2023-014") mantém o histórico mesmo se o texto for corrigido depois.
+  const idExplicito = str(r.id).replace(/[^\w.-]/g, '').slice(0, 80);
   return {
-    id: hashId(normalizeForHash(enunciado) + '|' + letras.map((L) => normalizeForHash(alternativas[L]!)).join('|')),
+    id: idExplicito || contentId(enunciado, alternativas),
     instituicao: str(r.instituicao ?? r.banca) || 'Sem instituição',
     ano: Number.isFinite(anoN) && anoN > 1900 ? anoN : undefined,
     area,

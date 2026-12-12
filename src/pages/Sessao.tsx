@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { recordAnswer } from '../db';
+import { recordAnswer, refineAnswer, type Registro } from '../db';
 import { AREAS } from '../data/taxonomy';
 import { useStudyData } from '../hooks';
 import { buildToday } from '../lib/today';
@@ -120,23 +120,34 @@ function QuestionView({
   const letras = (Object.keys(q.alternativas) as Letra[]).sort();
   const correta = marcada === q.gabarito;
 
+  const registro = useRef<Promise<Registro> | null>(null);
+
+  // A resposta é gravada já ao revelar o gabarito (acerto conta como "Sabia"),
+  // para não se perder se você sair da sessão antes de classificar.
   const revelar = () => {
-    if (!marcada) return;
+    if (!marcada || revelada) return;
     tempo.current = (Date.now() - inicio.current) / 1000;
     setRevelada(true);
+    registro.current = recordAnswer({ question: q, marcada, tempoSeg: tempo.current, confianca: marcada === q.gabarito ? 'ok' : undefined });
   };
 
   const finalizar = async (extra: { confianca?: Confianca; tipoErro?: TipoErro }) => {
-    if (!marcada || salvando) return;
+    if (!marcada || salvando || !registro.current) return;
     setSalvando(true);
-    await recordAnswer({ question: q, marcada, tempoSeg: tempo.current, ...extra });
+    const reg = await registro.current;
+    if (extra.tipoErro || (extra.confianca && extra.confianca !== 'ok')) await refineAnswer(reg, extra);
     onDone(correta);
   };
 
-  // Atalhos de teclado: A–E marcam, Enter responde.
+  // Atalhos de teclado: A–E marcam, Enter responde, 1–3 classificam.
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
-      if (revelada) return;
+      if (revelada) {
+        const i = Number(e.key) - 1;
+        const opcoes = correta ? CONFIANCA.map((c) => ({ confianca: c.v })) : ERROS.map((c) => ({ tipoErro: c.v }));
+        if (i >= 0 && i < opcoes.length) finalizar(opcoes[i]);
+        return;
+      }
       const L = e.key.toUpperCase() as Letra;
       if (letras.includes(L)) setMarcada(L);
       if (e.key === 'Enter') revelar();
