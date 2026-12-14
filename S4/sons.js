@@ -202,38 +202,47 @@ function tocar(cat,k){cat==='perc'?percutir(k):cat==='cor'?coracao(k):pulmao(k)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function card(cat,k,nome,txt,cor){return `<div class="snd-card" style="--c:${cor}"><button class="cbtn" data-snd="${cat}:${k}">▶ ${esc(nome)}</button><p>${esc(txt)}</p></div>`}
 
-function html(){
+const SECS=[['percussao','Percussão'],['paciente','Percuta o paciente'],['coracao','Coração'],['pulmao','Pulmão'],['comparar','Comparar A × B'],['quiz','Quiz']];
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function allSounds(){return [].concat(Object.entries(PERC).map(([k,p])=>['perc',k,'Percussão: '+p.nome.split(' (')[0]]),Object.entries(HEART).map(([k,p])=>['cor',k,'Coração: '+p.nome]),Object.entries(LUNG).map(([k,p])=>['pul',k,'Pulmão: '+p.nome]))}
+let cmpA='perc:timpanico',cmpB='perc:macico';
+function head(sec){
+  return `<p class="crumb"><a href="#/">Início</a> › Sons</p><h1>Sons da semiologia</h1>
+  <p class="note">Sons sintetizados no navegador para treinar o ouvido. São aproximações didáticas, não gravações de pacientes. Use <b>fone de ouvido</b>: os sons do coração são graves e o alto-falante do celular corta boa parte deles.</p>
+  ${IOS?'<p class="warn">iPhone/iPad: se não ouvir nada, desligue a <b>chave de silencioso</b> (botão na lateral do aparelho) e aumente o volume. O som só começa depois do primeiro toque na tela.</p>':''}
+  <nav class="subnav" aria-label="Seções do simulador">${SECS.map(([k,t])=>`<a href="#/sons/${k}" ${k===sec?'aria-current="page"':''}>${t}</a>`).join('')}</nav>
+  <div class="snd-bar"><button class="btn ghost" data-snd-stop>■ Parar</button><label>Volume <input type="range" min="0" max="1" step="0.05" value="${vol}" data-snd-vol aria-label="Volume"></label><span id="snd-now" class="snd-now" aria-live="polite">Parado</span></div>
+  <canvas id="snd-cv" class="snd-cv" aria-hidden="true"></canvas>`;
+}
+function body(sec){
   const sc=store(),tot=sc.n||0,ok=sc.ok||0;
-  return `<h2>Sons da semiologia</h2>
-  <p class="note">Sons sintetizados no navegador, para treinar o ouvido e comparar um com o outro. São aproximações didáticas, não gravações de pacientes. Use <b>fone de ouvido</b>: os sons do coração são graves e o alto-falante do celular corta boa parte deles.</p>
-  <div class="snd-bar"><button class="btn ghost" data-snd-stop>■ Parar</button><label>Volume <input type="range" min="0" max="1" step="0.05" value="${vol}" data-snd-vol aria-label="Volume"></label><span id="snd-now" class="snd-now">Parado</span></div>
-  <canvas id="snd-cv" class="snd-cv" aria-hidden="true"></canvas>
-
-  <div class="grp">◉ Percussão: compare os 5 sons</div>
+  if(sec==='percussao')return `<div class="grp">◉ Percussão: compare os 5 sons</div>
   <p class="note">Do mais grave ao mais agudo: <b>hipersonoro → claro pulmonar → timpânico → submaciço → maciço</b>. O timpânico é agudo porém musical e prolongado (tambor); o maciço é agudo, curto e seco.</p>
   <div class="snd-row">${['hiper','claro','timpanico','submacico','macico'].map(k=>`<button class="snd-big" data-snd="perc:${k}">${esc(PERC[k].nome.split(' (')[0])}</button>`).join('')}</div>
-  <div class="snd-tbl">${Object.entries(PERC).map(([k,p])=>`<div><b>${esc(p.nome)}</b><span>${esc(p.car)}</span><em>Onde: ${esc(p.onde)}</em></div>`).join('')}</div>
-
-  <div class="grp">◉ Percuta o paciente</div>
-  <p class="note">Vista de frente: o lado direito do paciente (D) fica à sua esquerda. Escolha uma situação clínica e toque nas regiões do tórax e do abdome para ouvir a percussão.</p>
+  <div class="snd-tbl">${Object.entries(PERC).map(([k,p])=>`<div><b>${esc(p.nome)}</b><span>${esc(p.car)}</span><em>Onde: ${esc(p.onde)}</em></div>`).join('')}</div>`;
+  if(sec==='paciente')return `<div class="grp">◉ Percuta o paciente</div>
+  <p class="note">Vista de frente: o lado direito do paciente (D) fica à sua esquerda. Escolha uma situação clínica e toque nas regiões do tórax e do abdome.</p>
   <div class="filters">${Object.entries(CEN).map(([k,c])=>`<button class="f" data-cen="${k}" aria-pressed="${k===cen}">${esc(c.nome)}</button>`).join('')}</div>
-  <div class="snd-body"><svg viewBox="40 30 220 370" role="img" aria-label="Tórax e abdome em vista anterior">
+  <div class="snd-body"><svg viewBox="40 30 220 370" role="group" aria-label="Tórax e abdome em vista anterior">
     <path d="M150 34 q-16 0 -16 20 q0 14 16 18 q16 -4 16 -18 q0 -20 -16 -20Z M118 70 Q60 70 56 110 L58 220 Q60 300 74 340 Q90 392 150 396 Q210 392 226 340 Q240 300 242 220 L244 110 Q240 70 182 70Z" fill="#141419" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
     ${REG.map(([id,nm,d])=>`<path class="reg" data-reg="${id}" d="${d}" tabindex="0" role="button" aria-label="${esc(nm)}"><title>${esc(nm)}</title></path>`).join('')}
     ${[['pd-sup',99,112,'Ápice D'],['pd-inf',99,180,'Base D'],['pe-sup',201,112,'Ápice E'],['pe-inf',207,180,'Base E'],['cor',158,160,'Coração'],['fig',104,232,'Fígado'],['tra',207,232,'Traube'],['meso',150,290,'Alças'],['fd',90,295,'Flanco'],['fe',210,295,'Flanco'],['hipo',150,350,'Bexiga']].map(([id,x,y,t])=>`<text x="${x}" y="${y}" class="rl">${t}</text>`).join('')}
     <text x="62" y="62" class="rs">D</text><text x="232" y="62" class="rs">E</text>
     <path d="M150 72 L150 330" stroke="rgba(255,255,255,.18)" stroke-dasharray="4 5"/>
-  </svg><div class="snd-res" id="snd-res"><p class="note">${esc(CEN[cen].d)}</p><p class="empty">Toque numa região.</p></div></div>
-
-  <div class="grp">◉ Ausculta cardíaca</div>
-  <div class="snd-grid">${Object.entries(HEART).map(([k,h])=>card('cor',k,h.nome,h.desc,'var(--fc)')).join('')}</div>
-
-  <div class="grp">◉ Ausculta pulmonar</div>
-  <div class="snd-grid">${Object.entries(LUNG).map(([k,h])=>card('pul',k,h.nome,h.desc,'var(--afp)')).join('')}</div>
-
-  <div class="grp">◉ Quiz: que som é esse? <span class="score" id="snd-score">${ok}/${tot} acertos</span></div>
+  </svg><div class="snd-res" id="snd-res" aria-live="polite"><p class="note">${esc(CEN[cen].d)}</p><p class="empty">Toque numa região.</p></div></div>`;
+  if(sec==='coracao')return `<div class="grp">◉ Ausculta cardíaca</div><p class="note">Os sons tocam em loop até você apertar Parar.</p>
+  <div class="snd-grid">${Object.entries(HEART).map(([k,h])=>card('cor',k,h.nome,h.desc,'var(--fc)')).join('')}</div>`;
+  if(sec==='pulmao')return `<div class="grp">◉ Ausculta pulmonar</div><p class="note">Ciclo de 4 segundos: inspiração (1,6 s) e expiração. Toca em loop até Parar.</p>
+  <div class="snd-grid">${Object.entries(LUNG).map(([k,h])=>card('pul',k,h.nome,h.desc,'var(--afp)')).join('')}</div>`;
+  if(sec==='comparar'){const opts=v=>allSounds().map(([c,k,t])=>`<option value="${c}:${k}" ${v===c+':'+k?'selected':''}>${esc(t)}</option>`).join('');
+    const info=v=>{const [c,k]=v.split(':');return esc(c==='perc'?PERC[k].car:c==='cor'?HEART[k].desc:LUNG[k].desc)};
+    return `<div class="grp">◉ Comparar dois sons</div><p class="note">Escolha dois sons e alterne entre eles para perceber a diferença (ex.: timpânico × maciço, B3 × B4, estertores finos × grossos).</p>
+    <div class="cmp"><div class="card"><h3>Som A</h3><select data-cmp="a" aria-label="Som A">${opts(cmpA)}</select><p class="note" id="cmp-a">${info(cmpA)}</p><button class="btn" data-cmp-play="a">▶ Tocar A</button></div>
+    <div class="card"><h3>Som B</h3><select data-cmp="b" aria-label="Som B">${opts(cmpB)}</select><p class="note" id="cmp-b">${info(cmpB)}</p><button class="btn" data-cmp-play="b">▶ Tocar B</button></div></div>
+    <div class="links"><button class="btn" data-cmp-play="ab">▶ A → B → A → B</button></div>`}
+  return `<div class="grp">◉ Quiz: que som é esse? <span class="score" id="snd-score">${ok}/${tot} acertos</span></div>
   <div class="filters"><button class="f" data-qz="perc">Percussão</button><button class="f" data-qz="cor">Coração</button><button class="f" data-qz="pul">Pulmão</button><button class="f" data-qz="mix">Misturado</button><button class="f" data-qz-reset>Zerar placar</button></div>
-  <div id="snd-quiz"><p class="empty">Escolha um grupo para começar.</p></div>`;
+  <div id="snd-quiz">${quizHtml()}</div>`;
 }
 function quizHtml(){
   if(!quiz)return '<p class="empty">Escolha um grupo para começar.</p>';
@@ -248,28 +257,40 @@ function novoQuiz(grupo){
   quiz={grupo,cat,k,ops,resp:null};tocar(cat,k);
 }
 
-function render(el){
-  el.innerHTML=html();
+let seqTok=0,seqT=[],unlocked=false;
+function stopAll(){seqTok++;seqT.forEach(clearTimeout);seqT=[];stop()}
+function seq(list){stopAll();const tok=seqTok;let t=0;
+  list.forEach(([c,k])=>{const d=c==='perc'?1300:c==='cor'?4200:8000;seqT.push(setTimeout(()=>{if(tok===seqTok)tocar(c,k)},t));t+=d});
+  seqT.push(setTimeout(()=>{if(tok===seqTok)stop()},t))}
+function unlock(){if(unlocked)return;unlocked=true;try{init();const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0)}catch(e){}}
+function render(el,sec){
+  if(!SECS.some(x=>x[0]===sec))sec='percussao';
+  el.innerHTML=head(sec)+body(sec);
+  el.addEventListener('pointerdown',unlock,{once:true});
   el.onclick=e=>{
-    const b=e.target.closest('[data-snd],[data-snd-stop],[data-cen],[data-reg],[data-qz],[data-qz-ans],[data-qz-play],[data-qz-reset]');if(!b)return;
-    if(b.dataset.snd){const [c,k]=b.dataset.snd.split(':');tocar(c,k)}
-    else if(b.hasAttribute('data-snd-stop'))stop();
+    const b=e.target.closest('[data-snd],[data-snd-stop],[data-cen],[data-reg],[data-qz],[data-qz-ans],[data-qz-play],[data-qz-reset],[data-cmp-play]');if(!b)return;unlock();
+    if(b.dataset.snd){seqTok++;const [c,k]=b.dataset.snd.split(':');tocar(c,k)}
+    else if(b.hasAttribute('data-snd-stop'))stopAll();
     else if(b.dataset.cen){cen=b.dataset.cen;el.querySelectorAll('[data-cen]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cen===cen));document.getElementById('snd-res').innerHTML=`<p class="note">${esc(CEN[cen].d)}</p><p class="empty">Toque numa região.</p>`}
-    else if(b.dataset.reg)regiao(b.dataset.reg);
-    else if(b.hasAttribute('data-qz-reset')){save({});quiz=null;render(el)}
-    else if(b.dataset.qz){novoQuiz(b.dataset.qz);document.getElementById('snd-quiz').innerHTML=quizHtml()}
-    else if(b.hasAttribute('data-qz-play')&&quiz)tocar(quiz.cat,quiz.k);
+    else if(b.dataset.reg){seqTok++;regiao(b.dataset.reg)}
+    else if(b.hasAttribute('data-qz-reset')){save({});quiz=null;render(el,sec)}
+    else if(b.dataset.qz){seqTok++;novoQuiz(b.dataset.qz);document.getElementById('snd-quiz').innerHTML=quizHtml()}
+    else if(b.hasAttribute('data-qz-play')&&quiz){seqTok++;tocar(quiz.cat,quiz.k)}
     else if(b.dataset.qzAns&&quiz&&!quiz.resp){quiz.resp=b.dataset.qzAns;const s=store();s.n=(s.n||0)+1;if(quiz.resp===quiz.cat+':'+quiz.k)s.ok=(s.ok||0)+1;save(s);
       document.getElementById('snd-quiz').innerHTML=quizHtml();const sc=document.getElementById('snd-score');if(sc)sc.textContent=(s.ok||0)+'/'+s.n+' acertos'}
+    else if(b.dataset.cmpPlay){const A=cmpA.split(':'),B=cmpB.split(':');if(b.dataset.cmpPlay==='a'){seqTok++;tocar(...A)}else if(b.dataset.cmpPlay==='b'){seqTok++;tocar(...B)}else seq([A,B,A,B])}
   };
-  el.onkeydown=e=>{const r=e.target.closest('[data-reg]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();regiao(r.dataset.reg)}};
+  el.onkeydown=e=>{const r=e.target.closest('[data-reg]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();unlock();regiao(r.dataset.reg)}};
   el.oninput=e=>{if(e.target.hasAttribute('data-snd-vol')){vol=+e.target.value;if(master)master.gain.value=vol}};
+  el.onchange=e=>{const t=e.target;if(t.dataset.cmp){if(t.dataset.cmp==='a')cmpA=t.value;else cmpB=t.value;const [c,k]=t.value.split(':');document.getElementById('cmp-'+t.dataset.cmp).textContent=c==='perc'?PERC[k].car:c==='cor'?HEART[k].desc:LUNG[k].desc}};
 }
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll();else if(ctx&&ctx.state==='suspended')ctx.resume()});
+function index(){return [].concat(Object.values(PERC).map(p=>({nome:p.nome,txt:p.car+' '+p.onde,sec:'percussao'})),Object.values(HEART).map(p=>({nome:p.nome,txt:p.desc,sec:'coracao'})),Object.values(LUNG).map(p=>({nome:p.nome,txt:p.desc,sec:'pulmao'})),Object.values(CEN).map(c=>({nome:'Percussão: '+c.nome,txt:c.d,sec:'paciente'})))}
 function regiao(id){
   const k=somDe(id),nm=REG.find(r=>r[0]===id)[1],p=PERC[k];percutir(k);
   document.querySelectorAll('.snd-body .reg').forEach(x=>x.classList.toggle('on',x.dataset.reg===id));
   const alt=CEN[cen].m[id];
   document.getElementById('snd-res').innerHTML=`<p class="note">${esc(CEN[cen].d)}</p><h3 style="color:var(--dp)">${esc(nm)}</h3><p><b style="color:var(--sm)">${esc(p.nome)}</b>${alt?' <span class="chip" style="--c:var(--fc)">alterado</span>':''}</p><p>${esc(p.car)}</p>`;
 }
-window.SONS={render,stop};
+window.SONS={render,stop:stopAll,index};
 })();
