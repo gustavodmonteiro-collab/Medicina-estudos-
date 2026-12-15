@@ -74,9 +74,7 @@ const examForm=()=>`<form class="add" data-form="exam"><input name="n" placehold
 function mapHtml(){
   const all=LESSONS,done=all.filter(l=>lvl(l.id)>0).length;
   const rows=MOD.flatMap(m=>[[m.name,m.ls],['Semio '+m.name,m.se]]).filter(r=>r[1].length);
-  return `<div class="head"><div><h1 style="color:var(--dp)">S4 · Medicina UFC Sobral</h1><p>Toque num quadradinho para marcar a aula como estudada; toque de novo para revisada.</p></div>
-  <div class="pct"><b>${Math.round(done/all.length*100)}%</b><span>${done} de ${all.length} aulas estudadas · ${all.filter(l=>lvl(l.id)===2).length} revisadas</span></div></div>
-  <div class="map">${rows.map(([name,ls])=>{const d=ls.filter(l=>lvl(l.id)>0).length;
+  return `<div class="map">${rows.map(([name,ls])=>{const d=ls.filter(l=>lvl(l.id)>0).length;
     return `<div class="mrow"><strong>${name}</strong><div class="cells" style="--n:${ls.length}">${ls.map(l=>{const v=lvl(l.id);return `<button class="cell${v===1?' d':v===2?' r':''}" style="--c:${C[l.a]}" data-cyc="${l.id}" title="${esc(l.t)}" aria-label="${esc(l.t)}: ${['a estudar','estudada','revisada'][v]}"></button>`}).join('')}</div><em>${d}/${ls.length}</em></div>`}).join('')}</div>
   <div class="legend"><span><i style="background:var(--fc)"></i>Farmacoclínica</span><span><i style="background:var(--afp)"></i>Anatomofisiopatologia</span><span><i style="background:var(--sm)"></i>Semiologia</span><span><i style="background:var(--dp)"></i>Psicopatologia</span><span>Contorno = a estudar · meio cheio = estudada · cheio com ✓ = revisada</span></div>
   <div class="sync" id="sync">${esc(syncMsg)}</div>`;
@@ -86,7 +84,19 @@ function pgHome(){
   const due=dueList().length,next=exams().filter(e=>e.date>=today()).slice(0,3);
   const toReview=LESSONS.filter(l=>lvl(l.id)===1).slice(0,6);
   const nextStudy=LESSONS.filter(l=>lvl(l.id)===0&&CONT[l.id]).slice(0,4);
-  return {title:'Início',html:`<div class="page"><section class="top"><div class="wrap" style="padding:clamp(18px,3vw,34px)">${mapHtml()}</div></section>
+  const done=LESSONS.filter(l=>lvl(l.id)>0).length,pct=Math.round(done/LESSONS.length*100),rev=LESSONS.filter(l=>lvl(l.id)===2).length;
+  const ne=next[0],nd=ne?diffDays(today(),ne.date):0;
+  const lead=!loaded?'Carregando…':[due?`<b>${due}</b> ${due===1?'questão volta':'questões voltam'} para revisão hoje`:'Nada para revisar hoje',ne?`<b>${esc(ne.name)}</b> ${nd===0?'é hoje':nd===1?'é amanhã':'em '+nd+' dias'}`:'nenhuma prova cadastrada'].join(' · ');
+  const MC={m1:'var(--fc)',m2:'var(--afp)',dp:'var(--dp)',abs:'var(--sm)'};
+  const go=last&&last.h?`<a class="btn" href="${esc(last.h)}">Continuar: ${esc(last.t)}</a>`:`<a class="btn" href="#/m1">Começar pelo M1</a>`;
+  return {title:'Início',html:`<div class="page"><section class="hero">
+   <div class="hero-txt"><h1>S4 · Medicina UFC Sobral</h1><p class="lead">${lead}</p>
+    <div class="hero-prog"><div class="ring" style="--p:${pct};--c:var(--sm)" role="img" aria-label="${pct}% das aulas estudadas"><b>${pct}%</b></div>
+     <div class="mods">${MOD.filter(m=>m.all.length).map(m=>{const d=m.all.filter(l=>lvl(l.id)>0).length;return `<a class="mod" href="#/${m.id}" style="--c:${MC[m.id]||'var(--cy)'}"><span>${esc(m.name)}</span><i><u style="width:${Math.round(d/m.all.length*100)}%"></u></i><em>${d}/${m.all.length}</em></a>`}).join('')}</div></div>
+    <p class="note">${done} de ${LESSONS.length} aulas estudadas · ${rev} revisadas</p>
+    <div class="links">${go}${due?`<a class="cbtn" style="--c:var(--or)" href="#/revisao">Revisar ${due}</a>`:''}<a class="cbtn" style="--c:var(--cy)" href="#/simulado">Simulado</a></div></div>
+   <figure class="hero-pic" aria-hidden="true"><img src="deco/homunculo.webp" alt="" width="480" height="363"></figure></section>
+  <section class="sec"><h2>Mapa do semestre</h2><p class="note">Toque num quadradinho para marcar a aula como estudada; toque de novo para revisada.</p>${mapHtml()}</section>
   <div class="cards">
    <div class="card" style="--c:var(--cy)"><h2>Continuar de onde parei</h2>${last&&last.h?`<p>${esc(last.t)}</p><div class="links"><a class="btn" href="${esc(last.h)}">Continuar</a></div>`:'<p class="note">Abra uma aula, treino ou simulado e ele aparece aqui.</p>'}</div>
    <div class="card" style="--c:var(--fc)"><h2>Revisão de hoje</h2><p class="big">${loaded?due:'…'}</p><p class="note">${due?'questões que você errou voltaram para revisar':'nada pendente: as questões que você errar voltam em 1, 3 e 7 dias'}</p><div class="links"><a class="btn" href="#/revisao">Revisar</a><a class="cbtn" style="--c:var(--fc)" href="#/erros">Meus erros</a></div></div>
@@ -262,7 +272,10 @@ function pg404(){return {title:'Não encontrado',html:`<section class="sec"><h1>
 
 /* ---------- rotas ---------- */
 const MODF={};
-const NAV=[['#/','Início','var(--ink)'],['#/m1','M1','var(--fc)'],['#/m2','M2','var(--afp)'],['#/dp','DP4','var(--dp)'],['#/abs','ABS4','var(--sm)'],['#/revisao','Revisão','var(--or)'],['#/simulado','Simulado','var(--cy)'],['#/treino','Treino','var(--pk)'],['#/erros','Erros','var(--fc)'],['#/sons','Sons 🔊','var(--pu)'],['#/calendario','Calendário','var(--dp)'],['#/mais','Mais','var(--mute)']];
+const NAV=[['#/','Início','var(--ink)'],['#/m1','M1','var(--fc)'],['#/m2','M2','var(--afp)'],['#/dp','DP4','var(--dp)'],['#/abs','ABS4','var(--sm)'],['#/revisao','Revisão','var(--or)'],['#/simulado','Simulado','var(--cy)'],['#/treino','Treino','var(--pk)'],['#/erros','Erros','var(--fc)'],['#/sons','Sons','var(--pu)'],['#/calendario','Calendário','var(--dp)'],['#/mais','Mais','var(--mute)']];
+const TABS=[['#/','Início','home'],['#/revisao','Revisão','rev'],['#/simulado','Simulado','sim'],['#/sons','Sons','son'],['#/mais','Mais','mais']];
+const ICO={"home": "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", "rev": "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7", "sim": "M9 3h6M12 3v3M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 13V9", "son": "M3 12h3l3-7 4 14 3-9 2 2h3", "mais": "M5 12h.01M12 12h.01M19 12h.01"};
+function tabHtml(cur){const due=loaded?dueList().length:0;return TABS.map(([h,t,i])=>{const on=h==='#/'?cur==='#/':cur.startsWith(h);return `<a href="${h}" ${on?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg>${t}${h==='#/revisao'&&due?`<span class="badge">${due}</span>`:''}</a>`}).join('')}
 function navHtml(cur){const due=loaded?dueList().length:0;return NAV.map(([h,t,c])=>{const on=h==='#/'?cur==='#/':cur.startsWith(h);return `<a href="${h}" style="--t:${c}" ${on?'aria-current="page"':''}>${t}${h==='#/revisao'&&due?` <span class="badge" aria-label="${due} pendentes">${due}</span>`:''}</a>`}).join('')}
 function resolve(){
   let h=location.hash||'#/';
@@ -293,6 +306,7 @@ function route(keepScroll){
   let pg;try{pg=resolve()}catch(e){console.error(e);pg={title:'Erro',html:`<section class="sec"><h1>Algo deu errado</h1><p class="note">${esc(e.message)}</p><a class="btn" href="#/">Voltar ao início</a></section>`}}
   app.innerHTML='<div class="wrap">'+pg.html+'</div>';
   document.getElementById('nav').innerHTML='<div class="wrap">'+navHtml(h)+'</div>';
+  const tb=document.getElementById('tabbar');if(tb)tb.innerHTML=tabHtml(h);
   document.title=(pg.title?pg.title+' · ':'')+'Plataforma S4';
   if(pg.after)pg.after();
   if(pg.last)try{localStorage.setItem(LAST,JSON.stringify({h,t:pg.last}))}catch(e){}
