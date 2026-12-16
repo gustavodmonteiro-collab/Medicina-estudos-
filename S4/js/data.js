@@ -38,7 +38,9 @@ const MOD=[
   ['Sopros Cardíacos','Resumo Amandha'],
   ['Abdome e Dor Abdominal','Quiz · resumo Amandha'],
   ['Osteomioarticular: Artralgia e Lombalgia','Quizzes · resumo lombalgia Amandha'],
-  ['Cefaleias','Quiz · mapas mentais Paulo Roberto (primárias e secundárias)']],
+  ['Cefaleias','Quiz · mapas mentais Paulo Roberto (primárias e secundárias)'],
+  ['Raciocínio Clínico','Resumo 2025 (Drive da Gisele)'],
+  ['Anamnese e Exame Físico','Resumo 2025 (Drive da Gisele)']],
   links:[['Página do M1 no Notion',L.m1],['Resumos de Semiologia',L.r1],['Quizzes de Semiologia',L.q1]],
   pv:[['Slide Test 1 (Semiologia)','Slide Teste Geison 1-1 · T36 · T37 · simulados · Kahoot · monitorias · Atlas de Semiologia vol. 1 e 2 + Anki',L.st1],
       ['Quizzes de Semiologia M1','12 quizzes + compilado',L.q1],
@@ -75,17 +77,48 @@ const MOD=[
       ['Quizzes das síndromes','11 quizzes (antigos e 2024.1)',L.q2],
       ['AP1 Farmacoclínica','6 provas de 2019.2 a 2024.1 + compilado de questões',L.m2],['AP2 Farmacoclínica','8 provas de T28 a 2024.1 (com gabarito) + compilado',L.m2],
       ['AP1 e AP2 AFP','2024.1 (T36)',L.m2],['2º OSCE','Estações 2023.1 e 2024.1',L.osce]]},
- {id:'dp',name:'DP4',full:'Psicologia Médica e Psicopatologia',sub:'2ª parte (Psicopatologia), com o Prof. Rafael Nobre. Leitura base: Cheniaux; para aprofundar, Dalgalarrondo. A 1ª parte (Psicologia Médica) ainda falta.',
+ {id:'dp',name:'DP4',full:'Psicologia Médica e Psicopatologia',sub:'2ª parte (Psicopatologia), com o Prof. Rafael Nobre. Resumos a partir do “Resumo aulas psicopato” (Drive da Gisele, 2025). Leitura base: Cheniaux; para aprofundar, Dalgalarrondo. A 1ª parte (Psicologia Médica) ainda não tem fonte.',
   ls:[
   ['dp','Sensopercepção e Afetividade','Rafael Nobre','Slides 2024.1'],['dp','Pensamento e Juízo de Realidade','Rafael Nobre','Slides 2024.1'],['dp','Volição e Psicomotricidade','Rafael Nobre','Slides 2024.1 (vontade, psicomotricidade e linguagem)'],['dp','Síndromes Psicóticas','Rafael Nobre','Slides esquizofrenia e transtornos psicóticos'],['dp','Síndromes Depressivas e Maníacas','Rafael Nobre','Slides 2024.1'],['dp','Síndromes Conversivo-dissociativas e Somatoformes','Rafael Nobre','Slides síndromes neuróticas'],['dp','Síndromes Ansiosas','Rafael Nobre','Slides transtornos de ansiedade'],['dp','Transtornos de Personalidade','Rafael Nobre','Slides · relato de caso de transtorno dissociativo de identidade'],['dp','Linguagem e Memória','Rafael Nobre','Slides linguagem e memória'],['dp','Delirium e Demências','Rafael Nobre','Slides 2024.1']],
   se:[],links:[['Página de DP4 no Notion',L.dp]],
   pv:[['OSCE de Psicopatologia','Gabaritos 2023.2 e 2024.1 + vídeo com questões',L.dp],['Exame do estado mental','Exemplos de EM, súmula e roteiro · logbook com caso do professor',L.dp],['Anki','Conceitos em Psicopatologia · OSCE Psicopatologia',L.dp]]},
  {id:'abs',name:'ABS4',full:'Assistência Básica à Saúde',sub:'Ainda sem conteúdo: mande o plano de ABS4 que eu adiciono as aulas aqui.',ls:[],se:[],links:[],pv:[]}
 ];
+/* Material da veterana Eduarda (pastas do Google Drive "S4", 2021, e "S4 - Drive Gisele", 2025): onde cada aula aparece */
+const DR={
+ 'm1-03':'AINEs (Resumo MT 2025; Paulo Roberto 2021)','m1-06':'Opioides (Resumo MT 2025; Paulo Roberto 2021)','m1-09':'Glicocorticoides (Resumo MT 2025; Paulo Roberto 2021)',
+ 'm1-11':'Hipertensão e Diuréticos (Resumo MT 2025); Anti-hipertensivos (Paulo Roberto 2021)','m1-14':'IC (Resumo MT 2025)','m1-16':'Anticoagulantes (Resumo MT 2025); Antiplaquetários e anticoagulantes (Paulo Roberto 2021)',
+ 'm2-01':'Antibióticos (Resumo MT 2025); Antibioticoterapia (Paulo Roberto 2021)','m2-04':'Antibióticos (Resumo MT 2025); Antibioticoterapia (Paulo Roberto 2021)','m2-05':'Antibióticos (Resumo MT 2025); Antibioticoterapia (Paulo Roberto 2021)',
+ 'm2-09':'Fármacos intestinais (Paulo Roberto 2021)','m2-10':'DRGE (Resumo MT 2025) e Diretrizes DRGE; Antisecretórios gástricos (Paulo Roberto 2021)',
+ 'm1-02':'Esôfago (Dani T38 2025; Paulo Roberto 2021)','m1-04':'Infecciosas (Resumo MT 2025); Febre, FOO e Sepse/Choque (Dani T38 2025)','m1-05':'Estômago (Dani T38 2025)',
+ 'm1-10':'Fígado e Vesícula (Dani T38 2025); Slide teste fígado/vesícula/pâncreas e Vesícula (Resumo MT 2025)','m1-12':'Coração (Dani T38 2025); Cardíacas (Resumo MT 2025)',
+ 'm1-13':'Pâncreas (Dani T38 2025; Resumo MT 2025)','m1-15':'Bexiga e genital masculino (Resumo MT 2025)','m1-17':'Anemias (Dani T38 2025; Resumo MT 2025)',
+ 'm2-02':'Ovário, útero e mama (Dani T38 2025); Genital feminino (Resumo MT 2025)','m2-03':'Ovário, útero e mama (Dani T38 2025); Mama (Resumo MT 2025)','m2-06':'Renais (Dani T38 2025; Resumo MT 2025)',
+ 'm2-07':'Tireoide (Dani T38 2025); Ossos, pâncreas endócrino e tireoide (Resumo MT 2025)','m2-08':'Ossos, pâncreas endócrino e tireoide (Resumo MT 2025)','m2-11':'SNC 1 e 2 (Dani T38 2025); SN partes I e II (Resumo MT 2025)',
+ 'm2-12':'Ossos, Pele e Neoplasias de pele (Dani T38 2025); Pele (Paulo Roberto 2021)','m2-15':'SNP (Dani T38 2025)'
+};
+/* Matérias: a plataforma é organizada por elas (as aulas continuam com os ids dos módulos) */
+const DRIVE21='https://drive.google.com/drive/folders/1rTa3cIRtzyARgfP1LqvyuUDQEi7GyoeQ',DRIVE25='https://drive.google.com/drive/folders/1qlUZ4M9YSIMypiSFAHpcYsS713TBKzV7';
+const MAT=[
+ {id:'fc',name:'Farmacoclínica',c:'var(--fc)',sub:'Profa. Lissiana Magna, no M1 e no M2. Material da veterana: compilados de provas e resumos de 2025 (Drive da Gisele) e resumos de Farmacologia clínica de 2021 (Paulo Roberto, T30).',
+  fontes:[['Compilados de provas (2025)','AP1 e AP2 do M1, AP1 e AP2 do M2, resumo AP1M1 e diretrizes de DRGE'],['Resumos MT (2025)','Anticoagulantes, IC, antidepressivos, opioides, diuréticos, hipertensão, AINEs, glicocorticoides, antibióticos, anticonvulsivantes e DRGE'],['Resumos Paulo Roberto (2021)','Antisecretórios gástricos, fármacos intestinais, AINEs, antiplaquetários e anticoagulantes, anticonvulsivantes, opioides, antibioticoterapia, glicocorticoides e anti-hipertensivos']],
+  falta:'Prescrição Médica, Anticoncepcionais e Antiparkinsonianos não têm resumo nas pastas.'},
+ {id:'afp',name:'Anatomofisiopatologia',c:'var(--afp)',sub:'Profs. Veruska e Marcondes, no M1 e no M2. Material da veterana: compilados de provas, provas práticas e resumos de 2025 (Dani T38 e MT) e resumos de 2021 (Paulo Roberto).',
+  fontes:[['Compilados e provas práticas (2025)','AP1 e AP2 do M1 e do M2, provas práticas direcionadas e Slide Tests de Marcondes e Veruska'],['Resumos Dani T38 (2025)','Esôfago, estômago, fígado, vesícula, pâncreas, coração, vasos, SNC, SNP, pele, ossos, tireoide, anemias, renais, ovário/útero/mama, sepse e choque, febre e FOO'],['Resumos MT (2025)','Doenças pulmonares e vasculares, cardíacas, fígado/vesícula/pâncreas, sistema nervoso I e II, infecciosas, anemias, renais, genital feminino e masculino, mama, ossos e tireoide'],['Resumos Paulo Roberto (2021)','Esôfago e pele']],
+  falta:'Doenças do Intestino não têm resumo nas pastas.'},
+ {id:'sm',name:'Semiologia',c:'var(--sm)',sub:'Prof. Geison: Sintomas e Sinais no M1 e Grandes Síndromes no M2. Os resumos desta matéria foram refeitos a partir dos resumos de 2025 do Drive da Gisele.',
+  fontes:[['Sinais e Sintomas (2025)','Raciocínio clínico, anamnese e exame físico, febre/dor/perda de peso, massas cervicais, manifestações pulmonares, sopros e dor torácica, dor abdominal/disfagia/exame do abdome, exame ortopédico, cefaleia e exame neurológico'],['Grandes Síndromes (2025)','Anemia, excesso de volume, insuficiência circulatória, hipertensão portal, icterícia e hepatoesplenomegalia, pleuropulmonares, diarreia/constipação/hemorragia'],['Semiologia Geral e Especializada; Atlas e Compilado do Slide Test (2025)','Para o Slide Test'],['Mapas mentais e resumo Paulo Roberto (2021)','Cefaleias primárias e secundárias, sons pulmonares, linfadenopatias e semiologia cardiovascular']],
+  falta:'Aferição dos Sinais Vitais não tem resumo próprio nas pastas, por isso continua sem resumo aqui.'},
+ {id:'dp',name:'Psicopatologia',c:'var(--dp)',sub:'DP4, 2ª parte, com o Prof. Rafael Nobre. As 10 aulas foram resumidas a partir do “Resumo aulas psicopato” (Drive da Gisele, 2025).',
+  fontes:[['Resumo aulas psicopato (2025)','Base das 10 aulas: afetividade, sensopercepção, pensamento, volição, linguagem, memória, síndromes, personalidade, delirium e demências, atenção e consciência'],['Psicopatologia: compilado, provas UNINTA, direcionamento da prova prática e OSCE (2025)','Para treinar']],
+  falta:'Psicologia Médica (1ª parte da DP4) não tem fonte nas pastas.'},
+ {id:'abs',name:'ABS4',c:'var(--cy)',sub:'Assistência Básica à Saúde.',fontes:[],falta:'Nenhuma das pastas tem material de ABS4.'}
+];
 MOD.forEach(m=>{
   m.ls=m.ls.map((l,i)=>({id:m.id+'-'+String(i+1).padStart(2,'0'),n:i+1,a:l[0],t:l[1],p:l[2],m:l[3]}));
   m.se=m.se.map((l,i)=>({id:m.id+'-s'+String(i+1).padStart(2,'0'),n:i+1,a:'sm',t:l[0],p:GEISON,m:l[1]}));
   m.all=m.ls.concat(m.se);
+  m.all.forEach(l=>{if(DR[l.id])l.dr=DR[l.id]});
 });
 const CHECK=['Jaleco','Crachá','Máscara','Calça e sapato fechado','Estetoscópio','Martelo de reflexos','Lanterna, fita métrica e esfigmo','Roteiro de anamnese impresso'];
 const PRATICAS=[
@@ -93,5 +126,5 @@ const PRATICAS=[
  ['CBCR',['Relatório + apresentação em grupo','Exemplos de relatório e de slide','Sugestão de divisão de tarefas do grupo','Ir de jaleco e arrumado'],null],
  ['Materiais gerais',['Manual de Semiotécnica Médica','Exemplos de anamnese nota 10','Robbins — Perguntas e Respostas','Resumos e mapas mentais de AFP (Danielle Amaral, T38)'],N+'S4-Mario-s-Notion-1091193b50118067a828fa05bfea038f']
 ];
-window.S4DATA={C,A,N,L,MOD,CHECK,PRATICAS,NOTION_S4:N+'S4-Mario-s-Notion-1091193b50118067a828fa05bfea038f'};
+window.S4DATA={C,A,N,L,MOD,MAT,DRIVE21,DRIVE25,CHECK,PRATICAS,NOTION_S4:N+'S4-Mario-s-Notion-1091193b50118067a828fa05bfea038f'};
 })();

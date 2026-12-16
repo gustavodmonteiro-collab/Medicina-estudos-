@@ -1777,5 +1777,1994 @@
     "r": "Distrofina."
    }
   ]
+ },
+ "m1-s12": {
+  "fonte": "Resumo “Raciocínio Clínico” (Semiologia 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Tipos de diagnóstico",
+    "itens": [
+     "Anatômico: onde está o problema (ex.: dor torácica parietal, pleural ou mediastinal)",
+     "Funcional/fisiopatológico: qual função do órgão está alterada",
+     "Sindrômico: conjunto de sinais e sintomas ligados por mecanismo comum",
+     "Diferencial: comparar doenças com quadro parecido e eliminar as menos prováveis",
+     "Nosológico: mecanismo (infeccioso, inflamatório, imune, neoplásico, metabólico, genético, degenerativo, funcional, traumático)",
+     "Presuntivo: probabilidade suficiente para tratar, mesmo sem certeza"
+    ]
+   },
+   {
+    "h": "Raciocínio intuitivo × sistemático",
+    "itens": [
+     "Intuitivo: reconhecimento de padrão; rápido, mais sujeito a erro (ex.: tríade de Charcot = colangite; Courvoisier-Terrier = vesícula palpável indolor → pensar em CA de cabeça de pâncreas)",
+     "Sistemático (hipotético-dedutivo): lista de problemas → agrupar em síndromes → fisiopatologia → hipóteses → testar",
+     "Escolha um sintoma-guia e analise por pares opostos (agudo/crônico, localizado/difuso…)",
+     "Ranqueie: hipótese probabilística (mais comum), prognóstica (a que mata, para descartar) e pragmática (a tratável)",
+     "Navalha de Ockham: a hipótese mais simples que explica tudo"
+    ]
+   },
+   {
+    "h": "Limiar de teste e de tratamento",
+    "itens": [
+     "Abaixo do limiar de teste: não peça exame, descarte por ora",
+     "Entre os limiares: o exame é obrigatório",
+     "Acima do limiar de tratamento: trate sem exame",
+     "Teste sensível descarta (poucos falsos negativos); teste específico confirma (poucos falsos positivos)",
+     "Teste seguro e barato + doença grave → limiar de teste mais baixo"
+    ]
+   },
+   {
+    "h": "Erros de diagnóstico",
+    "itens": [
+     "Doença em fase inicial ou apresentação atípica",
+     "Doença psiquiátrica ou mascarada",
+     "Imperícia (não conhecer a doença) e negligência (semiotécnica ruim)"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Qual a diferença entre diagnóstico sindrômico e nosológico?",
+    "r": "Sindrômico agrupa sinais e sintomas por mecanismo comum (ex.: síndrome ictérica); nosológico identifica o mecanismo da doença (infeccioso, neoplásico etc.)."
+   },
+   {
+    "q": "Quando NÃO pedir um exame, pela lógica dos limiares?",
+    "r": "Quando a probabilidade pré-teste está abaixo do limiar de teste (o resultado não mudaria a conduta) ou acima do limiar de tratamento (já se trata)."
+   },
+   {
+    "q": "Teste sensível serve para confirmar ou descartar?",
+    "r": "Descartar: tem poucos falsos negativos, então um resultado negativo afasta a doença."
+   },
+   {
+    "q": "O que é o sinal de Courvoisier-Terrier e o que sugere?",
+    "r": "Vesícula biliar palpável e indolor com icterícia; sugere obstrução maligna (CA de cabeça de pâncreas ou ampola de Vater)."
+   },
+   {
+    "q": "Quais as três lógicas para ranquear hipóteses?",
+    "r": "Probabilística (mais provável), prognóstica (mais grave, para descartar) e pragmática (mais tratável)."
+   }
+  ]
+ },
+ "m1-s13": {
+  "fonte": "Resumo “Anamnese e Exame Físico” (Semiologia 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Conceitos",
+    "itens": [
+     "Queixa: o que o paciente sente, nas palavras dele",
+     "Sintoma: sensação anormal traduzida em termo técnico, com mecanismo fisiopatológico",
+     "Sinal: dado objetivo que o médico percebe no exame físico ou em exames",
+     "Síndrome: conjunto de sinais e sintomas com mecanismo comum e várias causas possíveis",
+     "Script da doença: fatores de risco, etiopatogenia, fisiopatologia, quadro clínico, curso, exames e tratamento"
+    ]
+   },
+   {
+    "h": "Roteiro da anamnese",
+    "itens": [
+     "Identificação: nome, idade, sexo, cor, estado civil, profissão, naturalidade/procedência, religião, fonte da história",
+     "Queixa principal: entre aspas, sem rótulo diagnóstico, com duração",
+     "HDA: cronológica, guiada por um sintoma-guia, com começo, meio e fim; inclui dados positivos e negativos pertinentes",
+     "Interrogatório sintomatológico (revisão de sistemas)",
+     "História médica pregressa: fisiológica e patológica (doenças, cirurgias, alergias, medicações, vacinas, transfusões)",
+     "História familiar e história pessoal e social (tabagismo, álcool, drogas, moradia, viagens)"
+    ]
+   },
+   {
+    "h": "Atributos do sintoma-guia",
+    "itens": [
+     "Início e fator desencadeante",
+     "Localização e irradiação",
+     "Qualidade, intensidade, duração e periodicidade",
+     "Fatores de piora e de melhora",
+     "Sintomas associados e evolução até hoje"
+    ]
+   },
+   {
+    "h": "Contas e escores",
+    "itens": [
+     "Carga tabágica (maços-ano) = cigarros por dia ÷ 20 × anos fumando",
+     "CAGE: 1 resposta positiva = suspeita; 2 ou mais = problema com álcool. Pergunte se é destilado ou fermentado"
+    ]
+   },
+   {
+    "h": "Exame físico",
+    "itens": [
+     "Técnicas: inspeção, palpação, percussão (timpânico, maciço, intermediário) e ausculta",
+     "Antes: ambiente iluminado, privacidade, explicar o exame e pedir consentimento",
+     "Exame complementar serve para mudar a probabilidade de doença, não substitui a clínica"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Qual a diferença entre queixa, sintoma e sinal?",
+    "r": "Queixa: palavras do paciente. Sintoma: sensação subjetiva em termo técnico. Sinal: dado objetivo observado pelo médico."
+   },
+   {
+    "q": "Como se calcula a carga tabágica?",
+    "r": "Cigarros por dia ÷ 20 × anos de tabagismo = maços-ano."
+   },
+   {
+    "q": "Como interpretar o CAGE?",
+    "r": "Uma resposta positiva levanta suspeita; duas ou mais indicam problema com álcool."
+   },
+   {
+    "q": "O que NÃO deve ir na HDA?",
+    "r": "Problemas pregressos sem relação de causa e efeito com a doença atual: esses vão na história médica pregressa."
+   },
+   {
+    "q": "Cite 5 atributos do sintoma-guia.",
+    "r": "Início/desencadeante, localização/irradiação, qualidade, intensidade, duração/periodicidade, fatores de piora e melhora, sintomas associados."
+   }
+  ]
+ },
+ "m1-s02": {
+  "fonte": "Resumo “Propedêutica de Febre, Dor e Perda de Peso” (Semiologia 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Febre × hipertermia",
+    "itens": [
+     "Febre: temperatura alta com ajuste do set point hipotalâmico",
+     "Hipertermia: temperatura alta SEM ajuste do set point (hipertermia maligna, síndrome neuroléptica maligna) — urgência",
+     "Hiperpirexia: acima de 41,1 °C"
+    ]
+   },
+   {
+    "h": "Aferição",
+    "itens": [
+     "Médias: retal 36,9 °C; oral e timpânica 36,5 °C; axilar 36,3 °C",
+     "Picos fisiológicos às 9–11 h e 16–18 h; menor à noite",
+     "Axilar: febrícula até 37,5 °C; moderada 37,5–38,5 °C; alta acima de 38,6 °C",
+     "Idosos, cirróticos, diabéticos, imunodeprimidos e quem usa corticoide ou antitérmico podem ter febre até 0,5 °C mais baixa"
+    ]
+   },
+   {
+    "h": "Classificação",
+    "itens": [
+     "Por duração: aguda (<1 semana, geralmente viral), subaguda (1–3 semanas, geralmente bacteriana), crônica (>3 semanas: TB, HIV, micoses, neoplasias, colagenoses)",
+     "Contínua: varia <1 °C ao dia (pneumonia por gram-negativo, meningite, pielonefrite)",
+     "Remitente: varia >1 °C sem normalizar (endocardite, febre tifoide, brucelose)",
+     "Intermitente: normaliza entre os picos (malária)",
+     "Recorrente: dias ou semanas sem febre entre os períodos febris (neoplasias, infecções)",
+     "Término em crise (súbito, com sudorese — malária) ou em lise (gradual)"
+    ]
+   },
+   {
+    "h": "Pistas no exame",
+    "itens": [
+     "Pulso sobe ~20% por grau acima de 37 °C",
+     "Dissociação pulso-temperatura (bradicardia relativa): febre tifoide, dengue, leptospirose, legionela, febre factícia",
+     "Febre + hipotensão: pensar em choque séptico",
+     "Febre por medicamento: começa ~7 dias após iniciar e some em até 7 dias após suspender"
+    ]
+   },
+   {
+    "h": "Síndromes",
+    "itens": [
+     "Síndrome febril: febre + astenia, anorexia, calafrios, taquicardia, taquipneia, cefaleia",
+     "Mono-like: febre, exantema, adenomegalia, faringite, hepatoesplenomegalia (EBV, CMV, HIV, toxoplasmose)",
+     "Febre de origem indeterminada: >38,3 °C por ≥3 semanas sem diagnóstico após 1 semana de investigação hospitalar (ou 3 dias de internação ou 3 consultas)",
+     "Causas: infecção ~40%, neoplasia ~20%, inflamatória ~15%"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "O que diferencia febre de hipertermia?",
+    "r": "Na febre o set point hipotalâmico é elevado; na hipertermia não há ajuste do set point (falha da termorregulação)."
+   },
+   {
+    "q": "Febre que normaliza entre os picos é de que tipo e qual o exemplo clássico?",
+    "r": "Intermitente; malária."
+   },
+   {
+    "q": "Cite causas de dissociação pulso-temperatura.",
+    "r": "Febre tifoide, dengue, brucelose, leptospirose, legionela, psitacose e febre factícia."
+   },
+   {
+    "q": "Defina febre de origem indeterminada.",
+    "r": "Temperatura >38,3 °C por pelo menos 3 semanas sem diagnóstico após 1 semana de investigação hospitalar (ou 3 dias de internação/3 consultas)."
+   },
+   {
+    "q": "Quais as três principais causas nosológicas de febre e suas proporções aproximadas?",
+    "r": "Infecções (~40%), neoplasias (~20%) e doenças inflamatórias (~15%)."
+   }
+  ]
+ },
+ "m1-s03": {
+  "fonte": "Resumo “Propedêutica de Febre, Dor e Perda de Peso” (Semiologia 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Nocicepção em 5 etapas",
+    "itens": [
+     "Transdução: estímulo vira potencial de ação",
+     "Condução: do nociceptor até a sinapse",
+     "Transmissão: de neurônio a neurônio na via",
+     "Modulação: segmentar (teoria do portão), por vias inibitórias descendentes ou neuroplasticidade",
+     "Percepção: chegada ao córtex"
+    ]
+   },
+   {
+    "h": "Classificação",
+    "itens": [
+     "Aguda (defesa) × crônica (mais de ~6 semanas)",
+     "Adaptativa (inflamatória, normal) × não adaptativa (neuropática ou funcional)",
+     "Somática superficial: bem localizada; somática profunda; visceral: mal localizada, com sintomas autonômicos (sudorese, taquicardia; se súbita, bradicardia e hipotensão)",
+     "Localizada, referida (em área distante) ou irradiada"
+    ]
+   },
+   {
+    "h": "Termos da dor neuropática",
+    "itens": [
+     "Alodínia: estímulo não doloroso (toque) causa dor",
+     "Hiperalgesia: pequeno estímulo doloroso causa dor intensa",
+     "Hiperpatia: dor por estímulos repetidos",
+     "Disestesia: sensação anormal desagradável (choque, formigamento)",
+     "Escalas: DN4, LANSS, Pain-DETECT"
+    ]
+   },
+   {
+    "h": "Perda de peso",
+    "itens": [
+     "Síndrome consumptiva: perda involuntária >10% do peso em 6 meses",
+     "Neoplasias ≈ 1/3 dos casos; distúrbios gastrointestinais são a causa mais comum",
+     "Polifagia + perda de peso: diabetes ou hipertireoidismo",
+     "Outras causas: infecções (TB, HIV, endocardite), IC (caquexia cardíaca), DPOC, uremia, doenças do tecido conectivo, medicamentos, depressão, transtornos alimentares",
+     "Exame: IMC (normal 18,5–25), atrofia muscular, perda de gordura subcutânea, abdome escavado, sinais de anemia, edema"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "O que é alodínia?",
+    "r": "Dor provocada por estímulo que normalmente não dói (ex.: toque leve). Sugere dor neuropática."
+   },
+   {
+    "q": "Por que a dor visceral é mal localizada?",
+    "r": "Porque tem poucas fibras e inervação difusa e bilateral; costuma vir com sintomas autonômicos."
+   },
+   {
+    "q": "Defina síndrome consumptiva.",
+    "r": "Perda involuntária de mais de 10% do peso basal em 6 meses, com perda de gordura e de massa muscular."
+   },
+   {
+    "q": "Qual a causa mais frequente de perda de peso involuntária e qual a mais temida?",
+    "r": "Mais frequente: distúrbios gastrointestinais. Mais temida: neoplasias (cerca de 1/3)."
+   },
+   {
+    "q": "Cite as 5 etapas da nocicepção.",
+    "r": "Transdução, condução, transmissão, modulação e percepção."
+   }
+  ]
+ },
+ "m1-s04": {
+  "fonte": "Resumo “Propedêutica de Massas Cervicais” (Semiologia 2025, pasta S4 - Drive Gisele) + mapa mental Linfadenopatias (Paulo Roberto, pasta S4 2021)",
+  "secoes": [
+   {
+    "h": "Níveis linfonodais e o que drenam",
+    "itens": [
+     "I: submentonianos e submandibulares (boca anterior, nariz, glândula submandibular)",
+     "II: jugulodigástricos (tonsilas, base da língua, faringe, supraglote)",
+     "III: jugulares médios (orofaringe, hipofaringe, laringe, tireoide)",
+     "IV: jugulares baixos (laringe, traqueia, tireoide, tórax e abdome)",
+     "V: triângulo posterior e supraclaviculares (rinofaringe, couro cabeludo; supraclavicular E = Virchow, tumor abdominal)",
+     "VI: compartimento central (laringe, tireoide, esôfago); VII: mediastino superior"
+    ]
+   },
+   {
+    "h": "Pistas pela idade e pelo crescimento",
+    "itens": [
+     "Menos de 40 anos: congênito ou inflamatório; mais de 40: pensar em neoplasia",
+     "Anos sem mudar: tumor benigno (salivar, paraganglioma, schwannoma)",
+     "Crescimento rápido: infecção ou linfoma",
+     "Aumenta com resfriados e depois diminui: cisto congênito"
+    ]
+   },
+   {
+    "h": "Pistas pela localização e consistência",
+    "itens": [
+     "Linha média que sobe ao engolir: tireoide (ou cisto tireoglosso, que sobe ao protrair a língua)",
+     "Supraclavicular: metástase de tumor abaixo da clavícula",
+     "Móvel, elástico, pouco doloroso: linfonodo reativo",
+     "Duro e fixo: malignidade",
+     "Quente, doloroso, flutuante: abscesso ou linfonodo infectado",
+     "Move na horizontal e não na vertical: bainha carotídea (tumor de corpo carotídeo, schwannoma do vago)",
+     "Pulsátil ou com sopro: lesão vascular"
+    ]
+   },
+   {
+    "h": "Tireoide",
+    "itens": [
+     "Graves: bócio macio, pode ter sopro",
+     "Hashimoto e neoplasia: consistência firme; tireoidite: dolorosa",
+     "Nódulo suspeito: crescimento rápido, fixo, linfonodo ipsilateral, rouquidão (paralisia de corda vocal), muito duro",
+     "Sinal de Pemberton: elevar os braços congestiona o rosto → bócio mergulhante",
+     "Tireotoxicose (excesso de hormônio circulante) não é o mesmo que hipertireoidismo (glândula hiperfuncionante)"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Linfonodo supraclavicular esquerdo aumentado sugere o quê?",
+    "r": "Linfonodo de Virchow (sinal de Troisier): metástase de neoplasia abdominal, classicamente gástrica."
+   },
+   {
+    "q": "Massa cervical na linha média que sobe à deglutição: origem provável?",
+    "r": "Tireoide (ou cisto tireoglosso, que também sobe ao protrair a língua)."
+   },
+   {
+    "q": "Quais características de um linfonodo sugerem malignidade?",
+    "r": "Duro, fixo a planos profundos, indolor, crescimento progressivo, em paciente acima de 40 anos ou em região supraclavicular."
+   },
+   {
+    "q": "O que é o sinal de Pemberton?",
+    "r": "Congestão facial e cianose ao elevar os braços, por bócio retroesternal comprimindo a entrada torácica."
+   },
+   {
+    "q": "Qual a diferença entre tireotoxicose e hipertireoidismo?",
+    "r": "Tireotoxicose é o quadro clínico do excesso de hormônio; hipertireoidismo é o excesso de produção pela tireoide (uma das causas de tireotoxicose)."
+   }
+  ]
+ },
+ "m1-s05": {
+  "fonte": "Resumo “Manifestações pulmonares” (Semiologia 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Dispneia: como caracterizar",
+    "itens": [
+     "Aguda: edema agudo de pulmão, asma, pneumonia, pneumotórax, derrame, TEP",
+     "Progressiva em décadas: DPOC, fibrose; em menos de uma década: insuficiência cardíaca",
+     "Ortopneia: piora deitado, melhora sentado (IC)",
+     "Dispneia paroxística noturna: acorda sufocado e melhora ao levantar (IC esquerda)",
+     "Trepopneia: piora num decúbito lateral (derrame, paralisia diafragmática)",
+     "Platipneia: piora em pé, melhora deitado (síndrome hepatopulmonar, shunts) — com ortodeoxia",
+     "Bendopneia: falta de ar ao se curvar para frente (IC, DPOC)"
+    ]
+   },
+   {
+    "h": "Escala mMRC",
+    "itens": [
+     "0: só em exercício intenso",
+     "1: ao andar rápido ou subir ladeira",
+     "2: anda mais devagar que pessoas da mesma idade",
+     "3: para após ~100 m no plano",
+     "4: não sai de casa ou precisa de ajuda para se vestir"
+    ]
+   },
+   {
+    "h": "Tosse",
+    "itens": [
+     "Aguda <3 semanas; subaguda 3–8 (pós-viral, asma, DRGE); crônica >8 semanas",
+     "Tosse crônica: gotejamento pós-nasal, asma e DRGE; afastar TB (>3–4 semanas), câncer, IECA",
+     "Seca noturna: asma; matinal produtiva: gotejamento pós-nasal; ao comer: esôfago",
+     "Escarro: seroso (viral/alérgico), mucoide (bronquite, asma), purulento (bactéria; fétido = anaeróbio), hemoptoico (TB, câncer, TEP), espumoso róseo (edema agudo de pulmão)"
+    ]
+   },
+   {
+    "h": "Cianose",
+    "itens": [
+     "Aparece com hemoglobina reduzida >5 g/dL (SatO2 ~75–80%)",
+     "Central: pele quente, melhora com O2 (doença pulmonar, shunt direita-esquerda)",
+     "Periférica: pele fria, melhora ao aquecer ou elevar o membro (baixo débito, frio, obstrução)",
+     "Não ocorre na anemia grave nem na intoxicação por CO",
+     "Metemoglobinemia (dapsona) dá cor azul-acastanhada sem hipoxemia"
+    ]
+   },
+   {
+    "h": "Sinais extrapulmonares",
+    "itens": [
+     "Baqueteamento digital: doença pulmonar crônica, câncer de pulmão",
+     "Síndrome de veia cava superior, disfonia (nervo laríngeo recorrente), elevação de hemicúpula (nervo frênico)"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Diferencie ortopneia, platipneia e trepopneia.",
+    "r": "Ortopneia: piora deitado (IC). Platipneia: piora em pé (hepatopulmonar, shunt). Trepopneia: piora em um decúbito lateral (derrame, paralisia diafragmática)."
+   },
+   {
+    "q": "Quais as três causas mais comuns de tosse crônica em não fumante?",
+    "r": "Síndrome do gotejamento pós-nasal (tosse de vias aéreas superiores), asma e DRGE."
+   },
+   {
+    "q": "Como diferenciar cianose central de periférica à beira do leito?",
+    "r": "Central: extremidades quentes, mucosas cianóticas, melhora com O2. Periférica: extremidades frias, melhora com aquecimento ou massagem, mucosas normais."
+   },
+   {
+    "q": "Expectoração espumosa e rósea sugere o quê?",
+    "r": "Edema agudo de pulmão."
+   },
+   {
+    "q": "Por que não há cianose na anemia grave?",
+    "r": "Porque falta hemoglobina para atingir 5 g/dL de hemoglobina reduzida."
+   }
+  ]
+ },
+ "m1-s06": {
+  "fonte": "Resumo “Manifestações pulmonares” (Semiologia 2025, pasta S4 - Drive Gisele) + mapa mental Sons pulmonares (Paulo Roberto, pasta S4 2021)",
+  "secoes": [
+   {
+    "h": "Inspeção do tórax",
+    "itens": [
+     "Tonel (DPOC), pectus excavatum, pectus carinatum, cifose, escoliose",
+     "FR normal 12–20; taquipneia >20–24; bradipneia <8–12",
+     "Cheyne-Stokes: ciclos crescentes e decrescentes com apneia (IC, AVC)",
+     "Kussmaul: respiração ampla e profunda da cetoacidose e acidose metabólica",
+     "Biot: irregular com apneias (lesão grave de SNC, meningite)",
+     "Sinais de esforço: tiragem, uso de esternocleidomastoideo, batimento de asa nasal, respiração paradoxal (fadiga diafragmática)"
+    ]
+   },
+   {
+    "h": "Palpação e percussão",
+    "itens": [
+     "Frêmito toracovocal aumentado: consolidação (pneumonia)",
+     "Frêmito diminuído: derrame, pneumotórax, enfisema, obesidade",
+     "Percussão: claro pulmonar (normal), hipersonoro (enfisema, pneumotórax), submaciço/maciço (derrame, consolidação, atelectasia)",
+     "Sinal de Signorelli: macicez na coluna = derrame pleural"
+    ]
+   },
+   {
+    "h": "Sons normais",
+    "itens": [
+     "Traqueal: sobre a laringe",
+     "Brônquico: sobre o manúbrio; se aparece na periferia = consolidação (sopro tubário)",
+     "Broncovesicular: 1º–2º espaços intercostais e entre as escápulas",
+     "Vesicular (murmúrio vesicular): periferia, mais na inspiração; diminui em derrame, pneumotórax, enfisema, obesidade"
+    ]
+   },
+   {
+    "h": "Ruídos adventícios",
+    "itens": [
+     "Sibilos: contínuos, agudos, musicais, expiratórios — vias aéreas de pequeno calibre estreitadas (asma, DPOC, IC)",
+     "Roncos: contínuos, graves — secreção em vias de grande calibre (mudam com a tosse)",
+     "Estridor: inspiratório, alto — obstrução de via aérea alta (laringite, edema de glote, corpo estranho): urgência",
+     "Estertores finos: fim da inspiração, como velcro, não mudam com a tosse (fibrose, edema, pneumonia inicial)",
+     "Estertores grossos: bolhosos, início da inspiração e expiração, mudam com a tosse (bronquite, bronquiectasia)",
+     "Atrito pleural: couro raspando, nas duas fases (pleurite)"
+    ]
+   },
+   {
+    "h": "Ressonância vocal",
+    "itens": [
+     "Aumentada (broncofonia, pectorilóquia fônica e áfona): consolidação",
+     "Diminuída: derrame, pneumotórax, enfisema",
+     "Egofonia: voz anasalada no limite superior do derrame"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Estertor que parece velcro, no fim da inspiração, e não muda com a tosse: qual?",
+    "r": "Estertor fino (crepitação), típico de fibrose, edema intersticial ou pneumonia inicial."
+   },
+   {
+    "q": "O que diferencia ronco de sibilo?",
+    "r": "Ambos contínuos: ronco é grave, de via aérea grande com secreção; sibilo é agudo/musical, de via aérea pequena estreitada."
+   },
+   {
+    "q": "Frêmito toracovocal aumentado + macicez + sopro tubário sugerem?",
+    "r": "Síndrome de consolidação (ex.: pneumonia lobar)."
+   },
+   {
+    "q": "Frêmito diminuído + macicez + murmúrio abolido sugerem?",
+    "r": "Derrame pleural."
+   },
+   {
+    "q": "Qual ruído inspiratório alto exige ação imediata?",
+    "r": "Estridor: obstrução da via aérea alta."
+   }
+  ]
+ },
+ "m1-s07": {
+  "fonte": "Resumo “Sopros Cardíacos e Dor torácica” (Semiologia 2025, pasta S4 - Drive Gisele) + resumo Semiologia cardiovascular (Paulo Roberto, pasta S4 2021)",
+  "secoes": [
+   {
+    "h": "Dor torácica: de onde vem",
+    "itens": [
+     "Definição: dor ou desconforto entre a mandíbula e o umbigo, incluindo membros superiores e dorso",
+     "Pleural: pleura parietal — pontada, piora com a respiração",
+     "Mediastinal: coração (angina, IAM), pericárdio, aorta (dissecção), traqueia, esôfago",
+     "Parietal: músculos, costelas, junções costocondrais, raízes nervosas (herpes zoster: dor em queimação dermatômica)"
+    ]
+   },
+   {
+    "h": "Dor cardíaca",
+    "itens": [
+     "Retroesternal, compressiva/em aperto, irradia para mandíbula, braço E, epigástrio",
+     "Angina estável: 2–5 min, desencadeada por esforço, emoção, frio, refeição; alivia com repouso e nitrato",
+     "Angina instável: 10–20 min ou mais, inclusive em repouso",
+     "IAM: >20 min, não alivia com repouso nem nitrato; náuseas, vômitos, sudorese, sensação de morte iminente",
+     "Dor atenuada em diabéticos e após cirurgia cardíaca (desenervação)"
+    ]
+   },
+   {
+    "h": "Outras causas mediastinais",
+    "itens": [
+     "Pericardite: dolente, piora deitado, com inspiração, tosse e deglutição; melhora inclinando para frente (prece maometana); atrito pericárdico",
+     "Dissecção de aorta: início súbito, intensidade extrema, irradia para o dorso; assimetria de pulsos (>20 mmHg) e sopro de regurgitação aórtica",
+     "DRGE: em queimação, piora após refeição e deitado, alivia com antiácido"
+    ]
+   },
+   {
+    "h": "Pleural e parietal",
+    "itens": [
+     "Pleural: pontada, ventilatório-dependente; apical irradia ao ombro, diafragma central ao pescoço/ombro (nervo frênico), base ao abdome",
+     "Parietal: dolente, piora com movimento e palpação do tórax, alivia com imobilidade",
+     "Dor à percussão dos processos espinhosos: infecção ou metástase vertebral"
+    ]
+   },
+   {
+    "h": "Exame físico dirigido",
+    "itens": [
+     "Síndrome coronariana: taquicardia, B3/B4, sopro novo de regurgitação mitral, hipotensão, estertores",
+     "IAM de VD: hipotensão sem congestão pulmonar",
+     "Tamponamento (tríade de Beck): hipotensão, estase jugular, bulhas abafadas; pulso paradoxal",
+     "Síndrome de veia cava superior: turgência jugular, pletora facial, circulação colateral"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Dor retroesternal em aperto há 40 min, em repouso, com sudorese, sem melhora com nitrato. Hipótese?",
+    "r": "Infarto agudo do miocárdio (dor >20 min, não alivia com repouso nem nitrato, com sintomas autonômicos)."
+   },
+   {
+    "q": "Dor torácica que melhora ao inclinar o tronco para frente e piora deitado sugere?",
+    "r": "Pericardite aguda (procurar atrito pericárdico)."
+   },
+   {
+    "q": "Dor súbita, lancinante, com irradiação para o dorso e assimetria de pulsos: hipótese?",
+    "r": "Dissecção aguda da aorta."
+   },
+   {
+    "q": "O que compõe a tríade de Beck?",
+    "r": "Hipotensão arterial, estase jugular e abafamento das bulhas — tamponamento cardíaco."
+   },
+   {
+    "q": "Como diferenciar dor pleural de dor parietal?",
+    "r": "Pleural piora com a respiração e alivia ao interromper a ventilação; parietal piora com movimento e palpação do tórax e alivia com imobilidade."
+   }
+  ]
+ },
+ "m1-s08": {
+  "fonte": "Resumo “Sopros Cardíacos e Dor torácica” (Semiologia 2025, pasta S4 - Drive Gisele) + resumo Semiologia cardiovascular (Paulo Roberto, pasta S4 2021)",
+  "secoes": [
+   {
+    "h": "Como descrever um sopro",
+    "itens": [
+     "Momento: sistólico ou diastólico (palpar carótida para saber onde está a sístole); proto, meso, tele ou holo",
+     "Foco: aórtico (2º EIC D), pulmonar (2º EIC E), tricúspide (borda esternal E baixa), mitral (ápice)",
+     "Irradiação: pescoço (estenose aórtica), axila (insuficiência mitral)",
+     "Intensidade (Levine 1–6), timbre (suave, rude, aspirativo, ruflar) e morfologia (crescendo-decrescendo, em platô, decrescendo)",
+     "Manobras: Rivero-Carvallo (inspiração aumenta sopros do lado D); decúbito lateral E (ruflar mitral); tronco para frente (insuficiência aórtica)"
+    ]
+   },
+   {
+    "h": "Sopros sistólicos",
+    "itens": [
+     "Estenose aórtica: mesossistólico, rude, em diamante, foco aórtico, irradia para carótidas; pulso parvus et tardus; B4; fenômeno de Gallavardin",
+     "Insuficiência mitral: holossistólico, suave/regurgitativo, ápice, irradia para axila; B1 hipofonética, pode ter B3",
+     "Insuficiência tricúspide: como a mitral, mas na borda esternal E baixa e aumenta na inspiração; fígado pulsátil",
+     "CIV: holossistólico com frêmito, irradiação ampla",
+     "Prolapso de valva mitral: telessistólico (com clique)",
+     "Cardiomiopatia hipertrófica: mesossistólico na borda esternal E baixa"
+    ]
+   },
+   {
+    "h": "Sopros diastólicos e contínuo",
+    "itens": [
+     "Insuficiência aórtica: protodiastólico aspirativo em decrescendo, 3º EIC E (foco aórtico acessório); melhor com o tronco para frente em expiração",
+     "Sinais periféricos da insuficiência aórtica: pulso em martelo d'água, Musset (cabeça), Quincke (unha), Müller (úvula), Duroziez (femoral), Traube, Hill",
+     "Estenose mitral: ruflar mesodiastólico com reforço pré-sistólico, ápice, campânula em decúbito lateral E; estalido de abertura e B1 hiperfonética",
+     "Austin-Flint: ruflar mitral funcional da insuficiência aórtica",
+     "Persistência do canal arterial: contínuo, “em maquinaria”, 2º EIC E"
+    ]
+   },
+   {
+    "h": "Sopro inocente e bulhas extras",
+    "itens": [
+     "Inocente: sistólico, ejetivo, intensidade 1–2+, suave, pouca irradiação, sem frêmito e sem alteração de bulhas; comum em criança, febre, anemia, gestação",
+     "B3: enchimento rápido, marcador de disfunção sistólica (IC com FE reduzida)",
+     "B4: contração atrial contra ventrículo rígido (HAS, estenose aórtica, isquemia, cardiomiopatia hipertrófica); não existe na fibrilação atrial"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Sopro mesossistólico rude no foco aórtico, irradiando para o pescoço, com pulso parvus et tardus: diagnóstico?",
+    "r": "Estenose aórtica."
+   },
+   {
+    "q": "Sopro holossistólico no ápice irradiando para a axila: diagnóstico?",
+    "r": "Insuficiência (regurgitação) mitral."
+   },
+   {
+    "q": "Como diferenciar insuficiência tricúspide de mitral à ausculta?",
+    "r": "A tricúspide é mais audível na borda esternal E baixa e aumenta na inspiração (sinal de Rivero-Carvallo)."
+   },
+   {
+    "q": "Quais os achados auscultatórios da estenose mitral?",
+    "r": "Ruflar diastólico no ápice com reforço pré-sistólico, estalido de abertura e B1 hiperfonética; melhor com campânula em decúbito lateral esquerdo."
+   },
+   {
+    "q": "Cite três características de um sopro inocente.",
+    "r": "Sistólico ejetivo, baixa intensidade (1–2+), sem frêmito, sem alteração das bulhas, pouca irradiação."
+   }
+  ]
+ },
+ "m1-s09": {
+  "fonte": "Resumo “Dor abdominal, Disfagia e Exame” (Semiologia 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Tipos de dor abdominal",
+    "itens": [
+     "Visceral: difusa, profunda, na linha média (vias simpáticas)",
+     "Referida: à distância — apendicite começa periumbilical; colecistite no ombro D; cálculo ureteral no testículo/grande lábio; pancreatite no dorso/ombro E",
+     "Somática (peritônio parietal): bem localizada, com defesa muscular (abdome em tábua)",
+     "Localização por raízes: epigástrio T6–T8 (estômago, duodeno, pâncreas, vias biliares); mesogástrio T9–T10 (delgado, apêndice); hipogástrio T11–T12 (cólon, bexiga, útero)"
+    ]
+   },
+   {
+    "h": "Caracterizar a dor",
+    "itens": [
+     "Aguda <7 dias (apendicite, colecistite, pancreatite, obstrução, isquemia mesentérica); crônica ≥7 dias (DRGE, úlcera, câncer)",
+     "Qualidade: em queimação (úlcera péptica), dolente profunda (pancreatite), em cólica (gastroenterite, obstrução)",
+     "Úlcera duodenal melhora com alimentação; úlcera gástrica piora após comer",
+     "Associados: febre, perda de peso, vômitos fecaloides (obstrução), melena, icterícia, colúria, acolia",
+     "Não esquecer causas extra-abdominais: IAM, pneumonia, cetoacidose, anemia falciforme, herpes zoster"
+    ]
+   },
+   {
+    "h": "Exame do abdome (inspeção → ausculta → percussão → palpação)",
+    "itens": [
+     "Inspeção: forma (globoso, batráquio na ascite, escavado), cicatrizes, hérnias, peristaltismo visível (obstrução), Cullen e Grey-Turner (pancreatite hemorrágica), nódulo da Irmã Maria José",
+     "Circulação colateral tipo porta (em torno do umbigo) x tipo cava inferior (flancos, fluxo ascendente)",
+     "Ausculta antes de palpar: RHA aumentados/metálicos (obstrução), abolidos (íleo paralítico, peritonite), sopros (aneurisma, estenose renal)",
+     "Percussão: perda da macicez hepática (sinal de Jobert = pneumoperitônio), espaço de Traube maciço (esplenomegalia), hepatimetria normal 6–12 cm, Torres-Homem (abscesso hepático)",
+     "Ascite: macicez móvel, semicírculos de Skoda, piparote"
+    ]
+   },
+   {
+    "h": "Sinais na palpação",
+    "itens": [
+     "Blumberg (dor à descompressão brusca): irritação peritoneal",
+     "Rovsing: apendicite",
+     "Murphy: colecistite aguda",
+     "Courvoisier: vesícula palpável e indolor + icterícia = neoplasia (cabeça de pâncreas, via biliar)",
+     "Gersuny: fecaloma",
+     "Giordano: punho-percussão lombar dolorosa (pielonefrite, cálculo)"
+    ]
+   },
+   {
+    "h": "Disfagia",
+    "itens": [
+     "Orofaríngea (transferência): dificuldade de iniciar, engasgo, regurgitação nasal, mais com líquidos (AVC, ELA, miastenia)",
+     "Esofágica (transporte): sensação retroesternal segundos após engolir",
+     "Só sólidos e progressiva: mecânica — rápida = neoplasia; lenta = benigna (estenose, anel)",
+     "Sólidos e líquidos desde o início: motora (acalasia, inclusive chagásica; espasmo esofagiano; esclerose sistêmica)",
+     "Não confundir com odinofagia (dor ao engolir) nem globus"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Dor que começa periumbilical e migra para a fossa ilíaca direita, com Blumberg positivo: hipótese?",
+    "r": "Apendicite aguda com irritação peritoneal."
+   },
+   {
+    "q": "O que é o sinal de Courvoisier-Terrier e o que sugere?",
+    "r": "Vesícula palpável e indolor em paciente ictérico: obstrução biliar maligna (ex.: tumor de cabeça de pâncreas)."
+   },
+   {
+    "q": "Ausência de macicez hepática à percussão em paciente com dor abdominal súbita sugere?",
+    "r": "Pneumoperitônio por perfuração de víscera oca (sinal de Jobert)."
+   },
+   {
+    "q": "Disfagia progressiva primeiro para sólidos, depois líquidos, com emagrecimento em idoso tabagista: hipótese?",
+    "r": "Neoplasia de esôfago (disfagia mecânica rapidamente progressiva)."
+   },
+   {
+    "q": "Por que auscultar o abdome antes de palpar?",
+    "r": "Porque percussão e palpação estimulam o peristaltismo e alteram os ruídos hidroaéreos."
+   }
+  ]
+ },
+ "m1-s10": {
+  "fonte": "Resumo “Exame Ortopédico, artralgia e lombalgia” (Semiologia 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Artralgia: padrão da doença",
+    "itens": [
+     "Monoartrite aguda: artrite séptica, gota (podagra na 1ª metatarsofalangeana), pseudogota, trauma, hemartrose",
+     "Poliartrite crônica simétrica e aditiva: artrite reumatoide; migratória: febre reumática",
+     "Axial: espondiloartrites (espondilite anquilosante, psoriática, reativa, enteropática)",
+     "Aguda ≤6 semanas; crônica >6 semanas"
+    ]
+   },
+   {
+    "h": "Inflamatória x degenerativa x funcional",
+    "itens": [
+     "Inflamatória: pior de manhã e no repouso, rigidez >1 h, melhora com movimento, sinais flogísticos, sintomas sistêmicos (AR, LES, gota, espondiloartrites)",
+     "Degenerativa: piora com atividade e no fim do dia, rigidez <15 min, esporões, pouca sinovite (osteoartrite)",
+     "Funcional: dor difusa sem relação com repouso/atividade, sem edema, labilidade emocional (fibromialgia)"
+    ]
+   },
+   {
+    "h": "Pistas no exame",
+    "itens": [
+     "Mãos: desvio ulnar, botoeira e pescoço de cisne (AR); nódulos de Heberden (IFD) e Bouchard (IFP) na osteoartrite; tofos (gota); esclerodactilia (esclerose sistêmica)",
+     "Pés: dactilite/dedo em salsicha (psoriática), podagra (gota)",
+     "Pele: eritema malar e alopecia (LES), placas prateadas (psoríase), eritema nodoso, púrpura (vasculite)",
+     "Raynaud (palidez → cianose → rubor): esclerose sistêmica, LES, Sjögren",
+     "Fraqueza proximal: miopatia; distal: neuropatia"
+    ]
+   },
+   {
+    "h": "Lombalgia e sinais de alarme",
+    "itens": [
+     "Aguda ≤3 meses; crônica >3 meses",
+     "Radicular: dor em queimação irradiada abaixo do joelho, Lasègue positivo (hérnia de disco)",
+     "Estenose de canal: piora com extensão, melhora com flexão (claudicação neurogênica)",
+     "Alarme: >50 anos, dor noturna, perda de peso, febre, câncer prévio, droga injetável, corticoide/osteoporose, déficit neurológico",
+     "Síndrome da cauda equina: anestesia em sela + perda de controle esfincteriano = urgência",
+     "Patrick (sacroilíaca), Adams (escoliose)"
+    ]
+   },
+   {
+    "h": "Manobras ortopédicas",
+    "itens": [
+     "Ombro: Apley (mobilidade), dor no supraespinal (pinçamento do manguito); escápula alada (nervo torácico longo)",
+     "Punho: Phalen e Tinel (túnel do carpo), De Quervain, dedo em gatilho; mão caída (nervo radial)",
+     "Quadril: Trendelenburg (glúteo médio), Thomas (contratura em flexão), Ortolani (displasia no RN)",
+     "Joelho: choque patelar (derrame), gaveta anterior/posterior e Lachman (cruzados), estresse em varo/valgo (colaterais)",
+     "Tornozelo: Thompson (ruptura do tendão de Aquiles)"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Rigidez matinal de 1 hora em mãos, simétrica, que melhora com movimento: padrão?",
+    "r": "Artropatia inflamatória (ex.: artrite reumatoide)."
+   },
+   {
+    "q": "Onde aparecem os nódulos de Heberden e Bouchard e o que indicam?",
+    "r": "Heberden nas interfalângicas distais e Bouchard nas proximais; indicam osteoartrite."
+   },
+   {
+    "q": "Lombalgia com anestesia em sela e incontinência: qual o diagnóstico e a conduta?",
+    "r": "Síndrome da cauda equina: emergência neurocirúrgica."
+   },
+   {
+    "q": "Cite quatro sinais de alarme na lombalgia.",
+    "r": "Idade >50 anos, dor noturna, perda de peso/febre, história de câncer, droga injetável, uso crônico de corticoide, déficit neurológico."
+   },
+   {
+    "q": "Qual manobra avalia o ligamento cruzado anterior?",
+    "r": "Gaveta anterior (joelho a 90°) e teste de Lachman (joelho a 20°)."
+   }
+  ]
+ },
+ "m1-s11": {
+  "fonte": "Resumo “Cefaleia e Exame neurológico” (Semiologia 2025, pasta S4 - Drive Gisele) + mapas mentais de cefaleias primárias e secundárias (Paulo Roberto, pasta S4 2021)",
+  "secoes": [
+   {
+    "h": "Classificar a cefaleia",
+    "itens": [
+     "Explosiva (trovoada): máximo em até 1 minuto — pensar em hemorragia subaracnóidea",
+     "Aguda (minutos a horas), subaguda (progressiva até 3 meses), crônica (≥15 dias/mês por ≥3 meses)",
+     "Emergente (primeira ou com padrão novo) x recorrente (mesmo padrão)",
+     "Primária (sem causa demonstrável) x secundária (sinais de alarme)"
+    ]
+   },
+   {
+    "h": "Cefaleias primárias",
+    "itens": [
+     "Migrânea: mulheres, início na infância/adolescência, unilateral, pulsátil, moderada a incapacitante, piora com esforço, luz e som; náuseas; pode ter aura; melhora com repouso no escuro",
+     "Tensional: adulto jovem, bilateral em faixa/aperto, fraca a moderada, piora com estresse e privação de sono, melhora com atividade",
+     "Em salvas: homens, 3ª década, orbital, muito intensa, com lacrimejamento, hiperemia conjuntival e rinorreia do mesmo lado; álcool desencadeia",
+     "Neuralgia do trigêmeo: dor em choque desencadeada por mastigar, falar, escovar os dentes"
+    ]
+   },
+   {
+    "h": "Sinais de alarme (cefaleia secundária)",
+    "itens": [
+     "Início após 50 anos, súbita ou “pior da vida”, padrão novo ou progressivo",
+     "Desperta à noite, piora com tosse/Valsalva ou ao deitar (hipertensão intracraniana)",
+     "Piora em pé e melhora deitado: hipotensão liquórica (pós-raquianestesia)",
+     "Febre, imunossupressão (HIV), câncer prévio, gestação/puerpério",
+     "Exame: rebaixamento de consciência, sinais meníngeos, déficit focal, papiledema",
+     "Arterite temporal: idoso, dor temporal, claudicação mandibular, perda visual, polimialgia"
+    ]
+   },
+   {
+    "h": "Exame neurológico essencial",
+    "itens": [
+     "Consciência (Glasgow) e estado mental",
+     "Força (contra gravidade e resistência), tônus, reflexos: hiporreflexia = periférico; hiper-reflexia, clônus, Hoffmann e Babinski = neurônio motor superior",
+     "Coordenação: índex-nariz, calcanhar-joelho, diadococinesia; ataxia cerebelar não piora de olhos fechados",
+     "Romberg positivo (piora ao fechar os olhos) = ataxia sensitiva",
+     "Paralisia facial periférica: toda a hemiface, sinal de Bell; central: só a metade inferior contralateral, poupa a testa",
+     "Sinais meníngeos: rigidez de nuca, Brudzinski, Kernig"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Cefaleia que atinge intensidade máxima em menos de 1 minuto: qual a principal preocupação?",
+    "r": "Hemorragia subaracnóidea (cefaleia em trovoada) — sinal de alarme."
+   },
+   {
+    "q": "Homem com dor orbital unilateral intensa, lacrimejamento e rinorreia do mesmo lado, em crises diárias: hipótese?",
+    "r": "Cefaleia em salvas."
+   },
+   {
+    "q": "Como diferenciar paralisia facial central de periférica?",
+    "r": "Periférica acomete toda a hemiface (inclusive a testa) e tem sinal de Bell; central poupa o andar superior e é contralateral à lesão."
+   },
+   {
+    "q": "O que indica o sinal de Romberg positivo?",
+    "r": "Ataxia sensitiva (perda proprioceptiva): o desequilíbrio surge ou piora ao fechar os olhos."
+   },
+   {
+    "q": "Cite três características da migrânea.",
+    "r": "Unilateral, pulsátil, moderada/intensa, piora com atividade, foto/fonofobia, náuseas, possível aura."
+   }
+  ]
+ },
+ "m2-s01": {
+  "fonte": "Resumo “Anemia” (Semiologia 2025 — Grandes Síndromes, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Por que os sintomas aparecem",
+    "itens": [
+     "Hipóxia: cefaleia, tontura, lipotimia, zumbido, fraqueza, cãibras, claudicação, angina — SNC, miocárdio e músculo sofrem mais",
+     "Compensação: aumento do débito (taquicardia, pressão diferencial alargada, sopro sistólico, ictus impulsivo, dispneia aos esforços); IC de alto débito se Hb <3 g/dL",
+     "Redistribuição do fluxo: palidez cutaneomucosa",
+     "Aumento de 2,3-DPG: hemoglobina libera O2 mais facilmente"
+    ]
+   },
+   {
+    "h": "O que define a gravidade",
+    "itens": [
+     "Velocidade: aguda dá hipovolemia; crônica dá hipóxia tecidual bem tolerada",
+     "Hb 6–9 g/dL: palidez evidente, dispneia e palpitação aos pequenos esforços",
+     "Hb <6 g/dL: sintomas em repouso",
+     "Idade e reserva cardíaca (idoso com coronariopatia faz angina)"
+    ]
+   },
+   {
+    "h": "Classificação etiológica",
+    "itens": [
+     "Relativa (hemodiluição): gestação, IC, insuficiência renal, hipoalbuminemia",
+     "Perda aguda (hemorragia)",
+     "Hipoproliferativa (reticulócitos baixos): ferropriva, megaloblástica (B12/folato), doença crônica, insuficiência renal, aplasia, mieloftise, hipotireoidismo",
+     "Hiperproliferativa/hemolítica (reticulócitos altos): esferocitose, G6PD, talassemia, falciforme, autoimune, microangiopatia (PTT, SHU, CIVD), malária",
+     "Hemólise: icterícia de bilirrubina indireta, LDH alto, haptoglobina baixa; Coombs positivo = autoimune"
+    ]
+   },
+   {
+    "h": "Anamnese e exame",
+    "itens": [
+     "Etnia (falciforme, talassemia), procedência (malária, ancilostomose, calazar)",
+     "Sangramentos (menstrual, digestivo), dieta vegana, bariátrica, doença celíaca, AINE, álcool, isoniazida, chumbo",
+     "Sinais: palidez, icterícia (hemólise), glossite, linfonodos e hepatoesplenomegalia (infiltração, hemólise), toque retal",
+     "Neuropatia/alteração de marcha: deficiência de B12; AVC em jovem: anemia falciforme"
+    ]
+   },
+   {
+    "h": "Hemograma em 1 minuto",
+    "itens": [
+     "Hb normal: homem 14–18, mulher 12–16 g/dL; VCM 80–96 fL; HCM 28–32 pg; RDW 11–14,5%",
+     "Microcítica + RDW alto: ferropriva (ferritina baixa); microcítica + RDW normal: talassemia",
+     "Normocítica + RDW normal: doença crônica, IRC, aplasia",
+     "Macrocítica + RDW normal: megaloblástica, álcool, hepatopatia, hipotireoidismo; macrocítica + RDW alto: hemólise (reticulocitose), mielodisplasia",
+     "Hipercrômica: esferocitose, falciforme"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Anemia microcítica, hipocrômica, RDW alto e ferritina baixa: diagnóstico?",
+    "r": "Anemia ferropriva."
+   },
+   {
+    "q": "Quais exames confirmam hemólise?",
+    "r": "Reticulócitos altos, LDH alto, bilirrubina indireta alta e haptoglobina baixa (Coombs direto para causa autoimune)."
+   },
+   {
+    "q": "Por que a anemia causa sopro sistólico e pressão diferencial alargada?",
+    "r": "Aumento compensatório do débito cardíaco e redução da viscosidade sanguínea, com fluxo turbulento e queda da resistência periférica."
+   },
+   {
+    "q": "Anemia macrocítica com parestesias e alteração da marcha sugere?",
+    "r": "Deficiência de vitamina B12 (anemia megaloblástica com neuropatia)."
+   },
+   {
+    "q": "Diferencie anemia hipoproliferativa de hiperproliferativa.",
+    "r": "Hipoproliferativa: falha de produção na medula, reticulócitos normais/baixos. Hiperproliferativa: destruição ou perda periférica, medula responde e reticulócitos sobem."
+   }
+  ]
+ },
+ "m2-s02": {
+  "fonte": "Resumo “Síndromes de Excesso de Volume” (Semiologia 2025 — Grandes Síndromes, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Forças de Starling e mecanismos do edema",
+    "itens": [
+     "Aumento da pressão hidrostática: IC, insuficiência venosa, TVP, bloqueador de canal de cálcio",
+     "Queda da pressão oncótica (albumina): síndrome nefrótica, cirrose, desnutrição, enteropatia perdedora de proteína",
+     "Aumento da permeabilidade: inflamação, angioedema",
+     "Obstrução linfática: tumor, filariose — edema duro, sem cacifo",
+     "Retenção renal de sódio e água (SRAA): IC, cirrose, insuficiência renal"
+    ]
+   },
+   {
+    "h": "Anamnese do edema",
+    "itens": [
+     "Início súbito: angioedema; agudo: infeccioso; longo: IC, cirrose",
+     "Localizado (assimétrico: TVP, linfedema) x generalizado (anasarca)",
+     "Pálpebras e bolsa escrotal incham primeiro (tecido frouxo): renal",
+     "Vespertino e gravitacional: IC; acamado: região sacral",
+     "Associados: dispneia/ortopneia (IC), urina espumosa (nefrótica), hematúria e HAS (nefrítica), icterícia e ascite (cirrose)"
+    ]
+   },
+   {
+    "h": "Grandes edemas",
+    "itens": [
+     "IC: turgência jugular a 45°, refluxo hepatojugular, B3, estertores, hepatomegalia, edema de MMII",
+     "Cirrose: ascite, icterícia, eritema palmar, aranhas vasculares, ginecomastia, circulação colateral, asterixe",
+     "Nefrótica: anasarca, urina espumosa, proteinúria ≥3,5 g/dia, hipoalbuminemia, hipercolesterolemia",
+     "Nefrítica: edema palpebral, HAS, oligúria, hematúria com cilindros hemáticos",
+     "Insuficiência renal: fácies renal, hálito urêmico, prurido, asterixe, anemia, hipercalemia, acidose"
+    ]
+   },
+   {
+    "h": "Edemas localizados",
+    "itens": [
+     "Erisipela/celulite: calor, rubor e dor",
+     "TVP: assimétrico, empastamento da panturrilha, dor — risco de TEP",
+     "Linfedema: assimétrico, duro, frio, indolor, sem cacifo",
+     "Angioedema: súbito, olhos e lábios, prurido — pode ser emergência",
+     "Insuficiência venosa: varizes, dermatite ocre, úlcera",
+     "Mixedema (hipotireoidismo): generalizado sem cacifo"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Edema generalizado com urina espumosa e proteinúria de 5 g/dia: síndrome?",
+    "r": "Síndrome nefrótica."
+   },
+   {
+    "q": "Edema palpebral, hipertensão, oligúria e hematúria com cilindros hemáticos: síndrome?",
+    "r": "Síndrome nefrítica."
+   },
+   {
+    "q": "Edema unilateral de panturrilha, doloroso, com empastamento: hipótese e risco?",
+    "r": "Trombose venosa profunda, com risco de tromboembolismo pulmonar."
+   },
+   {
+    "q": "Qual edema é duro e não forma cacifo?",
+    "r": "Linfedema (e mixedema)."
+   },
+   {
+    "q": "Edema generalizado com hepatomegalia e sem ascite sugere?",
+    "r": "Insuficiência cardíaca congestiva."
+   }
+  ]
+ },
+ "m2-s03": {
+  "fonte": "Resumo “Síndromes de Insuficiência Circulatória” (Semiologia 2025 — Grandes Síndromes, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Síncope",
+    "itens": [
+     "Perda transitória de consciência por hipoperfusão cerebral global: início rápido, curta, recuperação completa e espontânea (diferente da convulsão)",
+     "Pré-síncope (lipotimia): quase desmaio; vertigem = sensação rotatória; desequilíbrio = ataxia",
+     "Vasovagal (mais comum): calor, dor, emoção, ortostase prolongada; pródromos de palidez, sudorese, náusea, bocejos",
+     "Situacional: tosse, micção, defecação, deglutição; seio carotídeo",
+     "Hipotensão ortostática: queda ≥20 mmHg na sistólica ou ≥10 na diastólica após 3 min em pé (fármacos, hipovolemia, neuropatia diabética)",
+     "Cardíaca (alarme): arritmias (pouco ou nenhum pródromo, palpitação), estenose aórtica grave (síncope ao esforço), IAM"
+    ]
+   },
+   {
+    "h": "Insuficiência cardíaca",
+    "itens": [
+     "Congestão pulmonar (IVE): dispneia, ortopneia, DPN, tosse; escarro róseo espumoso = edema agudo",
+     "Congestão sistêmica (IVD): edema, hepatomegalia dolorosa, ascite, turgência jugular, refluxo hepatojugular, náusea",
+     "Baixo débito: fadiga, extremidades frias, pulso fino, pulso alternante (gravidade), confusão",
+     "Coração: ictus desviado, B3 (FE reduzida), B4 (FE preservada), sopro de IM/IT funcional",
+     "Procurar fator de descompensação: anemia, infecção, arritmia, HAS descontrolada, tireotoxicose"
+    ]
+   },
+   {
+    "h": "Choque",
+    "itens": [
+     "Incapacidade de manter perfusão → hipóxia, metabolismo anaeróbio, lactato",
+     "Hipovolêmico: hemorragia, vômitos, diarreia, pancreatite",
+     "Cardiogênico: IAM extenso (>40% do VE), arritmias",
+     "Obstrutivo: TEP, tamponamento (tríade de Beck), pneumotórax hipertensivo",
+     "Distributivo: sepse, anafilaxia",
+     "Sinais: alteração de consciência, FC >100, FR >22, PAS <90 ou PAM <65, oligúria <0,5 mL/kg/h, extremidades frias, enchimento capilar lento, lactato >2 mmol/L"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Como diferenciar síncope de crise convulsiva?",
+    "r": "Síncope tem recuperação rápida e completa da consciência; após a convulsão costuma haver confusão pós-ictal prolongada."
+   },
+   {
+    "q": "Como se faz o diagnóstico de hipotensão ortostática?",
+    "r": "PA deitado e após 3 min em pé: queda ≥20 mmHg na sistólica ou ≥10 mmHg na diastólica."
+   },
+   {
+    "q": "Síncope durante o esforço físico, com sopro sistólico rude no foco aórtico: hipótese?",
+    "r": "Estenose aórtica grave (síncope cardíaca de baixo débito)."
+   },
+   {
+    "q": "Quais os quatro tipos de choque e um exemplo de cada?",
+    "r": "Hipovolêmico (hemorragia), cardiogênico (IAM), obstrutivo (TEP/tamponamento), distributivo (sepse/anafilaxia)."
+   },
+   {
+    "q": "Qual a diferença entre B3 e B4 na insuficiência cardíaca?",
+    "r": "B3 aparece na IC com fração de ejeção reduzida (sobrecarga de volume); B4 na IC com fração preservada (ventrículo rígido)."
+   }
+  ]
+ },
+ "m2-s04": {
+  "fonte": "Resumo “Hipertensão Portal” (Semiologia 2025 — Grandes Síndromes, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Onde está o obstáculo",
+    "itens": [
+     "Pré-hepática: trombose de veia porta ou esplênica (pancreatite crônica → hipertensão portal segmentar)",
+     "Hepática pré-sinusoidal: esquistossomose (causa mais comum de fibrose portal no Brasil) — sem estigmas de insuficiência hepática",
+     "Sinusoidal: cirrose (a mais comum no geral), hepatite alcoólica",
+     "Pós-hepática: Budd-Chiari (trombose das veias hepáticas), obstrução da cava inferior, IC direita, pericardite constritiva, valvopatia tricúspide"
+    ]
+   },
+   {
+    "h": "Consequências hemodinâmicas",
+    "itens": [
+     "Colaterais: varizes de esôfago e estômago (hemorragia digestiva alta), varizes retais",
+     "Recanalização da veia umbilical: cabeça de medusa; sopro venoso de Cruveilhier-Baumgarten",
+     "Esplenomegalia congestiva com hiperesplenismo (citopenias)",
+     "Ascite e derrame pleural (mais à direita)",
+     "Shunt portossistêmico: encefalopatia hepática (amônia)",
+     "Síndrome hepatopulmonar (platipneia, ortodeoxia) e hipertensão portopulmonar (B2 hiperfonética); síndrome hepatorrenal"
+    ]
+   },
+   {
+    "h": "Anamnese",
+    "itens": [
+     "Causa: álcool, hepatites B/C (transfusão, drogas injetáveis, tatuagem, sexo desprotegido), fármacos, procedência de área de esquistossomose, cardiopatia",
+     "Infecção umbilical neonatal ou trombofilia: trombose portal",
+     "Hematêmese/melena, aumento do abdome, saciedade precoce, dispneia",
+     "Encefalopatia: inversão do sono, confusão, fala arrastada, sonolência até coma"
+    ]
+   },
+   {
+    "h": "Exame físico",
+    "itens": [
+     "Ascite: piparote (grande volume), macicez móvel e semicírculos de Skoda (médio volume)",
+     "Circulação colateral tipo porta (periumbilical)",
+     "Esplenomegalia",
+     "Asterixe e alteração de consciência (encefalopatia)",
+     "Circulação hipercinética: taquicardia, PA baixa",
+     "Estigmas de hepatopatia crônica: aranhas vasculares, eritema palmar, ginecomastia, icterícia"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Qual a causa mais comum de hipertensão portal pré-sinusoidal no Brasil e o que a distingue da cirrose?",
+    "r": "Esquistossomose (fibrose de Symmers): a função hepática é preservada, sem estigmas de insuficiência hepática."
+   },
+   {
+    "q": "O que é a cabeça de medusa?",
+    "r": "Veias periumbilicais dilatadas por recanalização da veia umbilical — circulação colateral tipo porta."
+   },
+   {
+    "q": "Qual sinal semiológico distingue ascite de médio volume?",
+    "r": "Macicez móvel de decúbito (e semicírculos de Skoda); o piparote só aparece em grande volume."
+   },
+   {
+    "q": "Por que o cirrótico com shunt portossistêmico fica confuso?",
+    "r": "Substâncias tóxicas como a amônia desviam do fígado e chegam ao cérebro: encefalopatia hepática."
+   },
+   {
+    "q": "Cite uma causa pós-hepática de hipertensão portal.",
+    "r": "Síndrome de Budd-Chiari, IC direita, pericardite constritiva ou obstrução da veia cava inferior."
+   }
+  ]
+ },
+ "m2-s05": {
+  "fonte": "Resumo “Icterícia, Hepato e Esplenomegalia” (Semiologia 2025 — Grandes Síndromes, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Bilirrubina: do heme às fezes",
+    "itens": [
+     "Heme → biliverdina → bilirrubina indireta (não conjugada, ligada à albumina)",
+     "No hepatócito a UGT1A1 conjuga → bilirrubina direta (hidrossolúvel) → bile",
+     "No intestino vira urobilinogênio e estercobilina (cor das fezes)",
+     "Hiperbilirrubinemia: BT >1 mg/dL; icterícia visível >2,5–3 mg/dL",
+     "Hipercarotenemia amarela a palma mas poupa as escleras"
+    ]
+   },
+   {
+    "h": "Indireta x direta",
+    "itens": [
+     "Indireta: hemólise (falciforme, esferocitose, G6PD, autoimune), eritropoese ineficaz, Gilbert (icterícia flutuante, benigna), Crigler-Najjar, icterícia fisiológica do RN, rifampicina",
+     "Direta: lesão hepatocelular, colestase intra-hepática (fármacos, sepse), obstrução biliar, Dubin-Johnson e Rotor",
+     "Colúria = bilirrubina direta na urina; acolia = bile não chega ao intestino; prurido = sais biliares (colestase)"
+    ]
+   },
+   {
+    "h": "Causas obstrutivas e pistas",
+    "itens": [
+     "Coledocolitíase; colangite com tríade de Charcot (febre com calafrios, dor em hipocôndrio D, icterícia)",
+     "Câncer de cabeça de pâncreas: icterícia progressiva, perda de peso, vesícula palpável indolor (Courvoisier-Terrier)",
+     "Ampola de Vater: icterícia flutuante",
+     "Colangiocarcinoma, colangite esclerosante (associada a retocolite), estenose pós-cirúrgica",
+     "Hepatite: pródromos (náusea, anorexia, aversão ao cigarro), febre baixa, fígado doloroso"
+    ]
+   },
+   {
+    "h": "Hepatomegalia",
+    "itens": [
+     "Dolorosa: hepatite aguda, congestão (IC direita), abscesso (Torres-Homem), colangite",
+     "Indolor de consistência normal: esteatose; endurecida e nodular: cirrose, neoplasia (pétrea)",
+     "Fígado pequeno: hepatite grave, cirrose avançada",
+     "Pistas: anel de Kayser-Fleischer (Wilson), pele bronzeada (hemocromatose), xantelasmas (colestase crônica)"
+    ]
+   },
+   {
+    "h": "Esplenomegalia",
+    "itens": [
+     "Maciça (≥8 cm abaixo do rebordo ou além da linha média): LMC, mielofibrose, linfoma, calazar, malária, esquistossomose, Gaucher",
+     "Congestiva: cirrose, trombose portal/esplênica, ICC",
+     "Infecciosa: mononucleose, endocardite, febre tifoide, HIV",
+     "Hemólise hereditária, LES, AR",
+     "Hiperesplenismo: esplenomegalia + citopenias que corrigem após esplenectomia"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Icterícia com colúria, acolia e prurido indica predomínio de qual bilirrubina?",
+    "r": "Bilirrubina direta (conjugada) — padrão colestático/obstrutivo."
+   },
+   {
+    "q": "Jovem com icterícia leve que aparece em jejum ou estresse, sem colúria e com exames normais: hipótese?",
+    "r": "Síndrome de Gilbert (hiperbilirrubinemia indireta benigna)."
+   },
+   {
+    "q": "O que é a tríade de Charcot?",
+    "r": "Febre com calafrios, dor em hipocôndrio direito e icterícia — colangite."
+   },
+   {
+    "q": "Idoso com icterícia progressiva, emagrecimento e vesícula palpável indolor: hipótese?",
+    "r": "Neoplasia periampular, sobretudo de cabeça de pâncreas (sinal de Courvoisier-Terrier)."
+   },
+   {
+    "q": "Cite três causas de esplenomegalia maciça.",
+    "r": "Leucemia mieloide crônica, mielofibrose, calazar (também malária, linfoma, esquistossomose, Gaucher)."
+   }
+  ]
+ },
+ "m2-s06": {
+  "fonte": "Resumo “Síndromes pleuropulmonares” (Semiologia 2025 — Grandes Síndromes, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Quadro-resumo das síndromes",
+    "itens": [
+     "Consolidação: expansibilidade ↓ do lado, FTV ↑, macicez, estertores finos, sopro tubário, broncofonia/pectorilóquia — pneumonia, edema, TB",
+     "Atelectasia: traqueia desviada PARA o lado, retração intercostal, FTV ↓, macicez, sons abolidos — obstrução, compressão, fibrose",
+     "Derrame pleural: traqueia desviada para o lado OPOSTO, FTV ↓/abolido, macicez, sons abolidos, egofonia no limite superior; sinal de Lemos Torres",
+     "Pneumotórax: traqueia para o lado oposto, FTV ↓, timpanismo, sons e ressonância vocal abolidos",
+     "Hiperaeração (enfisema, asma grave): tórax em barril, expansibilidade e FTV ↓ simétricos, hipersonoridade, MV ↓ difuso, fígado rebaixado",
+     "Pleurisia: dor ventilatório-dependente e atrito pleural"
+    ]
+   },
+   {
+    "h": "Síndromes brônquicas",
+    "itens": [
+     "Asma: opressão torácica, sibilos expiratórios difusos, expiração prolongada",
+     "Bronquite crônica (DPOC): tosse produtiva excessiva, roncos e estertores grossos",
+     "Bronquiectasia: tosse com muita secreção e hemoptise",
+     "Sibilo unilateral e localizado: pensar em corpo estranho ou tumor"
+    ]
+   },
+   {
+    "h": "Inspeção de quem está com dificuldade",
+    "itens": [
+     "Pontos de ancoragem, musculatura acessória, batimento de asa do nariz, tiragens",
+     "Respiração com lábios semicerrados (frenolabial): doença obstrutiva",
+     "Respiração paradoxal (abdome entra na inspiração): fadiga diafragmática",
+     "Cianose"
+    ]
+   },
+   {
+    "h": "Líquido pleural",
+    "itens": [
+     "Exsudato (critérios de Light — basta 1): proteína líquido/soro >0,5; LDH líquido/soro >0,6; LDH do líquido >2/3 do limite superior do soro",
+     "Transudato: IC, síndrome nefrótica, cirrose, hipotireoidismo",
+     "Exsudato: parapneumônico, empiema, TB, neoplasia, ruptura de esôfago",
+     "Neutrófilos: parapneumônico, TEP, pancreatite; linfócitos: TB (ADA alta) e neoplasia",
+     "Aspecto: citrino (transudato), purulento (empiema), leitoso (quilotórax), sangue (hemotórax), com alimento (ruptura esofágica)"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Traqueia desviada para o lado da lesão, macicez e murmúrio abolido: síndrome?",
+    "r": "Atelectasia (redução de volume puxa o mediastino para o mesmo lado)."
+   },
+   {
+    "q": "Como diferenciar derrame de pneumotórax pela percussão?",
+    "r": "Derrame: macicez. Pneumotórax: timpanismo. Ambos têm FTV e sons diminuídos e desviam a traqueia para o lado oposto."
+   },
+   {
+    "q": "Quais os critérios de Light para exsudato?",
+    "r": "Proteína líquido/soro >0,5; LDH líquido/soro >0,6; LDH do líquido >2/3 do limite superior normal do soro (basta um)."
+   },
+   {
+    "q": "Derrame pleural linfocítico com ADA elevada sugere?",
+    "r": "Tuberculose pleural."
+   },
+   {
+    "q": "Quais achados caracterizam a hiperaeração?",
+    "r": "Tórax em barril, expansibilidade e FTV diminuídos simetricamente, hipersonoridade, murmúrio difusamente reduzido, expiração prolongada."
+   }
+  ]
+ },
+ "m2-s07": {
+  "fonte": "Resumo “Diarreia, constipação e hemorragia” (Semiologia 2025 — Grandes Síndromes, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Diarreia: classificar",
+    "itens": [
+     "Definição: >3 evacuações/dia, fezes amolecidas, >200 g/dia",
+     "Aguda <2 semanas (infecciosa), persistente 2–4, crônica >4 semanas",
+     "Alta (delgado): poucas evacuações de grande volume, sem sangue; pode ter esteatorreia e restos alimentares",
+     "Baixa (cólon): muitas evacuações de pequeno volume, urgência, tenesmo, sangue/muco/pus, acorda à noite"
+    ]
+   },
+   {
+    "h": "Mecanismos",
+    "itens": [
+     "Osmótica: para com jejum (lactose, magnésio, lactulose, sorbitol)",
+     "Secretória: não para com jejum, grande volume (cólera, laxativo estimulante, VIPoma, carcinoide)",
+     "Inflamatória/invasiva: sangue, muco, pus, febre (Shigella, Salmonella, ameba, C. difficile, DII)",
+     "Disabsortiva: esteatorreia, emagrecimento, desnutrição (celíaca, Crohn, giárdia, estrongiloides)",
+     "Funcional: síndrome do intestino irritável (piora com estresse, alterna com constipação)",
+     "Perguntar: viagem, antibiótico recente (colite pseudomembranosa), HIV, DM, hipertireoidismo; avaliar desidratação"
+    ]
+   },
+   {
+    "h": "Constipação",
+    "itens": [
+     "<3 evacuações/semana, fezes duras, esforço, sensação de evacuação incompleta (escala de Bristol)",
+     "Funcional: pouca fibra, sedentarismo, inibir o reflexo",
+     "Orgânica: obstrução/neoplasia, hipotireoidismo, DM, neurológica, fármacos (opioides), doença anorretal",
+     "Alarme: início após 50 anos, perda de peso >10%, hematoquezia, anemia, febre",
+     "Exame: distensão, massas, Gersuny (fecaloma), toque retal (fissura, massa, tônus)"
+    ]
+   },
+   {
+    "h": "Hemorragia digestiva",
+    "itens": [
+     "Alta (até o duodeno): hematêmese (vivo = recente; borra de café = digerido) e melena (preta, brilhante, fétida)",
+     "Causas altas: úlcera péptica (AINE, dor epigástrica), varizes esofágicas (cirrose), Mallory-Weiss (vômitos após álcool), câncer",
+     "Baixa: hematoquezia — vivo em raias (hemorroida, fissura com dor), coagulado misturado (cólon)",
+     "Jovem: DII, pólipos, divertículo de Meckel; idoso: câncer, doença diverticular (sangramento indolor), angiodisplasia, colite isquêmica (com dor)",
+     "Sempre avaliar instabilidade hemodinâmica (choque hipovolêmico)"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Diarreia que cessa com jejum sugere qual mecanismo?",
+    "r": "Osmótica (ex.: intolerância à lactose)."
+   },
+   {
+    "q": "Diferencie diarreia alta de baixa.",
+    "r": "Alta: poucas evacuações volumosas, sem sangue, pode ter esteatorreia. Baixa: muitas evacuações pequenas, com urgência, tenesmo e sangue/muco/pus."
+   },
+   {
+    "q": "Fezes negras, brilhantes e fétidas indicam sangramento de onde?",
+    "r": "Melena: geralmente hemorragia digestiva alta (proximal ao ângulo de Treitz/ceco), com sangue digerido."
+   },
+   {
+    "q": "Cite três sinais de alarme na constipação.",
+    "r": "Início após 50 anos, perda de peso não intencional, hematoquezia, anemia, febre."
+   },
+   {
+    "q": "Idoso com hematoquezia volumosa e indolor: causa mais provável?",
+    "r": "Doença diverticular dos cólons (também angiodisplasia)."
+   }
+  ]
+ },
+ "dp-01": {
+  "fonte": "“Resumo aulas psicopato” (Psicopato 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Afetividade: conceitos",
+    "itens": [
+     "Humor: estado basal, difuso e persistente (a “lente” das vivências); afeto: dirigido a um objeto/situação",
+     "Emoção: súbita, curta, intensa, com alterações corporais; sentimento: menos intenso e mais duradouro",
+     "Catatimia: influência do afeto sobre as outras funções psíquicas",
+     "Hipertimia (mania), hipotimia (depressão), disforia (irritação, mau humor), euforia, elação (expansão do eu), puerilidade"
+    ]
+   },
+   {
+    "h": "Alterações do afeto",
+    "itens": [
+     "Apatia (“tanto faz”), anedonia (perda do prazer), embotamento afetivo (perda profunda, visível na mímica)",
+     "Sentimento de falta de sentimento: vazio afetivo vivido com sofrimento (depressão)",
+     "Paratimia: afeto incongruente com a situação (esquizofrenia)",
+     "Labilidade (mania, borderline, demência, delirium) e incontinência afetiva (riso/choro sem controle)",
+     "Ambivalência: sentimentos opostos simultâneos; neotimia: afetos novos e bizarros no trema esquizofrênico",
+     "Bela indiferença (histeria), triste indiferença (depressão), pálida indiferença (esquizofrenia negativa)",
+     "Medo (normal), fobia (medo desproporcional a algo específico), pânico (pavor com sensação de morte)"
+    ]
+   },
+   {
+    "h": "Sensopercepção",
+    "itens": [
+     "Sensação: fenômeno passivo e físico; percepção: ativo e psíquico (síntese consciente)",
+     "Imagem perceptiva: nítida, corpórea, no espaço externo, estável, não muda pela vontade; representação: pouco nítida, interna, instável",
+     "Pareidolia (ver formas em nuvens) e imagem eidética não são patológicas",
+     "Quantitativas: hiperestesia (mania, enxaqueca), hipoestesia (depressão grave), macro/micropsia (delirium, epilepsia temporal)",
+     "Ilusão: percepção deformada de objeto real (rebaixamento de consciência, fadiga, afeto intenso)",
+     "Alucinação: percepção sem objeto, com características de realidade"
+    ]
+   },
+   {
+    "h": "Tipos de alucinação",
+    "itens": [
+     "Auditivas audioverbais: psicoses (vozes comentando ou discutindo), transtornos do humor, alcoolismo",
+     "Visuais simples (fotopsias: enxaqueca, epilepsia) e complexas (delirium, demência, intoxicações); liliputianas (cocaína)",
+     "Táteis: delirium tremens, intoxicação; síndrome de Ekbom (infestação)",
+     "Cenestésicas (órgãos internos): esquizofrenia, síndrome de Cotard",
+     "Hipnagógicas (ao adormecer) e hipnopômpicas (ao acordar): podem ser normais",
+     "Pseudoalucinação: sem corporeidade, no espaço interno; alucinose: o paciente reconhece como patológica",
+     "No exame: não perguntar direto “ouve vozes?”; observar solilóquios, risos imotivados, desvios súbitos do olhar"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Diferencie ilusão de alucinação.",
+    "r": "Ilusão: percepção deformada de um objeto real presente. Alucinação: percepção sem objeto, aceita como real."
+   },
+   {
+    "q": "O que é paratimia e onde é típica?",
+    "r": "Afeto incongruente com a situação ou o conteúdo do pensamento; típica da esquizofrenia."
+   },
+   {
+    "q": "Qual a diferença entre humor e afeto?",
+    "r": "Humor é o estado afetivo basal, difuso e persistente; afeto é a resposta emocional dirigida a um objeto ou situação."
+   },
+   {
+    "q": "Alucinações liliputianas são associadas a quê?",
+    "r": "Intoxicação por cocaína (e delirium)."
+   },
+   {
+    "q": "O que caracteriza a pseudoalucinação?",
+    "r": "Falta de corporeidade e localização no espaço subjetivo interno, mais próxima da representação."
+   }
+  ]
+ },
+ "dp-02": {
+  "fonte": "“Resumo aulas psicopato” (Psicopato 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Aspectos do pensamento",
+    "itens": [
+     "Curso: velocidade e ritmo das ideias",
+     "Forma: estrutura e ligação entre as ideias",
+     "Conteúdo: temas e juízos"
+    ]
+   },
+   {
+    "h": "Alterações do curso",
+    "itens": [
+     "Lentificação/inibição: grande latência, poucas ideias — depressão, sedativos",
+     "Aceleração: sucessão rápida de ideias — mania, estimulantes, ansiedade",
+     "Fuga de ideias: muda de tema sem concluir, com distraibilidade (mania)",
+     "Arborização: perde a direção, liga por assonância (“mel… açúcar… cana… corda”)",
+     "Bloqueio: interrupção súbita sem motivo — quase exclusivo da esquizofrenia",
+     "Roubo do pensamento: vivência de que uma força externa retira as ideias"
+    ]
+   },
+   {
+    "h": "Alterações da forma",
+    "itens": [
+     "Desagregação: relações entre conceitos transformadas, discurso sem lógica (esquizofrenia)",
+     "Condensação de conceitos e neologismos",
+     "Concretismo/pobreza de conceitos: retardo mental, demência",
+     "Prolixidade: detalhes irrelevantes, demora a chegar ao ponto (epilepsia temporal, demência)",
+     "Minuciosidade: detalhes relevantes, chega ao ponto (TOC, personalidade anancástica)",
+     "Perseveração: tema que se repete (demência, epilepsia)",
+     "Pensamento vago: impreciso, sem conclusão"
+    ]
+   },
+   {
+    "h": "Juízo de realidade e delírio",
+    "itens": [
+     "Erro comum: corrigível com dados da realidade",
+     "Delírio: juízo patologicamente falso, convicção extraordinária, irredutível à argumentação, surge sem causa compreensível (primário)",
+     "Ideia deliroide: falsa, mas compreensível a partir de afeto, percepção ou consciência alterada (secundária)",
+     "Ideia supervalorizada: crença com carga afetiva, menos convicção, mais influenciável",
+     "Temas: perseguição, grandeza, ciúme, místico, erótico, hipocondríaco, culpa/ruína",
+     "Não confundir delírio (juízo) com delirium (síndrome confusional orgânica)"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "O que diferencia delírio verdadeiro de ideia deliroide?",
+    "r": "Delírio é primário, sem causa compreensível; deliroide é secundário e compreensível a partir de outra vivência (humor, alucinação, consciência alterada)."
+   },
+   {
+    "q": "Bloqueio do pensamento é característico de qual quadro?",
+    "r": "Esquizofrenia."
+   },
+   {
+    "q": "Diferencie prolixidade de minuciosidade.",
+    "r": "Prolixidade: detalhes irrelevantes e dificuldade de síntese. Minuciosidade: detalhes relevantes, sem perder a ideia-alvo."
+   },
+   {
+    "q": "Fuga de ideias com distraibilidade e fala acelerada sugere?",
+    "r": "Episódio maníaco."
+   },
+   {
+    "q": "Quais as três características clássicas do delírio?",
+    "r": "Convicção extraordinária, impossibilidade de ser influenciado por argumentos e conteúdo impossível ou falso."
+   }
+  ]
+ },
+ "dp-03": {
+  "fonte": "“Resumo aulas psicopato” (Psicopato 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Volição (conação)",
+    "itens": [
+     "Fases do ato voluntário: intenção, deliberação, decisão e execução",
+     "Hipobulia/abulia: falta de vontade (depressão, esquizofrenia negativa); apragmatismo: não consegue transformar intenção em ação",
+     "Hiperbulia (mania)",
+     "Impulsos alterados: anorexia, insônia, perda de libido x sitiomania, potomania, hipersonia"
+    ]
+   },
+   {
+    "h": "Alterações qualitativas da vontade",
+    "itens": [
+     "Atos impulsivos (automutilação, suicídio) e compulsivos (cleptomania, jogo patológico, oniomania)",
+     "Ambitendência: incapacidade de decidir entre tendências opostas",
+     "Negativismo: oposição às solicitações (mutismo, recusa alimentar)",
+     "Sugestionabilidade patológica e obediência automática (opostos do negativismo)",
+     "Reação do último momento: o negativismo cede quando o examinador desiste",
+     "Parafilias e alotriofagia (comer o não comestível)"
+    ]
+   },
+   {
+    "h": "Psicomotricidade",
+    "itens": [
+     "Estupor/acinesia, hipocinesia, hipercinesia (agitação)",
+     "Apraxia ideomotora (não executa com intenção) e ideativa (perde a sequência dos gestos)",
+     "Estereotipias, maneirismos, perseveração motora",
+     "Fenômenos de eco: ecopraxia, ecolalia, ecomimia",
+     "Catatonia (≥3): estupor, catalepsia, flexibilidade cérea, mutismo, negativismo, maneirismo, estereotipia, agitação, ecolalia, ecopraxia"
+    ]
+   },
+   {
+    "h": "Exame do estado mental: aparência e atitude",
+    "itens": [
+     "Aparência descuidada (depressão, demência por apraxia do vestir, esquizofrenia negativa), bizarra (mania, psicose), exibicionista (histriônica, mania)",
+     "Atitude cooperativa, hostil, manipuladora, sedutora (histriônica), pueril, lamuriosa",
+     "Atitude gliscroide (viscosa, prolixa, difícil de encerrar): epilepsia do lobo temporal"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "O que é negativismo e em que quadro aparece?",
+    "r": "Oposição ativa ou passiva às solicitações do meio (mutismo, recusa alimentar); comum na catatonia."
+   },
+   {
+    "q": "Cite três sinais de catatonia.",
+    "r": "Estupor, catalepsia/flexibilidade cérea, mutismo, negativismo, estereotipias, maneirismos, ecolalia, ecopraxia."
+   },
+   {
+    "q": "O que é apragmatismo?",
+    "r": "Incapacidade de dar consequência prática às intenções; aparece na esquizofrenia e na depressão grave."
+   },
+   {
+    "q": "Aparência bizarra, colorida, com acessórios exagerados e fala alta sugere?",
+    "r": "Episódio maníaco."
+   },
+   {
+    "q": "A atitude gliscroide é associada a quê?",
+    "r": "Epilepsia do lobo temporal (personalidade interictal)."
+   }
+  ]
+ },
+ "dp-04": {
+  "fonte": "“Resumo aulas psicopato” (Psicopato 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Psicose",
+    "itens": [
+     "Perda do juízo de realidade com grave prejuízo funcional",
+     "Sintomas típicos: delírios e alucinações; também discurso e comportamento desorganizados",
+     "Psicose não é sinônimo de esquizofrenia — é sinônimo de gravidade e pode ser emergência"
+    ]
+   },
+   {
+    "h": "Esquizofrenia: história e sintomas",
+    "itens": [
+     "Kraepelin: dementia praecox; Bleuler: os 4 A (associações frouxas, afeto, autismo, ambivalência)",
+     "Schneider, 1ª ordem: pensamento audível, vozes que comentam ou discutem, roubo e irradiação do pensamento, vivências de influência/passividade, percepção delirante",
+     "Positivos: delírios, alucinações, desorganização, comportamento bizarro",
+     "Negativos: embotamento afetivo, alogia, abulia, retraimento social, déficit cognitivo",
+     "Epidemiologia: ~1% (1,3% na vida); homens 15–25 anos, mulheres 25–35; suicídio ~10–15%"
+    ]
+   },
+   {
+    "h": "Critérios (DSM-5)",
+    "itens": [
+     "≥2 por um mês: delírios, alucinações, discurso desorganizado, comportamento desorganizado/catatônico, sintomas negativos — ao menos um dos três primeiros",
+     "Prejuízo social/ocupacional",
+     "Duração total ≥6 meses (incluindo pródromo e resíduo)",
+     "Excluir transtorno do humor, substância e condição médica"
+    ]
+   },
+   {
+    "h": "Outros transtornos psicóticos",
+    "itens": [
+     "Psicótico breve: >1 dia e <1 mês",
+     "Esquizofreniforme: 1 a 6 meses",
+     "Esquizoafetivo: episódio de humor junto com sintomas esquizofrênicos e ≥2 semanas de psicose sem humor alterado; prognóstico intermediário",
+     "Delirante persistente: delírio ≥1 mês, “encistado”, sem outros sintomas da esquizofrenia, funcionamento relativamente preservado",
+     "Induzido por substância ou por condição médica"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Qual a duração mínima para o diagnóstico de esquizofrenia?",
+    "r": "6 meses de alteração, incluindo pelo menos 1 mês de sintomas ativos."
+   },
+   {
+    "q": "Diferencie transtorno psicótico breve, esquizofreniforme e esquizofrenia pela duração.",
+    "r": "Breve: 1 dia a 1 mês. Esquizofreniforme: 1 a 6 meses. Esquizofrenia: 6 meses ou mais."
+   },
+   {
+    "q": "Cite três sintomas de primeira ordem de Schneider.",
+    "r": "Pensamento audível (sonorização), vozes que comentam ou discutem, roubo/irradiação do pensamento, vivências de influência, percepção delirante."
+   },
+   {
+    "q": "Quais são os sintomas negativos da esquizofrenia?",
+    "r": "Embotamento afetivo, alogia (pobreza do discurso), abulia/apatia, retraimento social e anedonia."
+   },
+   {
+    "q": "O que caracteriza o transtorno delirante persistente?",
+    "r": "Delírio(s) por pelo menos 1 mês, sem outros sintomas da fase ativa da esquizofrenia e com o resto da personalidade relativamente preservado."
+   }
+  ]
+ },
+ "dp-05": {
+  "fonte": "“Resumo aulas psicopato” (Psicopato 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Síndrome depressiva",
+    "itens": [
+     "Afetivos: tristeza, apatia, irritabilidade, desesperança, sentimento de falta de sentimento",
+     "Neurovegetativos: anedonia, fadiga, insônia ou hipersonia, alteração de apetite, queda da libido",
+     "Ideativos: pessimismo, culpa, ruminação, ideias de morte e suicídio",
+     "Cognitivos: déficit de atenção e memória (pseudodemência depressiva)",
+     "Psicomotores: lentificação até estupor, latência de resposta, hipofonia",
+     "Psicóticos nos graves: delírios de ruína, culpa, hipocondria, negação de órgãos (Cotard)"
+    ]
+   },
+   {
+    "h": "Episódio depressivo (CID-10)",
+    "itens": [
+     "Fundamentais: humor deprimido, perda de interesse, fatigabilidade",
+     "Acessórios: concentração ↓, autoestima ↓, culpa, pessimismo, ideias suicidas, sono e apetite alterados",
+     "Leve: 2 fundamentais + 2 acessórios; moderado: 2 + 3–4; grave: 3 + >4 (com ou sem psicose)",
+     "Depressão x tristeza: mais intensa, duradoura, não reage a estímulos positivos, causa prejuízo",
+     "Distimia: humor rebaixado crônico por ≥2 anos, sem gravidade de episódio",
+     "Atípica: hiperfagia, hipersonia, paralisia plúmbea, sensibilidade à rejeição, humor reativo"
+    ]
+   },
+   {
+    "h": "Síndromes maníacas",
+    "itens": [
+     "Humor elevado/expansivo ou irritável + aumento de energia por ≥1 semana (ou qualquer duração se internar)",
+     "≥3 sintomas: grandiosidade, menos necessidade de sono, logorreia, fuga de ideias, distraibilidade, agitação, condutas de risco (gastos, desinibição sexual)",
+     "Hipomania: mesmo quadro sem prejuízo grave, ≥4 dias",
+     "Estado misto: sintomas maníacos e depressivos juntos (alto risco de suicídio)"
+    ]
+   },
+   {
+    "h": "Transtorno bipolar e alertas",
+    "itens": [
+     "Tipo I: mania clássica (± depressão); tipo II: hipomania + depressão",
+     "Ciclagem rápida: ≥4 episódios em 1 ano",
+     "Sempre avaliar risco de suicídio (tentativa prévia é o principal fator)",
+     "Antes de tratar depressão, perguntar por (hipo)mania prévia — antidepressivo pode virar o humor",
+     "Investigar uso de substâncias"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Quais os três sintomas fundamentais do episódio depressivo na CID-10?",
+    "r": "Humor deprimido, perda de interesse/prazer e fatigabilidade aumentada."
+   },
+   {
+    "q": "Qual a diferença entre mania e hipomania?",
+    "r": "Hipomania tem sintomas mais leves, sem prejuízo funcional grave nem psicose, com duração mínima de 4 dias; mania dura ≥1 semana ou exige internação."
+   },
+   {
+    "q": "Diferencie transtorno bipolar tipo I e II.",
+    "r": "Tipo I: pelo menos um episódio maníaco. Tipo II: hipomania + episódios depressivos, sem mania."
+   },
+   {
+    "q": "O que é a depressão atípica?",
+    "r": "Depressão com humor reativo, hiperfagia/ganho de peso, hipersonia, paralisia plúmbea e sensibilidade à rejeição."
+   },
+   {
+    "q": "Por que perguntar por episódios maníacos antes de iniciar antidepressivo?",
+    "r": "Porque no bipolar o antidepressivo isolado pode induzir virada maníaca ou ciclagem."
+   }
+  ]
+ },
+ "dp-06": {
+  "fonte": "“Resumo aulas psicopato” (Psicopato 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Conversão (histeria)",
+    "itens": [
+     "Paralisias, cegueira, afonia, anestesias, astasia-abasia sem lesão orgânica",
+     "O déficit segue a representação imaginária do órgão, não a anatomia",
+     "Bela indiferença: despreocupação desproporcional com os sintomas"
+    ]
+   },
+   {
+    "h": "Dissociação",
+    "itens": [
+     "Perda parcial ou completa da integração de consciência, memória, identidade e percepção",
+     "Amnésia e fuga dissociativas, estupor dissociativo, transe e possessão",
+     "Crises dissociativas (não epilépticas) sem alteração no EEG",
+     "Transtorno dissociativo de identidade (personalidade múltipla)",
+     "Síndrome de Ganser (respostas aproximadas) — diferente de Münchhausen (produção intencional de sintomas)",
+     "Espectro: de devaneios normais até formas graves; funciona como defesa contra conteúdos dolorosos"
+    ]
+   },
+   {
+    "h": "Somatização e hipocondria",
+    "itens": [
+     "Hipocondria (ansiedade de doença no DSM-5): medo de ter doença grave a partir de sinais banais, insight preservado (não delirante)",
+     "Somatização: uso inconsciente do corpo para expressar sofrimento; ganho primário (intrapsíquico) e secundário (social)",
+     "DSM-5: transtorno de sintomas somáticos — foco no sofrimento e prejuízo, não na falta de explicação médica",
+     "CID-10: somatização (≥2 anos), indiferenciado (<2 anos), doloroso persistente, disfunção autonômica",
+     "Neurastenia: fadiga desproporcional que não melhora com descanso — afastar hipotireoidismo e anemia"
+    ]
+   },
+   {
+    "h": "Abordagem",
+    "itens": [
+     "“Desmedicalizar a demanda e subjetivar a queixa”",
+     "Evitar iatrogenia: exames e procedimentos desnecessários reforçam o papel de doente",
+     "Validar o sofrimento sem invalidar nem patologizar em excesso",
+     "Psicoterapia para dar sentido aos sintomas"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "O que é a “bela indiferença”?",
+    "r": "Despreocupação desproporcional diante de sintomas aparentemente graves, típica do transtorno conversivo."
+   },
+   {
+    "q": "Como diferenciar hipocondria de delírio hipocondríaco?",
+    "r": "Na hipocondria o insight está preservado e a ideia é influenciável; no delírio a convicção é inabalável."
+   },
+   {
+    "q": "Diferencie ganho primário de secundário.",
+    "r": "Primário: alívio intrapsíquico do conflito. Secundário: vantagens externas (atenção, afastamento, benefícios)."
+   },
+   {
+    "q": "Qual a diferença entre transtorno conversivo e simulação/Münchhausen?",
+    "r": "Na conversão a produção é inconsciente; na simulação e em Münchhausen há produção intencional dos sintomas."
+   },
+   {
+    "q": "Qual a conduta geral nos transtornos somatoformes?",
+    "r": "Vínculo estável, evitar exames desnecessários, validar o sofrimento e encaminhar para psicoterapia."
+   }
+  ]
+ },
+ "dp-07": {
+  "fonte": "“Resumo aulas psicopato” (Psicopato 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Ansiedade x medo",
+    "itens": [
+     "Ansiedade: perigo difuso e não iminente, persistente, com vigilância",
+     "Medo: dirigido a algo específico, perigo iminente, episódico",
+     "Três dimensões: fisiológica (taquicardia, tremor, tensão), cognitiva (apreensão, catastrofização) e comportamental (fuga, esquiva, hipervigilância)",
+     "Patológica quando desproporcional, duradoura ou sem causa aparente"
+    ]
+   },
+   {
+    "h": "Transtornos",
+    "itens": [
+     "Pânico: ataques súbitos e recorrentes (palpitação, falta de ar, dor no peito, formigamento, medo de morrer ou enlouquecer) + medo de novos ataques; 2x mais em mulheres, 20–30 anos",
+     "Agorafobia: medo de lugares de onde é difícil fugir (multidão, ônibus, ponte), com esquiva",
+     "TAG: preocupação excessiva e incontrolável com tudo, tensão, insônia, irritabilidade, fadiga; 5–10% na vida",
+     "Fobia específica: medo desproporcional reconhecido como exagerado, com esquiva",
+     "Fobia social: medo de avaliação negativa"
+    ]
+   },
+   {
+    "h": "TOC",
+    "itens": [
+     "Obsessões: ideias/imagens intrusivas, egodistônicas, reconhecidas como próprias",
+     "Compulsões: atos ou rituais mentais repetitivos para aliviar a ansiedade",
+     "Temas: contaminação, dúvida, simetria, religião, acumulação",
+     "Prevalência 2–2,5%; início mais precoce em homens (com tiques)",
+     "Atenção rígida (hipertenacidade) no TOC"
+    ]
+   },
+   {
+    "h": "Tratamento (visão geral)",
+    "itens": [
+     "Psicoterapia (TCC): exposição, reestruturação cognitiva; TOC com resposta comparável aos fármacos nos casos leves",
+     "Primeira linha: ISRS (fluoxetina, sertralina, paroxetina) ou IRSN (venlafaxina); tricíclicos na segunda linha; clomipramina no TOC",
+     "Benzodiazepínicos: alívio de curto prazo, menor dose e menor tempo; tolerância e dependência após 4–6 semanas"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Quais as características de um ataque de pânico?",
+    "r": "Medo intenso e súbito com sintomas autonômicos (palpitação, dispneia, sudorese, tremor, dor torácica, parestesias) e medo de morrer, enlouquecer ou perder o controle, com pico em minutos."
+   },
+   {
+    "q": "Diferencie obsessão de compulsão.",
+    "r": "Obsessão é pensamento/imagem intrusivo que causa angústia; compulsão é ato ou ritual repetitivo feito para aliviar essa angústia."
+   },
+   {
+    "q": "Qual a primeira linha farmacológica nos transtornos ansiosos?",
+    "r": "ISRS ou IRSN, idealmente associados à psicoterapia."
+   },
+   {
+    "q": "Por que evitar uso prolongado de benzodiazepínicos?",
+    "r": "Tolerância, dependência, prejuízo de memória e psicomotor, e baixa eficácia após alguns meses."
+   },
+   {
+    "q": "Diferencie ansiedade de medo.",
+    "r": "Ansiedade tem fonte difusa e não iminente e é persistente; medo é dirigido a algo específico, iminente e episódico."
+   }
+  ]
+ },
+ "dp-08": {
+  "fonte": "“Resumo aulas psicopato” (Psicopato 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Conceito",
+    "itens": [
+     "Personalidade: conjunto estável e dinâmico de traços emocionais e comportamentais (genes + experiências)",
+     "Transtorno: padrão rígido e mal-adaptativo, que começa na infância/adolescência e persiste, com sofrimento ou prejuízo",
+     "Prevalência 10–15% dos adultos",
+     "Raramente procuram tratamento; chegam por pressão da família ou com queixa de ansiedade/depressão"
+    ]
+   },
+   {
+    "h": "Grupo A (estranhos)",
+    "itens": [
+     "Paranoide: desconfiança, rancor, interpreta ações neutras como hostis, ciúme injustificado",
+     "Esquizoide: retraimento, prefere atividades solitárias, pouca expressão afetiva",
+     "Esquizotípica: excentricidade, ideias bizarras sem delírio franco, pensamento vago e metafórico (na CID-10 fica no espectro psicótico)"
+    ]
+   },
+   {
+    "h": "Grupo B (dramáticos)",
+    "itens": [
+     "Borderline (emocionalmente instável): instabilidade afetiva, impulsividade, relações intensas e instáveis, medo de abandono, autolesão e tentativas de suicídio; 2x mais em mulheres",
+     "Histriônica: teatralidade, afeto superficial e lábil, sedução, necessidade de atenção, sugestionabilidade",
+     "Antissocial (dissocial): desprezo por normas, falta de empatia e de remorso, baixa tolerância à frustração, agressividade; 3x mais em homens",
+     "Narcisista: grandiosidade, busca de admiração, falta de empatia, não tolera crítica"
+    ]
+   },
+   {
+    "h": "Grupo C (ansiosos) e tratamento",
+    "itens": [
+     "Esquiva: inferioridade, hipersensibilidade à crítica, evita relações apesar de desejá-las",
+     "Dependente: delega decisões, medo de abandono, submissão",
+     "Anancástica (obsessivo-compulsiva): perfeccionismo, rigidez, apego a regras, dedicação excessiva ao trabalho — sem obsessões verdadeiras do TOC",
+     "Tratamento de escolha: psicoterapia para todos; fármacos para sintomas-alvo (ex.: estabilizador e antipsicótico atípico no borderline, ISRS na impulsividade)",
+     "Histriônico manipula para obter afeto; antissocial para obter vantagem material"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Quais as principais características do transtorno de personalidade borderline?",
+    "r": "Instabilidade afetiva e da autoimagem, impulsividade, relações intensas e instáveis, medo de abandono, autolesão e comportamento suicida recorrente."
+   },
+   {
+    "q": "Como diferenciar personalidade anancástica de TOC?",
+    "r": "Na anancástica há traços rígidos e perfeccionistas egossintônicos, sem obsessões e compulsões verdadeiras egodistônicas."
+   },
+   {
+    "q": "Quais transtornos compõem o grupo A?",
+    "r": "Paranoide, esquizoide e esquizotípico."
+   },
+   {
+    "q": "Qual o tratamento de escolha nos transtornos de personalidade?",
+    "r": "Psicoterapia; fármacos apenas para sintomas-alvo e comorbidades."
+   },
+   {
+    "q": "Diferencie manipulação no histriônico e no antissocial.",
+    "r": "O histriônico manipula para obter atenção e afeto; o antissocial, para obter vantagens materiais ou poder."
+   }
+  ]
+ },
+ "dp-09": {
+  "fonte": "“Resumo aulas psicopato” (Psicopato 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Afasias",
+    "itens": [
+     "Broca (frontal inferior E): fala não fluente, frases curtas, compreensão preservada, repetição comprometida",
+     "Wernicke (temporal superior E): fala fluente sem sentido, compreensão e repetição comprometidas",
+     "Global: tudo comprometido (Broca + Wernicke)",
+     "Condução (fascículo arqueado): fluência e compreensão preservadas, repetição comprometida"
+    ]
+   },
+   {
+    "h": "Outras alterações da linguagem",
+    "itens": [
+     "Ecolalia (repete o que ouviu), palilalia (repete as próprias palavras), logoclonia (repete sílabas)",
+     "Jargonofasia (salada de palavras): esquizofrenia, afasia sensorial",
+     "Parafasia literal (faca → vaca) e verbal (faca → garfo)",
+     "Neologismos, para-respostas, verbigeração, mussitação, solilóquio",
+     "Logorreia (mania), mutismo, bradilalia, hipofonia (depressão)"
+    ]
+   },
+   {
+    "h": "Memória: tipos",
+    "itens": [
+     "Sensorial (dependente de atenção) → curto prazo (segundos a minutos) → longo prazo",
+     "Declarativa episódica (hipocampo) e semântica (temporal lateral)",
+     "Implícita de procedimento (gânglios da base, cerebelo)",
+     "Operacional (pré-frontal): manipular informação temporariamente"
+    ]
+   },
+   {
+    "h": "Alterações da memória",
+    "itens": [
+     "Hipermnésia (mais facilidade de evocar: febre, mania, TEPT), hipomnésia, amnésia anterógrada, retrógrada, lacunar",
+     "Korsakov: falha grave de fixação com fabulações (álcool, deficiência de tiamina)",
+     "Ilusão mnêmica (lembrança com elementos falsos) e alucinação mnêmica (lembrança inventada): esquizofrenia",
+     "Fabulação: preenche lacunas com relatos falsos",
+     "Déjà-vu e jamais-vu: fadiga, epilepsia temporal",
+     "Lei de Ribot: perde-se do mais recente ao mais antigo, do complexo ao simples"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Diferencie afasia de Broca e de Wernicke.",
+    "r": "Broca: não fluente, compreensão preservada. Wernicke: fluente mas sem sentido, compreensão comprometida. Ambas com repetição alterada."
+   },
+   {
+    "q": "O que caracteriza a síndrome de Korsakov?",
+    "r": "Amnésia anterógrada grave (falha de fixação) com fabulações, desorientação; associada a álcool e deficiência de tiamina."
+   },
+   {
+    "q": "Diferencie ecolalia e palilalia.",
+    "r": "Ecolalia repete palavras ouvidas do outro; palilalia repete as próprias palavras."
+   },
+   {
+    "q": "O que diz a lei de Ribot?",
+    "r": "A memória se perde do mais recente para o mais antigo, do mais complexo para o mais simples e do menos para o mais familiar/afetivo."
+   },
+   {
+    "q": "Qual afasia preserva fluência e compreensão mas compromete a repetição?",
+    "r": "Afasia de condução (lesão do fascículo arqueado)."
+   }
+  ]
+ },
+ "dp-10": {
+  "fonte": "“Resumo aulas psicopato” (Psicopato 2025, pasta S4 - Drive Gisele)",
+  "secoes": [
+   {
+    "h": "Delirium",
+    "itens": [
+     "Alteração aguda da atenção e da consciência, com curso flutuante (pior à noite)",
+     "Causas: metabólicas (hipoglicemia, insuficiência hepática/renal), infecções (ITU, pneumonia, sepse), drogas e abstinência, AVC, TCE, convulsão",
+     "Fisiopatologia: hipoatividade colinérgica e hiperatividade dopaminérgica (anticolinérgicos precipitam)",
+     "Hiperativo (agitação, ilusões, alucinações visuais) e hipoativo (apático, sonolento — mais subdiagnosticado)",
+     "Diagnóstico: CAM (sensibilidade 94%, especificidade 89%)",
+     "É urgência médica: tratar a causa"
+    ]
+   },
+   {
+    "h": "Demência",
+    "itens": [
+     "Declínio cognitivo crônico e progressivo com consciência preservada e prejuízo nas atividades diárias",
+     "Domínios: memória, atenção complexa, função executiva, linguagem, percepto-motor, cognição social",
+     "Afastar depressão (pseudodemência), hipotireoidismo, deficiência de B12"
+    ]
+   },
+   {
+    "h": "Tipos de demência",
+    "itens": [
+     "Alzheimer: começa pela memória recente; depois afasia, apraxia, agnosia; memória remota preservada no início",
+     "Corpos de Lewy: flutuação, alucinações visuais, parkinsonismo, evolução rápida",
+     "Frontotemporal (45–65 anos): alteração precoce de comportamento e personalidade",
+     "Vascular: início abrupto ou em degraus, marcha alterada, incontinência; fatores de risco cardiovascular",
+     "Parkinson e Huntington"
+    ]
+   },
+   {
+    "h": "Atenção, consciência e orientação",
+    "itens": [
+     "Hipoprosexia (depressão), aprosexia (coma), rigidez (TOC), labilidade/distraibilidade (mania, TDAH), hiperprosexia (delírios)",
+     "Testes: dígitos direto/inverso, meses ao contrário, subtração seriada de 7",
+     "Rebaixamento: sonolência → obnubilação → torpor → coma; estreitamento: estado crepuscular, transe",
+     "Orientação autopsíquica (quem é) e alopsíquica (tempo, espaço, situação)",
+     "Demência perde primeiro a orientação temporal, depois espacial, por fim autopsíquica"
+    ]
+   }
+  ],
+  "questoes": [
+   {
+    "q": "Diferencie delirium de demência.",
+    "r": "Delirium: agudo, flutuante, atenção e consciência alteradas, potencialmente reversível. Demência: insidiosa, progressiva, memória afetada, consciência preservada."
+   },
+   {
+    "q": "Qual instrumento é usado para identificar delirium por não psiquiatras?",
+    "r": "CAM (Confusion Assessment Method)."
+   },
+   {
+    "q": "Demência com alucinações visuais, parkinsonismo e flutuação cognitiva sugere?",
+    "r": "Demência por corpos de Lewy."
+   },
+   {
+    "q": "Qual o primeiro sintoma típico da doença de Alzheimer?",
+    "r": "Perda da memória recente (dificuldade de reter informações novas)."
+   },
+   {
+    "q": "Qual a fisiopatologia neuroquímica proposta para o delirium?",
+    "r": "Hipoatividade colinérgica e hiperatividade dopaminérgica."
+   }
+  ]
  }
 }

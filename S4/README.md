@@ -57,5 +57,5 @@ cd S4 && python3 -m http.server 8000
 
 ## Créditos
 
-- Conteúdo organizado a partir de materiais de turmas anteriores, entre eles o Notion público do S4 e o material do Prof. Geison (Semiologia). Confira sempre com a aula.
+- Organizado por matéria (Farmacoclínica, AFP, Semiologia, Psicopatologia, ABS4). Base: material da veterana Eduarda (pastas do Google Drive "S4", 2021, e "S4 - Drive Gisele", 2025), mais o Notion público do S4 e o material do Prof. Geison. Os arquivos originais não estão no repositório; só resumos próprios com a fonte citada. Confira sempre com a aula.
 - Fontes Inter e Kalam (SIL Open Font License).

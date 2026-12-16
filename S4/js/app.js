@@ -2,7 +2,7 @@
    Estado: localStorage (chave s4-state-v1) + sincronização opcional com o db do artifact. */
 (function(){
 'use strict';
-const D=window.S4DATA,{C,A,MOD}=D;
+const D=window.S4DATA,{C,A,MOD,MAT}=D;
 const app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -34,6 +34,9 @@ function setSync(t){syncMsg=t;const el=document.getElementById('sync');if(el)el.
 const LESSONS=MOD.flatMap(m=>m.all.map(l=>Object.assign(l,{mod:m})));
 const BYID=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
 const lessonHref=l=>`#/${l.mod.id}/${l.a==='sm'?'semio':'aula'}/${pad(l.n)}`;
+const MATBY=Object.fromEntries(MAT.map(x=>[x.id,x]));
+const byMat=id=>LESSONS.filter(l=>l.a===id);
+const matOf=l=>MATBY[l.a];
 const lessonName=l=>(l.a==='sm'?'Semio ':'')+l.mod.name+' · '+l.t;
 let CONT={},TREINOS=[],QS=[],loaded=false;
 function buildQS(){
@@ -73,10 +76,10 @@ const examForm=()=>`<form class="add" data-form="exam"><input name="n" placehold
 /* ---------- páginas ---------- */
 function mapHtml(){
   const all=LESSONS,done=all.filter(l=>lvl(l.id)>0).length;
-  const rows=MOD.flatMap(m=>[[m.name,m.ls],['Semio '+m.name,m.se]]).filter(r=>r[1].length);
-  return `<div class="map">${rows.map(([name,ls])=>{const d=ls.filter(l=>lvl(l.id)>0).length;
-    return `<div class="mrow"><strong>${name}</strong><div class="cells" style="--n:${ls.length}">${ls.map(l=>{const v=lvl(l.id);return `<button class="cell${v===1?' d':v===2?' r':''}" style="--c:${C[l.a]}" data-cyc="${l.id}" title="${esc(l.t)}" aria-label="${esc(l.t)}: ${['a estudar','estudada','revisada'][v]}"></button>`}).join('')}</div><em>${d}/${ls.length}</em></div>`}).join('')}</div>
-  <div class="legend"><span><i style="background:var(--fc)"></i>Farmacoclínica</span><span><i style="background:var(--afp)"></i>Anatomofisiopatologia</span><span><i style="background:var(--sm)"></i>Semiologia</span><span><i style="background:var(--dp)"></i>Psicopatologia</span><span>Contorno = a estudar · meio cheio = estudada · cheio com ✓ = revisada</span></div>
+  const rows=MAT.map(x=>[x,byMat(x.id)]).filter(r=>r[1].length);
+  return `<div class="map">${rows.map(([x,ls])=>{const d=ls.filter(l=>lvl(l.id)>0).length;
+    return `<div class="mrow"><strong><a href="#/materia/${x.id}">${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</a></strong><div class="cells" style="--n:${ls.length}">${ls.map(l=>{const v=lvl(l.id);return `<button class="cell${v===1?' d':v===2?' r':''}" style="--c:${C[l.a]}" data-cyc="${l.id}" title="${esc(l.t)}" aria-label="${esc(l.t)}: ${['a estudar','estudada','revisada'][v]}"></button>`}).join('')}</div><em>${d}/${ls.length}</em></div>`}).join('')}</div>
+  <div class="legend"><span><i style="background:var(--fc)"></i>Farmacoclínica</span><span><i style="background:var(--afp)"></i>Anatomofisiopatologia</span><span><i style="background:var(--sm)"></i>Semiologia</span><span><i style="background:var(--dp)"></i>Psicopatologia</span><span>Contorno = a estudar · meio cheio = estudada · cheio com ✓ = revisada · cada linha é uma matéria (M1 e M2 juntos, na ordem das aulas)</span></div>
   <div class="sync" id="sync">${esc(syncMsg)}</div>`;
 }
 function pgHome(){
@@ -87,13 +90,12 @@ function pgHome(){
   const done=LESSONS.filter(l=>lvl(l.id)>0).length,pct=Math.round(done/LESSONS.length*100),rev=LESSONS.filter(l=>lvl(l.id)===2).length;
   const ne=next[0],nd=ne?diffDays(today(),ne.date):0;
   const lead=!loaded?'Carregando…':[due?`<b>${due}</b> ${due===1?'questão volta':'questões voltam'} para revisão hoje`:'Nada para revisar hoje',ne?`<b>${esc(ne.name)}</b> ${nd===0?'é hoje':nd===1?'é amanhã':'em '+nd+' dias'}`:'nenhuma prova cadastrada'].join(' · ');
-  const MC={m1:'var(--fc)',m2:'var(--afp)',dp:'var(--dp)',abs:'var(--sm)'};
-  const go=last&&last.h?`<a class="btn" href="${esc(last.h)}">Continuar: ${esc(last.t)}</a>`:`<a class="btn" href="#/m1">Começar pelo M1</a>`;
+  const go=last&&last.h?`<a class="btn" href="${esc(last.h)}">Continuar: ${esc(last.t)}</a>`:`<a class="btn" href="#/materia/sm">Começar pela Semiologia</a>`;
   return {title:'Início',html:`<div class="page"><section class="hero">
    <div class="hero-txt"><h1>S4 · Medicina UFC Sobral</h1><p class="lead">${lead}</p>
     <div class="hero-prog"><div class="ring" style="--p:${pct};--c:var(--sm)" role="img" aria-label="${pct}% das aulas estudadas"><b>${pct}%</b></div>
-     <div class="mods">${MOD.filter(m=>m.all.length).map(m=>{const d=m.all.filter(l=>lvl(l.id)>0).length;return `<a class="mod" href="#/${m.id}" style="--c:${MC[m.id]||'var(--cy)'}"><span>${esc(m.name)}</span><i><u style="width:${Math.round(d/m.all.length*100)}%"></u></i><em>${d}/${m.all.length}</em></a>`}).join('')}</div></div>
-    <p class="note">${done} de ${LESSONS.length} aulas estudadas · ${rev} revisadas</p>
+     <div class="mods">${MAT.map(x=>[x,byMat(x.id)]).filter(r=>r[1].length).map(([x,ls])=>{const d=ls.filter(l=>lvl(l.id)>0).length;return `<a class="mod" href="#/materia/${x.id}" style="--c:${x.c}"><span>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</span><i><u style="width:${Math.round(d/ls.length*100)}%"></u></i><em>${d}/${ls.length}</em></a>`}).join('')}</div></div>
+    <p class="note">${done} de ${LESSONS.length} aulas estudadas · ${rev} revisadas · por módulo: ${MOD.filter(m=>m.all.length).map(m=>`<a href="#/${m.id}">${esc(m.name)}</a>`).join(' · ')}</p>
     <div class="links">${go}${due?`<a class="cbtn" style="--c:var(--or)" href="#/revisao">Revisar ${due}</a>`:''}<a class="cbtn" style="--c:var(--cy)" href="#/simulado">Simulado</a></div></div>
    <figure class="hero-pic" aria-hidden="true"><img src="deco/homunculo.webp" alt="" width="480" height="363"></figure></section>
   <section class="sec"><h2>Mapa do semestre</h2><p class="note">Toque num quadradinho para marcar a aula como estudada; toque de novo para revisada.</p>${mapHtml()}</section>
@@ -108,28 +110,42 @@ function pgHome(){
    <div class="card" style="--c:var(--or)"><h2>Atalhos</h2><div class="links"><a class="btn" href="#/simulado">Simulado</a><a class="cbtn" style="--c:var(--pk)" href="#/treino">Treino</a><a class="cbtn" style="--c:var(--pu)" href="#/sons">Sons</a><a class="cbtn" style="--c:var(--cy)" href="#/mais">Backup</a></div></div>
   </div></div>`};
 }
+const row=(l,showMod)=>`<li style="--c:${C[l.a]}"><span class="n">${l.a==='sm'?'S'+l.n:l.n}</span>${statusBtns(l)}
+    <span class="t"><a href="${lessonHref(l)}"><b>${esc(l.t)}</b></a><small><span class="chip">${showMod?esc(l.mod.name):A[l.a]}</span>${esc(l.p)}${CONT[l.id]?' · <span style="color:var(--sm)">resumo + questões</span>':''}</small><span class="mat">${esc(l.m||'')}${l.dr?' · No Drive: '+esc(l.dr):''}</span></span>
+    <input type="date" data-date="${l.id}" value="${esc(get(l.id).dt||'')}" aria-label="Data da aula ${esc(l.t)}"></li>`;
+function pgMateria(x){
+  const ls=byMat(x.id),done=ls.filter(l=>lvl(l.id)>0).length,com=ls.filter(l=>CONT[l.id]).length;
+  let h=`<div class="cols"><section class="sec" style="--c:${x.c}"><p class="crumb"><a href="#/">Início</a> › Matérias › ${esc(x.name)}</p><h1 style="color:${x.c}">${esc(x.name)}</h1><p class="note">${esc(x.sub)}</p>`;
+  if(ls.length){
+    h+=`<div class="bar" role="img" aria-label="${done} de ${ls.length} aulas estudadas"><i style="width:${Math.round(done/ls.length*100)}%"></i></div><p class="note">${done} de ${ls.length} aulas estudadas · ${com} com resumo e questões</p>`;
+    for(const m of MOD){const g=ls.filter(l=>l.mod===m);if(g.length)h+=`<div class="grp"><a class="gm" href="#/${m.id}">${esc(m.full)}</a><span>${g.length} aulas</span></div><ul class="les">${g.map(l=>row(l,true)).join('')}</ul>`}
+  }else h+=`<p class="empty">Ainda sem aulas. ${esc(x.falta)} Mande o plano ou o material de ${esc(x.name)} que eu adiciono.</p>`;
+  h+=`</section><aside><div class="panel"><h2>Fontes (material da veterana Eduarda)</h2>${x.fontes.length?`<ul class="pv">${x.fontes.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul>`:'<p class="note">Nenhuma fonte nas pastas.</p>'}
+   <p class="note" style="margin-top:10px">${ext(D.DRIVE21,'Pasta “S4” (2021)')} · ${ext(D.DRIVE25,'Pasta “S4 - Drive Gisele” (2025)')}<br>Abrem no Google Drive para quem tem acesso. Ainda vão chegar 6 cadernos do NotebookLM e o grupo do Telegram.</p></div>
+   ${x.falta?`<div class="panel"><h2>Sem fonte</h2><p class="note">${esc(x.falta)}</p></div>`:''}
+   <div class="panel"><h2>Próximas provas</h2>${examList()}</div></aside></div>`;
+  return {title:x.name,html:h};
+}
 function pgModule(m){
   const areas=[...new Set(m.all.map(l=>l.a))],f=MODF[m.id]||'all';
   const ok=l=>f==='all'||l.a===f;
-  const row=l=>`<li style="--c:${C[l.a]}"><span class="n">${l.a==='sm'?'S'+l.n:l.n}</span>${statusBtns(l)}
-    <span class="t"><a href="${lessonHref(l)}"><b>${esc(l.t)}</b></a><small><span class="chip">${A[l.a]}</span>${esc(l.p)}${CONT[l.id]?' · <span style="color:var(--sm)">resumo + questões</span>':''}</small><span class="mat">${esc(l.m||'')}</span></span>
-    <input type="date" data-date="${l.id}" value="${esc(get(l.id).dt||'')}" aria-label="Data da aula ${esc(l.t)}"></li>`;
   const ls=m.ls.filter(ok),se=m.se.filter(ok);
   const done=m.all.filter(l=>lvl(l.id)>0).length;
-  let h=`<div class="cols"><section class="sec"><p class="crumb"><a href="#/">Início</a> › ${esc(m.name)}</p><h1>${esc(m.full)}</h1><p class="note">${esc(m.sub)}</p>
+  let h=`<div class="cols"><section class="sec"><p class="crumb"><a href="#/">Início</a> › Módulos › ${esc(m.name)}</p><h1>${esc(m.full)}</h1><p class="note">${esc(m.sub)}</p>
    ${m.links.length?`<p class="note">${m.links.map(([t,u])=>ext(u,esc(t))).join(' · ')}</p>`:''}
-   ${m.all.length?`<div class="bar" aria-label="${done} de ${m.all.length} aulas estudadas"><i style="width:${Math.round(done/m.all.length*100)}%"></i></div><p class="note">${done} de ${m.all.length} aulas estudadas</p>`:''}
-   ${areas.length>1?`<div class="filters" role="group" aria-label="Filtrar por área"><button class="f" data-fil="all" aria-pressed="${f==='all'}">Todas</button>${areas.map(a=>`<button class="f" data-fil="${a}" aria-pressed="${f===a}">${A[a]}</button>`).join('')}</div>`:''}`;
+   ${m.all.length?`<div class="bar" role="img" aria-label="${done} de ${m.all.length} aulas estudadas"><i style="width:${Math.round(done/m.all.length*100)}%"></i></div><p class="note">${done} de ${m.all.length} aulas estudadas</p>`:''}
+   ${areas.length>1?`<div class="filters" role="group" aria-label="Filtrar por área"><button class="f" data-fil="all" aria-pressed="${f==='all'}">Todas</button>${areas.map(a=>`<button class="f" data-fil="${a}" aria-pressed="${f===a}">${A[a]}</button>`).join('')}</div>`:''}
+   ${areas.length?`<p class="note">Ver por matéria: ${areas.map(a=>`<a href="#/materia/${a}">${esc(MATBY[a].name)}</a>`).join(' · ')}</p>`:''}`;
   if(!m.all.length)h+=`<p class="empty">${esc(m.sub)}</p>`;
-  if(ls.length)h+=`<div class="grp">${m.id==='dp'?'Psicopatologia':'Farmacoclínica e AFP'}<span>${ls.length} aulas</span></div><ul class="les">${ls.map(row).join('')}</ul>`;
-  if(se.length)h+=`<div class="grp">Semiologia (Prof. Geison)<span>${se.length} aulas</span></div><ul class="les">${se.map(row).join('')}</ul>`;
-  h+=`</section><aside>${m.pv.length?`<div class="panel"><h3>Provas antigas e treinos</h3><ul class="pv">${m.pv.map(([t,d,u])=>`<li>${ext(u,esc(t))}<span>${esc(d)}</span></li>`).join('')}</ul><p class="note" style="margin-top:10px">Abre o Notion do veterano em outra aba.</p></div>`:''}
-   <div class="panel"><h3>Próximas provas</h3>${examList()}</div></aside></div>`;
+  if(ls.length)h+=`<div class="grp">${m.id==='dp'?'Psicopatologia':'Farmacoclínica e AFP'}<span>${ls.length} aulas</span></div><ul class="les">${ls.map(l=>row(l)).join('')}</ul>`;
+  if(se.length)h+=`<div class="grp">Semiologia (Prof. Geison)<span>${se.length} aulas</span></div><ul class="les">${se.map(l=>row(l)).join('')}</ul>`;
+  h+=`</section><aside>${m.pv.length?`<div class="panel"><h2>Provas antigas e treinos</h2><ul class="pv">${m.pv.map(([t,d,u])=>`<li>${ext(u,esc(t))}<span>${esc(d)}</span></li>`).join('')}</ul><p class="note" style="margin-top:10px">Abre o Notion do veterano em outra aba.</p></div>`:''}
+   <div class="panel"><h2>Próximas provas</h2>${examList()}</div></aside></div>`;
   return {title:m.full,html:h};
 }
 function pgLesson(l){
-  const c=CONT[l.id],s=get(l.id),m=l.mod,arr=m.all,i=arr.indexOf(l),prev=arr[i-1],next=arr[i+1];
-  let h=`<div class="cols"><section class="sec" style="--c:${C[l.a]}"><p class="crumb"><a href="#/">Início</a> › <a href="#/${m.id}">${esc(m.name)}</a> › ${l.a==='sm'?'Semiologia':'Aula'} ${l.n}</p>
+  const c=CONT[l.id],s=get(l.id),m=l.mod,x=matOf(l),arr=byMat(l.a),i=arr.indexOf(l),prev=arr[i-1],next=arr[i+1];
+  let h=`<div class="cols"><section class="sec" style="--c:${C[l.a]}"><p class="crumb"><a href="#/">Início</a> › <a href="#/materia/${x.id}">${esc(x.name)}</a> › <a href="#/${m.id}">${esc(m.name)}</a> › Aula ${l.n}</p>
    <h1 style="color:${C[l.a]}">${esc(l.t)}</h1><p class="note"><span class="chip">${A[l.a]}</span>${esc(l.p)} · ${esc(l.m||'')}</p>
    <div class="lesson-head">${statusBtns(l,true)}<label class="field">Data da aula<input type="date" data-date="${l.id}" value="${esc(s.dt||'')}"></label></div>
    <label class="field" style="margin:12px 0">Minhas anotações<textarea data-note="${l.id}" placeholder="Ex.: cai na AP1; revisar slide 12">${esc(s.nt||'')}</textarea></label>`;
@@ -141,7 +157,7 @@ function pgLesson(l){
     if(/NÃO é do professor|não é do professor|base geral/i.test(c.fonte||''))h+=`<p class="warn">Atenção: parte deste resumo é conteúdo geral, não do material do professor. Confira na aula.</p>`;
   }else h+=`<p class="warn">${loaded?'Esta aula ainda não tem resumo na plataforma. Use o material do Notion enquanto isso.':'Carregando conteúdo…'}</p>`;
   h+=`<nav class="pn" aria-label="Aulas vizinhas">${prev?`<a class="cbtn" href="${lessonHref(prev)}">← ${esc(prev.t)}</a>`:'<span></span>'}${next?`<a class="cbtn" href="${lessonHref(next)}">${esc(next.t)} →</a>`:''}</nav></section>
-  <aside><div class="panel"><h3>Material</h3><p>${esc(l.m||'—')}</p><div class="links">${m.links.slice(0,1).map(([t,u])=>`<a class="cbtn" style="--c:var(--cy)" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div></div>
+  <aside><div class="panel"><h3>Material</h3><p>${esc(l.m||'—')}</p>${l.dr?`<p class="note">No Drive da veterana: ${esc(l.dr)}</p>`:''}<div class="links">${m.links.slice(0,1).map(([t,u])=>`<a class="cbtn" style="--c:var(--cy)" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div></div>
   ${c&&c.questoes&&c.questoes.length?`<div class="panel"><h3>Treinar</h3><p class="note">${c.questoes.length} questões desta aula.</p><a class="btn" href="#/simulado" data-simfrom="${l.id}">Simulado só desta aula</a></div>`:''}</aside></div>`;
   return {title:l.t,html:h,last:lessonName(l)};
 }
@@ -228,7 +244,7 @@ function pgBusca(qs){
   const hit=t=>words.every(w=>norm(t).includes(w));
   const mark=t=>{let s=esc(t);for(const w of words){const n=norm(s);let out='',i=0,p;while((p=n.indexOf(w,i))>=0){out+=s.slice(i,p)+'<mark>'+s.slice(p,p+w.length)+'</mark>';i=p+w.length}s=out+s.slice(i)}return s};
   const res=[];
-  for(const l of LESSONS){const c=CONT[l.id],head=l.t+' '+l.p+' '+(l.m||'')+' '+A[l.a]+' '+l.mod.name;
+  for(const l of LESSONS){const c=CONT[l.id],head=l.t+' '+l.p+' '+(l.m||'')+' '+(l.dr||'')+' '+A[l.a]+' '+l.mod.name;
     const items=c?(c.secoes||[]).flatMap(s=>[s.h,...(s.itens||[])]):[];
     const all=head+' '+items.join(' ');if(!hit(all))continue;
     const sn=items.find(x=>words.some(w=>norm(x).includes(w)));
@@ -254,7 +270,7 @@ function pgMais(){
   <div class="card" style="--c:var(--pu)"><h3>Instalar no celular</h3><p class="note">No Android/Chrome: menu ⋮ → "Instalar app". No iPhone (Safari): Compartilhar → "Adicionar à Tela de Início". Depois funciona offline.</p>${installEvt?'<button class="btn" data-act="install">Instalar agora</button>':''}</div></div></section>
   <section class="sec"><h2 style="color:var(--dp)">Avaliações práticas e materiais</h2><div class="grid3">${D.PRATICAS.map(([t,ls,u])=>`<div><h3>${esc(t)}</h3><ul>${ls.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${u?`<p>${ext(u,'Abrir no Notion')}</p>`:''}</div>`).join('')}</div></section>
   <section class="sec cl"><h2 style="color:var(--or)">Para o hospital</h2><div>${D.CHECK.map((c,i)=>`<label><input type="checkbox" data-ck="chk-${i}" ${get('chk-'+i).on?'checked':''}> ${esc(c)}</label>`).join('')}</div><p class="note" style="margin:10px 0 0">HRN, Santa Casa e Hospital do Coração. Leve o roteiro de anamnese impresso (Manual de Semiotécnica, p. 6–15).</p><button class="f" data-act="unck">Desmarcar tudo</button></section>
-  <section class="sec"><h2 style="color:var(--cy)">Sobre</h2><p class="note">Aulas, professores e materiais tirados do Notion público de turmas anteriores (2024.1/2025.1); a ordem pode mudar. Resumos e questões escritos a partir dos slides, para estudo — confira sempre com a aula. Sons sintetizados no navegador (aproximação didática). Ilustrações decorativas de cérebro: @medics_abusaf. Fontes Inter e Kalam (licença OFL).</p>
+  <section class="sec"><h2 style="color:var(--cy)">Sobre</h2><p class="note">Base atual: material da veterana Eduarda (pastas do Google Drive “S4”, 2021, e “S4 - Drive Gisele”, 2025): os resumos de Semiologia e Psicopatologia foram refeitos a partir dele, e cada aula de Farmacoclínica e AFP indica onde aparece no Drive. Lista de aulas, professores e materiais do Notion público de turmas anteriores (2024.1/2025.1); a ordem pode mudar. Resumos e questões escritos a partir dos slides, para estudo — confira sempre com a aula. Sons sintetizados no navegador (aproximação didática). Ilustrações decorativas de cérebro: @medics_abusaf. Fontes Inter e Kalam (licença OFL).</p>
   <button class="f" data-act="wipe" style="border-color:var(--fc);color:var(--fc)">${RESETARM==='wipe'?'Clique de novo: apagar TODO o progresso deste aparelho':'Apagar todo o progresso'}</button></section></div>`};
 }
 function backupObj(){let sons=null;try{sons=JSON.parse(localStorage.getItem('s4-sons-v1')||'null')}catch(e){}return {app:'plataforma-s4',versao:1,exportado:new Date().toISOString(),estado:S,sons}}
@@ -272,7 +288,7 @@ function pg404(){return {title:'Não encontrado',html:`<section class="sec"><h1>
 
 /* ---------- rotas ---------- */
 const MODF={};
-const NAV=[['#/','Início','var(--ink)'],['#/m1','M1','var(--fc)'],['#/m2','M2','var(--afp)'],['#/dp','DP4','var(--dp)'],['#/abs','ABS4','var(--sm)'],['#/revisao','Revisão','var(--or)'],['#/simulado','Simulado','var(--cy)'],['#/treino','Treino','var(--pk)'],['#/erros','Erros','var(--fc)'],['#/sons','Sons','var(--pu)'],['#/calendario','Calendário','var(--dp)'],['#/mais','Mais','var(--mute)']];
+const NAV=[['#/','Início','var(--ink)'],['#/materia/fc','Farmaco','var(--fc)'],['#/materia/afp','AFP','var(--afp)'],['#/materia/sm','Semio','var(--sm)'],['#/materia/dp','Psicopato','var(--dp)'],['#/materia/abs','ABS4','var(--cy)'],['#/revisao','Revisão','var(--or)'],['#/simulado','Simulado','var(--cy)'],['#/treino','Treino','var(--pk)'],['#/erros','Erros','var(--fc)'],['#/sons','Sons','var(--pu)'],['#/calendario','Calendário','var(--dp)'],['#/mais','Mais','var(--mute)']];
 const TABS=[['#/','Início','home'],['#/revisao','Revisão','rev'],['#/simulado','Simulado','sim'],['#/sons','Sons','son'],['#/mais','Mais','mais']];
 const ICO={"home": "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", "rev": "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7", "sim": "M9 3h6M12 3v3M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 13V9", "son": "M3 12h3l3-7 4 14 3-9 2 2h3", "mais": "M5 12h.01M12 12h.01M19 12h.01"};
 function tabHtml(cur){const due=loaded?dueList().length:0;return TABS.map(([h,t,i])=>{const on=h==='#/'?cur==='#/':cur.startsWith(h);return `<a href="${h}" ${on?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg>${t}${h==='#/revisao'&&due?`<span class="badge">${due}</span>`:''}</a>`}).join('')}
@@ -294,6 +310,7 @@ function resolve(){
     case 'calendario':return pgCalendario(p[1]);
     case 'busca':return pgBusca(p.slice(1).join('/'));
     case 'mais':return pgMais();
+    case 'materia':case 'materias':return MATBY[p[1]]?pgMateria(MATBY[p[1]]):pg404();
     case 'sons':return {title:'Sons da semiologia',html:'<section class="sec" id="sons-root"></section>',last:'Simulador de sons',after:()=>{const el=document.getElementById('sons-root');window.SONS?SONS.render(el,p[1]||'percussao'):el.innerHTML='<p class="empty">O simulador não carregou. Recarregue a página.</p>'}};
   }
   return pg404();
