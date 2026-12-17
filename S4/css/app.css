@@ -365,3 +365,20 @@ header.site::after{content:"";position:absolute;left:0;right:0;bottom:-1px;heigh
 .cont,.qz{background:rgba(9,9,12,.96)}
 @media(prefers-reduced-motion:reduce){#fx i,header.site::after{animation:none!important}}
 @media print{#fx{display:none!important}}
+/* sem caixas: títulos, matérias e aulas flutuam direto sobre o fundo animado */
+.hero,.sec,.panel,.card,.frame,.top .wrap,.band[style] .wrap{background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:0}
+main{text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.85)}
+main h1,main h2,main h3{text-shadow:0 0 18px color-mix(in srgb,currentColor 50%,transparent),0 2px 3px rgba(0,0,0,.95)}
+.les,.les li,.mini li,.res li,.pv li,.exam{border-color:transparent!important}
+.les li:hover{background:none}.les li:hover .t b,.mini li:hover a,.res li:hover a{text-shadow:0 0 14px currentColor,0 1px 2px #000}
+/* navegação: só o nome brilhando, sem pílula */
+.nav a,.subnav a{background:none!important;border-color:transparent!important;text-shadow:0 1px 2px #000}
+.nav a:hover,.subnav a:hover{text-shadow:0 0 12px var(--t,var(--cy)),0 1px 2px #000}
+.nav a[aria-current=page]{color:var(--t,#fff);text-shadow:0 0 12px var(--t,#fff),0 0 2px var(--t,#fff);text-decoration:underline 2px;text-underline-offset:6px}
+.subnav a[aria-current=page]{color:var(--dp);text-shadow:0 0 12px var(--dp);text-decoration:underline 2px;text-underline-offset:6px}
+/* texto longo (resumos e questões): véu escuro esfumado, sem borda */
+.cont,.qz{background:rgba(6,6,10,.66)!important;border-color:transparent!important;border-radius:28px;box-shadow:0 0 28px 18px rgba(6,6,10,.66)}
+.qz .qa{background:transparent}
+.warn{background:none;border:0;border-left:3px solid var(--or);border-radius:0}
+#deco img{opacity:.26!important}@media(max-width:700px){#deco img{opacity:.18!important}}
+main .btn,main button,main input,main select,main textarea,main .chip{text-shadow:none}
