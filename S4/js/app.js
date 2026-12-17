@@ -52,7 +52,13 @@ function buildQS(){
   ALL=QS.concat(FC);
 }
 /* revisão espaçada (cards e questões): errou → volta hoje mesmo; acertou → 1, 3, 7, 15, 30, 60 dias */
-const IV=[1,3,7,15,30,60],NEWMAX=20,FIX=3;
+const IV=[1,3,7,15,30,60],FIX=3;
+/* check-in do dia: fica só neste aparelho (não vai para a conta nem para o backup) */
+const CKK='s4-checkin-v1';let CK={};try{CK=JSON.parse(localStorage.getItem(CKK)||'{}')||{}}catch(e){CK={}}
+const ckSave=()=>{try{localStorage.setItem(CKK,JSON.stringify(CK))}catch(e){}};
+const ckToday=()=>CK[today()]||{};
+function ckMode(c){c=c||ckToday();if(!c.s||!c.e||!c.a)return 'sem';if(c.s<=2||c.e<=2||c.a>=4)return 'leve';if(c.s>=3&&c.e>=4&&c.a<=2)return 'bom';return 'normal'}
+const newMax=()=>({leve:0,bom:30}[ckMode()]??20);
 const dueOf=k=>{const s=get(k);return s.due||(s.v===0?today():null)};
 function grade(k,ok){
   const s=get(k),t=today();let st=s.st||0,ne=s.ne||0,due;
@@ -65,7 +71,7 @@ const dueList=()=>ALL.filter(isDue);
 const newList=()=>FC.filter(x=>!get(x.key).at&&lvl(x.id)>0);
 function stats(xs){const due=xs.filter(isDue).length,fix=xs.filter(x=>(get(x.key).st||0)>=FIX).length,seen=xs.filter(x=>get(x.key).at).length;return {n:xs.length,due,fix,seen}}
 const matItems=id=>ALL.filter(x=>x.a===id);
-const todayCount=()=>{const d=dueList().length;return {d,n:Math.min(newList().length,NEWMAX)}};
+const todayCount=()=>{const d=dueList().length;return {d,n:Math.min(newList().length,newMax())}};
 
 /* ---------- utilidades de interface ---------- */
 let toastT=0;
@@ -86,6 +92,35 @@ function examList(all){
 }
 const examForm=()=>`<form class="add" data-form="exam"><input name="n" placeholder="Ex.: AP1 M1 Farmacoclínica" required aria-label="Nome da prova"><input name="d" type="date" required aria-label="Data da prova"><button class="btn">Adicionar prova</button></form>`;
 
+/* ---------- frase do dia e check-in ---------- */
+const dayIdx=()=>Math.floor(parse(today())/864e5);
+let FROFF=0;
+function fraseHtml(){const F=D.FRASES,x=F[((dayIdx()+FROFF)%F.length+F.length)%F.length];
+  const {d,n}=todayCount(),tot=d+n,per=MAT.map(m=>[m,dueList().filter(c=>c.a===m.id).length+newList().filter(c=>c.a===m.id).length]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]);
+  const ne=exams().find(e=>e.date>=today()),nd=ne?diffDays(today(),ne.date):0,md=ckMode();
+  const como=!loaded?'':tot?`o como de hoje: ${tot} cards${per.length?' ('+per.slice(0,2).map(([m,k])=>k+' de '+(m.name==='Anatomofisiopatologia'?'AFP':m.name)).join(', ')+')':''}`:'o como de hoje: marcar uma aula como estudada e abrir os flashcards dela';
+  return `<figure class="frase"><blockquote>“${esc(x.t.replace(/^“|”$/g,''))}”</blockquote><figcaption>${esc(x.a)}, <cite>${esc(x.o)}</cite>, ${esc(x.r)} <button class="lnk" data-act="frase" aria-label="Outra frase">outra frase ↻</button></figcaption>
+   <p class="ponte">${esc(x.i)} <b>${esc(como)}${md==='leve'?' (dia leve: só os vencidos)':''}${ne?` · faltam ${nd} ${nd===1?'dia':'dias'} para ${esc(ne.name)}`:''}.</b></p></figure>`}
+const CKQ=[['s','Sono','1 = péssimo · 5 = ótimo'],['e','Energia','1 = sem energia · 5 = muita'],['a','Ansiedade','1 = calmo · 5 = muito ansioso']];
+function ckTips(c){const t=[];if(!c.s)return t;
+  if(c.s<=2)t.push(['Sono ruim','Sessão curta, só com os cards vencidos (15 a 20 min). Deixe aula nova para amanhã e tente dormir mais cedo hoje.']);
+  if(c.e<=2)t.push(['Energia baixa','Pomodoro curto: 15 min de foco e 5 de pausa, no máximo 3 rodadas. Comece pelos cards mais fáceis.']);
+  if(c.a>=4)t.push(['Ansiedade alta','Respiração lenta por 2 minutos antes de estudar, de quiz ou de OSCE: inspire em 4 segundos e solte em 6. Depois, um card por vez, sem olhar o total.']);
+  if(!t.length)t.push(ckMode(c)==='bom'?['Dia bom','Bloco de 45 min com 10 de pausa. A revisão puxa até 30 cards novos: aproveite para abrir uma aula nova.']:['Dia normal','Revisão de hoje completa (até 20 novos) e um bloco de 30 min numa aula.']);
+  return t}
+function ckStreak(){let n=0,d=today();if(!CK[d])d=addDays(d,-1);while(CK[d]&&(CK[d].a>=4||CK[d].s<=2)){n++;d=addDays(d,-1)}return n}
+function ckHtml(full){const c=ckToday(),md=ckMode(c),st=ckStreak();
+  const msg={sem:'Marque os três para a revisão de hoje se ajustar.',leve:'Dia leve: a Revisão de hoje ficou só com os cards vencidos, sem novos.',bom:'Dia bom: a Revisão de hoje puxa até 30 cards novos.',normal:'Dia normal: até 20 cards novos na Revisão de hoje.'}[md];
+  return `<div class="ck">${CKQ.map(([k,t,h])=>`<div class="ckrow" role="group" aria-label="${t}: ${h}"><span class="ckl">${t}<small>${h}</small></span><span class="ckb">${[1,2,3,4,5].map(v=>`<button data-cin="${k}" data-cv="${v}" aria-pressed="${c[k]===v}" aria-label="${t} ${v}">${v}</button>`).join('')}</span></div>`).join('')}</div>
+  <p class="note ckmsg">${msg}</p>${md!=='sem'?`<ul class="tips">${ckTips(c).map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join('')}</ul>`:''}
+  ${st>=3?`<p class="warn">Faz ${st} dias seguidos que você marca ansiedade alta ou sono ruim. Vale conversar com alguém de verdade: uma pessoa de confiança, um professor ou o serviço de apoio ao estudante da UFC (a coordenação do curso informa onde procurar em Sobral). Se estiver muito difícil agora, o CVV atende de graça, 24 horas, pelo telefone 188.</p>`:''}
+  ${full?`<label class="field" style="margin-top:14px">Como foi o dia (fica só neste aparelho)<textarea data-diario="1" placeholder="O que pesou, o que funcionou, o que quer mudar amanhã">${esc(c.txt||'')}</textarea></label>`:`<p class="note"><a href="#/checkin">Escrever como foi o dia e ver os últimos dias</a></p>`}`}
+function pgCheckin(){const days=[];for(let i=13;i>=0;i--){const d=addDays(today(),-i);days.push([d,CK[d]])}
+  return {title:'Check-in',html:`<div class="page"><section class="sec"><p class="crumb"><a href="#/">Início</a> › Check-in</p><h1 style="color:var(--pk)">Check-in de hoje</h1>
+  <p class="lead">Dez segundos: sono, energia e ansiedade de 1 a 5. A Revisão de hoje se ajusta ao seu dia.</p>
+  <p class="note">Não é atendimento psicológico e não adivinha o que você sente: é um registro seu, que fica só neste aparelho (não vai para a conta nem para o backup), e serve para dosar o estudo.</p>${ckHtml(true)}</section>
+  <section class="sec"><h2 style="color:var(--pk)">Últimos 14 dias</h2><div class="ckhist" role="table" aria-label="Check-ins dos últimos 14 dias"><div role="row" class="hh"><span role="columnheader">Dia</span><span role="columnheader">Sono</span><span role="columnheader">Energia</span><span role="columnheader">Ansiedade</span></div>${days.map(([d,c])=>`<div role="row"><span role="cell">${fmt(d)}</span>${['s','e','a'].map(k=>`<span role="cell" class="v${c&&c[k]?c[k]:0}${k==='a'?' an':''}">${c&&c[k]?c[k]:'–'}</span>`).join('')}</div>`).join('')}</div>
+  <p class="note">Sono e energia: quanto maior, melhor. Ansiedade: quanto maior, pior.</p></section></div>`,last:'Check-in'}}
 /* ---------- páginas ---------- */
 function mapHtml(){
   const all=LESSONS,done=all.filter(l=>lvl(l.id)>0).length;
@@ -103,16 +138,17 @@ function pgHome(){
   const done=LESSONS.filter(l=>lvl(l.id)>0).length,pct=Math.round(done/LESSONS.length*100),rev=LESSONS.filter(l=>lvl(l.id)===2).length;
   const ne=next[0],nd=ne?diffDays(today(),ne.date):0;
   const all=stats(ALL),fpct=all.n?Math.round(all.fix/all.n*100):0;
-  const lead=!loaded?'Carregando…':(tot?`<b>${tot}</b> ${tot===1?'card':'cards'} para hoje: ${due} ${due===1?'vencido':'vencidos'} + ${nnew} ${nnew===1?'novo':'novos'} das aulas estudadas`:'Nada vencido hoje. Marque uma aula como estudada para os flashcards dela entrarem na revisão.')+(ne?` · <b>${esc(ne.name)}</b> ${nd===0?'é hoje':nd===1?'é amanhã':'em '+nd+' dias'}`:'');
+  const lead=!loaded?'Carregando…':(tot?`<b>${tot}</b> ${tot===1?'card':'cards'} para hoje: ${due} ${due===1?'vencido':'vencidos'} + ${nnew} ${nnew===1?'novo':'novos'} das aulas estudadas`:ckMode()==='leve'?'Dia leve e nada vencido: hoje pode ser só descanso. Os cards novos esperam até amanhã.':'Nada vencido hoje. Marque uma aula como estudada para os flashcards dela entrarem na revisão.')+(ne?` · <b>${esc(ne.name)}</b> ${nd===0?'é hoje':nd===1?'é amanhã':'em '+nd+' dias'}`:'');
   const go=tot?`<a class="btn" href="#/revisao">Começar revisão (${tot})</a>`:`<a class="btn" href="#/materia/sm">Estudar Semiologia</a>`;
   const cont=last&&last.h?`<a class="cbtn" style="--c:var(--sm)" href="${esc(last.h)}">Continuar: ${esc(last.t)}</a>`:'';
   return {title:'Início',html:`<div class="page"><section class="hero">
-   <div class="hero-txt"><p class="kick">S4 · Medicina UFC Sobral</p><h1>Revisão de hoje</h1><p class="lead">${lead}</p>
+   <div class="hero-txt">${fraseHtml()}<h1>Revisão de hoje</h1><p class="lead">${lead}</p>
     <div class="hero-prog"><div class="ring" style="--p:${fpct};--c:var(--sm)" role="img" aria-label="${fpct}% dos cards e questões fixados"><b>${fpct}%</b></div>
-     <div class="mods">${MAT.map(x=>[x,matItems(x.id)]).filter(r=>r[1].length).map(([x,xs])=>{const t=stats(xs),nw=newList().filter(c=>c.a===x.id).length;return `<a class="mod" href="#/revisao/${x.id}" style="--c:${x.c}" title="${t.fix} de ${t.n} fixados · ${t.due} para hoje"><span>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</span><i><u style="width:${Math.round(t.fix/t.n*100)}%"></u></i><em>${t.due+Math.min(nw,NEWMAX)?(t.due+Math.min(nw,NEWMAX))+' hoje':t.fix+'/'+t.n}</em></a>`}).join('')}</div></div>
+     <div class="mods">${MAT.map(x=>[x,matItems(x.id)]).filter(r=>r[1].length).map(([x,xs])=>{const t=stats(xs),nw=newList().filter(c=>c.a===x.id).length;return `<a class="mod" href="#/revisao/${x.id}" style="--c:${x.c}" title="${t.fix} de ${t.n} fixados · ${t.due} para hoje"><span>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</span><i><u style="width:${Math.round(t.fix/t.n*100)}%"></u></i><em>${t.due+Math.min(nw,newMax())?(t.due+Math.min(nw,newMax()))+' hoje':t.fix+'/'+t.n}</em></a>`}).join('')}</div></div>
     <p class="note">Barra = cards e questões fixados (acertou 3 vezes seguidas). Errou, volta hoje mesmo; acertou, volta em 1, 3, 7, 15 e 30 dias. ${done} de ${LESSONS.length} aulas estudadas.</p>
     <div class="links">${go}${cont}<a class="cbtn" style="--c:var(--cy)" href="#/simulado">Simulado</a></div></div>
    <figure class="hero-pic" aria-hidden="true"><img src="deco/homunculo.webp" alt="" width="480" height="363"></figure></section>
+  <section class="sec ckin"><h2 style="color:var(--pk)">Check-in de hoje</h2>${ckHtml(false)}</section>
   <section class="sec"><h2>Mapa do semestre</h2><p class="note">Toque num quadradinho para marcar a aula como estudada; toque de novo para revisada.</p>${mapHtml()}</section>
   <div class="cards">
    <div class="card" style="--c:var(--cy)"><h2>Continuar de onde parei</h2>${last&&last.h?`<p>${esc(last.t)}</p><div class="links"><a class="btn" href="${esc(last.h)}">Continuar</a></div>`:'<p class="note">Abra uma aula, treino ou simulado e ele aparece aqui.</p>'}</div>
@@ -132,7 +168,7 @@ function pgMateria(x){
   const ls=byMat(x.id),done=ls.filter(l=>lvl(l.id)>0).length,com=ls.filter(l=>CONT[l.id]).length;
   let h=`<div class="cols"><section class="sec" style="--c:${x.c}"><p class="crumb"><a href="#/">Início</a> › Matérias › ${esc(x.name)}</p><h1 style="color:${x.c}">${esc(x.name)}</h1><p class="note">${esc(x.sub)}</p>`;
   if(ls.length){
-    const t=stats(matItems(x.id)),nw=Math.min(newList().filter(c=>c.a===x.id).length,NEWMAX);
+    const t=stats(matItems(x.id)),nw=Math.min(newList().filter(c=>c.a===x.id).length,newMax());
     h+=`<div class="bar" role="img" aria-label="${done} de ${ls.length} aulas estudadas"><i style="width:${Math.round(done/ls.length*100)}%"></i></div><p class="note">${done} de ${ls.length} aulas estudadas · ${com} com resumo, flashcards e questões</p>
     ${t.n?`<p class="note">Revisão: <b>${t.due+nw}</b> para hoje · ${t.fix} de ${t.n} cards e questões fixados</p><div class="links"><a class="btn" href="#/revisao/${x.id}">Revisar ${esc(x.name)}${t.due+nw?' ('+(t.due+nw)+')':''}</a><a class="cbtn" style="--c:var(--or)" href="#/dicas">Dicas do S4</a></div>`:''}`;
     for(const m of MOD){const g=ls.filter(l=>l.mod===m);if(g.length)h+=`<div class="grp"><a class="gm" href="#/${m.id}">${esc(m.full)}</a><span>${g.length} aulas</span></div><ul class="les">${g.map(l=>row(l,true)).join('')}</ul>`}
@@ -202,7 +238,7 @@ let REV=null;
 function revScope(f,id){
   if(f==='aula'&&BYID[id]){const l=BYID[id],xs=ALL.filter(x=>x.id===id);const due=xs.filter(isDue),nv=xs.filter(x=>!get(x.key).at),rest=xs.filter(x=>!isDue(x)&&get(x.key).at);
     return {key:'aula/'+id,name:l.t,c:C[l.a],crumb:`<a href="#/materia/${l.a}">${esc(matOf(l).name)}</a> › <a href="${lessonHref(l)}">${esc(l.t)}</a>`,due:due.length,nw:nv.length,queue:()=>shuffle(due).concat(shuffle(nv),shuffle(rest)),back:lessonHref(l)}}
-  const m=MATBY[f],in_=x=>!m||x.a===m.id,due=dueList().filter(in_),nw=newList().filter(in_).slice(0,NEWMAX);
+  const m=MATBY[f],in_=x=>!m||x.a===m.id,due=dueList().filter(in_),nw=newList().filter(in_).slice(0,newMax());
   return {key:m?m.id:'',name:m?m.name:'',c:m?m.c:'var(--or)',crumb:m?esc(m.name):'',due:due.length,nw:nw.length,queue:()=>shuffle(due).concat(nw),back:m?'#/materia/'+m.id:'#/'};
 }
 function pgRevisao(f,id){
@@ -219,9 +255,9 @@ function pgRevisao(f,id){
   if(REV&&REV.key===sc.key&&REV.end)h+=`<div class="done"><p class="big">${REV.ok}/${REV.ok+REV.bad}</p><p>Sessão encerrada: ${REV.ok} ${REV.ok===1?'acerto':'acertos'} e ${REV.bad} ${REV.bad===1?'erro':'erros'}. O que você errou volta ainda hoje; o que acertou foi espaçado.</p></div>`;
   const n=aula?sc.due+sc.nw+0:sc.due+sc.nw;
   h+=`<p class="lead">${aula?`${ALL.filter(x=>x.id===id).length} itens nesta aula: ${sc.due} para hoje e ${sc.nw} nunca vistos.`:n?`<b>${n}</b> para agora: ${sc.due} ${sc.due===1?'vencido':'vencidos'} + ${sc.nw} ${sc.nw===1?'novo':'novos'}.`:'Nada vencido agora.'}</p>
-  <p class="note">Um card por vez. Errou, volta ainda nesta sessão e hoje; acertou, volta em 1, 3, 7, 15, 30 e 60 dias. Os novos são os flashcards das aulas que você marcou como estudadas (até ${NEWMAX} por vez).</p>
+  <p class="note">Um card por vez. Errou, volta ainda nesta sessão e hoje; acertou, volta em 1, 3, 7, 15, 30 e 60 dias. Os novos são os flashcards das aulas que você marcou como estudadas (até ${newMax()} por vez).</p>
   <div class="links">${aula||n?`<button class="btn" data-rev="start" data-f="${esc(f||'')}" data-id="${esc(id||'')}">${REV&&REV.key===sc.key?'Nova sessão':'Começar'}${aula?'':' ('+n+')'}</button>`:''}<a class="cbtn" style="--c:var(--cy)" href="${sc.back}">${aula?'Voltar à aula':'Estudar aulas'}</a></div>`;
-  if(!aula){h+=`<h2 style="margin-top:28px">Por matéria</h2><div class="mods revm">${MAT.map(x=>[x,matItems(x.id)]).filter(r=>r[1].length).map(([x,xs])=>{const t=stats(xs),nw=Math.min(newList().filter(c=>c.a===x.id).length,NEWMAX);return `<a class="mod" href="#/revisao/${x.id}" style="--c:${x.c}" ${sc.key===x.id?'aria-current="page"':''}><span>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</span><i><u style="width:${Math.round(t.fix/t.n*100)}%"></u></i><em>${t.due+nw} hoje</em></a><p class="note mnote">${t.fix} de ${t.n} fixados · ${t.seen} já vistos</p>`}).join('')}</div>${sc.key?'<p><a href="#/revisao">Todas as matérias</a></p>':''}`}
+  if(!aula){h+=`<h2 style="margin-top:28px">Por matéria</h2><div class="mods revm">${MAT.map(x=>[x,matItems(x.id)]).filter(r=>r[1].length).map(([x,xs])=>{const t=stats(xs),nw=Math.min(newList().filter(c=>c.a===x.id).length,newMax());return `<a class="mod" href="#/revisao/${x.id}" style="--c:${x.c}" ${sc.key===x.id?'aria-current="page"':''}><span>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</span><i><u style="width:${Math.round(t.fix/t.n*100)}%"></u></i><em>${t.due+nw} hoje</em></a><p class="note mnote">${t.fix} de ${t.n} fixados · ${t.seen} já vistos</p>`}).join('')}</div>${sc.key?'<p><a href="#/revisao">Todas as matérias</a></p>':''}`}
   return {title:'Revisão',html:h+'</section>'};
 }
 function revStart(f,id){const sc=revScope(f,id);const q=sc.queue();if(!q.length){toast('Nada para revisar aqui agora.');return}REV={key:sc.key,q,i:0,show:false,ok:0,bad:0,rep:{}};rerender();window.scrollTo(0,0)}
@@ -344,7 +380,7 @@ function pg404(){return {title:'Não encontrado',html:`<section class="sec"><h1>
 
 /* ---------- rotas ---------- */
 const MODF={};
-const NAV=[['#/','Início','var(--ink)'],['#/materia/fc','Farmaco','var(--fc)'],['#/materia/afp','AFP','var(--afp)'],['#/materia/sm','Semio','var(--sm)'],['#/materia/dp','Psicopato','var(--dp)'],['#/materia/abs','ABS4','var(--cy)'],['#/revisao','Revisão','var(--or)'],['#/simulado','Simulado','var(--cy)'],['#/treino','Treino','var(--pk)'],['#/erros','Erros','var(--fc)'],['#/sons','Sons','var(--pu)'],['#/calendario','Calendário','var(--dp)'],['#/dicas','Dicas','var(--or)'],['#/mais','Mais','var(--mute)']];
+const NAV=[['#/','Início','var(--ink)'],['#/materia/fc','Farmaco','var(--fc)'],['#/materia/afp','AFP','var(--afp)'],['#/materia/sm','Semio','var(--sm)'],['#/materia/dp','Psicopato','var(--dp)'],['#/materia/abs','ABS4','var(--cy)'],['#/revisao','Revisão','var(--or)'],['#/checkin','Check-in','var(--pk)'],['#/simulado','Simulado','var(--cy)'],['#/treino','Treino','var(--pk)'],['#/sons','Sons','var(--pu)'],['#/calendario','Calendário','var(--dp)'],['#/dicas','Dicas','var(--or)'],['#/mais','Mais','var(--mute)']];
 const TABS=[['#/','Início','home'],['#/revisao','Revisão','rev'],['#/simulado','Simulado','sim'],['#/sons','Sons','son'],['#/mais','Mais','mais']];
 const ICO={"home": "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", "rev": "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7", "sim": "M9 3h6M12 3v3M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 13V9", "son": "M3 12h3l3-7 4 14 3-9 2 2h3", "mais": "M5 12h.01M12 12h.01M19 12h.01"};
 function tabHtml(cur){const due=loaded?dueList().length:0;return TABS.map(([h,t,i])=>{const on=h==='#/'?cur==='#/':cur.startsWith(h);return `<a href="${h}" ${on?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg>${t}${h==='#/revisao'&&due?`<span class="badge">${due}</span>`:''}</a>`}).join('')}
@@ -367,6 +403,7 @@ function resolve(){
     case 'busca':return pgBusca(p.slice(1).join('/'));
     case 'mais':return pgMais();
     case 'dicas':return pgDicas();
+    case 'checkin':return pgCheckin();
     case 'materia':case 'materias':return MATBY[p[1]]?pgMateria(MATBY[p[1]]):pg404();
     case 'sons':return {title:'Sons da semiologia',html:'<section class="sec" id="sons-root"></section>',last:'Simulador de sons',after:()=>{const el=document.getElementById('sons-root');window.SONS?SONS.render(el,p[1]||'percussao'):el.innerHTML='<p class="empty">O simulador não carregou. Recarregue a página.</p>'}};
   }
@@ -394,7 +431,8 @@ const rerender=()=>route(true);
 document.addEventListener('click',e=>{
   if(e.target.closest('.skip')){e.preventDefault();app.focus();app.scrollIntoView();return}
   const b=e.target.closest('button,a[data-simfrom]');if(!b)return;const ds=b.dataset;
-  if(ds.rev){if(ds.rev==='start')revStart(ds.f||undefined,ds.id||undefined);else if(!REV)return;else if(ds.rev==='show'){REV.show=true;rerender()}else if(ds.rev==='end'){REV.end=true;rerender()}else revAnswer(ds.rev==='1')}
+  if(ds.cin){const c=Object.assign({},ckToday(),{[ds.cin]:+ds.cv});CK[today()]=c;ckSave();rerender()}
+  else if(ds.rev){if(ds.rev==='start')revStart(ds.f||undefined,ds.id||undefined);else if(!REV)return;else if(ds.rev==='show'){REV.show=true;rerender()}else if(ds.rev==='end'){REV.end=true;rerender()}else revAnswer(ds.rev==='1')}
   else if(ds.jump){const el=document.getElementById(ds.jump);if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})}}
   else if(ds.cyc){const v=lvl(ds.cyc);put(ds.cyc,v===0?{d:true}:v===1?{d:true,r:true}:{d:false,r:false});rerender()}
   else if(ds.set){const cur=get(ds.set);const nv=!cur[ds.f];put(ds.set,ds.f==='r'&&nv?{r:true,d:true}:{[ds.f]:nv});rerender()}
@@ -417,6 +455,7 @@ function act(a,b){
   else if(a==='merge'||a==='replace'){const txt=IMPORT||(document.querySelector('[data-act=paste]')||{}).value;if(!txt||!txt.trim())return toast('Escolha um arquivo ou cole o texto do backup primeiro.');
     if(a==='replace'&&RESETARM!=='replace'){RESETARM='replace';const ta=document.querySelector('[data-act=paste]'),keep=ta&&ta.value;rerender();const t2=document.querySelector('[data-act=paste]');if(t2&&keep)t2.value=keep;return}
     doImport(txt,a);IMPORT=null}
+  else if(a==='frase'){FROFF++;rerender()}
   else if(a==='install'&&installEvt){installEvt.prompt();installEvt=null}
   else if(a==='unck'){D.CHECK.forEach((c,i)=>put('chk-'+i,{on:false}));rerender()}
   else if(a==='wipe'){if(RESETARM!=='wipe'){RESETARM='wipe';rerender();return}RESETARM=null;Object.keys(S).forEach(drop);toast('Progresso apagado.');route()}
@@ -430,6 +469,7 @@ document.addEventListener('change',e=>{
 });
 let noteT=0;
 document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.diario!==undefined){CK[today()]=Object.assign({},ckToday(),{txt:t.value.slice(0,4000)});ckSave()}
   if(t.dataset.note!==undefined){clearTimeout(noteT);noteT=setTimeout(()=>put(t.dataset.note,{nt:t.value}),600)}
   if(t.id==='q'){clearTimeout(qT);qT=setTimeout(()=>{const v=t.value.trim();if(v.length>=2)location.replace('#/busca/'+encodeURIComponent(v));else if(!v&&location.hash.startsWith('#/busca'))history.back()},250)}});
 let qT=0;

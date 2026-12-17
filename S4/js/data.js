@@ -150,5 +150,17 @@ const DICAS={autor:'Cícero (veterano, T3)',
    {p:'Slide teste final',itens:['30 segundos por questão; epônimos com a grafia certa.']}],
    dicas:['Não deixe nenhuma nota baixa: na média geométrica ela puxa tudo para baixo.','Leia o Bates para o quiz, não só os vídeos.','Comece o OSCE 3 semanas antes.','Resolva slide testes antigos e treine a grafia dos epônimos.']}],
  faltam:[]};
-window.S4DATA={C,A,N,L,MOD,MAT,DICAS,DRIVE21,DRIVE25,CHECK,PRATICAS,NOTION_S4:N+'S4-Mario-s-Notion-1091193b50118067a828fa05bfea038f'};
+/* frases do dia: só citações com obra e trecho indicados; traduções livres a partir do original */
+const FRASES=[
+ {t:'Quem tem um porquê para viver suporta quase qualquer como.',a:'Nietzsche',o:'Crepúsculo dos Ídolos',r:'“Máximas e flechas”, 12',i:'Seu porquê é chegar aonde pouca gente de onde você veio chegou. O como é diário e sem glamour.'},
+ {t:'Da escola de guerra da vida: o que não me mata me fortalece.',a:'Nietzsche',o:'Crepúsculo dos Ídolos',r:'“Máximas e flechas”, 8',i:'O ritmo do S4 é a escola de guerra. Cansar não é perder.'},
+ {t:'Que diz a tua consciência? — “Deves tornar-te quem tu és.”',a:'Nietzsche',o:'A Gaia Ciência',r:'§ 270',i:'Ninguém reservou esse lugar para você. Você vai se tornar o médico que decidiu ser.'},
+ {t:'É preciso ter ainda caos dentro de si para poder dar à luz uma estrela dançante.',a:'Nietzsche',o:'Assim Falou Zaratustra',r:'Prólogo, 5',i:'Dia bagunçado também produz. Um bloco pequeno já conta.'},
+ {t:'Minha fórmula para a grandeza no homem é amor fati: não querer nada de diferente, nem para a frente, nem para trás, nem por toda a eternidade.',a:'Nietzsche',o:'Ecce Homo',r:'“Por que sou tão esperto”, 10',i:'A origem não é desculpa nem vergonha: é o material com que você trabalha.'},
+ {t:'O homem nada mais é do que aquilo que ele faz de si mesmo.',a:'Sartre',o:'O Existencialismo é um Humanismo',r:'conferência de 1945',i:'O que esperam de quem vem de onde você veio não decide nada. O que você faz hoje decide.'},
+ {t:'O homem está condenado a ser livre.',a:'Sartre',o:'O Existencialismo é um Humanismo',r:'conferência de 1945',i:'Ninguém vai estudar por você, e ninguém pode te impedir.'},
+ {t:'O importante não é o que fizeram de nós, mas o que nós mesmos fazemos do que fizeram de nós.',a:'Sartre',o:'Saint Genet, ator e mártir',r:'1952',i:'Você não escolheu o ponto de partida. Escolhe o próximo card.'},
+ {t:'O que as pessoas mais temem? Dar um passo novo, dizer uma palavra nova, sua, é o que mais temem.',a:'Dostoiévski',o:'Crime e Castigo',r:'Parte I, cap. 1',i:'Ocupar um lugar que não foi feito para você é dar um passo novo. O medo vem junto; vá assim mesmo.'},
+ {t:'Acima de tudo, não minta para si mesmo.',a:'Dostoiévski',o:'Os Irmãos Karamázov',r:'Livro II, cap. 2 (o stárets Zossima)',i:'Marque “Errei” quando errou: a revisão só funciona com honestidade.'}];
+window.S4DATA={C,A,N,L,MOD,MAT,DICAS,FRASES,DRIVE21,DRIVE25,CHECK,PRATICAS,NOTION_S4:N+'S4-Mario-s-Notion-1091193b50118067a828fa05bfea038f'};
 })();

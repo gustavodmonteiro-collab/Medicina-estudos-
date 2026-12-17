@@ -416,3 +416,25 @@ main .btn,main button,main input,main select,main textarea,main .chip{text-shado
 .mod{grid-template-columns:7.8em minmax(0,1fr) 4.6em}.revm .mnote{padding-left:calc(7.8em + 10px)}@media(max-width:600px){.revm .mnote{padding-left:0}}
 .btn .kbd{color:#060607;border-color:rgba(0,0,0,.35)}.btn.ghost .kbd{color:var(--mute);border-color:var(--line)}
 .dica-aula summary{flex-wrap:wrap;column-gap:8px;row-gap:0}
+/* frase do dia */
+.frase{margin:0 0 18px;max-width:60ch}
+.frase blockquote{margin:0;font:italic 500 clamp(16px,1.7vw,19px)/1.45 Inter,sans-serif;color:#ececf3}
+.frase figcaption{font-size:13px;color:var(--mute);margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.frase cite{font-style:italic}
+.frase .ponte{margin:8px 0 0;font-size:14px;color:#cfcfd8}.frase .ponte b{color:var(--sm);font-weight:600}
+.lnk{background:none;border:0;color:var(--cy);font:inherit;cursor:pointer;min-height:44px;padding:0 4px;text-decoration:underline;text-shadow:none}
+/* check-in */
+.ck{display:grid;gap:6px;max-width:560px}
+.ckrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.ckl{width:9.5em;font-weight:600}.ckl small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.ckb{display:flex;gap:6px}
+.ckb button{width:44px;height:44px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--pk) 60%,transparent);background:transparent;color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
+.ckb button[aria-pressed=true]{background:var(--pk);color:#060607;box-shadow:0 0 12px color-mix(in srgb,var(--pk) 60%,transparent)}
+.ckmsg{margin-top:10px}.tips{margin:6px 0 4px;padding-left:20px}.tips li{margin:4px 0}.tips b{color:var(--pk)}
+.ckin{max-width:760px}
+.ckhist{display:grid;max-width:520px}.ckhist>div{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:8px;padding:5px 0;font-size:14px}
+.ckhist .hh{color:var(--mute);font-size:12.5px}
+.ckhist .v1,.ckhist .v2{color:var(--fc)}.ckhist .v4,.ckhist .v5{color:var(--sm)}.ckhist .an.v4,.ckhist .an.v5{color:var(--fc)}.ckhist .an.v1,.ckhist .an.v2{color:var(--sm)}
+@media(min-width:900px){.nav a{padding:0 7px}}
+@media(max-width:600px){.ckl{width:100%}}
+.frase figcaption{display:block}.frase figcaption .lnk{margin-left:6px;min-height:44px;vertical-align:middle}
