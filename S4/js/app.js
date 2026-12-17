@@ -107,7 +107,7 @@ function pgHome(){
   <div class="cards">
    <div class="card" style="--c:var(--pu)"><h2>Para revisar</h2>${toReview.length?`<ul class="mini">${toReview.map(l=>`<li style="--c:${C[l.a]}"><a href="${lessonHref(l)}">${esc(l.t)}</a><small>${esc(l.mod.name)} · estudada, falta revisar</small></li>`).join('')}</ul>`:'<p class="note">Aulas que você marcar como estudadas (mas não revisadas) aparecem aqui.</p>'}</div>
    <div class="card" style="--c:var(--sm)"><h2>Próximas para estudar</h2>${nextStudy.length?`<ul class="mini">${nextStudy.map(l=>`<li style="--c:${C[l.a]}"><a href="${lessonHref(l)}">${esc(l.t)}</a><small>${esc(l.mod.name)} · tem resumo e questões</small></li>`).join('')}</ul>`:'<p class="note">'+(loaded?'Você já estudou todas as aulas com resumo!':'Carregando…')+'</p>'}</div>
-   <div class="card" style="--c:var(--or)"><h2>Atalhos</h2><div class="links"><a class="btn" href="#/simulado">Simulado</a><a class="cbtn" style="--c:var(--pk)" href="#/treino">Treino</a><a class="cbtn" style="--c:var(--pu)" href="#/sons">Sons</a><a class="cbtn" style="--c:var(--cy)" href="#/mais">Backup</a></div></div>
+   <div class="card" style="--c:var(--or)"><h2>Atalhos</h2><div class="links"><a class="btn" href="#/simulado">Simulado</a><a class="cbtn" style="--c:var(--pk)" href="#/treino">Treino</a><a class="cbtn" style="--c:var(--pu)" href="#/sons">Sons</a><a class="cbtn" style="--c:var(--or)" href="#/dicas">Dicas do S4</a><a class="cbtn" style="--c:var(--cy)" href="#/mais">Backup</a></div></div>
   </div></div>`};
 }
 const row=(l,showMod)=>`<li style="--c:${C[l.a]}"><span class="n">${l.a==='sm'?'S'+l.n:l.n}</span>${statusBtns(l)}
@@ -123,6 +123,7 @@ function pgMateria(x){
   h+=`</section><aside><div class="panel"><h2>Fontes (material da veterana Eduarda)</h2>${x.fontes.length?`<ul class="pv">${x.fontes.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul>`:'<p class="note">Nenhuma fonte nas pastas.</p>'}
    <p class="note" style="margin-top:10px">${ext(D.DRIVE21,'Pasta “S4” (2021)')} · ${ext(D.DRIVE25,'Pasta “S4 - Drive Gisele” (2025)')}<br>Abrem no Google Drive para quem tem acesso. Ainda vão chegar 6 cadernos do NotebookLM e o grupo do Telegram.</p></div>
    ${x.falta?`<div class="panel"><h2>Sem fonte</h2><p class="note">${esc(x.falta)}</p></div>`:''}
+   ${(()=>{const d=D.DICAS.mat.find(d=>d.id===x.id);return d?`<div class="panel">${dicaBloco(d,false)}</div>`:D.DICAS.faltam.includes(x.id)?`<div class="panel"><h2>Dicas do S4</h2><p class="note">As dicas de ${esc(x.name)} ainda vão chegar. <a href="#/dicas">Ver as outras</a></p></div>`:''})()}
    <div class="panel"><h2>Próximas provas</h2>${examList()}</div></aside></div>`;
   return {title:x.name,html:h};
 }
@@ -260,6 +261,16 @@ function pgBusca(qs){
 }
 /* ---------- mais: backup, materiais, hospital ---------- */
 let RESETARM=null,IMPORT=null,installEvt=null;
+function dicaBloco(d,full){const x=MATBY[d.id];
+  return `<section class="dica" style="--c:${x.c}"><h2 style="color:${x.c}">${full?`<a href="#/materia/${x.id}">${esc(x.name)}</a>`:'Dicas do S4'}</h2>${d.profs.map(p=>`<h3>${esc(p.p)}</h3>${p.nota?`<p class="note">${esc(p.nota)}</p>`:''}<ul>${p.itens.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`).join('')}
+  <h3>O que fazer</h3><ul class="faz">${d.dicas.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${full?'':`<p class="note">Experiência de ${esc(D.DICAS.autor)}; nomes podem estar com grafia errada. <a href="#/dicas">Todas as dicas</a></p>`}</section>`}
+function pgDicas(){const T=D.DICAS;
+  return {title:'Dicas do S4',html:`<div class="page"><section class="sec"><p class="crumb"><a href="#/">Início</a> › Dicas do S4</p><h1 style="color:var(--or)">Dicas do S4</h1>
+  <p class="lead">Por matéria e por professor, de ${esc(T.autor)}.</p><p class="warn">${esc(T.aviso)}</p>
+  <h2 style="color:var(--or)">Geral</h2><ul class="faz">${T.geral.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></section>
+  <section class="sec dicas">${T.mat.map(d=>dicaBloco(d,true)).join('')}</section>
+  <section class="sec"><h2 style="color:var(--mute)">Ainda vão chegar</h2><p class="note">${T.faltam.map(id=>`<a href="#/materia/${id}">${esc(MATBY[id].name)}</a>`).join(' e ')}: as dicas dessas matérias ainda não chegaram.</p></section></div>`};
+}
 function pgMais(){
   const n=Object.keys(S).length;
   return {title:'Mais',html:`<div class="page"><section class="sec"><p class="crumb"><a href="#/">Início</a> › Mais</p><h1>Backup e ajustes</h1>
@@ -288,7 +299,7 @@ function pg404(){return {title:'Não encontrado',html:`<section class="sec"><h1>
 
 /* ---------- rotas ---------- */
 const MODF={};
-const NAV=[['#/','Início','var(--ink)'],['#/materia/fc','Farmaco','var(--fc)'],['#/materia/afp','AFP','var(--afp)'],['#/materia/sm','Semio','var(--sm)'],['#/materia/dp','Psicopato','var(--dp)'],['#/materia/abs','ABS4','var(--cy)'],['#/revisao','Revisão','var(--or)'],['#/simulado','Simulado','var(--cy)'],['#/treino','Treino','var(--pk)'],['#/erros','Erros','var(--fc)'],['#/sons','Sons','var(--pu)'],['#/calendario','Calendário','var(--dp)'],['#/mais','Mais','var(--mute)']];
+const NAV=[['#/','Início','var(--ink)'],['#/materia/fc','Farmaco','var(--fc)'],['#/materia/afp','AFP','var(--afp)'],['#/materia/sm','Semio','var(--sm)'],['#/materia/dp','Psicopato','var(--dp)'],['#/materia/abs','ABS4','var(--cy)'],['#/revisao','Revisão','var(--or)'],['#/simulado','Simulado','var(--cy)'],['#/treino','Treino','var(--pk)'],['#/erros','Erros','var(--fc)'],['#/sons','Sons','var(--pu)'],['#/calendario','Calendário','var(--dp)'],['#/dicas','Dicas','var(--or)'],['#/mais','Mais','var(--mute)']];
 const TABS=[['#/','Início','home'],['#/revisao','Revisão','rev'],['#/simulado','Simulado','sim'],['#/sons','Sons','son'],['#/mais','Mais','mais']];
 const ICO={"home": "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", "rev": "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7", "sim": "M9 3h6M12 3v3M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 13V9", "son": "M3 12h3l3-7 4 14 3-9 2 2h3", "mais": "M5 12h.01M12 12h.01M19 12h.01"};
 function tabHtml(cur){const due=loaded?dueList().length:0;return TABS.map(([h,t,i])=>{const on=h==='#/'?cur==='#/':cur.startsWith(h);return `<a href="${h}" ${on?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg>${t}${h==='#/revisao'&&due?`<span class="badge">${due}</span>`:''}</a>`}).join('')}
@@ -310,6 +321,7 @@ function resolve(){
     case 'calendario':return pgCalendario(p[1]);
     case 'busca':return pgBusca(p.slice(1).join('/'));
     case 'mais':return pgMais();
+    case 'dicas':return pgDicas();
     case 'materia':case 'materias':return MATBY[p[1]]?pgMateria(MATBY[p[1]]):pg404();
     case 'sons':return {title:'Sons da semiologia',html:'<section class="sec" id="sons-root"></section>',last:'Simulador de sons',after:()=>{const el=document.getElementById('sons-root');window.SONS?SONS.render(el,p[1]||'percussao'):el.innerHTML='<p class="empty">O simulador não carregou. Recarregue a página.</p>'}};
   }

@@ -126,5 +126,18 @@ const PRATICAS=[
  ['CBCR',['Relatório + apresentação em grupo','Exemplos de relatório e de slide','Sugestão de divisão de tarefas do grupo','Ir de jaleco e arrumado'],null],
  ['Materiais gerais',['Manual de Semiotécnica Médica','Exemplos de anamnese nota 10','Robbins — Perguntas e Respostas','Resumos e mapas mentais de AFP (Danielle Amaral, T38)'],N+'S4-Mario-s-Notion-1091193b50118067a828fa05bfea038f']
 ];
-window.S4DATA={C,A,N,L,MOD,MAT,DRIVE21,DRIVE25,CHECK,PRATICAS,NOTION_S4:N+'S4-Mario-s-Notion-1091193b50118067a828fa05bfea038f'};
+/* Dicas do S4: experiência de um veterano, não regra oficial; nomes conforme ele escreveu */
+const DICAS={autor:'Cícero (veterano, T3)',
+ aviso:'É a experiência pessoal do Cícero na turma dele, não regra da faculdade: professores, datas e formatos de prova podem mudar. Os nomes dos professores estão como ele escreveu e podem estar com a grafia errada.',
+ geral:['O S4 cansa pelo ritmo, não pela dificuldade.','Ganha quem é organizado.','Chegue descansado.'],
+ mat:[
+  {id:'abs',profs:[{p:'Prof. Timbó',itens:['Aula leve.','Provas na própria aula, sem aviso: 2 questões abertas curtas sobre a aula (ex.: etilista com hematêmese → Mallory-Weiss) e 2 a 3 casos em equipe, com perguntas de sim/não até chegar ao diagnóstico.','No caso em equipe, a nota segue a ordem de entrega: 10; 9,2; 8,6; 8…']}],
+   dicas:['Vá às aulas, mas sem gastar energia demais.','Treine perguntas que cortam hipóteses: cada sim/não deve eliminar metade das possibilidades.']},
+  {id:'dp',profs:[{p:'1ª metade · Profa. Anied',itens:['Acolhedora; não gosta de celular nem de desatenção.','Nota por encenação.']},
+   {p:'2ª metade · Rafael e Trícia',itens:['Prova teórica (~5 pontos), material de ~80 páginas.','Teste de slides nomeando achados psicopatológicos (2 a 3 pontos).','Logbook com as visitas.']}],
+   dicas:['Guarde as faltas.','Estude bem antes da prova teórica: o material é longo.','Faça flashcards de termos psicopatológicos (ajudam no teste de slides).']},
+  {id:'fc',profs:[{p:'Profa. Lician',nota:'Provavelmente a Profa. Lissiana Magna da lista de aulas.',itens:['Cobra o que fala em aula e a parte prática.','4 provas de dificuldade crescente; a última é só de antibióticos.']}],
+   dicas:['Preste atenção na aula e anote o que ela enfatiza.','Deixe fôlego para a última prova (antibióticos).']}],
+ faltam:['afp','sm']};
+window.S4DATA={C,A,N,L,MOD,MAT,DICAS,DRIVE21,DRIVE25,CHECK,PRATICAS,NOTION_S4:N+'S4-Mario-s-Notion-1091193b50118067a828fa05bfea038f'};
 })();
