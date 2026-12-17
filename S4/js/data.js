@@ -128,8 +128,8 @@ const PRATICAS=[
 ];
 /* Dicas do S4: experiência de um veterano, não regra oficial; nomes conforme ele escreveu */
 const DICAS={autor:'Cícero (veterano, T3)',
- aviso:'É a experiência pessoal do Cícero na turma dele, não regra da faculdade: professores, datas e formatos de prova podem mudar. Os nomes dos professores estão como ele escreveu e podem estar com a grafia errada.',
- geral:['O S4 cansa pelo ritmo, não pela dificuldade.','Ganha quem é organizado.','Chegue descansado.'],
+ aviso:'É a experiência pessoal do Cícero na turma anterior, não regra da faculdade: professores, datas e formatos de prova podem mudar. Os nomes dos professores estão como ele escreveu e podem estar com a grafia errada.',
+ geral:['O S4 cansa pelo ritmo, não pela dificuldade.','Ganha quem é organizado.','Chegue descansado.','Recado final: o S4 não reprova, mas não dá descanso.','O módulo 1 é o mais difícil.'],
  mat:[
   {id:'abs',profs:[{p:'Prof. Timbó',itens:['Aula leve.','Provas na própria aula, sem aviso: 2 questões abertas curtas sobre a aula (ex.: etilista com hematêmese → Mallory-Weiss) e 2 a 3 casos em equipe, com perguntas de sim/não até chegar ao diagnóstico.','No caso em equipe, a nota segue a ordem de entrega: 10; 9,2; 8,6; 8…']}],
    dicas:['Vá às aulas, mas sem gastar energia demais.','Treine perguntas que cortam hipóteses: cada sim/não deve eliminar metade das possibilidades.']},
@@ -137,7 +137,18 @@ const DICAS={autor:'Cícero (veterano, T3)',
    {p:'2ª metade · Rafael e Trícia',itens:['Prova teórica (~5 pontos), material de ~80 páginas.','Teste de slides nomeando achados psicopatológicos (2 a 3 pontos).','Logbook com as visitas.']}],
    dicas:['Guarde as faltas.','Estude bem antes da prova teórica: o material é longo.','Faça flashcards de termos psicopatológicos (ajudam no teste de slides).']},
   {id:'fc',profs:[{p:'Profa. Lician',nota:'Provavelmente a Profa. Lissiana Magna da lista de aulas.',itens:['Cobra o que fala em aula e a parte prática.','4 provas de dificuldade crescente; a última é só de antibióticos.']}],
-   dicas:['Preste atenção na aula e anote o que ela enfatiza.','Deixe fôlego para a última prova (antibióticos).']}],
- faltam:['afp','sm']};
+   dicas:['Preste atenção na aula e anote o que ela enfatiza.','Deixe fôlego para a última prova (antibióticos).']},
+  {id:'afp',profs:[{p:'Geral · Veruska e Marcondes (metade cada)',itens:['Segunda matéria mais difícil do S4 e a principal causa de noites viradas.','4 a 5 capítulos por prova.','Prova teórica com 10 + 10 questões (cerca de 60–70% da nota).','Slide teste com 5 + 5 questões, 1 minuto cada.','Neuro cobra mais coisa de fora do material.']},
+   {p:'Prof. Marcondes',itens:['No slide teste, cobra casos e imagens da aula.','Cerca de 8 em 10 questões dele saem pelo material da turma.']},
+   {p:'Profa. Veruska',itens:['No slide teste, cobra as lâminas dos slides dela.']}],
+   dicas:['Monte um banco de lâminas desde o início do semestre.','Não deixe capítulo acumular: são 4 a 5 por prova.']},
+  {id:'sm',profs:[{p:'Prof. Geison',itens:['Rígido: não muda datas.','Nota em média geométrica de quiz, CBCR, anamnese, slide teste e OSCE: uma nota baixa derruba tudo.']},
+   {p:'Quiz',itens:['Quinta, 14h: 5 questões em 5 minutos no Socrative; cada erro vale −2.','Cobra o livro (Bates) além dos vídeos.']},
+   {p:'CBCR',itens:['Relatório vale 80% e apresentação 20%.','O apresentador é sorteado na hora; cobra postura.']},
+   {p:'Anamnese',itens:['Sextas, nos hospitais, registrada no logbook.']},
+   {p:'OSCE',itens:['Cerca de 155 manobras; estude pelo “ossão”.']},
+   {p:'Slide teste final',itens:['30 segundos por questão; epônimos com a grafia certa.']}],
+   dicas:['Não deixe nenhuma nota baixa: na média geométrica ela puxa tudo para baixo.','Leia o Bates para o quiz, não só os vídeos.','Comece o OSCE 3 semanas antes.','Resolva slide testes antigos e treine a grafia dos epônimos.']}],
+ faltam:[]};
 window.S4DATA={C,A,N,L,MOD,MAT,DICAS,DRIVE21,DRIVE25,CHECK,PRATICAS,NOTION_S4:N+'S4-Mario-s-Notion-1091193b50118067a828fa05bfea038f'};
 })();

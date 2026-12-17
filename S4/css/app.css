@@ -391,3 +391,28 @@ main .btn,main button,main input,main select,main textarea,main .chip{text-shado
 .panel .dica h2{color:var(--or)!important}
 .nav a,.nav a::before{flex:none}
 @media(min-width:900px){.nav a{padding:0 9px}}
+/* revisão integrada */
+.kick{font:700 15px Kalam,cursive;color:var(--mute);margin:0 0 2px;letter-spacing:.02em}
+.aula-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
+.aula-nav .btn{margin-left:auto}
+.dica-aula{margin:10px 0;padding:4px 0 4px 14px;border-left:3px solid var(--or)}
+.dica-aula summary{cursor:pointer;font:700 18px Kalam,cursive;color:var(--or);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.dica-aula summary::-webkit-details-marker{display:none}
+.dica-aula summary::before{content:"▸";transition:transform .2s}.dica-aula[open] summary::before{transform:rotate(90deg)}
+.dica-aula summary small{font:400 13px Inter,sans-serif;color:var(--mute)}
+.voce{font:600 11.5px Inter,sans-serif;color:#060607;background:var(--or);border-radius:8px;padding:1px 7px;vertical-align:3px;text-shadow:none}
+.fcl summary{cursor:pointer;color:var(--cy);min-height:44px;display:flex;align-items:center}
+.fcl dl{margin:6px 0 0;display:grid;gap:8px}
+.fcl dl>div{padding:6px 0 6px 12px;border-left:2px solid var(--line)}
+.fcl dl>div.fix{border-color:var(--sm)}.fcl dl>div.bad{border-color:var(--fc)}
+.fcl dt{font-weight:600;color:var(--ink)}.fcl dd{margin:2px 0 0;color:#d4d4dc}
+.qz.rv{border-left:3px solid var(--c)!important;padding:20px 22px}
+.qz.rv b{display:block;font-size:clamp(18px,2.2vw,22px);line-height:1.35;margin:6px 0 4px}
+.qz.rv .qa{font-size:16px}
+.revm{max-width:640px}.revm .mnote{margin:-10px 0 6px 0;font-size:12.5px;padding-left:calc(4.2em + 10px)}
+.revm .mod[aria-current] span{text-decoration:underline 2px;text-underline-offset:4px}
+.done{margin:8px 0 14px}.done .big{color:var(--sm);margin:0}
+@media(max-width:600px){.aula-nav .btn{margin-left:0;width:100%}.revm .mnote{padding-left:0}}
+.mod{grid-template-columns:7.8em minmax(0,1fr) 4.6em}.revm .mnote{padding-left:calc(7.8em + 10px)}@media(max-width:600px){.revm .mnote{padding-left:0}}
+.btn .kbd{color:#060607;border-color:rgba(0,0,0,.35)}.btn.ghost .kbd{color:var(--mute);border-color:var(--line)}
+.dica-aula summary{flex-wrap:wrap;column-gap:8px;row-gap:0}

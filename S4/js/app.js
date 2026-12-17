@@ -38,21 +38,34 @@ const MATBY=Object.fromEntries(MAT.map(x=>[x.id,x]));
 const byMat=id=>LESSONS.filter(l=>l.a===id);
 const matOf=l=>MATBY[l.a];
 const lessonName=l=>(l.a==='sm'?'Semio ':'')+l.mod.name+' · '+l.t;
-let CONT={},TREINOS=[],QS=[],loaded=false;
+let CONT={},TREINOS=[],QS=[],FC=[],ALL=[],loaded=false;
+const hs=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
+/* flashcards: cada item "Termo: explicação" do resumo vira um card (frente = termo, verso = explicação) */
+const FCRE=/^([^:]{2,70}):\s+(.{6,})$/;
+const cardsOf=id=>FC.filter(x=>x.id===id);
 function buildQS(){
-  QS=[];
-  for(const id in CONT){const l=BYID[id];if(!l)continue;(CONT[id].questoes||[]).forEach((x,i)=>QS.push({key:'tq-c-'+id+'-'+(i+1),q:x.q,r:x.r,src:lessonName(l),href:lessonHref(l),mod:l.mod.id}))}
-  for(const t of TREINOS)t.questoes.forEach((x,i)=>QS.push({key:'tq-'+t.id+'-'+(i+1),q:x.q,r:x.r,img:x.img,src:t.titulo,href:'#/treino/'+t.id,mod:'treino'}));
+  QS=[];FC=[];
+  for(const id in CONT){const l=BYID[id];if(!l)continue;const base={src:lessonName(l),href:lessonHref(l),mod:l.mod.id,a:l.a,id};
+    (CONT[id].questoes||[]).forEach((x,i)=>QS.push(Object.assign({key:'tq-c-'+id+'-'+(i+1),q:x.q,r:x.r,tipo:'Questão'},base)));
+    (CONT[id].secoes||[]).forEach(sec=>(sec.itens||[]).forEach(it=>{const m=FCRE.exec(it);if(m)FC.push(Object.assign({key:'fc-'+id+'-'+hs(sec.h+'|'+m[1]),q:m[1],r:m[2],ctx:sec.h,tipo:'Flashcard'},base))}))}
+  for(const t of TREINOS)t.questoes.forEach((x,i)=>QS.push({key:'tq-'+t.id+'-'+(i+1),q:x.q,r:x.r,img:x.img,src:t.titulo,href:'#/treino/'+t.id,mod:'treino',a:'sm',tipo:'Slide test'}));
+  ALL=QS.concat(FC);
 }
-/* revisão espaçada: errei → volta amanhã; acertando na revisão → 3 dias → 7 dias → aprendida */
+/* revisão espaçada (cards e questões): errou → volta hoje mesmo; acertou → 1, 3, 7, 15, 30, 60 dias */
+const IV=[1,3,7,15,30,60],NEWMAX=20,FIX=3;
 const dueOf=k=>{const s=get(k);return s.due||(s.v===0?today():null)};
 function grade(k,ok){
-  const s=get(k),t=today();let st=s.st||0,ne=s.ne||0,due=null;
-  if(!ok){ne++;st=0;due=addDays(t,1)}
-  else if(dueOf(k)){st++;due=st===1?addDays(t,3):st===2?addDays(t,7):null}
+  const s=get(k),t=today();let st=s.st||0,ne=s.ne||0,due;
+  if(!ok){ne++;st=0;due=t}else{st=Math.min(st+1,IV.length);due=addDays(t,IV[st-1])}
   put(k,{v:ok?1:0,st,ne,due,at:t});
 }
-const dueList=()=>QS.filter(x=>{const d=dueOf(x.key);return d&&d<=today()});
+const isDue=x=>{const d=dueOf(x.key);return !!d&&d<=today()};
+const dueList=()=>ALL.filter(isDue);
+/* cards novos: flashcards ainda não vistos das aulas que você marcou como estudadas */
+const newList=()=>FC.filter(x=>!get(x.key).at&&lvl(x.id)>0);
+function stats(xs){const due=xs.filter(isDue).length,fix=xs.filter(x=>(get(x.key).st||0)>=FIX).length,seen=xs.filter(x=>get(x.key).at).length;return {n:xs.length,due,fix,seen}}
+const matItems=id=>ALL.filter(x=>x.a===id);
+const todayCount=()=>{const d=dueList().length;return {d,n:Math.min(newList().length,NEWMAX)}};
 
 /* ---------- utilidades de interface ---------- */
 let toastT=0;
@@ -84,40 +97,44 @@ function mapHtml(){
 }
 function pgHome(){
   let last=null;try{last=JSON.parse(localStorage.getItem(LAST)||'null')}catch(e){}
-  const due=dueList().length,next=exams().filter(e=>e.date>=today()).slice(0,3);
+  const {d:due,n:nnew}=todayCount(),tot=due+nnew,next=exams().filter(e=>e.date>=today()).slice(0,3);
   const toReview=LESSONS.filter(l=>lvl(l.id)===1).slice(0,6);
   const nextStudy=LESSONS.filter(l=>lvl(l.id)===0&&CONT[l.id]).slice(0,4);
   const done=LESSONS.filter(l=>lvl(l.id)>0).length,pct=Math.round(done/LESSONS.length*100),rev=LESSONS.filter(l=>lvl(l.id)===2).length;
   const ne=next[0],nd=ne?diffDays(today(),ne.date):0;
-  const lead=!loaded?'Carregando…':[due?`<b>${due}</b> ${due===1?'questão volta':'questões voltam'} para revisão hoje`:'Nada para revisar hoje',ne?`<b>${esc(ne.name)}</b> ${nd===0?'é hoje':nd===1?'é amanhã':'em '+nd+' dias'}`:'nenhuma prova cadastrada'].join(' · ');
-  const go=last&&last.h?`<a class="btn" href="${esc(last.h)}">Continuar: ${esc(last.t)}</a>`:`<a class="btn" href="#/materia/sm">Começar pela Semiologia</a>`;
+  const all=stats(ALL),fpct=all.n?Math.round(all.fix/all.n*100):0;
+  const lead=!loaded?'Carregando…':(tot?`<b>${tot}</b> ${tot===1?'card':'cards'} para hoje: ${due} ${due===1?'vencido':'vencidos'} + ${nnew} ${nnew===1?'novo':'novos'} das aulas estudadas`:'Nada vencido hoje. Marque uma aula como estudada para os flashcards dela entrarem na revisão.')+(ne?` · <b>${esc(ne.name)}</b> ${nd===0?'é hoje':nd===1?'é amanhã':'em '+nd+' dias'}`:'');
+  const go=tot?`<a class="btn" href="#/revisao">Começar revisão (${tot})</a>`:`<a class="btn" href="#/materia/sm">Estudar Semiologia</a>`;
+  const cont=last&&last.h?`<a class="cbtn" style="--c:var(--sm)" href="${esc(last.h)}">Continuar: ${esc(last.t)}</a>`:'';
   return {title:'Início',html:`<div class="page"><section class="hero">
-   <div class="hero-txt"><h1>S4 · Medicina UFC Sobral</h1><p class="lead">${lead}</p>
-    <div class="hero-prog"><div class="ring" style="--p:${pct};--c:var(--sm)" role="img" aria-label="${pct}% das aulas estudadas"><b>${pct}%</b></div>
-     <div class="mods">${MAT.map(x=>[x,byMat(x.id)]).filter(r=>r[1].length).map(([x,ls])=>{const d=ls.filter(l=>lvl(l.id)>0).length;return `<a class="mod" href="#/materia/${x.id}" style="--c:${x.c}"><span>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</span><i><u style="width:${Math.round(d/ls.length*100)}%"></u></i><em>${d}/${ls.length}</em></a>`}).join('')}</div></div>
-    <p class="note">${done} de ${LESSONS.length} aulas estudadas · ${rev} revisadas · por módulo: ${MOD.filter(m=>m.all.length).map(m=>`<a href="#/${m.id}">${esc(m.name)}</a>`).join(' · ')}</p>
-    <div class="links">${go}${due?`<a class="cbtn" style="--c:var(--or)" href="#/revisao">Revisar ${due}</a>`:''}<a class="cbtn" style="--c:var(--cy)" href="#/simulado">Simulado</a></div></div>
+   <div class="hero-txt"><p class="kick">S4 · Medicina UFC Sobral</p><h1>Revisão de hoje</h1><p class="lead">${lead}</p>
+    <div class="hero-prog"><div class="ring" style="--p:${fpct};--c:var(--sm)" role="img" aria-label="${fpct}% dos cards e questões fixados"><b>${fpct}%</b></div>
+     <div class="mods">${MAT.map(x=>[x,matItems(x.id)]).filter(r=>r[1].length).map(([x,xs])=>{const t=stats(xs),nw=newList().filter(c=>c.a===x.id).length;return `<a class="mod" href="#/revisao/${x.id}" style="--c:${x.c}" title="${t.fix} de ${t.n} fixados · ${t.due} para hoje"><span>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</span><i><u style="width:${Math.round(t.fix/t.n*100)}%"></u></i><em>${t.due+Math.min(nw,NEWMAX)?(t.due+Math.min(nw,NEWMAX))+' hoje':t.fix+'/'+t.n}</em></a>`}).join('')}</div></div>
+    <p class="note">Barra = cards e questões fixados (acertou 3 vezes seguidas). Errou, volta hoje mesmo; acertou, volta em 1, 3, 7, 15 e 30 dias. ${done} de ${LESSONS.length} aulas estudadas.</p>
+    <div class="links">${go}${cont}<a class="cbtn" style="--c:var(--cy)" href="#/simulado">Simulado</a></div></div>
    <figure class="hero-pic" aria-hidden="true"><img src="deco/homunculo.webp" alt="" width="480" height="363"></figure></section>
   <section class="sec"><h2>Mapa do semestre</h2><p class="note">Toque num quadradinho para marcar a aula como estudada; toque de novo para revisada.</p>${mapHtml()}</section>
   <div class="cards">
    <div class="card" style="--c:var(--cy)"><h2>Continuar de onde parei</h2>${last&&last.h?`<p>${esc(last.t)}</p><div class="links"><a class="btn" href="${esc(last.h)}">Continuar</a></div>`:'<p class="note">Abra uma aula, treino ou simulado e ele aparece aqui.</p>'}</div>
-   <div class="card" style="--c:var(--fc)"><h2>Revisão de hoje</h2><p class="big">${loaded?due:'…'}</p><p class="note">${due?'questões que você errou voltaram para revisar':'nada pendente: as questões que você errar voltam em 1, 3 e 7 dias'}</p><div class="links"><a class="btn" href="#/revisao">Revisar</a><a class="cbtn" style="--c:var(--fc)" href="#/erros">Meus erros</a></div></div>
+   <div class="card" style="--c:var(--fc)"><h2>Meus erros</h2><p class="big">${loaded?ALL.filter(x=>get(x.key).v===0).length:'…'}</p><p class="note">cards e questões cuja última resposta foi "Errei": voltam na revisão de hoje.</p><div class="links"><a class="cbtn" style="--c:var(--fc)" href="#/erros">Ver erros</a></div></div>
    <div class="card" style="--c:var(--dp)"><h2>Próximas provas</h2>${next.length?`<ul class="mini">${next.map(e=>{const d=diffDays(today(),e.date);return `<li><b>${esc(e.name)}</b><small>${fmt(e.date)} · ${d===0?'é hoje!':d===1?'amanhã':'em '+d+' dias'}</small></li>`}).join('')}</ul>`:'<p class="note">Nenhuma prova cadastrada.</p>'}<div class="links"><a class="cbtn" style="--c:var(--dp)" href="#/calendario">Calendário</a></div></div>
   </div>
   <div class="cards">
    <div class="card" style="--c:var(--pu)"><h2>Para revisar</h2>${toReview.length?`<ul class="mini">${toReview.map(l=>`<li style="--c:${C[l.a]}"><a href="${lessonHref(l)}">${esc(l.t)}</a><small>${esc(l.mod.name)} · estudada, falta revisar</small></li>`).join('')}</ul>`:'<p class="note">Aulas que você marcar como estudadas (mas não revisadas) aparecem aqui.</p>'}</div>
-   <div class="card" style="--c:var(--sm)"><h2>Próximas para estudar</h2>${nextStudy.length?`<ul class="mini">${nextStudy.map(l=>`<li style="--c:${C[l.a]}"><a href="${lessonHref(l)}">${esc(l.t)}</a><small>${esc(l.mod.name)} · tem resumo e questões</small></li>`).join('')}</ul>`:'<p class="note">'+(loaded?'Você já estudou todas as aulas com resumo!':'Carregando…')+'</p>'}</div>
+   <div class="card" style="--c:var(--sm)"><h2>Próximas para estudar</h2>${nextStudy.length?`<ul class="mini">${nextStudy.map(l=>`<li style="--c:${C[l.a]}"><a href="${lessonHref(l)}">${esc(l.t)}</a><small>${esc(l.mod.name)} · ${cardsOf(l.id).length} flashcards e questões</small></li>`).join('')}</ul>`:'<p class="note">'+(loaded?'Você já estudou todas as aulas com resumo!':'Carregando…')+'</p>'}</div>
    <div class="card" style="--c:var(--or)"><h2>Atalhos</h2><div class="links"><a class="btn" href="#/simulado">Simulado</a><a class="cbtn" style="--c:var(--pk)" href="#/treino">Treino</a><a class="cbtn" style="--c:var(--pu)" href="#/sons">Sons</a><a class="cbtn" style="--c:var(--or)" href="#/dicas">Dicas do S4</a><a class="cbtn" style="--c:var(--cy)" href="#/mais">Backup</a></div></div>
   </div></div>`};
 }
 const row=(l,showMod)=>`<li style="--c:${C[l.a]}"><span class="n">${l.a==='sm'?'S'+l.n:l.n}</span>${statusBtns(l)}
-    <span class="t"><a href="${lessonHref(l)}"><b>${esc(l.t)}</b></a><small><span class="chip">${showMod?esc(l.mod.name):A[l.a]}</span>${esc(l.p)}${CONT[l.id]?' · <span style="color:var(--sm)">resumo + questões</span>':''}</small><span class="mat">${esc(l.m||'')}${l.dr?' · No Drive: '+esc(l.dr):''}</span></span>
+    <span class="t"><a href="${lessonHref(l)}"><b>${esc(l.t)}</b></a><small><span class="chip">${showMod?esc(l.mod.name):A[l.a]}</span>${esc(l.p)}${CONT[l.id]?` · <span style="color:var(--sm)">resumo, ${cardsOf(l.id).length} flashcards e questões</span>`:''}</small><span class="mat">${esc(l.m||'')}${l.dr?' · No Drive: '+esc(l.dr):''}</span></span>
     <input type="date" data-date="${l.id}" value="${esc(get(l.id).dt||'')}" aria-label="Data da aula ${esc(l.t)}"></li>`;
 function pgMateria(x){
   const ls=byMat(x.id),done=ls.filter(l=>lvl(l.id)>0).length,com=ls.filter(l=>CONT[l.id]).length;
   let h=`<div class="cols"><section class="sec" style="--c:${x.c}"><p class="crumb"><a href="#/">Início</a> › Matérias › ${esc(x.name)}</p><h1 style="color:${x.c}">${esc(x.name)}</h1><p class="note">${esc(x.sub)}</p>`;
   if(ls.length){
-    h+=`<div class="bar" role="img" aria-label="${done} de ${ls.length} aulas estudadas"><i style="width:${Math.round(done/ls.length*100)}%"></i></div><p class="note">${done} de ${ls.length} aulas estudadas · ${com} com resumo e questões</p>`;
+    const t=stats(matItems(x.id)),nw=Math.min(newList().filter(c=>c.a===x.id).length,NEWMAX);
+    h+=`<div class="bar" role="img" aria-label="${done} de ${ls.length} aulas estudadas"><i style="width:${Math.round(done/ls.length*100)}%"></i></div><p class="note">${done} de ${ls.length} aulas estudadas · ${com} com resumo, flashcards e questões</p>
+    ${t.n?`<p class="note">Revisão: <b>${t.due+nw}</b> para hoje · ${t.fix} de ${t.n} cards e questões fixados</p><div class="links"><a class="btn" href="#/revisao/${x.id}">Revisar ${esc(x.name)}${t.due+nw?' ('+(t.due+nw)+')':''}</a><a class="cbtn" style="--c:var(--or)" href="#/dicas">Dicas do S4</a></div>`:''}`;
     for(const m of MOD){const g=ls.filter(l=>l.mod===m);if(g.length)h+=`<div class="grp"><a class="gm" href="#/${m.id}">${esc(m.full)}</a><span>${g.length} aulas</span></div><ul class="les">${g.map(l=>row(l,true)).join('')}</ul>`}
   }else h+=`<p class="empty">Ainda sem aulas. ${esc(x.falta)} Mande o plano ou o material de ${esc(x.name)} que eu adiciono.</p>`;
   h+=`</section><aside><div class="panel"><h2>Fontes (material da veterana Eduarda)</h2>${x.fontes.length?`<ul class="pv">${x.fontes.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul>`:'<p class="note">Nenhuma fonte nas pastas.</p>'}
@@ -148,17 +165,22 @@ function pgLesson(l){
   const c=CONT[l.id],s=get(l.id),m=l.mod,x=matOf(l),arr=byMat(l.a),i=arr.indexOf(l),prev=arr[i-1],next=arr[i+1];
   let h=`<div class="cols"><section class="sec" style="--c:${C[l.a]}"><p class="crumb"><a href="#/">Início</a> › <a href="#/materia/${x.id}">${esc(x.name)}</a> › <a href="#/${m.id}">${esc(m.name)}</a> › Aula ${l.n}</p>
    <h1 style="color:${C[l.a]}">${esc(l.t)}</h1><p class="note"><span class="chip">${A[l.a]}</span>${esc(l.p)} · ${esc(l.m||'')}</p>
-   <div class="lesson-head">${statusBtns(l,true)}<label class="field">Data da aula<input type="date" data-date="${l.id}" value="${esc(s.dt||'')}"></label></div>
-   <label class="field" style="margin:12px 0">Minhas anotações<textarea data-note="${l.id}" placeholder="Ex.: cai na AP1; revisar slide 12">${esc(s.nt||'')}</textarea></label>`;
+   <div class="lesson-head">${statusBtns(l,true)}<label class="field">Data da aula<input type="date" data-date="${l.id}" value="${esc(s.dt||'')}"></label></div>`;
+  const fcs=cardsOf(l.id),nq=c&&c.questoes?c.questoes.length:0,dk=D.DICAS.mat.find(d=>d.id===l.a),tr=`#/revisao/aula/${l.id}`;
+  h+=`<nav class="aula-nav" aria-label="Nesta aula">${c?`<button class="f" data-jump="j-res">Resumo</button>`:''}${fcs.length?`<button class="f" data-jump="j-fc">Flashcards (${fcs.length})</button>`:''}${nq?`<button class="f" data-jump="j-q">Questões (${nq})</button>`:''}${dk?`<button class="f" data-jump="j-dica">Dica do professor</button>`:''}${fcs.length+nq?`<a class="btn" href="${tr}">Treinar esta aula</a>`:''}</nav>`;
+  if(dk)h+=`<details class="dica-aula" id="j-dica"><summary>Dica do professor <small>(experiência do Cícero, veterano)</small></summary>${dicaBloco(dk,false,l)}</details>`;
+  h+=`<label class="field" style="margin:12px 0">Minhas anotações<textarea data-note="${l.id}" placeholder="Ex.: cai na AP1; revisar slide 12">${esc(s.nt||'')}</textarea></label>`;
   if(c){
-    h+='<div class="cont">'+(c.secoes||[]).map(sec=>`<h2>${esc(sec.h)}</h2><ul>${(sec.itens||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
-    if(c.questoes&&c.questoes.length)h+=`<h2>Para testar</h2>`+c.questoes.map((x,j)=>quizCard('tq-c-'+l.id+'-'+(j+1),j+1,x)).join('');
+    h+='<div class="cont" id="j-res">'+(c.secoes||[]).map(sec=>`<h2>${esc(sec.h)}</h2><ul>${(sec.itens||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
+    if(fcs.length)h+=`<h2 id="j-fc">Flashcards (${fcs.length})</h2><p class="note">Frente e verso tirados do resumo acima. Treine um por vez: o que você errar volta hoje mesmo; o que acertar volta em 1, 3, 7, 15 e 30 dias.</p><p><a class="btn" href="${tr}">Treinar ${fcs.length} flashcards${nq?' + '+nq+' questões':''}</a></p>
+     <details class="fcl"><summary>Ver todos os flashcards</summary><dl>${fcs.map(x=>{const st=get(x.key);return `<div${(st.st||0)>=FIX?' class="fix"':st.v===0?' class="bad"':''}><dt>${esc(x.q)}</dt><dd>${esc(x.r)}</dd></div>`}).join('')}</dl></details>`;
+    if(nq)h+=`<h2 id="j-q">Para testar</h2>`+c.questoes.map((x,j)=>quizCard('tq-c-'+l.id+'-'+(j+1),j+1,x)).join('');
     if(c.fonte)h+=`<p class="src">Fonte: ${esc(c.fonte)}</p>`;
     h+='</div>';
     if(/NÃO é do professor|não é do professor|base geral/i.test(c.fonte||''))h+=`<p class="warn">Atenção: parte deste resumo é conteúdo geral, não do material do professor. Confira na aula.</p>`;
   }else h+=`<p class="warn">${loaded?'Esta aula ainda não tem resumo na plataforma. Use o material do Notion enquanto isso.':'Carregando conteúdo…'}</p>`;
   h+=`<nav class="pn" aria-label="Aulas vizinhas">${prev?`<a class="cbtn" href="${lessonHref(prev)}">← ${esc(prev.t)}</a>`:'<span></span>'}${next?`<a class="cbtn" href="${lessonHref(next)}">${esc(next.t)} →</a>`:''}</nav></section>
-  <aside><div class="panel"><h3>Material</h3><p>${esc(l.m||'—')}</p>${l.dr?`<p class="note">No Drive da veterana: ${esc(l.dr)}</p>`:''}<div class="links">${m.links.slice(0,1).map(([t,u])=>`<a class="cbtn" style="--c:var(--cy)" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div></div>
+  <aside>${fcs.length+nq?(()=>{const t=stats(fcs.concat(QS.filter(q=>q.id===l.id)));return `<div class="panel"><h3>Nesta aula</h3><p class="note">${c?'Resumo · ':''}${fcs.length} flashcards · ${nq} questões${dk?' · dica do professor':''}</p><div class="bar" role="img" aria-label="${t.fix} de ${t.n} fixados"><i style="width:${Math.round(t.fix/t.n*100)}%"></i></div><p class="note">${t.fix} de ${t.n} fixados · ${t.due} para hoje · ${t.n-t.seen} nunca vistos</p><a class="btn" href="${tr}">Treinar esta aula</a></div>`})():''}<div class="panel"><h3>Material</h3><p>${esc(l.m||'—')}</p>${l.dr?`<p class="note">No Drive da veterana: ${esc(l.dr)}</p>`:''}<div class="links">${m.links.slice(0,1).map(([t,u])=>`<a class="cbtn" style="--c:var(--cy)" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div></div>
   ${c&&c.questoes&&c.questoes.length?`<div class="panel"><h3>Treinar</h3><p class="note">${c.questoes.length} questões desta aula.</p><a class="btn" href="#/simulado" data-simfrom="${l.id}">Simulado só desta aula</a></div>`:''}</aside></div>`;
   return {title:l.t,html:h,last:lessonName(l)};
 }
@@ -175,19 +197,42 @@ function pgTreino(id){
   ${t.questoes.map((x,i)=>quizCard('tq-'+t.id+'-'+(i+1),i+1,x)).join('')}
   <div class="row" style="display:flex;margin:8px 0 24px"><button class="btn ghost" data-reset="${esc(t.id)}">${RESETARM===t.id?'Clique de novo para confirmar':'Zerar placar deste treino'}</button></div></section>`};
 }
-function pgRevisao(){
-  const due=dueList();
-  return {title:'Revisão',html:`<section class="sec"><p class="crumb"><a href="#/">Início</a> › Revisão</p><h1>Revisão de hoje</h1>
-  <p class="note">Questões que você errou voltam amanhã; acertou na revisão, volta em 3 dias; acertou de novo, em 7 dias; acertou mais uma vez, sai da revisão.</p>
-  ${!loaded?'<p class="empty">Carregando…</p>':due.length?due.map((x,i)=>quizCard(x.key,i+1,x,`<p class="qi"><a href="${x.href}">${esc(x.src)}</a> · etapa ${(get(x.key).st||0)+1} de 4</p>`)).join(''):'<div class="empty-state"><p class="big">✓</p><p>Nada para revisar hoje.</p><p><a href="#/simulado">Fazer um simulado</a></p></div>'}</section>`};
+/* sessão de revisão: um card por vez; errou → volta para o fim da fila */
+let REV=null;
+function revScope(f,id){
+  if(f==='aula'&&BYID[id]){const l=BYID[id],xs=ALL.filter(x=>x.id===id);const due=xs.filter(isDue),nv=xs.filter(x=>!get(x.key).at),rest=xs.filter(x=>!isDue(x)&&get(x.key).at);
+    return {key:'aula/'+id,name:l.t,c:C[l.a],crumb:`<a href="#/materia/${l.a}">${esc(matOf(l).name)}</a> › <a href="${lessonHref(l)}">${esc(l.t)}</a>`,due:due.length,nw:nv.length,queue:()=>shuffle(due).concat(shuffle(nv),shuffle(rest)),back:lessonHref(l)}}
+  const m=MATBY[f],in_=x=>!m||x.a===m.id,due=dueList().filter(in_),nw=newList().filter(in_).slice(0,NEWMAX);
+  return {key:m?m.id:'',name:m?m.name:'',c:m?m.c:'var(--or)',crumb:m?esc(m.name):'',due:due.length,nw:nw.length,queue:()=>shuffle(due).concat(nw),back:m?'#/materia/'+m.id:'#/'};
 }
+function pgRevisao(f,id){
+  if(!loaded)return {title:'Revisão',html:'<section class="sec"><h1>Revisão de hoje</h1><p class="empty">Carregando…</p></section>'};
+  const sc=revScope(f,id),aula=f==='aula';
+  let h=`<section class="sec"><p class="crumb"><a href="#/">Início</a> › <a href="#/revisao">Revisão</a>${sc.crumb?' › '+sc.crumb:''}</p><h1 style="color:${sc.c}">${aula?'Treinar: '+esc(sc.name):'Revisão de hoje'+(sc.name?' · '+esc(sc.name):'')}</h1>`;
+  if(REV&&REV.key===sc.key&&!REV.end){const x=REV.q[REV.i],st=get(x.key);
+    h+=`<div class="sim-top"><span class="note" style="margin:0">${REV.i+1} de ${REV.q.length} · ${REV.ok} acertos · ${REV.bad} erros</span></div><div class="bar"><i style="width:${REV.i/REV.q.length*100}%"></i></div>
+    <div class="qz rv" style="--c:${C[x.a]||'var(--or)'}"><p class="qi"><span class="chip">${esc(x.tipo)}</span>${x.ctx?esc(x.ctx)+' · ':''}<a href="${x.href}">${esc(x.src)}</a>${st.at?'':' · novo'}</p><b>${esc(x.q)}</b>${x.img?`<p class="qi">Imagem: ${esc(x.img)}</p>`:''}
+    ${REV.show?`<div class="qa">${esc(x.r)}</div><div class="row"><button class="btn" data-rev="1">Acertei <span class="kbd">1</span></button><button class="btn ghost" data-rev="0">Errei <span class="kbd">2</span></button></div>`:`<div class="row"><button class="btn" data-rev="show">Mostrar ${x.tipo==='Flashcard'?'verso':'resposta'} <span class="kbd">espaço</span></button></div>`}</div>
+    <div class="row" style="display:flex"><button class="f" data-rev="end">Encerrar agora</button></div></section>`;
+    return {title:'Revisão',html:h,last:aula?'Treino: '+sc.name:'Revisão de hoje'};
+  }
+  if(REV&&REV.key===sc.key&&REV.end)h+=`<div class="done"><p class="big">${REV.ok}/${REV.ok+REV.bad}</p><p>Sessão encerrada: ${REV.ok} ${REV.ok===1?'acerto':'acertos'} e ${REV.bad} ${REV.bad===1?'erro':'erros'}. O que você errou volta ainda hoje; o que acertou foi espaçado.</p></div>`;
+  const n=aula?sc.due+sc.nw+0:sc.due+sc.nw;
+  h+=`<p class="lead">${aula?`${ALL.filter(x=>x.id===id).length} itens nesta aula: ${sc.due} para hoje e ${sc.nw} nunca vistos.`:n?`<b>${n}</b> para agora: ${sc.due} ${sc.due===1?'vencido':'vencidos'} + ${sc.nw} ${sc.nw===1?'novo':'novos'}.`:'Nada vencido agora.'}</p>
+  <p class="note">Um card por vez. Errou, volta ainda nesta sessão e hoje; acertou, volta em 1, 3, 7, 15, 30 e 60 dias. Os novos são os flashcards das aulas que você marcou como estudadas (até ${NEWMAX} por vez).</p>
+  <div class="links">${aula||n?`<button class="btn" data-rev="start" data-f="${esc(f||'')}" data-id="${esc(id||'')}">${REV&&REV.key===sc.key?'Nova sessão':'Começar'}${aula?'':' ('+n+')'}</button>`:''}<a class="cbtn" style="--c:var(--cy)" href="${sc.back}">${aula?'Voltar à aula':'Estudar aulas'}</a></div>`;
+  if(!aula){h+=`<h2 style="margin-top:28px">Por matéria</h2><div class="mods revm">${MAT.map(x=>[x,matItems(x.id)]).filter(r=>r[1].length).map(([x,xs])=>{const t=stats(xs),nw=Math.min(newList().filter(c=>c.a===x.id).length,NEWMAX);return `<a class="mod" href="#/revisao/${x.id}" style="--c:${x.c}" ${sc.key===x.id?'aria-current="page"':''}><span>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</span><i><u style="width:${Math.round(t.fix/t.n*100)}%"></u></i><em>${t.due+nw} hoje</em></a><p class="note mnote">${t.fix} de ${t.n} fixados · ${t.seen} já vistos</p>`}).join('')}</div>${sc.key?'<p><a href="#/revisao">Todas as matérias</a></p>':''}`}
+  return {title:'Revisão',html:h+'</section>'};
+}
+function revStart(f,id){const sc=revScope(f,id);const q=sc.queue();if(!q.length){toast('Nada para revisar aqui agora.');return}REV={key:sc.key,q,i:0,show:false,ok:0,bad:0,rep:{}};rerender();window.scrollTo(0,0)}
+function revAnswer(ok){const x=REV.q[REV.i];grade(x.key,ok);if(ok)REV.ok++;else{REV.bad++;REV.rep[x.key]=(REV.rep[x.key]||0)+1;if(REV.rep[x.key]<=2)REV.q.push(x)}REV.show=false;REV.i++;if(REV.i>=REV.q.length)REV.end=true;rerender()}
 function pgErros(){
-  const w=QS.filter(x=>get(x.key).ne>0||get(x.key).v===0),still=w.filter(x=>dueOf(x.key)),fixed=w.filter(x=>!dueOf(x.key));
-  const item=x=>quizCard(x.key,0,x,`<p class="qi"><a href="${x.href}">${esc(x.src)}</a> · errou ${get(x.key).ne||1}×${dueOf(x.key)?' · revisão em '+fmt(dueOf(x.key)):''}</p>`);
+  const w=ALL.filter(x=>get(x.key).ne>0||get(x.key).v===0),still=w.filter(x=>get(x.key).v===0),fixed=w.filter(x=>get(x.key).v!==0);
+  const item=x=>quizCard(x.key,0,x,`<p class="qi"><span class="chip">${esc(x.tipo||'Questão')}</span><a href="${x.href}">${esc(x.src)}</a> · errou ${get(x.key).ne||1}×${dueOf(x.key)?' · revisão em '+fmt(dueOf(x.key)):''}</p>`);
   return {title:'Meus erros',html:`<section class="sec"><p class="crumb"><a href="#/">Início</a> › Meus erros</p><h1>Meus erros</h1>
-  <p class="note">Tudo o que você marcou como "Errei", em qualquer aula, treino ou simulado.</p>
+  <p class="note">Tudo o que você marcou como "Errei": flashcards e questões de qualquer aula, treino, revisão ou simulado.</p>
   ${!loaded?'<p class="empty">Carregando…</p>':!w.length?'<div class="empty-state"><p>Nenhum erro marcado ainda.</p></div>':
-   `<div class="grp">Ainda em revisão<span>${still.length}</span></div>${still.map(item).join('')||'<p class="empty">Nenhum.</p>'}<div class="grp">Já recuperadas<span>${fixed.length}</span></div>${fixed.map(item).join('')||'<p class="empty">Nenhuma ainda.</p>'}`}</section>`};
+   `<div class="grp">Última resposta: errei<span>${still.length}</span></div>${still.map(item).join('')||'<p class="empty">Nenhum.</p>'}<div class="grp">Já acertou depois<span>${fixed.length}</span></div>${fixed.map(item).join('')||'<p class="empty">Nenhuma ainda.</p>'}`}</section>`};
 }
 /* ---------- simulado ---------- */
 let SIM=null,SIMT=0;const SIMCFG={escopo:'m1',n:10,min:10,aula:null};
@@ -261,15 +306,15 @@ function pgBusca(qs){
 }
 /* ---------- mais: backup, materiais, hospital ---------- */
 let RESETARM=null,IMPORT=null,installEvt=null;
-function dicaBloco(d,full){const x=MATBY[d.id];
-  return `<section class="dica" style="--c:${x.c}"><h2 style="color:${x.c}">${full?`<a href="#/materia/${x.id}">${esc(x.name)}</a>`:'Dicas do S4'}</h2>${d.profs.map(p=>`<h3>${esc(p.p)}</h3>${p.nota?`<p class="note">${esc(p.nota)}</p>`:''}<ul>${p.itens.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`).join('')}
+function dicaBloco(d,full,l){const x=MATBY[d.id],tk=l?norm(l.p).split(/[^a-z]+/).filter(w=>w.length>3&&!/^prof/.test(w)):[];
+  return `<section class="dica" style="--c:${x.c}">${l?'':`<h2 style="color:${x.c}">${full?`<a href="#/materia/${x.id}">${esc(x.name)}</a>`:'Dicas do S4'}</h2>`}${d.profs.map(p=>`<h3>${esc(p.p)}${tk.some(w=>norm(p.p).includes(w))?' <span class="voce">professor desta aula</span>':''}</h3>${p.nota?`<p class="note">${esc(p.nota)}</p>`:''}<ul>${p.itens.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`).join('')}
   <h3>O que fazer</h3><ul class="faz">${d.dicas.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${full?'':`<p class="note">Experiência de ${esc(D.DICAS.autor)}; nomes podem estar com grafia errada. <a href="#/dicas">Todas as dicas</a></p>`}</section>`}
 function pgDicas(){const T=D.DICAS;
   return {title:'Dicas do S4',html:`<div class="page"><section class="sec"><p class="crumb"><a href="#/">Início</a> › Dicas do S4</p><h1 style="color:var(--or)">Dicas do S4</h1>
   <p class="lead">Por matéria e por professor, de ${esc(T.autor)}.</p><p class="warn">${esc(T.aviso)}</p>
   <h2 style="color:var(--or)">Geral</h2><ul class="faz">${T.geral.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></section>
   <section class="sec dicas">${T.mat.map(d=>dicaBloco(d,true)).join('')}</section>
-  <section class="sec"><h2 style="color:var(--mute)">Ainda vão chegar</h2><p class="note">${T.faltam.map(id=>`<a href="#/materia/${id}">${esc(MATBY[id].name)}</a>`).join(' e ')}: as dicas dessas matérias ainda não chegaram.</p></section></div>`};
+  ${T.faltam.length?`<section class="sec"><h2 style="color:var(--mute)">Ainda vão chegar</h2><p class="note">${T.faltam.map(id=>`<a href="#/materia/${id}">${esc(MATBY[id].name)}</a>`).join(' e ')}: as dicas dessas matérias ainda não chegaram.</p></section>`:''}</div>`};
 }
 function pgMais(){
   const n=Object.keys(S).length;
@@ -315,7 +360,7 @@ function resolve(){
   if(m&&(p[1]==='aula'||p[1]==='semio')){const id=m.id+'-'+(p[1]==='semio'?'s':'')+pad(parseInt(p[2],10)||0);return BYID[id]?pgLesson(BYID[id]):pg404()}
   switch(p[0]){
     case 'treinos':case 'treino':return p[1]?pgTreino(p[1]):pgTreinos();
-    case 'revisao':return pgRevisao();
+    case 'revisao':return pgRevisao(p[1],p[2]);
     case 'erros':return pgErros();
     case 'simulado':return pgSimulado();
     case 'calendario':return pgCalendario(p[1]);
@@ -349,7 +394,9 @@ const rerender=()=>route(true);
 document.addEventListener('click',e=>{
   if(e.target.closest('.skip')){e.preventDefault();app.focus();app.scrollIntoView();return}
   const b=e.target.closest('button,a[data-simfrom]');if(!b)return;const ds=b.dataset;
-  if(ds.cyc){const v=lvl(ds.cyc);put(ds.cyc,v===0?{d:true}:v===1?{d:true,r:true}:{d:false,r:false});rerender()}
+  if(ds.rev){if(ds.rev==='start')revStart(ds.f||undefined,ds.id||undefined);else if(!REV)return;else if(ds.rev==='show'){REV.show=true;rerender()}else if(ds.rev==='end'){REV.end=true;rerender()}else revAnswer(ds.rev==='1')}
+  else if(ds.jump){const el=document.getElementById(ds.jump);if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})}}
+  else if(ds.cyc){const v=lvl(ds.cyc);put(ds.cyc,v===0?{d:true}:v===1?{d:true,r:true}:{d:false,r:false});rerender()}
   else if(ds.set){const cur=get(ds.set);const nv=!cur[ds.f];put(ds.set,ds.f==='r'&&nv?{r:true,d:true}:{[ds.f]:nv});rerender()}
   else if(ds.show){SHOW.add(ds.show);rerender()}
   else if(ds.grade){grade(ds.grade,ds.v==='1');SHOW.delete(ds.grade);if(!location.hash.startsWith('#/revisao'))SHOW.add(ds.grade);rerender();if(location.hash.startsWith('#/revisao'))toast(ds.v==='1'?'Boa! Volta mais tarde para fixar.':'Volta amanhã para revisar.')}
@@ -392,6 +439,8 @@ document.addEventListener('submit',e=>{const f=e.target;
   if(f.dataset.form==='sim'){e.preventDefault();SIMCFG.escopo=f.escopo.value;SIMCFG.n=+f.n.value;SIMCFG.min=+f.min.value;simStart()}
 });
 document.addEventListener('keydown',e=>{
+  if(REV&&!REV.end&&location.hash.startsWith('#/revisao')&&!e.target.closest('input,textarea,select,button,a')){
+    if(e.key===' '&&!REV.show){e.preventDefault();REV.show=true;rerender()}else if(REV.show&&(e.key==='1'||e.key==='2')){e.preventDefault();revAnswer(e.key==='1')}return}
   if(!SIM||SIM.end||!location.hash.startsWith('#/simulado')||e.target.closest('input,textarea,select'))return;
   if(e.key===' '&&!SIM.show){e.preventDefault();SIM.show=true;rerender()}
   else if(SIM.show&&(e.key==='1'||e.key==='2')){const b=document.querySelector(`[data-sim="${e.key==='1'?1:0}"]`);if(b)b.click()}
@@ -442,5 +491,5 @@ Promise.all([
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude|anthropic/.test(location.hostname)){
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
-window.S4APP={route,get,put,S:()=>S,QS:()=>QS};
+window.S4APP={route,get,put,S:()=>S,QS:()=>QS,FC:()=>FC};
 })();
