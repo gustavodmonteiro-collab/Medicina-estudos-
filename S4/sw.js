@@ -1,5 +1,5 @@
 /* Service worker da Plataforma S4: funciona offline depois da primeira visita. */
-const V='s4-v11';
+const V='s4-v12';
 const SHELL=['./','index.html','css/app.css','js/data.js','js/app.js','js/deco.js','sons.js',
 'conteudo/aulas.json','conteudo/treinos.json','manifest.webmanifest',
 'fonts/inter-latin.woff2','fonts/kalam-700-latin.woff2','icons/icon.svg','icons/icon-192.png',
