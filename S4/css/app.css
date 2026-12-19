@@ -366,3 +366,16 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 @media (min-width:761px){.nav .wrap{flex-wrap:wrap;width:auto}}
 .room>span{display:block}
 @media (min-width:761px){.nav .wrap{gap:4px;justify-content:center}.nav a{padding:0 10px;font-size:13.5px;gap:6px}}
+/* prática: OSCE, anamnese, casos */
+.gos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.go[data-g=osce]{background:linear-gradient(110deg,#0d6e56,#0a6470)}
+.osl{margin:10px 0 14px;padding-left:1.4em;display:grid;gap:8px}
+.osl li{padding-left:4px}
+.osl small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.osc{display:grid;gap:6px;margin:10px 0 14px}
+.oci{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel);cursor:pointer}
+.oci input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;accent-color:var(--acc,var(--sm))}
+.oci:has(input:checked){border-color:var(--acc,var(--sm));background:color-mix(in srgb,var(--acc,var(--sm)) 8%,var(--panel))}
+.qopts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.qopts .f{height:auto;min-height:44px;padding:8px 14px;text-align:left;line-height:1.3}
+@media (max-width:760px){.gos{grid-template-columns:1fr}}
