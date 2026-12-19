@@ -162,5 +162,20 @@ const FRASES=[
  {t:'O importante não é o que fizeram de nós, mas o que nós mesmos fazemos do que fizeram de nós.',a:'Sartre',o:'Saint Genet, ator e mártir',r:'1952',i:'Você não escolheu o ponto de partida. Escolhe o próximo card.'},
  {t:'O que as pessoas mais temem? Dar um passo novo, dizer uma palavra nova, sua, é o que mais temem.',a:'Dostoiévski',o:'Crime e Castigo',r:'Parte I, cap. 1',i:'Ocupar um lugar que não foi feito para você é dar um passo novo. O medo vem junto; vá assim mesmo.'},
  {t:'Acima de tudo, não minta para si mesmo.',a:'Dostoiévski',o:'Os Irmãos Karamázov',r:'Livro II, cap. 2 (o stárets Zossima)',i:'Marque “Errei” quando errou: a revisão só funciona com honestidade.'}];
-window.S4DATA={C,A,N,L,MOD,MAT,DICAS,FRASES,DRIVE21,DRIVE25,CHECK,PRATICAS,NOTION_S4:N+'S4-Mario-s-Notion-1091193b50118067a828fa05bfea038f'};
+/* formatos de avaliação do S4 (relato do Cícero) viram modos de treino no simulado */
+const FORMATOS={
+ fc:{treinos:[{t:'Prova de Farmaco',d:'Questões das aulas; são 4 provas, de dificuldade crescente.',n:10,min:20},
+   {t:'Última prova: antibióticos',d:'A última prova é só de antibióticos.',n:10,min:20,tema:'antibi'}],
+  outros:['A professora cobra o que fala em aula e a parte prática: anote o que ela enfatiza.']},
+ afp:{treinos:[{t:'Teórica (10 + 10)',d:'20 questões, cerca de 60–70% da nota.',n:20,min:0},
+   {t:'Slide teste (5 + 5)',d:'10 questões, 1 minuto cada.',n:10,perq:60}],
+  outros:['As imagens e lâminas do slide teste não estão na plataforma: monte seu banco de lâminas.']},
+ sm:{treinos:[{t:'Quiz de quinta',d:'5 questões em 5 minutos; cada erro vale −2.',n:5,min:5,pen:2},
+   {t:'Slide teste final',d:'30 segundos por questão; epônimos com a grafia certa.',n:18,perq:30,treino:'geison-st1'}],
+  outros:['CBCR (relatório 80%, apresentação 20%), anamnese nos hospitais e OSCE (~155 manobras) são práticos: treine com colegas e com o roteiro.']},
+ dp:{treinos:[{t:'Prova teórica',d:'Cerca de 5 pontos; material longo.',n:10,min:0},
+   {t:'Teste de slides: nomeie o achado',d:'Lê a descrição e diz o termo psicopatológico (2 a 3 pontos).',n:10,perq:30,inverso:true}],
+  outros:['A 1ª metade é avaliada por encenação e a 2ª tem logbook das visitas: não dá para simular aqui.']},
+ abs:{treinos:[],outros:['Provas sem aviso na própria aula: 2 questões abertas curtas e 2 a 3 casos em equipe com perguntas de sim/não. Ainda não há conteúdo de ABS4 na plataforma.']}};
+window.S4DATA={C,A,N,L,MOD,MAT,DICAS,FRASES,FORMATOS,DRIVE21,DRIVE25,CHECK,PRATICAS,NOTION_S4:N+'S4-Mario-s-Notion-1091193b50118067a828fa05bfea038f'};
 })();

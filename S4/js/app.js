@@ -92,6 +92,11 @@ function examList(all){
 }
 const examForm=()=>`<form class="add" data-form="exam"><input name="n" placeholder="Ex.: AP1 M1 Farmacoclínica" required aria-label="Nome da prova"><input name="d" type="date" required aria-label="Data da prova"><button class="btn">Adicionar prova</button></form>`;
 
+/* ---------- salas (matérias) ---------- */
+const ROOMIC={fc:'💊',afp:'🔬',sm:'🩺',dp:'🧠',abs:'🏥'};
+const ROOMSUB={fc:'Profa. Lissiana · 4 provas, a última de antibióticos',afp:'Veruska e Marcondes · teórica + slide teste',sm:'Prof. Geison · quiz, CBCR, slide teste e OSCE',dp:'Anied, Rafael e Trícia · teórica + teste de slides',abs:'Prof. Timbó · provas sem aviso e casos em equipe'};
+function streak(){const ds=new Set(Object.values(S).map(v=>v&&v.at).filter(Boolean));let n=0,d=today();if(!ds.has(d))d=addDays(d,-1);while(ds.has(d)){n++;d=addDays(d,-1)}return n}
+const best=k=>get('best-'+k).v;
 /* ---------- frase do dia e check-in ---------- */
 const dayIdx=()=>Math.floor(parse(today())/864e5);
 let FROFF=0;
@@ -141,13 +146,15 @@ function pgHome(){
   const lead=!loaded?'Carregando…':(tot?`<b>${tot}</b> ${tot===1?'card':'cards'} para hoje: ${due} ${due===1?'vencido':'vencidos'} + ${nnew} ${nnew===1?'novo':'novos'} das aulas estudadas`:ckMode()==='leve'?'Dia leve e nada vencido: hoje pode ser só descanso. Os cards novos esperam até amanhã.':'Nada vencido hoje. Marque uma aula como estudada para os flashcards dela entrarem na revisão.')+(ne?` · <b>${esc(ne.name)}</b> ${nd===0?'é hoje':nd===1?'é amanhã':'em '+nd+' dias'}`:'');
   const go=tot?`<a class="btn" href="#/revisao">Começar revisão (${tot})</a>`:`<a class="btn" href="#/materia/sm">Estudar Semiologia</a>`;
   const cont=last&&last.h?`<a class="cbtn" style="--c:var(--sm)" href="${esc(last.h)}">Continuar: ${esc(last.t)}</a>`:'';
-  return {title:'Início',html:`<div class="page"><section class="hero">
-   <div class="hero-txt">${fraseHtml()}<h1>Revisão de hoje</h1><p class="lead">${lead}</p>
-    <div class="hero-prog"><div class="ring" style="--p:${fpct};--c:var(--sm)" role="img" aria-label="${fpct}% dos cards e questões fixados"><b>${fpct}%</b></div>
-     <div class="mods">${MAT.map(x=>[x,matItems(x.id)]).filter(r=>r[1].length).map(([x,xs])=>{const t=stats(xs),nw=newList().filter(c=>c.a===x.id).length;return `<a class="mod" href="#/revisao/${x.id}" style="--c:${x.c}" title="${t.fix} de ${t.n} fixados · ${t.due} para hoje"><span>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</span><i><u style="width:${Math.round(t.fix/t.n*100)}%"></u></i><em>${t.due+Math.min(nw,newMax())?(t.due+Math.min(nw,newMax()))+' hoje':t.fix+'/'+t.n}</em></a>`}).join('')}</div></div>
-    <p class="note">Barra = cards e questões fixados (acertou 3 vezes seguidas). Errou, volta hoje mesmo; acertou, volta em 1, 3, 7, 15 e 30 dias. ${done} de ${LESSONS.length} aulas estudadas.</p>
-    <div class="links">${go}${cont}<a class="cbtn" style="--c:var(--cy)" href="#/simulado">Simulado</a></div></div>
-   <figure class="hero-pic" aria-hidden="true"><img src="deco/homunculo.webp" alt="" width="480" height="363"></figure></section>
+  const rooms=MAT.map(x=>{const xs=matItems(x.id),t=stats(xs),nw=Math.min(newList().filter(c=>c.a===x.id).length,newMax()),hj=t.due+nw,pc=t.n?Math.round(t.fix/t.n*100):0;
+    return `<a class="room${xs.length?'':' off'}" href="#/materia/${x.id}" style="--acc:${x.c}${x.id==='abs'?';grid-column:1/-1;min-height:0':''}">${hj?`<span class="due">${hj} hoje</span>`:''}<span class="ic" aria-hidden="true">${ROOMIC[x.id]||'📘'}</span><span><h2>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</h2><span class="s">${esc(ROOMSUB[x.id]||'')}</span></span>${xs.length?`<span><span class="bar"><i style="width:${pc}%"></i></span><span class="pct">${pc}% fixado · ${t.n} cards e questões</span></span>`:'<span class="pct">Ainda sem conteúdo</span>'}</a>`}).join('');
+  const stk=streak();
+  return {title:'Início',html:`<div class="home">
+   <div class="topstats"><h1>Plataforma S4<small>Medicina UFC Sobral · 4º semestre</small></h1><div class="pills"><span class="pill" title="Dias seguidos estudando">🔥 ${stk} ${stk===1?'dia':'dias'}</span><span class="pill" title="Cards e questões fixados">🎯 ${fpct}%</span><span class="pill" title="Aulas estudadas">📚 ${done}/${LESSONS.length}</span></div></div>
+   ${fraseHtml()}
+   <section class="today"><div class="ring" style="--p:${fpct};--c:var(--sm)" role="img" aria-label="${fpct}% dos cards e questões fixados"><b>${fpct}%</b></div><div><h2>Revisão de hoje</h2><p class="lead">${lead}</p><p class="note">Errou, volta hoje mesmo; acertou, volta em 1, 3, 7, 15 e 30 dias. Fixado = acertou 3 vezes seguidas.</p><div class="links">${go}${cont}</div></div></section>
+   <div class="rooms">${rooms}</div>
+   <a class="go" href="#/jogo/roleta"><span class="die" aria-hidden="true">🎲</span><span><b>Roleta</b><span>Um jogo sorteado (revisão, ligações ou verdadeiro ou falso) de uma matéria sorteada</span></span></a>
   <section class="sec ckin"><h2 style="color:var(--pk)">Check-in de hoje</h2>${ckHtml(false)}</section>
   <section class="sec"><h2>Mapa do semestre</h2><p class="note">Toque num quadradinho para marcar a aula como estudada; toque de novo para revisada.</p>${mapHtml()}</section>
   <div class="cards">
@@ -166,13 +173,21 @@ const row=(l,showMod)=>`<li style="--c:${C[l.a]}"><span class="n">${l.a==='sm'?'
     <input type="date" data-date="${l.id}" value="${esc(get(l.id).dt||'')}" aria-label="Data da aula ${esc(l.t)}"></li>`;
 function pgMateria(x){
   const ls=byMat(x.id),done=ls.filter(l=>lvl(l.id)>0).length,com=ls.filter(l=>CONT[l.id]).length;
-  let h=`<div class="cols"><section class="sec" style="--c:${x.c}"><p class="crumb"><a href="#/">Início</a> › Matérias › ${esc(x.name)}</p><h1 style="color:${x.c}">${esc(x.name)}</h1><p class="note">${esc(x.sub)}</p>`;
+  const F=D.FORMATOS[x.id]||{treinos:[],outros:[]},fcN=FC.filter(c=>c.a===x.id).length,qN=QS.filter(q=>q.a===x.id&&q.mod!=='treino').length;
+  let h=`<div class="cols"><section class="sec" style="--c:${x.c};--acc:${x.c}"><p class="crumb"><a href="#/">Início</a> › Salas › ${esc(x.name)}</p><div class="rhead" style="--acc:${x.c}"><span class="ic" aria-hidden="true">${ROOMIC[x.id]||'📘'}</span><div><h1 style="color:${x.c};margin:0">${esc(x.name)}</h1><p class="note" style="margin:2px 0 0">${esc(ROOMSUB[x.id]||'')}</p></div></div><p class="note">${esc(x.sub)}</p>`;
   if(ls.length){
-    const t=stats(matItems(x.id)),nw=Math.min(newList().filter(c=>c.a===x.id).length,newMax());
-    h+=`<div class="bar" role="img" aria-label="${done} de ${ls.length} aulas estudadas"><i style="width:${Math.round(done/ls.length*100)}%"></i></div><p class="note">${done} de ${ls.length} aulas estudadas · ${com} com resumo, flashcards e questões</p>
-    ${t.n?`<p class="note">Revisão: <b>${t.due+nw}</b> para hoje · ${t.fix} de ${t.n} cards e questões fixados</p><div class="links"><a class="btn" href="#/revisao/${x.id}">Revisar ${esc(x.name)}${t.due+nw?' ('+(t.due+nw)+')':''}</a><a class="cbtn" style="--c:var(--or)" href="#/dicas">Dicas do S4</a></div>`:''}`;
+    const t=stats(matItems(x.id)),nw=Math.min(newList().filter(c=>c.a===x.id).length,newMax()),pc=t.n?Math.round(t.fix/t.n*100):0;
+    h+=`<div class="bar" role="img" aria-label="${pc}% fixado"><i style="width:${pc}%"></i></div><p class="note">${pc}% fixado (${t.fix} de ${t.n} cards e questões) · ${done} de ${ls.length} aulas estudadas · ${com} com resumo</p>
+    <h2>Jogos</h2><div class="games">
+     <a class="game" style="--acc:${x.c}" href="#/revisao/${x.id}"><span class="ic" aria-hidden="true">🔁</span><span><b>Revisão espaçada</b><span>Um card por vez; errou volta hoje, acertou espaça</span></span><span class="best">${t.due+nw} hoje</span></a>
+     ${fcN>=8?`<a class="game" style="--acc:${x.c}" href="#/jogo/lig/${x.id}"><span class="ic" aria-hidden="true">🔗</span><span><b>Ligações</b><span>Ligue o termo à explicação: 3 rodadas de 4</span></span><span class="best">${best('lig-'+x.id)!=null?'recorde '+best('lig-'+x.id)+'/12':'novo'}</span></a>
+     <a class="game" style="--acc:${x.c}" href="#/jogo/vf/${x.id}"><span class="ic" aria-hidden="true">✅</span><span><b>Verdadeiro ou falso</b><span>10 frases dos resumos; algumas com a explicação trocada</span></span><span class="best">${best('vf-'+x.id)!=null?'recorde '+best('vf-'+x.id)+'/10':'novo'}</span></a>`:''}
+     ${qN?`<button class="game" style="--acc:${x.c}" data-fmt="${x.id}:-1"><span class="ic" aria-hidden="true">⏱️</span><span><b>Simulado da matéria</b><span>10 questões sorteadas, 10 minutos</span></span><span class="best">${qN} questões</span></button>`:''}
+    </div>
+    ${F.treinos.length||F.outros.length?`<h2>Treinar no formato da prova</h2><p class="note">Como o S4 avalia ${esc(x.name)}, pelo relato do Cícero. Use para treinar no ritmo e no formato de cada avaliação.</p><div class="games">${F.treinos.map((f,i)=>`<button class="game fmt" style="--acc:${x.c}" data-fmt="${x.id}:${i}"><span class="ic" aria-hidden="true">${f.perq?'⏲️':f.pen?'⚡':'📝'}</span><span><b>${esc(f.t)}</b><span>${esc(f.d)}</span></span><span class="best">${f.perq?f.perq+' s/questão':f.min?f.min+' min':'sem tempo'}</span></button>`).join('')}</div>${F.outros.length?`<ul class="outros">${F.outros.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}`:''}
+    <h2>Aulas</h2>`;
     for(const m of MOD){const g=ls.filter(l=>l.mod===m);if(g.length)h+=`<div class="grp"><a class="gm" href="#/${m.id}">${esc(m.full)}</a><span>${g.length} aulas</span></div><ul class="les">${g.map(l=>row(l,true)).join('')}</ul>`}
-  }else h+=`<p class="empty">Ainda sem aulas. ${esc(x.falta)} Mande o plano ou o material de ${esc(x.name)} que eu adiciono.</p>`;
+  }else h+=`<p class="empty">Ainda sem aulas. ${esc(x.falta)} Mande o plano ou o material de ${esc(x.name)} que eu adiciono.</p>${F.outros.length?`<h2>Como é avaliado</h2><ul class="outros">${F.outros.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}`;
   h+=`</section><aside><div class="panel"><h2>Fontes (material da veterana Eduarda)</h2>${x.fontes.length?`<ul class="pv">${x.fontes.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul>`:'<p class="note">Nenhuma fonte nas pastas.</p>'}
    <p class="note" style="margin-top:10px">${ext(D.DRIVE21,'Pasta “S4” (2021)')} · ${ext(D.DRIVE25,'Pasta “S4 - Drive Gisele” (2025)')}<br>Abrem no Google Drive para quem tem acesso. Ainda vão chegar 6 cadernos do NotebookLM e o grupo do Telegram.</p></div>
    ${x.falta?`<div class="panel"><h2>Sem fonte</h2><p class="note">${esc(x.falta)}</p></div>`:''}
@@ -270,6 +285,51 @@ function pgErros(){
   ${!loaded?'<p class="empty">Carregando…</p>':!w.length?'<div class="empty-state"><p>Nenhum erro marcado ainda.</p></div>':
    `<div class="grp">Última resposta: errei<span>${still.length}</span></div>${still.map(item).join('')||'<p class="empty">Nenhum.</p>'}<div class="grp">Já acertou depois<span>${fixed.length}</span></div>${fixed.map(item).join('')||'<p class="empty">Nenhuma ainda.</p>'}`}</section>`};
 }
+/* ---------- jogos (no estilo da Arena) ---------- */
+let GAME=null;
+const clip=(t,n)=>t.length>n?t.slice(0,n-1).replace(/\s+\S*$/,'')+'…':t;
+function gamePool(mat){const all=FC.filter(c=>c.a===mat),st=all.filter(c=>lvl(c.id)>0);return st.length>=12?st:all}
+function gameNew(tipo,mat){const pool=shuffle(gamePool(mat));
+  if(tipo==='lig'){const rs=[];for(let r=0;r<3;r++)rs.push(pool.slice(r*4,r*4+4));return {k:tipo+'/'+mat,tipo,mat,rounds:rs.filter(r=>r.length===4),ri:0,sel:null,done:new Set(),miss:new Set(),shake:null,right:{},end:false}}
+  const items=pool.slice(0,10).map((c,i)=>{if(i%2===0)return {c,st:c.r,v:true};const same=FC.filter(o=>o.id===c.id&&o.key!==c.key&&o.r!==c.r),oth=same.length?same:pool.filter(o=>o.key!==c.key&&o.r!==c.r);const o=oth[Math.floor(Math.random()*oth.length)];return o?{c,st:o.r,v:false}:{c,st:c.r,v:true}});
+  return {k:tipo+'/'+mat,tipo,mat,items:shuffle(items),i:0,res:[],ans:null,end:false};
+}
+function gameSave(){const g=GAME,k=g.tipo+'-'+g.mat,sc=g.tipo==='lig'?g.rounds.length*4-g.miss.size:g.res.filter(Boolean).length;g.score=sc;const b=best(k);g.rec=b==null||sc>b;if(g.rec)put('best-'+k,{v:sc,at:today()})}
+function pgJogo(tipo,mat){
+  if(tipo==='roleta'){const ms=MAT.filter(x=>FC.some(c=>c.a===x.id));const m=ms[Math.floor(Math.random()*ms.length)];const g=['lig','vf','rev'][Math.floor(Math.random()*3)];
+    if(!loaded)return {title:'Roleta',html:'<section class="sec"><h1>Roleta</h1><p class="empty">Carregando…</p></section>'};
+    setTimeout(()=>location.replace(g==='rev'?'#/revisao/'+m.id:'#/jogo/'+g+'/'+m.id),0);return {title:'Roleta',html:'<section class="sec"><h1>🎲 Sorteando…</h1></section>'}}
+  const x=MATBY[mat];if(!x||!['lig','vf'].includes(tipo))return pg404();
+  if(!loaded)return {title:'Jogo',html:'<section class="sec"><p class="empty">Carregando…</p></section>'};
+  if(gamePool(mat).length<8)return {title:'Jogo',html:`<section class="sec"><h1>${esc(x.name)}</h1><p class="empty">Ainda não há flashcards suficientes nesta matéria para o jogo.</p><a class="btn" href="#/materia/${mat}">Voltar à sala</a></section>`};
+  if(!GAME||GAME.k!==tipo+'/'+mat)GAME=gameNew(tipo,mat);
+  const g=GAME,nome=tipo==='lig'?'Ligações':'Verdadeiro ou falso';
+  let h=`<section class="sec" style="--acc:${x.c};--c:${x.c};max-width:760px;margin:0 auto"><p class="crumb"><a href="#/">Início</a> › <a href="#/materia/${mat}">${esc(x.name)}</a> › ${nome}</p><div class="sim-top"><h1 style="color:${x.c};margin:0">${tipo==='lig'?'🔗':'✅'} ${nome}</h1>${best(tipo+'-'+mat)!=null?`<span class="pill">Recorde ${best(tipo+'-'+mat)}/${tipo==='lig'?12:10}</span>`:''}</div>`;
+  if(g.end){const n=tipo==='lig'?g.rounds.length*4:g.items.length;
+    h+=`<div class="result"><p class="big">${g.score}/${n}</p><p>${tipo==='lig'?'pares ligados de primeira':'acertos'}${g.rec?' · novo recorde!':''}</p>${tipo==='vf'&&g.res.some(r=>!r)?'<p>As frases que você errou entraram na revisão de hoje.</p>':''}<div class="links"><button class="btn" data-game="again">Jogar de novo</button><a class="cbtn" style="--c:${x.c}" href="#/revisao/${mat}">Revisão de ${esc(x.name)}</a><a class="cbtn" style="--c:var(--mute)" href="#/materia/${mat}">Voltar à sala</a></div></div></section>`;
+    return {title:nome,html:h,last:nome+' · '+x.name}}
+  if(tipo==='lig'){const r=g.rounds[g.ri],right=g.right[g.ri]||(g.right[g.ri]=shuffle(r));
+    h+=`<div class="progress">${g.rounds.map((_,i)=>`<i class="${i<g.ri?'on':i===g.ri?'on" style="opacity:.45':''}"></i>`).join('')}</div><p class="note">Rodada ${g.ri+1} de ${g.rounds.length}: toque num termo e depois na explicação certa.</p>
+    <div class="lig"><div class="col">${r.map(c=>`<button class="node${g.done.has(c.key)?' done':g.sel===c.key?' sel':''}${g.shake===c.key?' shake':''}" data-lg="L:${esc(c.key)}" ${g.done.has(c.key)?'disabled':''}>${esc(c.q)}</button>`).join('')}</div>
+    <div class="col">${right.map(c=>`<button class="node${g.done.has(c.key)?' done':''}" data-lg="R:${esc(c.key)}" ${g.done.has(c.key)?'disabled':''}>${esc(clip(c.r,120))}</button>`).join('')}</div></div>
+    <p class="src">Cards de: ${[...new Set(r.map(c=>c.src))].map(t=>esc(t)).join(' · ')}</p></section>`;
+    return {title:nome,html:h,last:nome+' · '+x.name}}
+  const it=g.items[g.i];
+  h+=`<div class="progress">${g.items.map((_,i)=>`<i class="${i<g.res.length?(g.res[i]?'ok':'bad'):''}"></i>`).join('')}</div>
+  <div class="vfcard"><span class="note" style="margin:0">${esc(it.c.ctx)} · ${esc(it.c.src)}</span><span class="term">${esc(it.c.q)}</span><span class="stmt">${esc(it.st)}</span></div>
+  ${g.ans==null?`<div class="vfb"><button class="fa" data-vf="0">Falso <span class="kbd">F</span></button><button class="ve" data-vf="1">Verdadeiro <span class="kbd">V</span></button></div>`
+  :`<div class="fb ${g.ans===it.v?'ok':'bad'}"><b>${g.ans===it.v?'Certo!':'Errou.'}</b> ${it.v?'A frase está correta.':'A explicação era de outro termo.'}${it.v?'':`<br><b>${esc(it.c.q)}:</b> ${esc(it.c.r)}`}<small><a href="${it.c.href}">${esc(it.c.src)}</a></small></div><div class="row"><button class="btn" data-vf="next">${g.i+1<g.items.length?'Próxima':'Ver resultado'} <span class="kbd">espaço</span></button></div>`}</section>`;
+  return {title:nome,html:h,last:nome+' · '+x.name};
+}
+function ligTap(side,key){const g=GAME,r=g.rounds[g.ri];g.shake=null;
+  if(side==='L'){g.sel=key;return rerender()}
+  if(!g.sel){toast('Toque primeiro num termo, à esquerda.');return}
+  if(g.sel===key){g.done.add(key);g.sel=null;if(r.every(c=>g.done.has(c.key))){g.ri++;if(g.ri>=g.rounds.length){g.end=true;gameSave()}}}
+  else{g.miss.add(g.sel);g.shake=g.sel}
+  rerender();
+}
+function vfAnswer(v){const g=GAME,it=g.items[g.i];if(g.ans!=null)return;g.ans=v;const ok=v===it.v;g.res.push(ok);if(!ok)grade(it.c.key,false);rerender()}
+function vfNext(){const g=GAME;g.ans=null;g.i++;if(g.i>=g.items.length){g.end=true;gameSave()}rerender()}
 /* ---------- simulado ---------- */
 let SIM=null,SIMT=0;const SIMCFG={escopo:'m1',n:10,min:10,aula:null};
 function simPool(cfg){
@@ -279,10 +339,17 @@ function simPool(cfg){
   return QS.filter(x=>x.mod===cfg.escopo);
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function simStart(){const pool=shuffle(simPool(SIMCFG));if(!pool.length){toast('Não há questões nesse grupo ainda.');return}
-  SIM={qs:pool.slice(0,SIMCFG.n),i:0,res:[],show:false,t0:Date.now(),lim:SIMCFG.min*60,label:SIMCFG.aula?BYID[SIMCFG.aula].t:({m1:'M1',m2:'M2',treino:'Treinos',tudo:'Tudo',erros:'Meus erros'})[SIMCFG.escopo]};SIMCFG.aula=null;route()}
+function simBegin(pool,n,label,lim,perq,pen){pool=shuffle(pool);if(!pool.length){toast('Não há questões nesse grupo ainda.');return false}
+  SIM={qs:pool.slice(0,n),i:0,res:[],show:false,t0:Date.now(),qt0:Date.now(),lim:lim||0,perq:perq||0,pen:pen||0,label};return true}
+function simStart(){if(simBegin(simPool(SIMCFG),SIMCFG.n,SIMCFG.aula?BYID[SIMCFG.aula].t:({m1:'M1',m2:'M2',treino:'Treinos',tudo:'Tudo',erros:'Meus erros'})[SIMCFG.escopo],SIMCFG.min*60))route();SIMCFG.aula=null}
+function simFmt(mat,i){const x=MATBY[mat],F=i<0?{t:'Simulado de '+x.name,n:10,min:10}:D.FORMATOS[mat].treinos[i];let pool;
+  if(F.treino)pool=QS.filter(q=>q.key.startsWith('tq-'+F.treino+'-'));
+  else if(F.inverso)pool=FC.filter(c=>c.a===mat).map(c=>Object.assign({},c,{key:'rv-'+c.key,q:'Qual é o termo? '+c.r,r:c.q,tipo:'Nomeie'}));
+  else pool=QS.filter(q=>q.a===mat&&q.mod!=='treino'&&(!F.tema||norm(BYID[q.id].t).includes(F.tema)));
+  if(simBegin(pool,F.n,F.t+(i<0?'':' · '+x.name),(F.min||0)*60,F.perq,F.pen)){location.hash==='#/simulado'?route():location.hash='#/simulado'}}
 function simEnd(){if(!SIM||SIM.end)return;SIM.end=Date.now();clearInterval(SIMT);const ok=SIM.res.filter(Boolean).length;put('sim-'+SIM.t0,{label:SIM.label,n:SIM.qs.length,ok,resp:SIM.res.length,secs:Math.round((SIM.end-SIM.t0)/1000),date:today()});route()}
-function simTick(){if(!SIM||SIM.end)return clearInterval(SIMT);const el=document.getElementById('sim-timer');if(!el)return;const left=SIM.lim?SIM.lim-Math.floor((Date.now()-SIM.t0)/1000):Math.floor((Date.now()-SIM.t0)/1000);
+function simTick(){if(!SIM||SIM.end)return clearInterval(SIMT);const el=document.getElementById('sim-timer');if(!el)return;
+  if(SIM.perq){if(SIM.show)return;const l=SIM.perq-Math.floor((Date.now()-SIM.qt0)/1000);if(l<=0){toast('Tempo da questão esgotado: conta como erro.');grade(SIM.qs[SIM.i].key,false);SIM.res[SIM.i]=false;SIM.i++;SIM.qt0=Date.now();if(SIM.i>=SIM.qs.length)simEnd();else rerender();return}el.textContent='⏲ '+l+' s';el.classList.toggle('low',l<=10);return}const left=SIM.lim?SIM.lim-Math.floor((Date.now()-SIM.t0)/1000):Math.floor((Date.now()-SIM.t0)/1000);
   if(SIM.lim&&left<=0){toast('Tempo esgotado!');return simEnd()}const v=Math.abs(left);el.textContent=(SIM.lim?'⏱ ':'')+Math.floor(v/60)+':'+pad(v%60);el.classList.toggle('low',!!SIM.lim&&left<60)}
 function pgSimulado(){
   let h=`<section class="sec"><p class="crumb"><a href="#/">Início</a> › Simulado</p><h1>Simulado</h1>`;
@@ -292,7 +359,7 @@ function pgSimulado(){
     ${SIM.show?`<div class="qa">${esc(x.r)}</div><div class="row"><button class="btn" data-sim="1">Acertei <span class="kbd">1</span></button><button class="btn ghost" data-sim="0">Errei <span class="kbd">2</span></button></div>`:`<div class="row"><button class="btn" data-sim="show">Mostrar resposta <span class="kbd">espaço</span></button></div>`}</div>
     <div class="row" style="display:flex;gap:8px"><button class="f" data-sim="end">Encerrar agora</button></div>`;
   }else if(SIM&&SIM.end){const ok=SIM.res.filter(Boolean).length,n=SIM.qs.length,secs=Math.round((SIM.end-SIM.t0)/1000);
-    h+=`<div class="card" style="--c:var(--sm)"><h2>Resultado</h2><p class="big">${ok}/${n}</p><p>Nota ${(ok/n*10).toFixed(1).replace('.',',')} · ${SIM.res.length} respondidas · ${Math.floor(secs/60)} min ${secs%60} s</p>
+    h+=`<div class="result"><h2>Resultado</h2><p class="big">${ok}/${n}</p><p>Nota ${(ok/n*10).toFixed(1).replace('.',',')} · ${SIM.res.length} respondidas · ${Math.floor(secs/60)} min ${secs%60} s${SIM.pen?`<br>No estilo do quiz (cada acerto +2, cada erro −${SIM.pen}, pelo relato do veterano): <b>${ok*2-(n-ok)*SIM.pen} pontos</b>`:''}</p>
     <div class="links"><button class="btn" data-sim="again">Novo simulado</button><a class="cbtn" style="--c:var(--fc)" href="#/erros">Ver meus erros</a></div></div>
     ${SIM.qs.map((x,i)=>SIM.res[i]===false?`<div class="qz bad"><b>${esc(x.q)}</b><div class="qa">${esc(x.r)}</div><p class="qi"><a href="${x.href}">${esc(x.src)}</a></p></div>`:'').join('')}`;
   }else{
@@ -362,7 +429,7 @@ function pgMais(){
   <div class="card" style="--c:var(--pu)"><h3>Instalar no celular</h3><p class="note">No Android/Chrome: menu ⋮ → "Instalar app". No iPhone (Safari): Compartilhar → "Adicionar à Tela de Início". Depois funciona offline.</p>${installEvt?'<button class="btn" data-act="install">Instalar agora</button>':''}</div></div></section>
   <section class="sec"><h2 style="color:var(--dp)">Avaliações práticas e materiais</h2><div class="grid3">${D.PRATICAS.map(([t,ls,u])=>`<div><h3>${esc(t)}</h3><ul>${ls.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${u?`<p>${ext(u,'Abrir no Notion')}</p>`:''}</div>`).join('')}</div></section>
   <section class="sec cl"><h2 style="color:var(--or)">Para o hospital</h2><div>${D.CHECK.map((c,i)=>`<label><input type="checkbox" data-ck="chk-${i}" ${get('chk-'+i).on?'checked':''}> ${esc(c)}</label>`).join('')}</div><p class="note" style="margin:10px 0 0">HRN, Santa Casa e Hospital do Coração. Leve o roteiro de anamnese impresso (Manual de Semiotécnica, p. 6–15).</p><button class="f" data-act="unck">Desmarcar tudo</button></section>
-  <section class="sec"><h2 style="color:var(--cy)">Sobre</h2><p class="note">Base atual: material da veterana Eduarda (pastas do Google Drive “S4”, 2021, e “S4 - Drive Gisele”, 2025): os resumos de Semiologia e Psicopatologia foram refeitos a partir dele, e cada aula de Farmacoclínica e AFP indica onde aparece no Drive. Lista de aulas, professores e materiais do Notion público de turmas anteriores (2024.1/2025.1); a ordem pode mudar. Resumos e questões escritos a partir dos slides, para estudo — confira sempre com a aula. Sons sintetizados no navegador (aproximação didática). Ilustrações decorativas de cérebro: @medics_abusaf. Fontes Inter e Kalam (licença OFL).</p>
+  <section class="sec"><h2 style="color:var(--cy)">Sobre</h2><p class="note">Base atual: material da veterana Eduarda (pastas do Google Drive “S4”, 2021, e “S4 - Drive Gisele”, 2025): os resumos de Semiologia e Psicopatologia foram refeitos a partir dele, e cada aula de Farmacoclínica e AFP indica onde aparece no Drive. Lista de aulas, professores e materiais do Notion público de turmas anteriores (2024.1/2025.1); a ordem pode mudar. Resumos e questões escritos a partir dos slides, para estudo — confira sempre com a aula. Sons sintetizados no navegador (aproximação didática). Visual inspirado na Arena M3. Fontes Bricolage Grotesque e Figtree (licença OFL).</p>
   <button class="f" data-act="wipe" style="border-color:var(--fc);color:var(--fc)">${RESETARM==='wipe'?'Clique de novo: apagar TODO o progresso deste aparelho':'Apagar todo o progresso'}</button></section></div>`};
 }
 function backupObj(){let sons=null;try{sons=JSON.parse(localStorage.getItem('s4-sons-v1')||'null')}catch(e){}return {app:'plataforma-s4',versao:1,exportado:new Date().toISOString(),estado:S,sons}}
@@ -404,6 +471,7 @@ function resolve(){
     case 'mais':return pgMais();
     case 'dicas':return pgDicas();
     case 'checkin':return pgCheckin();
+    case 'jogo':return pgJogo(p[1],p[2]);
     case 'materia':case 'materias':return MATBY[p[1]]?pgMateria(MATBY[p[1]]):pg404();
     case 'sons':return {title:'Sons da semiologia',html:'<section class="sec" id="sons-root"></section>',last:'Simulador de sons',after:()=>{const el=document.getElementById('sons-root');window.SONS?SONS.render(el,p[1]||'percussao'):el.innerHTML='<p class="empty">O simulador não carregou. Recarregue a página.</p>'}};
   }
@@ -431,7 +499,11 @@ const rerender=()=>route(true);
 document.addEventListener('click',e=>{
   if(e.target.closest('.skip')){e.preventDefault();app.focus();app.scrollIntoView();return}
   const b=e.target.closest('button,a[data-simfrom]');if(!b)return;const ds=b.dataset;
-  if(ds.cin){const c=Object.assign({},ckToday(),{[ds.cin]:+ds.cv});CK[today()]=c;ckSave();rerender()}
+  if(ds.lg){const [sd,...k]=ds.lg.split(':');if(GAME)ligTap(sd,k.join(':'))}
+  else if(ds.vf){if(!GAME)return;ds.vf==='next'?vfNext():vfAnswer(ds.vf==='1')}
+  else if(ds.game==='again'){if(GAME){GAME=gameNew(GAME.tipo,GAME.mat);rerender()}}
+  else if(ds.fmt){const [m,i]=ds.fmt.split(':');simFmt(m,+i)}
+  else if(ds.cin){const c=Object.assign({},ckToday(),{[ds.cin]:+ds.cv});CK[today()]=c;ckSave();rerender()}
   else if(ds.rev){if(ds.rev==='start')revStart(ds.f||undefined,ds.id||undefined);else if(!REV)return;else if(ds.rev==='show'){REV.show=true;rerender()}else if(ds.rev==='end'){REV.end=true;rerender()}else revAnswer(ds.rev==='1')}
   else if(ds.jump){const el=document.getElementById(ds.jump);if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})}}
   else if(ds.cyc){const v=lvl(ds.cyc);put(ds.cyc,v===0?{d:true}:v===1?{d:true,r:true}:{d:false,r:false});rerender()}
@@ -446,7 +518,7 @@ document.addEventListener('click',e=>{
     if(ds.sim==='show'){SIM.show=true;rerender()}
     else if(ds.sim==='end')simEnd();
     else if(ds.sim==='again'){SIM=null;rerender()}
-    else{const ok=ds.sim==='1';grade(SIM.qs[SIM.i].key,ok);SIM.res[SIM.i]=ok;SIM.show=false;SIM.i++;if(SIM.i>=SIM.qs.length)simEnd();else rerender()}}
+    else{const ok=ds.sim==='1';grade(SIM.qs[SIM.i].key,ok);SIM.res[SIM.i]=ok;SIM.show=false;SIM.i++;SIM.qt0=Date.now();if(SIM.i>=SIM.qs.length)simEnd();else rerender()}}
   else if(ds.act)act(ds.act,b);
 });
 function act(a,b){
@@ -479,6 +551,8 @@ document.addEventListener('submit',e=>{const f=e.target;
   if(f.dataset.form==='sim'){e.preventDefault();SIMCFG.escopo=f.escopo.value;SIMCFG.n=+f.n.value;SIMCFG.min=+f.min.value;simStart()}
 });
 document.addEventListener('keydown',e=>{
+  if(GAME&&GAME.tipo==='vf'&&!GAME.end&&location.hash.startsWith('#/jogo/vf')&&!e.target.closest('input,textarea,select')){const k=e.key.toLowerCase();
+    if(GAME.ans==null&&(k==='v'||k==='f')){e.preventDefault();vfAnswer(k==='v')}else if(GAME.ans!=null&&(k===' '||k==='enter')){e.preventDefault();vfNext()}return}
   if(REV&&!REV.end&&location.hash.startsWith('#/revisao')&&!e.target.closest('input,textarea,select,button,a')){
     if(e.key===' '&&!REV.show){e.preventDefault();REV.show=true;rerender()}else if(REV.show&&(e.key==='1'||e.key==='2')){e.preventDefault();revAnswer(e.key==='1')}return}
   if(!SIM||SIM.end||!location.hash.startsWith('#/simulado')||e.target.closest('input,textarea,select'))return;
