@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Intubação Orotraqueal — vídeo explicativo</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2) format('woff2')}
+:root{--bg:#0a1020;--panel:#111a30;--line:#22304f;--text:#e8eef8;--muted:#9aa9c2;--teal:#2dd4bf;--sky:#60a5fa;--amber:#fbbf24;--coral:#fb7185;--green:#34d399;--violet:#a78bfa}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+body{font-family:Inter,'DejaVu Sans',sans-serif;color:var(--text)}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;
+  background:radial-gradient(1200px 700px at 85% -10%,#15264a 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#0f2a33 0%,transparent 60%),var(--bg)}
+#topbar{position:absolute;left:100px;right:100px;top:38px;display:flex;justify-content:space-between;align-items:center;font-size:24px;color:var(--muted);letter-spacing:.02em}
+#chapter b{color:var(--teal);font-weight:800;margin-right:14px}
+#brand{font-weight:600}
+#caption{position:absolute;left:50%;transform:translateX(-50%);bottom:52px;width:1640px;min-height:128px;
+  background:rgba(5,9,20,.82);border:1px solid #1e2b48;border-radius:18px;padding:22px 40px;
+  font-size:36px;line-height:1.38;text-align:center;font-weight:400;display:flex;align-items:center;justify-content:center}
+#progress{position:absolute;left:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--teal),var(--sky))}
+.scene{position:absolute;left:100px;right:100px;top:100px;height:780px;display:none}
+.caps{display:none}
+h1{font-size:96px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h2{font-size:62px;font-weight:800;letter-spacing:-.015em;margin-bottom:30px}
+h2 small{display:block;font-size:28px;font-weight:600;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px 30px}
+.card h3{font-size:34px;font-weight:800;margin-bottom:12px}
+.card p,.card li{font-size:26px;line-height:1.4;color:#cdd7e8}
+.row{display:flex;gap:28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tag{display:inline-block;font-size:22px;font-weight:800;padding:6px 14px;border-radius:999px;background:#0d2c2b;color:var(--teal);margin-bottom:14px;letter-spacing:.05em}
+.warn{border-color:#5b2333;background:#1d1220}
+.warn .tag{background:#3a1220;color:var(--coral)}
+.evid{border-color:#3b3a7a;background:#15163a}
+.evid .tag{background:#25265e;color:var(--violet)}
+.num{font-weight:800;color:var(--teal)}
+svg text{font-family:Inter,'DejaVu Sans',sans-serif}
+ul.clean{list-style:none}
+ul.clean li{position:relative;padding-left:34px;margin:8px 0}
+ul.clean li:before{content:"";position:absolute;left:4px;top:.62em;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+.big-letter{font-size:56px;font-weight:800;color:var(--teal);width:70px;flex:none;line-height:1}
+.lemon{display:flex;align-items:flex-start;gap:12px;padding:16px 24px}
+.lemon p{font-size:26px}
+.lemon b{font-size:28px}
+table.drugs{width:100%;border-collapse:separate;border-spacing:0 12px}
+table.drugs td{background:var(--panel);padding:16px 22px;font-size:26px;line-height:1.35;color:#cdd7e8;vertical-align:top}
+table.drugs td:first-child{border-radius:16px 0 0 16px;font-weight:800;color:var(--text);width:250px}
+table.drugs td:nth-child(2){font-weight:800;color:var(--amber);width:230px;white-space:nowrap}
+table.drugs td:last-child{border-radius:0 16px 16px 0}
+.plan{display:flex;align-items:center;gap:26px;padding:18px 28px;border-radius:20px;border:2px solid}
+.plan .L{font-size:60px;font-weight:800;width:70px;text-align:center}
+.plan h3{font-size:32px;font-weight:800}
+.plan p{font-size:25px;color:#cdd7e8;line-height:1.35}
+.arrow-down{height:22px;width:4px;margin:2px 0 2px 62px;background:#475569;position:relative}
+.ref{font-size:25px;line-height:1.4;color:#cdd7e8;margin:10px 0;padding-left:26px;text-indent:-26px}
+.check{display:flex;gap:20px;align-items:center;font-size:34px;font-weight:600;margin:13px 0}
+.check i{flex:none;width:46px;height:46px;border-radius:50%;background:#0d2c2b;border:2px solid var(--teal);display:flex;align-items:center;justify-content:center;color:var(--teal);font-style:normal;font-weight:800;font-size:28px}
+.tl{position:relative;height:520px;margin-top:20px}
+.tl .axis{position:absolute;left:0;right:0;top:250px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--sky),var(--teal) 45%,var(--amber) 55%,var(--coral))}
+.tl .p{position:absolute;width:220px;margin-left:-110px;text-align:center}
+.tl .p .dot{position:absolute;left:50%;margin-left:-14px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:5px solid var(--teal)}
+.tl .p .t{font-size:24px;font-weight:800;color:var(--amber)}
+.tl .p .n{font-size:28px;font-weight:800;line-height:1.2;margin-top:6px}
+.tl .p.up{top:40px}.tl .p.up .dot{top:197px}
+.tl .p.dn{top:300px}.tl .p.dn .dot{top:-63px}
+.zero{position:absolute;top:200px;width:4px;height:106px;background:var(--coral);margin-left:-2px}
+.legend{font-size:22px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="topbar"><div id="chapter"></div><div id="brand">Intubação Orotraqueal · guia visual</div></div>
+
+  <!-- 1 ABERTURA -->
+  <section class="scene" data-chapter="Abertura" id="s-abertura">
+    <ol class="caps">
+      <li>Intubação orotraqueal: um guia visual, passo a passo, do preparo à confirmação do tubo.</li>
+      <li>Para médicos, residentes e estudantes da área da saúde.</li>
+    </ol>
+    <div style="position:absolute;top:150px;left:0;width:1100px">
+      <div data-c="0" class="tag" style="font-size:26px">VIA AÉREA · EMERGÊNCIA · TERAPIA INTENSIVA</div>
+      <h1 data-c="0" data-d=".2" style="margin-top:18px">Intubação<br>Orotraqueal</h1>
+      <p data-c="0" data-d=".5" style="font-size:40px;margin-top:26px;color:#cdd7e8">Da indicação à confirmação do tubo,<br>com a sequência rápida de intubação.</p>
+      <p data-c="1" style="font-size:26px;margin-top:46px" class="muted">Conteúdo educacional. Doses e condutas devem seguir os protocolos<br>da sua instituição e o julgamento clínico.</p>
+    </div>
+    <div data-c="0" data-d=".4" style="position:absolute;right:0;top:20px;width:640px;height:640px" class="glottis-slot" data-level="60"></div>
+  </section>
+
+  <!-- 2 ROTEIRO -->
+  <section class="scene" data-chapter="Roteiro" id="s-roteiro">
+    <ol class="caps">
+      <li>Neste vídeo vamos percorrer indicações, anatomia e a avaliação da via aérea.</li>
+      <li>Depois, a sequência rápida de intubação: preparo, pré-oxigenação, fármacos, posicionamento e técnica.</li>
+      <li>E, por fim, confirmação do tubo, cuidados pós-intubação, o plano para falha e as complicações.</li>
+    </ol>
+    <h2 data-c="0"><small>Roteiro</small>O que você vai ver</h2>
+    <div class="grid3" style="margin-top:10px">
+      <div class="card" data-c="0" data-d=".3"><span class="num">01</span><h3>Indicações</h3></div>
+      <div class="card" data-c="0" data-d=".6"><span class="num">02</span><h3>Anatomia</h3></div>
+      <div class="card" data-c="0" data-d=".9"><span class="num">03</span><h3>Avaliação da via aérea</h3></div>
+      <div class="card" data-c="1"><span class="num">04</span><h3>Sequência rápida (7 Ps)</h3></div>
+      <div class="card" data-c="1" data-d=".3"><span class="num">05</span><h3>Pré-oxigenação e fármacos</h3></div>
+      <div class="card" data-c="1" data-d=".6"><span class="num">06</span><h3>Posição e técnica</h3></div>
+      <div class="card" data-c="2"><span class="num">07</span><h3>Confirmação e pós-intubação</h3></div>
+      <div class="card" data-c="2" data-d=".3"><span class="num">08</span><h3>Plano para falha</h3></div>
+      <div class="card" data-c="2" data-d=".6"><span class="num">09</span><h3>Complicações</h3></div>
+    </div>
+  </section>
+
+  <!-- 3 INDICACOES -->
+  <section class="scene" data-chapter="Indicações" id="s-indic">
+    <ol class="caps">
+      <li>A decisão de intubar se apoia em três perguntas clássicas.</li>
+      <li>Primeira: o paciente consegue manter e proteger a própria via aérea? Rebaixamento de consciência, perda de reflexos protetores e obstrução iminente sugerem que não.</li>
+      <li>Segunda: há falha de oxigenação ou de ventilação, mesmo com suporte não invasivo adequado?</li>
+      <li>Terceira: qual é o curso clínico esperado? Deterioração previsível, transporte ou procedimentos podem justificar uma via aérea definitiva.</li>
+      <li>Glasgow menor ou igual a 8 é um sinal de alerta útil, mas não deve ser usado como critério isolado.</li>
+    </ol>
+    <h2 data-c="0"><small>01 · Indicações</small>Quando intubar?</h2>
+    <div class="grid3">
+      <div class="card" data-c="1"><span class="tag">1 · PROTEÇÃO</span><h3>Falha em manter ou proteger a via aérea</h3>
+        <ul class="clean"><li>Rebaixamento do nível de consciência</li><li>Perda de reflexos protetores</li><li>Obstrução iminente: queimadura inalatória, anafilaxia, trauma cervical/facial</li></ul></div>
+      <div class="card" data-c="2"><span class="tag">2 · TROCA GASOSA</span><h3>Falha de oxigenação ou ventilação</h3>
+        <ul class="clean"><li>Hipoxemia refratária</li><li>Hipercapnia com acidose</li><li>Fadiga respiratória apesar de VNI ou cateter de alto fluxo</li></ul></div>
+      <div class="card" data-c="3"><span class="tag">3 · CURSO CLÍNICO</span><h3>Deterioração prevista</h3>
+        <ul class="clean"><li>Piora esperada (ex.: edema de via aérea em evolução)</li><li>Transporte ou procedimentos</li><li>Agitação que impede investigação e tratamento</li></ul></div>
+    </div>
+    <div class="card warn" data-c="4" style="margin-top:26px;display:flex;gap:24px;align-items:center">
+      <span class="tag" style="margin:0">ATENÇÃO</span><p style="font-size:30px">Glasgow ≤ 8 é um alerta — a decisão é clínica e integra as três perguntas.</p></div>
+  </section>
+
+  <!-- 4 ANATOMIA -->
+  <section class="scene" data-chapter="Anatomia" id="s-anat">
+    <ol class="caps">
+      <li>Antes da técnica, revise a anatomia que importa para a laringoscopia.</li>
+      <li>A língua é a principal estrutura a ser deslocada. Logo atrás dela fica a valécula, onde se apoia a ponta da lâmina curva.</li>
+      <li>A epiglote protege a entrada da laringe. Ao tracionar a valécula, ela se eleva e expõe a glote.</li>
+      <li>Na glote estão as pregas vocais. Anteriormente fica a traqueia, destino do tubo; posteriormente, o esôfago.</li>
+      <li>Na visão do laringoscópio, a epiglote aparece no alto, as pregas vocais formam um V invertido e as aritenoides ficam embaixo, na porção posterior.</li>
+    </ol>
+    <h2 data-c="0"><small>02 · Anatomia</small>A via aérea em corte sagital</h2>
+    <div class="sag-slot" data-mode="labels" style="position:absolute;left:-30px;top:140px;width:982px;height:640px"></div>
+    <div data-c="4" style="position:absolute;right:0;top:130px;width:620px;text-align:center">
+      <div class="glottis-slot" data-level="60" data-labels="1" style="width:560px;height:560px;margin:0 auto"></div>
+      <p class="legend" style="margin-top:6px">Visão laringoscópica (esquemática)</p>
+    </div>
+  </section>
+
+  <!-- 5 AVALIACAO -->
+  <section class="scene" data-chapter="Avaliação da via aérea" id="s-aval">
+    <ol class="caps">
+      <li>Toda intubação começa com uma pergunta: esta via aérea pode ser difícil?</li>
+      <li>O mnemônico LEMON ajuda. Olhe externamente: trauma facial, barba, obesidade, pescoço curto.</li>
+      <li>Avalie a regra 3-3-2: três dedos de abertura oral, três do mento ao hioide e dois do hioide à cartilagem tireoide.</li>
+      <li>Mallampati, obstrução ou obesidade e a mobilidade cervical completam a avaliação anatômica.</li>
+      <li>Mas a via aérea também pode ser fisiologicamente difícil: hipoxemia, hipotensão, acidose metabólica grave e disfunção de ventrículo direito aumentam o risco de colapso e de parada peri-intubação.</li>
+    </ol>
+    <h2 data-c="0"><small>03 · Avaliação</small>Via aérea difícil: anatomia <span class="muted">e</span> fisiologia</h2>
+    <div class="row">
+      <div style="flex:1.25;display:flex;flex-direction:column;gap:12px">
+        <div class="card lemon" style="padding:12px 22px" data-c="1"><div class="big-letter">L</div><div><b>Look — olhe externamente</b><p>Trauma facial, barba, obesidade, pescoço curto, dentição</p></div></div>
+        <div class="card lemon" style="padding:12px 22px" data-c="2"><div class="big-letter">E</div><div><b>Evaluate 3-3-2</b><p>3 dedos de abertura oral · 3 mento–hioide · 2 hioide–tireoide</p></div></div>
+        <div class="card lemon" style="padding:12px 22px" data-c="3"><div class="big-letter">M</div><div><b>Mallampati</b><p>Classes III–IV sugerem laringoscopia difícil</p></div></div>
+        <div class="card lemon" style="padding:12px 22px" data-c="3" data-d=".4"><div class="big-letter">O</div><div><b>Obstrução / Obesidade</b><p>Massas, abscessos, edema, sangue; IMC elevado</p></div></div>
+        <div class="card lemon" style="padding:12px 22px" data-c="3" data-d=".8"><div class="big-letter">N</div><div><b>Neck — mobilidade cervical</b><p>Colar cervical, artrite, radioterapia prévia</p></div></div>
+      </div>
+      <div class="card warn" data-c="4" style="flex:1">
+        <span class="tag">FISIOLOGICAMENTE DIFÍCIL</span>
+        <h3>O paciente pode colapsar antes do tubo entrar</h3>
+        <ul class="clean" style="margin-top:10px">
+          <li><b>Hipoxemia</b> — pouca reserva para a apneia</li>
+          <li><b>Hipotensão</b> — indução e pressão positiva reduzem o retorno venoso</li>
+          <li><b>Acidose metabólica grave</b> — a apneia remove a compensação respiratória</li>
+          <li><b>Disfunção de VD</b> — hipóxia e hipercapnia elevam a pós-carga</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 7 Ps -->
+  <section class="scene" data-chapter="Sequência rápida" id="s-7ps">
+    <ol class="caps">
+      <li>Na emergência e na terapia intensiva, a técnica de referência é a sequência rápida de intubação.</li>
+      <li>Ela pode ser organizada nos sete Ps, distribuídos ao longo de uma linha do tempo.</li>
+      <li>Preparação, pré-oxigenação e pré-otimização acontecem antes da indução.</li>
+      <li>No tempo zero, paralisia com indução. Em seguida, posicionamento e proteção, passagem do tubo com confirmação e cuidados pós-intubação.</li>
+    </ol>
+    <h2 data-c="0"><small>04 · Sequência rápida de intubação</small>Os 7 Ps na linha do tempo</h2>
+    <div class="tl">
+      <div class="axis" data-c="1"></div>
+      <div class="zero" data-c="3" style="left:52%"></div>
+      <div class="p up" data-c="2" style="left:6%"><div class="t">T − 10 min</div><div class="n">Preparação</div><div class="dot"></div></div>
+      <div class="p dn" data-c="2" data-d=".4" style="left:21%"><div class="dot"></div><div class="t">T − 5 min</div><div class="n">Pré-oxigenação</div></div>
+      <div class="p up" data-c="2" data-d=".8" style="left:36%"><div class="t">T − 3 min</div><div class="n">Pré-otimização</div><div class="dot"></div></div>
+      <div class="p dn" data-c="3" style="left:52%"><div class="dot" style="border-color:var(--coral)"></div><div class="t" style="color:var(--coral)">T 0</div><div class="n">Paralisia com indução</div></div>
+      <div class="p up" data-c="3" data-d=".5" style="left:67%"><div class="t">T + 30 s</div><div class="n">Posicionamento e proteção</div><div class="dot"></div></div>
+      <div class="p dn" data-c="3" data-d="1" style="left:81%"><div class="dot"></div><div class="t">T + 45 s</div><div class="n">Passagem com confirmação</div></div>
+      <div class="p up" data-c="3" data-d="1.5" style="left:94%"><div class="t">T + 60 s</div><div class="n">Pós-intubação</div><div class="dot"></div></div>
+    </div>
+    <p class="legend" data-c="1" style="margin-top:10px">Linha do tempo adaptada do Walls Manual of Emergency Airway Management.</p>
+  </section>
+
+  <!-- 7 PREPARO -->
+  <section class="scene" data-chapter="Preparação" id="s-prep">
+    <ol class="caps">
+      <li>Preparação: use um checklist. O mnemônico SOAP-ME organiza o que precisa estar pronto.</li>
+      <li>Sucção ligada e testada; oxigênio com máscara, bolsa-válvula-máscara e cateter nasal.</li>
+      <li>Via aérea: laringoscópio testado, tubos de tamanho adequado — em geral 7,0 a 7,5 em mulheres e 7,5 a 8,0 em homens — fio-guia, bougie, seringa, dispositivo supraglótico e kit de cricotireoidostomia.</li>
+      <li>Farmacologia: drogas aspiradas, rotuladas e com doses calculadas, incluindo vasopressor.</li>
+      <li>Monitorização com capnografia, acesso venoso funcionante, equipe com funções definidas e o plano para falha verbalizado antes de começar.</li>
+    </ol>
+    <h2 data-c="0" style="margin-bottom:20px"><small>Preparação</small>Checklist SOAP-ME</h2>
+    <div class="grid3" style="gap:18px">
+      <div class="card" data-c="1"><span class="tag">S · SUCÇÃO</span><p>Aspirador rígido ligado e testado, ao alcance da mão direita.</p></div>
+      <div class="card" data-c="1" data-d=".4"><span class="tag">O · OXIGÊNIO</span><p>Máscara com reservatório, bolsa-válvula-máscara com válvula de PEEP, cateter nasal.</p></div>
+      <div class="card" data-c="2" style="grid-row:span 2"><span class="tag">A · VIA AÉREA</span>
+        <ul class="clean"><li>Laringoscópio / vídeo testado</li><li>Tubos ♀ 7,0–7,5 · ♂ 7,5–8,0</li><li>Cuff testado, fio-guia, bougie</li><li>Seringa 10 mL, cânula orofaríngea</li><li>Supraglótico + kit de crico</li></ul></div>
+      <div class="card" data-c="3"><span class="tag">P · FARMACOLOGIA</span><p>Indutor e bloqueador aspirados e rotulados; vasopressor pronto; sedoanalgesia pós-intubação.</p></div>
+      <div class="card" data-c="4"><span class="tag">M · MONITORIZAÇÃO</span><p>ECG, SpO₂, PA em ciclos curtos e <b>capnografia</b> em forma de onda.</p></div>
+      <div class="card" data-c="4" data-d=".5" style="grid-column:span 2"><span class="tag">E · EQUIPE E ACESSO</span><p>Acesso venoso funcionante · papéis definidos · plano A-B-C-D verbalizado</p></div>
+    </div>
+  </section>
+
+  <!-- 8 PRE-OXIGENACAO -->
+  <section class="scene" data-chapter="Pré-oxigenação" id="s-preox">
+    <ol class="caps">
+      <li>Pré-oxigenação: o objetivo é substituir o nitrogênio dos pulmões por oxigênio, criando uma reserva para o período de apneia.</li>
+      <li>Ofereça oxigênio a 100% por pelo menos três minutos, ou oito respirações de capacidade vital, com a cabeceira elevada.</li>
+      <li>O tempo até a dessaturação varia muito: é bem menor em obesos, crianças e pacientes críticos. Abaixo de 90%, a queda se acelera.</li>
+      <li>Mantenha cateter nasal em alto fluxo durante a apneia — é a oxigenação apneica. Em pacientes críticos, a ventilação suave com bolsa-válvula-máscara após a indução também reduz a hipoxemia.</li>
+      <li>No estudo PREOXI, em adultos críticos, a pré-oxigenação com ventilação não invasiva reduziu a hipoxemia durante a intubação em comparação com a máscara de oxigênio.</li>
+    </ol>
+    <h2 data-c="0"><small>Pré-oxigenação</small>Construindo a reserva de oxigênio</h2>
+    <div class="row">
+      <div style="flex:1;display:flex;flex-direction:column;gap:14px">
+        <div class="card" data-c="1"><ul class="clean">
+          <li>O₂ 100% por ≥ 3 min ou 8 respirações profundas</li>
+          <li>Máscara com reservatório em fluxo máximo, ou VNI</li>
+          <li>Cabeceira elevada 20–30°</li></ul></div>
+        <div class="card" data-c="3"><ul class="clean">
+          <li><b>Oxigenação apneica:</b> cateter nasal 15 L/min</li>
+          <li>Bolsa-válvula-máscara suave após a indução</li></ul></div>
+        <div class="card evid" data-c="4"><span class="tag">EVIDÊNCIA · PREOXI, NEJM 2024</span>
+          <p>Hipoxemia: <b style="color:var(--text)">9,1%</b> com VNI vs <b style="color:var(--text)">18,5%</b> com máscara</p></div>
+      </div>
+      <div style="flex:1.05" data-c="2">
+        <svg id="spo2" viewBox="0 0 900 600" style="width:100%"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 OTIMIZACAO -->
+  <section class="scene" data-chapter="Pré-otimização" id="s-otim">
+    <ol class="caps">
+      <li>Pré-otimização: a indução e a ventilação com pressão positiva podem precipitar colapso hemodinâmico.</li>
+      <li>Hipotenso? Trate antes: volume quando indicado e vasopressor, como a noradrenalina, pronto ou já em infusão.</li>
+      <li>Reduza a dose do indutor em pacientes em choque e esteja preparado para a hipotensão pós-intubação.</li>
+      <li>Na acidose metabólica grave, minimize o tempo de apneia e ajuste a ventilação para preservar a compensação respiratória.</li>
+    </ol>
+    <h2 data-c="0"><small>Pré-otimização</small>Ressuscite antes de intubar</h2>
+    <div class="grid3">
+      <div class="card warn" data-c="1"><span class="tag">HIPOTENSÃO</span><h3>Perfusão primeiro</h3><ul class="clean"><li>Volume se responsivo a fluidos</li><li>Noradrenalina pronta ou em infusão</li><li>Índice de choque elevado = alerta</li></ul></div>
+      <div class="card warn" data-c="2"><span class="tag">INDUÇÃO</span><h3>Menos é mais</h3><ul class="clean"><li>Reduza a dose do indutor no choque</li><li>Mantenha a dose plena do bloqueador</li><li>PA a cada 2–3 min após o tubo</li></ul></div>
+      <div class="card warn" data-c="3"><span class="tag">ACIDOSE GRAVE</span><h3>Não perca a compensação</h3><ul class="clean"><li>Minimize a apneia</li><li>Frequência respiratória alta ao ventilar</li><li>Chame ajuda experiente cedo</li></ul></div>
+    </div>
+    <div data-c="1" style="margin-top:34px">
+      <svg id="bp" viewBox="0 0 1720 170" style="width:100%"></svg>
+    </div>
+  </section>
+
+  <!-- 10 FARMACOS -->
+  <section class="scene" data-chapter="Fármacos" id="s-farm">
+    <ol class="caps">
+      <li>Na sequência rápida, um indutor e um bloqueador neuromuscular são administrados em sequência, sem titulação, logo após a pré-oxigenação.</li>
+      <li>Etomidato e cetamina são os indutores mais usados em pacientes instáveis. Propofol e midazolam causam mais hipotensão.</li>
+      <li>A succinilcolina tem início rápido e curta duração, mas é contraindicada em hipercalemia, queimaduras ou esmagamento após 24 a 72 horas, doenças neuromusculares e história de hipertermia maligna.</li>
+      <li>O rocurônio em 1,2 miligrama por quilo oferece condições de intubação semelhantes, com duração mais longa e reversão possível com sugamadex.</li>
+      <li>As doses são referências para adultos, por quilo de peso: confira sempre o protocolo da sua instituição.</li>
+    </ol>
+    <h2 data-c="0" style="margin-bottom:6px"><small>Paralisia com indução</small>Fármacos da sequência rápida</h2>
+    <table class="drugs">
+      <tr data-c="1"><td>Etomidato</td><td>0,3 mg/kg</td><td>Estabilidade hemodinâmica; supressão adrenal transitória</td></tr>
+      <tr data-c="1" data-d=".3"><td>Cetamina</td><td>1–2 mg/kg</td><td>Mantém tônus simpático, broncodilata; cautela no choque refratário</td></tr>
+      <tr data-c="1" data-d=".6"><td>Propofol</td><td>1–2 mg/kg</td><td>Hipotensão importante — reduzir dose ou evitar se instável</td></tr>
+      <tr data-c="2"><td style="color:var(--coral)">Succinilcolina</td><td>1,5 mg/kg</td><td>Início 45–60 s, duração 6–10 min. Contraindicada: hipercalemia, queimado/esmagamento &gt; 24–72 h, doença neuromuscular, hipertermia maligna</td></tr>
+      <tr data-c="3"><td style="color:var(--coral)">Rocurônio</td><td>1,2 mg/kg</td><td>Início ~60 s, duração 45–70 min. Reversão: sugamadex 16 mg/kg</td></tr>
+    </table>
+    <p class="legend" data-c="4" style="margin-top:6px">Doses de referência para adultos (peso corporal). Midazolam (0,1–0,3 mg/kg) tem início mais lento e causa hipotensão. Siga o protocolo institucional.</p>
+  </section>
+
+  <!-- 11 POSICAO -->
+  <section class="scene" data-chapter="Posicionamento" id="s-pos">
+    <ol class="caps">
+      <li>Posicionamento: alinhe o meato acústico externo com a fúrcula esternal, com a face paralela ao teto.</li>
+      <li>Essa é a posição olfativa, ou sniffing position, obtida com coxim sob a cabeça e extensão atlanto-occipital.</li>
+      <li>Em obesos, use uma rampa sob ombros e cabeça para atingir o mesmo alinhamento.</li>
+      <li>Na suspeita de lesão cervical, mantenha a estabilização manual em linha, sem hiperextensão.</li>
+    </ol>
+    <h2 data-c="0"><small>Posicionamento</small>Orelha alinhada à fúrcula esternal</h2>
+    <svg id="posfig" viewBox="0 0 1720 560" style="width:100%" data-c="0"></svg>
+  </section>
+
+  <!-- 12 TECNICA -->
+  <section class="scene" data-chapter="Técnica" id="s-tec">
+    <ol class="caps">
+      <li>Laringoscopia direta com lâmina curva, tipo Macintosh, passo a passo.</li>
+      <li>Segure o laringoscópio com a mão esquerda e abra a boca com a direita, em movimento de tesoura.</li>
+      <li>Introduza a lâmina pelo lado direito da boca, deslocando a língua para a esquerda, e avance até a valécula.</li>
+      <li>Tracione ao longo do eixo do cabo, para cima e para frente. Não faça movimento de báscula: os dentes não são ponto de apoio.</li>
+      <li>A epiglote se eleva e a glote aparece. Se a visão for ruim, a manipulação laríngea externa pode ajudar.</li>
+      <li>Passe o tubo pelo canto direito da boca, vendo-o atravessar as pregas vocais, até o cuff ficar 1 a 2 centímetros abaixo delas.</li>
+      <li>Insufle o cuff, retire o fio-guia segurando firmemente o tubo e siga para a confirmação.</li>
+    </ol>
+    <h2 data-c="0" style="margin-bottom:0"><small>Passagem do tubo</small>Laringoscopia direta</h2>
+    <div class="sag-slot" data-mode="tech" style="position:absolute;left:-40px;top:140px;width:982px;height:640px"></div>
+    <div style="position:absolute;right:0;top:120px;width:760px;display:flex;flex-direction:column;gap:10px" id="steps">
+      <div class="card lemon" style="padding:12px 22px" data-c="1"><div class="big-letter" style="font-size:40px;width:46px">1</div><p>Laringoscópio na <b>mão esquerda</b>; abra a boca com a direita</p></div>
+      <div class="card lemon" style="padding:12px 22px" data-c="2"><div class="big-letter" style="font-size:40px;width:46px">2</div><p>Entre pela direita, desloque a língua para a esquerda, avance até a <b>valécula</b></p></div>
+      <div class="card lemon" style="padding:12px 22px" data-c="3"><div class="big-letter" style="font-size:40px;width:46px">3</div><p>Tracione <b>para cima e para frente</b> (~45°) — sem báscula</p></div>
+      <div class="card lemon" style="padding:12px 22px" data-c="4"><div class="big-letter" style="font-size:40px;width:46px">4</div><p>Exponha a glote; manipulação laríngea externa se preciso</p></div>
+      <div class="card lemon" style="padding:12px 22px" data-c="5"><div class="big-letter" style="font-size:40px;width:46px">5</div><p>Tubo pela direita, <b>vendo-o</b> passar; cuff 1–2 cm além das cordas</p></div>
+      <div class="card lemon" style="padding:12px 22px" data-c="6"><div class="big-letter" style="font-size:40px;width:46px">6</div><p>Insufle o cuff, retire o fio-guia, segure o tubo</p></div>
+    </div>
+  </section>
+
+  <!-- 13 CORMACK -->
+  <section class="scene" data-chapter="Cormack-Lehane" id="s-cl">
+    <ol class="caps">
+      <li>A classificação de Cormack-Lehane descreve o que se vê durante a laringoscopia.</li>
+      <li>Grau 1: glote totalmente visível. Grau 2: visão parcial, em geral apenas a porção posterior da glote.</li>
+      <li>Grau 3: apenas a epiglote. Grau 4: nem a epiglote é visível.</li>
+      <li>Em visões grau 2 ou 3, o bougie, um introdutor flexível com ponta angulada, permite cateterizar a traqueia e guiar o tubo. Sentir os anéis traqueais confirma o trajeto.</li>
+    </ol>
+    <h2 data-c="0"><small>Visão laringoscópica</small>Classificação de Cormack-Lehane</h2>
+    <div class="row" style="justify-content:space-between">
+      <div data-c="1" style="width:380px;text-align:center"><div class="glottis-slot" data-level="60" style="width:360px;height:360px;margin:auto"></div><h3 style="font-size:36px;margin-top:10px">Grau 1</h3><p class="muted" style="font-size:25px">Glote inteira</p></div>
+      <div data-c="1" data-d="1.5" style="width:380px;text-align:center"><div class="glottis-slot" data-level="165" style="width:360px;height:360px;margin:auto"></div><h3 style="font-size:36px;margin-top:10px">Grau 2</h3><p class="muted" style="font-size:25px">Só a porção posterior</p></div>
+      <div data-c="2" style="width:380px;text-align:center"><div class="glottis-slot" data-level="262" style="width:360px;height:360px;margin:auto"></div><h3 style="font-size:36px;margin-top:10px">Grau 3</h3><p class="muted" style="font-size:25px">Só a epiglote</p></div>
+      <div data-c="2" data-d="1.5" style="width:380px;text-align:center"><div class="glottis-slot" data-level="999" style="width:360px;height:360px;margin:auto"></div><h3 style="font-size:36px;margin-top:10px">Grau 4</h3><p class="muted" style="font-size:25px">Nem a epiglote</p></div>
+    </div>
+    <div class="card" data-c="3" style="margin-top:18px;display:flex;gap:24px;align-items:center"><span class="tag" style="margin:0">BOUGIE</span><p style="font-size:28px">Útil nos graus 2–3: ponta angulada para cima, sob a epiglote; sinta os “cliques” dos anéis traqueais e deslize o tubo sobre ele.</p></div>
+  </section>
+
+  <!-- 14 VIDEO -->
+  <section class="scene" data-chapter="Videolaringoscopia" id="s-vl">
+    <ol class="caps">
+      <li>A videolaringoscopia mostra a glote em uma tela, sem a necessidade de alinhar os eixos da via aérea.</li>
+      <li>Lâminas tipo Macintosh permitem visão direta e indireta. Lâminas hiperanguladas exigem fio-guia moldado e treino específico.</li>
+      <li>Atenção: com lâminas anguladas, uma visão perfeita não garante a passagem do tubo. Uma visão um pouco mais distante costuma facilitar.</li>
+      <li>No estudo DEVICE, com adultos críticos na emergência e na UTI, o videolaringoscópio aumentou o sucesso na primeira tentativa: 85,1 contra 70,8 por cento.</li>
+    </ol>
+    <h2 data-c="0"><small>Videolaringoscopia</small>Ver a glote ≠ passar o tubo</h2>
+    <div class="row">
+      <div style="flex:1;display:flex;flex-direction:column;gap:20px">
+        <div class="card" data-c="1"><span class="tag">LÂMINAS</span><ul class="clean"><li><b>Geometria Macintosh:</b> visão direta e indireta; técnica familiar</li><li><b>Hiperangulada:</b> fio-guia moldado (~60–90°), entrada pela linha média</li></ul></div>
+        <div class="card warn" data-c="2"><span class="tag">ARMADILHA</span><p>Câmera muito próxima = visão ótima e tubo que não entra. Recue: glote no terço superior da tela.</p></div>
+      </div>
+      <div class="card evid" data-c="3" style="flex:1">
+        <span class="tag">EVIDÊNCIA · DEVICE, NEJM 2023</span>
+        <p>1.417 adultos críticos (emergência e UTI) — sucesso na 1ª tentativa:</p>
+        <svg id="device" viewBox="0 0 760 330" style="width:100%;margin-top:12px"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 CONFIRMACAO -->
+  <section class="scene" data-chapter="Confirmação" id="s-conf">
+    <ol class="caps">
+      <li>Confirmação: a capnografia em forma de onda é o padrão para confirmar a posição traqueal do tubo.</li>
+      <li>Uma onda que persiste por vários ciclos indica tubo na traqueia. Sem onda, considere o tubo no lugar errado até prova em contrário.</li>
+      <li>Complementam a confirmação: ver o tubo passar pelas pregas vocais, expansão torácica simétrica e ausculta — primeiro o epigástrio, depois os campos pulmonares.</li>
+      <li>A saturação cai tardiamente e não serve para confirmar. Na parada cardíaca, a onda pode ser baixa, mas deve existir.</li>
+      <li>Verifique a profundidade, em geral cerca de 21 centímetros na comissura labial em mulheres e 23 em homens, e confirme no raio-X: ponta 3 a 5 centímetros acima da carina.</li>
+    </ol>
+    <h2 data-c="0"><small>Passagem com confirmação</small>Sem curva de capnografia, sem confirmação</h2>
+    <div class="grid2" data-c="0" data-d=".3">
+      <div class="card" style="border-color:#1f5b4c"><span class="tag">TRAQUEAL</span><svg id="cap-ok" viewBox="0 0 760 220" style="width:100%"></svg><p>Onda persistente, ciclo após ciclo</p></div>
+      <div class="card warn" data-c="1"><span class="tag">ESOFÁGICO</span><svg id="cap-bad" viewBox="0 0 760 220" style="width:100%"></svg><p>Sem onda — ou ondas que somem em poucos ciclos</p></div>
+    </div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="card" data-c="2"><span class="tag">COMPLEMENTOS</span><p>Tubo visto entre as cordas · expansão simétrica · ausculta: epigástrio → pulmões</p></div>
+      <div class="card warn" data-c="3"><span class="tag">NÃO CONFIA</span><p>SpO₂ cai tarde; condensação no tubo e ausculta isolada enganam</p></div>
+      <div class="card" data-c="4"><span class="tag">PROFUNDIDADE</span><p>~21 cm ♀ · ~23 cm ♂ na comissura labial · RX: ponta 3–5 cm acima da carina</p></div>
+    </div>
+  </section>
+
+  <!-- 16 POS -->
+  <section class="scene" data-chapter="Pós-intubação" id="s-pos2">
+    <ol class="caps">
+      <li>Pós-intubação: o procedimento não termina quando o tubo entra.</li>
+      <li>Fixe o tubo, registre a profundidade e ajuste a pressão do cuff entre 20 e 30 centímetros de água.</li>
+      <li>Inicie ventilação protetora, com volume corrente de 6 a 8 mililitros por quilo de peso predito, PEEP adequada e frequência ajustada à necessidade metabólica.</li>
+      <li>Inicie analgesia e sedação logo, sobretudo após o rocurônio: o paciente paralisado pode estar consciente.</li>
+      <li>Reavalie a pressão arterial, solicite radiografia de tórax e gasometria, e considere sonda orogástrica.</li>
+    </ol>
+    <h2 data-c="0"><small>Pós-intubação</small>O tubo entrou. E agora?</h2>
+    <div class="grid2">
+      <div class="card" data-c="1"><span class="tag">TUBO</span><ul class="clean"><li>Fixação segura; anote a marca na comissura</li><li>Pressão do cuff: <b>20–30 cmH₂O</b></li></ul></div>
+      <div class="card" data-c="2"><span class="tag">VENTILAÇÃO</span><ul class="clean"><li>VC <b>6–8 mL/kg</b> de peso predito</li><li>PEEP adequada; FiO₂ titulada (alvo de SpO₂)</li><li>FR ajustada à acidose</li></ul></div>
+      <div class="card warn" data-c="3"><span class="tag">SEDOANALGESIA</span><ul class="clean"><li>Analgesia primeiro, sedação logo em seguida</li><li>Rocurônio dura ~1 h: risco de <b>consciência sob paralisia</b></li></ul></div>
+      <div class="card" data-c="4"><span class="tag">REAVALIAR</span><ul class="clean"><li>PA frequente: hipotensão pós-intubação</li><li>RX de tórax, gasometria, sonda orogástrica</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 17 FALHA -->
+  <section class="scene" data-chapter="Plano para falha" id="s-falha">
+    <ol class="caps">
+      <li>E se a intubação falhar? Ter um plano antes de começar é o que separa uma tentativa difícil de uma catástrofe.</li>
+      <li>Plano A: laringoscopia, com no máximo três tentativas, mais uma por um operador mais experiente, mudando algo a cada tentativa e oxigenando entre elas.</li>
+      <li>Plano B: dispositivo supraglótico de segunda geração para restabelecer a oxigenação. Se oxigenar, pare e pense no próximo passo.</li>
+      <li>Plano C: ventilação com máscara facial, idealmente a quatro mãos e com cânula orofaríngea. Considere acordar o paciente.</li>
+      <li>Plano D: se não intuba e não oxigena, declare a situação e realize cricotireoidostomia imediatamente, pela técnica bisturi-bougie-tubo.</li>
+      <li>Este fluxo se baseia nas diretrizes da Difficult Airway Society, de 2015. Treine-o em simulação antes de precisar dele.</li>
+    </ol>
+    <h2 data-c="0" style="margin-bottom:18px"><small>Via aérea difícil não prevista</small>Planos A · B · C · D</h2>
+    <div class="row">
+      <div style="flex:1.45">
+        <div class="plan" data-c="1" style="border-color:var(--green);background:#0e2a22"><div class="L" style="color:var(--green)">A</div><div><h3>Laringoscopia e intubação</h3><p>Máx. 3 tentativas (+1 por operador mais experiente) · otimize a cada tentativa</p></div></div>
+        <div class="arrow-down" data-c="2"></div>
+        <div class="plan" data-c="2" style="border-color:var(--amber);background:#2a230c"><div class="L" style="color:var(--amber)">B</div><div><h3>Dispositivo supraglótico (2ª geração)</h3><p>Máx. 3 tentativas · oxigenou? <b>Pare e pense</b></p></div></div>
+        <div class="arrow-down" data-c="3"></div>
+        <div class="plan" data-c="3" style="border-color:#fb923c;background:#2b1a0c"><div class="L" style="color:#fb923c">C</div><div><h3>Ventilação com máscara facial</h3><p>Duas pessoas, cânula orofaríngea · considere acordar o paciente</p></div></div>
+        <div class="arrow-down" data-c="4"></div>
+        <div class="plan" data-c="4" style="border-color:var(--coral);background:#2d0f18"><div class="L" style="color:var(--coral)">D</div><div><h3>“Não intubo, não oxigeno” → cricotireoidostomia</h3><p>Bisturi · bougie · tubo 6,0 com cuff</p></div></div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:20px">
+        <div class="card" data-c="2" data-d="1"><span class="tag">PARE E PENSE</span><p>Com oxigenação restabelecida: acordar o paciente, intubar através do dispositivo, seguir com ele ou via aérea cirúrgica eletiva.</p></div>
+        <div class="card evid" data-c="5"><span class="tag">REFERÊNCIA</span><p>Difficult Airway Society, 2015 (Frerk et al., Br J Anaesth). Treine o fluxo em simulação.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 COMPLICACOES -->
+  <section class="scene" data-chapter="Complicações" id="s-comp">
+    <ol class="caps">
+      <li>Complicações: conhecê-las é a melhor forma de preveni-las.</li>
+      <li>A intubação esofágica não reconhecida é fatal e evitável com capnografia. A intubação seletiva, em geral no brônquio principal direito, é detectada pela profundidade e pela ausculta.</li>
+      <li>Hipoxemia, hipotensão, aspiração e trauma de dentes e da via aérea também são frequentes.</li>
+      <li>No estudo internacional INTUBE, quase metade dos pacientes críticos teve um evento adverso maior durante a intubação, principalmente instabilidade cardiovascular.</li>
+    </ol>
+    <h2 data-c="0"><small>Complicações</small>Conhecer para prevenir</h2>
+    <div class="row">
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <div class="card warn" data-c="1"><h3>Intubação esofágica</h3><p>Prevenção: capnografia sempre</p></div>
+        <div class="card warn" data-c="1" data-d=".5"><h3>Intubação seletiva</h3><p>Brônquio direito; cheque profundidade e ausculta</p></div>
+        <div class="card warn" data-c="2"><h3>Hipoxemia</h3><p>Pré-oxigenação e oxigenação apneica</p></div>
+        <div class="card warn" data-c="2" data-d=".3"><h3>Hipotensão / PCR</h3><p>Ressuscite antes; reduza o indutor</p></div>
+        <div class="card warn" data-c="2" data-d=".6"><h3>Aspiração</h3><p>Sucção pronta; cabeceira elevada</p></div>
+        <div class="card warn" data-c="2" data-d=".9"><h3>Trauma</h3><p>Dentes, lábios, faringe, laringe</p></div>
+      </div>
+      <div class="card evid" data-c="3" style="flex:.9">
+        <span class="tag">EVIDÊNCIA · INTUBE, JAMA 2021</span>
+        <p>2.964 pacientes críticos em 29 países — eventos adversos maiores peri-intubação:</p>
+        <svg id="intube" viewBox="0 0 700 330" style="width:100%;margin-top:10px"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19 RESUMO -->
+  <section class="scene" data-chapter="Resumo" id="s-resumo">
+    <ol class="caps">
+      <li>Resumindo: avalie anatomia e fisiologia, prepare com checklist e pré-oxigene bem.</li>
+      <li>Ressuscite antes de intubar, posicione corretamente e confirme sempre com capnografia.</li>
+      <li>E conheça o seu plano A, B, C e D antes de pegar o laringoscópio.</li>
+    </ol>
+    <h2 data-c="0"><small>Resumo</small>Pontos-chave</h2>
+    <div style="columns:2;column-gap:60px">
+      <div class="check" data-c="0" data-d=".3"><i>✓</i>Avalie anatomia e fisiologia</div>
+      <div class="check" data-c="0" data-d=".9"><i>✓</i>Checklist e plano verbalizado</div>
+      <div class="check" data-c="0" data-d="1.5"><i>✓</i>Pré-oxigene + oxigenação apneica</div>
+      <div class="check" data-c="1"><i>✓</i>Ressuscite antes de intubar</div>
+      <div class="check" data-c="1" data-d=".6"><i>✓</i>Orelha alinhada à fúrcula esternal</div>
+      <div class="check" data-c="1" data-d="1.2"><i>✓</i>Sem capnografia, sem confirmação</div>
+      <div class="check" data-c="2"><i>✓</i>Planos A · B · C · D</div>
+      <div class="check" data-c="2" data-d=".6"><i>✓</i>Treine em simulação</div>
+    </div>
+  </section>
+
+  <!-- 20 REFERENCIAS -->
+  <section class="scene" data-chapter="Referências" id="s-ref">
+    <ol class="caps">
+      <li>As principais referências estão na tela.</li>
+      <li>Bons estudos, e pratique em simulação. A segurança do paciente começa no preparo.</li>
+    </ol>
+    <h2 data-c="0" style="font-size:52px"><small>Referências</small>Para aprofundar</h2>
+    <div data-c="0" data-d=".4">
+      <p class="ref">1. Brown CA III, Sakles JC, Mick NW (eds). <i>The Walls Manual of Emergency Airway Management</i>. 6ª ed. Wolters Kluwer; 2022.</p>
+      <p class="ref">2. Frerk C, et al. Difficult Airway Society 2015 guidelines for management of unanticipated difficult intubation in adults. <i>Br J Anaesth</i>. 2015;115(6):827–48.</p>
+      <p class="ref">3. Higgs A, et al. Guidelines for the management of tracheal intubation in critically ill adults. <i>Br J Anaesth</i>. 2018;120(2):323–52.</p>
+      <p class="ref">4. Prekker ME, et al. Video versus direct laryngoscopy for tracheal intubation of critically ill adults (DEVICE). <i>N Engl J Med</i>. 2023;389(5):418–29.</p>
+      <p class="ref">5. Gibbs KW, et al. Noninvasive ventilation for preoxygenation during emergency intubation (PREOXI). <i>N Engl J Med</i>. 2024;390(23):2165–77.</p>
+      <p class="ref">6. Casey JD, et al. Bag-mask ventilation during tracheal intubation of critically ill adults (PreVent). <i>N Engl J Med</i>. 2019;380(9):811–21.</p>
+      <p class="ref">7. Russotto V, et al. Intubation practices and adverse peri-intubation events in critically ill patients from 29 countries (INTUBE). <i>JAMA</i>. 2021;325(12):1164–72.</p>
+      <p class="ref">8. Benumof JL, et al. Critical hemoglobin desaturation will occur before return to an unparalyzed state following 1 mg/kg intravenous succinylcholine. <i>Anesthesiology</i>. 1997;87(4):979–82.</p>
+    </div>
+  </section>
+
+  <div id="caption"></div>
+  <div id="progress"></div>
+</div>
+
+<script>
+// ---------- helpers ----------
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const easeIO=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const lerp=(a,b,p)=>a+(b-a)*p;
+const NS='http://www.w3.org/2000/svg';
+function smooth(pts){ // catmull-rom -> bezier
+  let d=`M${pts[0][0]},${pts[0][1]}`;
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`;
+  }
+  return d;
+}
+
+// ---------- glottic view ----------
+let gvid=0;
+function glottisSVG(level,labels){
+  const id='gv'+(gvid++);
+  const L=level;
+  let overlay='';
+  if(L>=999){
+    overlay=`<rect x="0" y="0" width="300" height="300" fill="#c9787b"/>
+      <path d="M40 210 Q150 150 260 210" stroke="#b5676b" stroke-width="10" fill="none" opacity=".6"/>
+      <ellipse cx="150" cy="120" rx="28" ry="36" fill="#b8676b" opacity=".7"/>`;
+  }else{
+    overlay=`<path d="M0 0 H300 V${L-34} Q150 ${L+26} 0 ${L-34} Z" fill="#c9787b"/>
+      <path d="M48 ${L-30} Q150 ${L+24} 252 ${L-30}" stroke="#efb0b2" stroke-width="16" fill="none" stroke-linecap="round"/>`;
+  }
+  const lab=labels?`
+    <g font-size="15" font-weight="700" fill="#e8eef8">
+      <text x="150" y="-4" text-anchor="middle">Epiglote</text>
+      <text x="150" y="316" text-anchor="middle">Aritenoides</text>
+    </g>`:'';
+  return `<svg viewBox="-20 -20 340 340" style="width:100%;height:100%">
+   <defs><clipPath id="${id}"><circle cx="150" cy="150" r="140"/></clipPath>
+   <radialGradient id="${id}g" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#e79a9a"/><stop offset="1" stop-color="#9c4a52"/></radialGradient></defs>
+   <circle cx="150" cy="150" r="150" fill="#05070d"/>
+   <g clip-path="url(#${id})">
+     <rect x="0" y="0" width="300" height="300" fill="url(#${id}g)"/>
+     <polygon points="150,92 104,222 196,222" fill="#1a0a10"/>
+     <g stroke="#3a1a24" stroke-width="3" fill="none" opacity=".8">
+       <path d="M132 170 Q150 162 168 170"/><path d="M126 190 Q150 181 174 190"/><path d="M120 208 Q150 199 180 208"/></g>
+     <path d="M150 92 L106 220" stroke="#f6f2ee" stroke-width="10" stroke-linecap="round"/>
+     <path d="M150 92 L194 220" stroke="#f6f2ee" stroke-width="10" stroke-linecap="round"/>
+     <circle cx="104" cy="236" r="20" fill="#d98a8e"/><circle cx="196" cy="236" r="20" fill="#d98a8e"/>
+     ${overlay}
+   </g>
+   <circle cx="150" cy="150" r="140" fill="none" stroke="#000" stroke-width="6" opacity=".6"/>
+   ${lab}
+  </svg>`;
+}
+document.querySelectorAll('.glottis-slot').forEach(el=>{el.innerHTML=glottisSVG(+el.dataset.level,el.dataset.labels)});
+
+// ---------- sagittal airway ----------
+function sagittalSVG(mode){
+  const tech=mode==='tech';
+  const vert=[];for(let i=0;i<8;i++){vert.push(`<rect x="452" y="${250+i*56}" width="70" height="44" rx="8" fill="#e6dcc8" stroke="#b9ab90" stroke-width="2"/>`)}
+  const rings=[];for(let y=500;y<680;y+=22){rings.push(`<rect x="346" y="${y}" width="8" height="12" rx="3" fill="#dfe7ef"/>`)}
+  const labels=tech?'':`
+   <g class="lbl" data-k="1"><circle cx="358" cy="414" r="9" class="pulse"/><line x1="358" y1="414" x2="700" y2="414" stroke="#fbbf24" stroke-width="2.5"/><text x="712" y="423" fill="#fbbf24" font-size="30" font-weight="800">Valécula</text></g>
+   <g class="lbl" data-k="2"><circle cx="374" cy="390" r="9" class="pulse"/><line x1="374" y1="390" x2="700" y2="340" stroke="#2dd4bf" stroke-width="2.5"/><text x="712" y="349" fill="#2dd4bf" font-size="30" font-weight="800">Epiglote</text></g>
+   <g class="lbl" data-k="3"><circle cx="370" cy="478" r="9" class="pulse"/><line x1="370" y1="478" x2="700" y2="490" stroke="#60a5fa" stroke-width="2.5"/><text x="712" y="499" fill="#60a5fa" font-size="30" font-weight="800">Glote / pregas vocais</text></g>
+   <g class="lbl" data-k="3"><line x1="370" y1="600" x2="700" y2="580" stroke="#e8eef8" stroke-width="2.5"/><text x="712" y="589" fill="#e8eef8" font-size="30" font-weight="800">Traqueia (anterior)</text></g>
+   <g class="lbl" data-k="3"><line x1="411" y1="640" x2="700" y2="650" stroke="#fb7185" stroke-width="2.5"/><text x="712" y="659" fill="#fb7185" font-size="30" font-weight="800">Esôfago (posterior)</text></g>
+   <g class="lbl" data-k="1"><text x="262" y="372" fill="#5b2330" font-size="26" font-weight="800" text-anchor="middle">língua</text></g>`;
+  const blade=tech?`
+   <g class="blade">
+     <path d="M178 312 C240 296 330 318 360 412" stroke="#cbd5e1" stroke-width="13" fill="none" stroke-linecap="round"/>
+     <path d="M178 312 C240 296 330 318 360 412" stroke="#f8fafc" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+     <line x1="178" y1="312" x2="98" y2="194" stroke="#94a3b8" stroke-width="30" stroke-linecap="round"/>
+     <line x1="178" y1="312" x2="98" y2="194" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+     <circle cx="352" cy="392" r="7" fill="#fde68a"/>
+   </g>
+   <g class="lift"><line x1="232" y1="262" x2="168" y2="168" stroke="#34d399" stroke-width="8" stroke-linecap="round"/>
+     <polygon points="150,142 186,160 157,182" fill="#34d399"/>
+     <text x="0" y="92" fill="#34d399" font-size="27" font-weight="800">para cima</text><text x="0" y="124" fill="#34d399" font-size="27" font-weight="800">e para frente</text></g>
+   <g class="norock" transform="translate(0,190)"><g class="nr"><path d="M110 330 A70 70 0 0 1 120 250" stroke="#fb7185" stroke-width="7" fill="none"/>
+     <polygon points="108,240 134,252 112,266" fill="#fb7185"/>
+     <line x1="80" y1="268" x2="140" y2="328" stroke="#fb7185" stroke-width="8" stroke-linecap="round"/><line x1="140" y1="268" x2="80" y2="328" stroke="#fb7185" stroke-width="8" stroke-linecap="round"/>
+     <text x="30" y="370" fill="#fb7185" font-size="26" font-weight="800">sem báscula</text></g></g>
+   <path class="tube" d="M30 334 L180 326 C252 322 318 342 346 392 C362 424 368 456 370 520 L371 640" stroke="#7dd3fc" stroke-width="13" fill="none" stroke-linecap="round" opacity=".92"/>
+   <ellipse class="cuff" cx="371" cy="528" rx="20" ry="14" fill="#bae6fd" opacity=".85"/>
+   <g class="glowG"><ellipse cx="370" cy="474" rx="30" ry="12" fill="none" stroke="#60a5fa" stroke-width="5"/></g>`:'';
+  return `<svg viewBox="0 0 1060 690" style="width:100%;height:100%">
+   <path d="M330 30 C220 30 170 100 165 180 L130 245 L165 263 C160 280 163 296 170 306 L172 345 C170 372 182 402 212 416 C252 432 300 442 330 470 L338 690 L600 690 L592 470 C642 400 662 290 642 190 C622 90 522 30 330 30 Z" fill="#f2c4b3" stroke="#d99c88" stroke-width="3"/>
+   ${vert.join('')}
+   <path d="M170 322 L300 300 C330 298 360 284 385 236 L404 236 L412 330 L418 450 L420 690 L352 690 L350 470 L330 440 L300 424 L186 346 Z" fill="#5a2232"/>
+   <rect x="352" y="470" width="36" height="220" fill="#3b1622"/>
+   ${rings.join('')}
+   <rect x="388" y="470" width="16" height="220" fill="#e6a796"/>
+   <rect x="404" y="470" width="14" height="220" fill="#7a2f40"/>
+   <path d="M183 302 L300 296" stroke="#efe6d6" stroke-width="9" stroke-linecap="round"/>
+   <path d="M300 297 Q342 300 352 332" stroke="#e8a3a0" stroke-width="10" fill="none" stroke-linecap="round"/>
+   <g class="tongue"><path d="M186 345 C215 310 300 302 345 334 C370 354 372 388 360 410 C345 425 320 430 300 425 C250 410 205 380 186 345 Z" fill="#d9707b" stroke="#b55361" stroke-width="3"/></g>
+   <ellipse cx="320" cy="448" rx="16" ry="7" fill="#efe6d6"/>
+   <path d="M336 456 L350 470 L350 520 L334 516 Z" fill="#e7d7c2"/>
+   <g class="epi"><path d="M352 460 C348 432 354 406 374 388" stroke="#f0a8a6" stroke-width="11" fill="none" stroke-linecap="round"/></g>
+   <path d="M352 476 L366 480 L352 486 Z" fill="#f6f2ee"/><path d="M388 476 L374 480 L388 486 Z" fill="#f6f2ee"/>
+   <ellipse cx="396" cy="462" rx="10" ry="8" fill="#e09a92"/>
+   <line x1="168" y1="326" x2="186" y2="326" stroke="#9b4a52" stroke-width="4"/>
+   ${labels}${blade}
+  </svg>`;
+}
+document.querySelectorAll('.sag-slot').forEach(el=>{el.innerHTML=sagittalSVG(el.dataset.mode)});
+document.querySelectorAll('.sag-slot .tube').forEach(p=>{const L=p.getTotalLength();p.dataset.len=L;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+
+// ---------- SpO2 chart ----------
+(function(){
+  const s=document.getElementById('spo2');if(!s)return;
+  const X=m=>90+m*78, Y=v=>40+(100-v)*9.2;
+  let g=`<rect x="90" y="40" width="780" height="460" fill="#0d1528" rx="8"/>`;
+  g+=`<rect x="90" y="${Y(90)}" width="780" height="${Y(50)-Y(90)}" fill="#fb7185" opacity=".08"/>`;
+  for(let v=50;v<=100;v+=10){g+=`<line x1="90" x2="870" y1="${Y(v)}" y2="${Y(v)}" stroke="#22304f"/><text x="78" y="${Y(v)+8}" text-anchor="end" fill="#9aa9c2" font-size="22">${v}%</text>`}
+  for(let m=0;m<=10;m+=2){g+=`<text x="${X(m)}" y="530" text-anchor="middle" fill="#9aa9c2" font-size="22">${m}</text>`}
+  g+=`<text x="480" y="570" text-anchor="middle" fill="#9aa9c2" font-size="22">minutos de apneia após pré-oxigenação</text>`;
+  g+=`<line x1="90" x2="870" y1="${Y(90)}" y2="${Y(90)}" stroke="#fb7185" stroke-width="3" stroke-dasharray="10 8"/><text x="862" y="${Y(90)-12}" text-anchor="end" fill="#fb7185" font-size="22" font-weight="800">SpO₂ 90%</text>`;
+  const curves=[
+    ['#34d399','Adulto saudável',[[0,100],[3,99.5],[5,98.5],[6.5,96],[7.6,92],[8.2,90],[9,84],[10,74]]],
+    ['#fbbf24','Adulto com doença moderada',[[0,100],[1.5,99],[3,96.5],[4.3,92],[5,90],[6,82],[7,70],[7.6,62]]],
+    ['#fb7185','Obeso',[[0,100],[1,98.5],[2,95],[2.7,90],[3.5,82],[4.4,68],[5,58]]],
+  ];
+  curves.forEach((c,i)=>{const d=smooth(c[2].map(p=>[X(p[0]),Y(p[1])]));
+    g+=`<path class="crv" data-i="${i}" d="${d}" stroke="${c[0]}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+    g+=`<g class="crvl" data-i="${i}"><rect x="110" y="${360+i*40}" width="22" height="22" rx="4" fill="${c[0]}"/><text x="142" y="${379+i*40}" fill="#e8eef8" font-size="22">${c[1]}</text></g>`;});
+  g+=`<text x="90" y="24" fill="#9aa9c2" font-size="20">Curvas ilustrativas, adaptadas de Benumof et al., 1997</text>`;
+  s.innerHTML=g;
+  s.querySelectorAll('.crv').forEach(p=>{const L=p.getTotalLength();p.dataset.len=L;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+})();
+
+// ---------- BP strip ----------
+(function(){
+  const s=document.getElementById('bp');if(!s)return;
+  s.innerHTML=`<rect x="0" y="0" width="1720" height="170" rx="20" fill="#111a30" stroke="#22304f"/>
+  <text x="40" y="50" fill="#9aa9c2" font-size="24" font-weight="600">Pressão arterial média em torno da indução (ilustrativo)</text>
+  <line x1="40" x2="1680" y1="112" y2="112" stroke="#fb7185" stroke-dasharray="8 8" stroke-width="2" opacity=".6"/>
+  <text x="60" y="104" fill="#fb7185" font-size="20">PAM 65</text>
+  <path id="bp-bad" d="" stroke="#fb7185" stroke-width="5" fill="none"/>
+  <path id="bp-good" d="" stroke="#34d399" stroke-width="5" fill="none"/>
+  <text id="bp-l1" x="1420" y="160" fill="#fb7185" font-size="21" font-weight="700">sem otimização</text>
+  <text id="bp-l2" x="1420" y="48" fill="#34d399" font-size="21" font-weight="700">ressuscitado antes</text>
+  <line x1="700" x2="700" y1="60" y2="160" stroke="#9aa9c2" stroke-width="2"/><text x="708" y="160" fill="#9aa9c2" font-size="20">indução</text>`;
+})();
+
+// ---------- positioning ----------
+function drawPos(p,ramp){ // p: 0 bad -> 1 good
+  const s=document.getElementById('posfig');
+  const bedY=500;
+  const rampH=ramp*70;
+  const notch=[760,bedY-150-rampH*0.9];
+  const pillow=lerp(0,60,p)+rampH;
+  const head=[lerp(560,575,p),lerp(bedY-95,bedY-118-pillow*0.5-rampH*0.15,p)];
+  const ear=[head[0]+18,head[1]+lerp(22,14,p)];
+  const tilt=lerp(25,0,p); // face tilted back when bad
+  const aligned=Math.abs(ear[1]-notch[1])<16;
+  const col=p>.85?'#34d399':'#fb7185';
+  s.innerHTML=`
+  <rect x="60" y="${bedY}" width="1600" height="26" rx="10" fill="#334155"/>
+  ${ramp>0?`<polygon points="430,${bedY} 1050,${bedY} 430,${bedY-rampH-30}" fill="#475569" opacity="${ramp}"/>
+  <text x="1080" y="${bedY-20}" fill="#9aa9c2" font-size="26" opacity="${ramp}">rampa (obesos)</text>`:''}
+  <rect x="${head[0]-90}" y="${bedY-pillow-(ramp>0?rampH*0.6:0)}" width="190" height="${pillow+(ramp>0?rampH*0.6:0)}" rx="18" fill="#64748b" opacity="${clamp(pillow/30)}"/>
+  <path d="M700 ${notch[1]-10} L1500 ${bedY-130+(ramp>0?-rampH*0.1:0)} L1500 ${bedY} L700 ${bedY} Z" fill="#f2c4b3" opacity=".9" transform="rotate(${-ramp*4} 1100 ${bedY})"/>
+  <path d="M${head[0]+60} ${head[1]+20} L760 ${notch[1]-8} L760 ${bedY-(ramp>0?rampH*0.6:0)} L${head[0]+60} ${bedY-pillow-(ramp>0?rampH*0.6:0)} Z" fill="#eab8a6"/>
+  <g transform="rotate(${tilt} ${head[0]} ${head[1]})">
+    <ellipse cx="${head[0]}" cy="${head[1]}" rx="105" ry="88" fill="#f2c4b3"/>
+    <path d="M${head[0]-60} ${head[1]-80} q-14 -30 4 -36 q14 6 6 36z" fill="#eab8a6"/>
+    <ellipse cx="${head[0]+18}" cy="${head[1]+14}" rx="16" ry="22" fill="#e3a996"/>
+  </g>
+  <circle cx="${ear[0]}" cy="${ear[1]}" r="11" fill="${col}"/>
+  <circle cx="${notch[0]}" cy="${notch[1]}" r="11" fill="${col}"/>
+  <line x1="${ear[0]-120}" x2="${notch[0]+260}" y1="${ear[1]}" y2="${ear[1]}" stroke="${col}" stroke-width="3" stroke-dasharray="12 10"/>
+  <line x1="${ear[0]-120}" x2="${notch[0]+260}" y1="${notch[1]}" y2="${notch[1]}" stroke="${col}" stroke-width="3" stroke-dasharray="12 10" opacity="${p>.85?0:1}"/>
+  <text x="${head[0]-125}" y="${ear[1]+9}" fill="#e8eef8" font-size="26" font-weight="700" text-anchor="end">meato acústico</text>
+  <text x="${notch[0]+60}" y="${notch[1]-40}" fill="#e8eef8" font-size="26" font-weight="700">fúrcula esternal</text>
+  <text x="60" y="70" fill="${col}" font-size="40" font-weight="800">${p>.85?'✓ Alinhado: face paralela ao teto':'✗ Orelha abaixo da fúrcula'}</text>
+  <text x="60" y="115" fill="#9aa9c2" font-size="26">${p>.85?(ramp>.5?'Rampa sob ombros e cabeça':'Coxim sob a cabeça + extensão atlanto-occipital'):'Cabeça plana na maca'}</text>`;
+}
+
+// ---------- capnography ----------
+function capWave(svg,t,decay){
+  const W=760,H=220,base=180,top=60,period=150;
+  const off=(t*110)%period;
+  let pts=[];
+  for(let x=0;x<=W;x+=3){
+    const gx=x+t*110; const cyc=Math.floor(gx/period); const ph=(gx%period)/period;
+    let amp=1; if(decay){amp=cyc<2?Math.max(0,.55-cyc*.3):0; if(t<0)amp=0}
+    let v;
+    if(ph<.15)v=0; else if(ph<.22)v=(ph-.15)/.07; else if(ph<.72)v=.92+(ph-.22)*.16; else if(ph<.8)v=1-(ph-.72)/.08; else v=0;
+    pts.push(`${x},${base-(base-top)*v*amp}`);
+  }
+  svg.innerHTML=`<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#22304f" stroke-width="2"/>
+   <polyline points="${pts.join(' ')}" fill="none" stroke="${decay?'#fb7185':'#fbbf24'}" stroke-width="5" stroke-linejoin="round"/>
+   <text x="10" y="30" fill="#9aa9c2" font-size="22">EtCO₂ (mmHg)</text>`;
+}
+
+// ---------- bars ----------
+function bars(svg,items,p,max=100){
+  let g='';
+  const n=items.length;items.forEach((it,i)=>{const q=ease(p*(1+.25*(n-1))-i*.25);const y=(svg.id==='intube'?30:20)+i*(svg.id==='intube'?82:140);const h=svg.id==='intube'?46:80;const w=520*it[1]/max*q;
+    g+=`<text x="0" y="${y-4+ (svg.id==='intube'?0:0)}" fill="#cdd7e8" font-size="24" font-weight="600">${it[0]}</text>
+      <rect x="0" y="${y+6}" width="${Math.max(0,w)}" height="${h}" rx="10" fill="${it[2]}"/>
+      <text x="${Math.max(0,w)+14}" y="${y+6+h/2+11}" fill="#e8eef8" font-size="${svg.id==='intube'?30:40}" font-weight="800">${(it[1]*q).toFixed(1).replace('.',',')}%</text>`});
+  svg.innerHTML=g;
+}
+
+// ---------- scene animations ----------
+const ANIM={
+ 's-anat'(lt,S,el){
+   el.querySelectorAll('.lbl').forEach(g=>{const k=+g.dataset.k;const p=ease((lt-S[k])/0.7);g.style.opacity=p});
+   el.querySelectorAll('.pulse').forEach(c=>{c.setAttribute('fill','none');c.setAttribute('stroke','#fde68a');c.setAttribute('stroke-width','4');c.setAttribute('r',8+4*Math.sin(lt*4))});
+   const epi=el.querySelector('.epi');const pe=easeIO((lt-S[2]-1)/1.5)*(1-easeIO((lt-S[2]-4.5)/1.2));
+   epi.setAttribute('transform',`rotate(${-22*pe} 352 460)`);
+ },
+ 's-tec'(lt,S,el){
+   const K=window.TK||1;
+   const pb=easeIO((lt-S[2]-0.6*K)/(2.6*K));
+   const blade=el.querySelector('.blade');
+   blade.style.opacity=clamp(pb*3);
+   blade.setAttribute('transform',`translate(${lerp(-170,0,pb)},${lerp(-30,0,pb)}) rotate(${lerp(-28,0,pb)} 178 312)`);
+   const tg=el.querySelector('.tongue');tg.setAttribute('transform',`translate(${10*pb},${30*pb}) scale(${1-0.05*pb},${1-0.12*pb})`);
+   const lf=el.querySelector('.lift');const pl=ease((lt-S[3]-0.3*K)/(0.8*K));lf.style.opacity=pl*(1-ease((lt-S[5])/0.8));
+   lf.setAttribute('transform',`translate(${-8*Math.sin(clamp(lt-S[3])*Math.PI*2)*pl},${-12*Math.sin(clamp(lt-S[3])*Math.PI*2)*pl})`);
+   const nr=el.querySelector('.norock .nr');const pn=ease((lt-S[3]-2.5*K)/0.6);nr.style.opacity=pn*(1-ease((lt-S[4])/0.6));
+   const pe=easeIO((lt-S[4]-0.3*K)/(1.6*K));
+   el.querySelector('.epi').setAttribute('transform',`rotate(${-24*pe} 352 460)`);
+   const gl=el.querySelector('.glowG');gl.style.opacity=pe*(0.55+0.45*Math.sin(lt*5));
+   const tube=el.querySelector('.tube');const L=+tube.dataset.len;const pt=easeIO((lt-S[5]-0.5*K)/(3.2*K));
+   tube.style.strokeDashoffset=L*(1-pt);
+   const cuff=el.querySelector('.cuff');const pc=ease((lt-S[6]-0.4*K)/(1.2*K));
+   cuff.setAttribute('rx',4+16*pc);cuff.setAttribute('ry',3+11*pc);cuff.style.opacity=pt>0.97?0.9:0;
+   el.querySelectorAll('#steps .card').forEach((c,i)=>{const active=lt>=S[i+1]&&(i+2>=S.length||lt<S[i+2]);c.style.borderColor=active?'#2dd4bf':'';c.style.background=active?'#0f2430':''});
+ },
+ 's-preox'(lt,S,el){
+   el.querySelectorAll('.crv').forEach(p=>{const i=+p.dataset.i;const L=+p.dataset.len;const pp=easeIO((lt-S[2]-0.3-i*1.1)/2.2);p.style.strokeDashoffset=L*(1-pp)});
+   el.querySelectorAll('.crvl').forEach(g=>{const i=+g.dataset.i;g.style.opacity=ease((lt-S[2]-0.3-i*1.1)/0.6)});
+ },
+ 's-otim'(lt,S,el){
+   const p=clamp((lt-S[1]-0.5)/5);
+   const X=x=>40+x*1640;
+   const bad=[],good=[];
+   for(let i=0;i<=100;i++){const x=i/100;if(x>p)break;
+     const y1=x<.4?70:(x<.46?70+ (x-.4)/.06*30:100+30*Math.min(1,(x-.46)/.12)+Math.sin(x*40)*2);
+     const y2=x<.4?60:(x<.46?60+(x-.4)/.06*10:70+Math.sin(x*40)*2);
+     bad.push(`${X(x)},${y1}`);good.push(`${X(x)},${y2}`)}
+   document.getElementById('bp-bad').setAttribute('d',bad.length?'M'+bad.join(' L'):'');
+   document.getElementById('bp-good').setAttribute('d',good.length?'M'+good.join(' L'):'');
+   document.getElementById('bp-l1').style.opacity=document.getElementById('bp-l2').style.opacity=ease((p-.8)/.2);
+ },
+ 's-pos'(lt,S,el){
+   const p=easeIO((lt-S[1]-0.5)/2);
+   const r=easeIO((lt-S[2]-0.3)/2)*(1-easeIO((lt-S[3])/1.5));
+   drawPos(p,r);
+ },
+ 's-conf'(lt,S,el){
+   capWave(document.getElementById('cap-ok'),lt,false);
+   capWave(document.getElementById('cap-bad'),lt-S[1],true);
+ },
+ 's-vl'(lt,S,el){bars(document.getElementById('device'),[['Videolaringoscópio',85.1,'#2dd4bf'],['Laringoscopia direta',70.8,'#64748b']],clamp((lt-S[3]-0.5)/2.5))},
+ 's-comp'(lt,S,el){bars(document.getElementById('intube'),[['≥ 1 evento adverso maior',45.2,'#fb7185'],['Instabilidade cardiovascular',42.6,'#fbbf24'],['Hipoxemia grave',9.3,'#60a5fa'],['Parada cardíaca',3.1,'#a78bfa']],clamp((lt-S[3]-0.5)/3))},
+};
+
+// ---------- timeline ----------
+const scenes=[...document.querySelectorAll('.scene')];
+const TL=[];let T=0;const CAPS=[];
+scenes.forEach((s,idx)=>{
+  const lis=[...s.querySelectorAll('.caps li')];const caps=lis.map(li=>li.textContent.trim());
+  const starts=[];let t=+(document.body.dataset.lead||0.7);
+  const durs=lis.map((li,i)=>li.dataset.dur?+li.dataset.dur:Math.max(4,caps[i].length/15.5+1.3));
+  caps.forEach((c,i)=>{starts.push(t);if(i>0&&caps[i-1]===c)CAPS[CAPS.length-1].end+=durs[i];else CAPS.push({start:T+t,end:T+t+durs[i]-0.15,text:c});t+=durs[i]});
+  const dur=t+(+(document.body.dataset.tail||1.0));
+  TL.push({el:s,start:T,dur,starts,caps,idx});
+  T+=dur;
+});
+window.TOTAL=T;window.CAPS=CAPS;window.SCN=TL.map(s=>({id:s.el.id,start:s.start,dur:s.dur,starts:s.starts}));
+const cap=document.getElementById('caption'),chap=document.getElementById('chapter'),prog=document.getElementById('progress');
+let lastScene=null;
+window.render=function(t){
+  let sc=TL.find(s=>t>=s.start&&t<s.start+s.dur)||TL[TL.length-1];
+  const lt=t-sc.start;
+  if(lastScene!==sc){TL.forEach(s=>s.el.style.display='none');sc.el.style.display='block';lastScene=sc}
+  const fade=Math.min(clamp(lt/0.5),clamp((sc.dur-lt)/0.45));
+  sc.el.style.opacity=fade;
+  sc.el.querySelectorAll('[data-c]').forEach(e=>{
+    const t0=sc.starts[+e.dataset.c]+(+e.dataset.d||0);
+    const p=ease((lt-t0)/0.6);
+    e.style.opacity=p;
+    if(e.tagName!=='svg'||e.id==='posfig') e.style.transform=`translateY(${(1-p)*28}px)`;
+  });
+  if(ANIM[sc.el.id])ANIM[sc.el.id](lt,sc.starts,sc.el);
+  let k=-1;sc.starts.forEach((s,i)=>{if(lt>=s)k=i});
+  if(k>=0){let k0=k;while(k0>0&&sc.caps[k0-1]===sc.caps[k])k0--;
+    if(cap.dataset.key!==sc.idx+'-'+k0){cap.textContent=sc.caps[k];cap.dataset.key=sc.idx+'-'+k0}
+    cap.style.opacity=Math.min(clamp((lt-sc.starts[k0])/0.3),fade>0?1:0)*Math.min(1,clamp((sc.dur-lt)/0.45)+ (k<sc.caps.length-1?1:0));cap.style.visibility='visible'}
+  else{cap.style.opacity=0}
+  chap.innerHTML=`<b>${String(sc.idx+1).padStart(2,'0')}</b>${sc.el.dataset.chapter}`;
+  prog.style.width=(t/T*100)+'%';
+};
+render(0);
+</script>
+</body>
+</html>

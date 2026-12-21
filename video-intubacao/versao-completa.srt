@@ -1,0 +1,347 @@
+1
+00:00:00,700 --> 00:00:07,463
+Intubação orotraqueal: um guia visual, passo a passo, do preparo à confirmação do tubo.
+
+2
+00:00:07,613 --> 00:00:12,311
+Para médicos, residentes e estudantes da área da saúde.
+
+3
+00:00:14,161 --> 00:00:20,215
+Neste vídeo vamos percorrer indicações, anatomia e a avaliação da via aérea.
+
+4
+00:00:20,365 --> 00:00:28,031
+Depois, a sequência rápida de intubação: preparo, pré-oxigenação, fármacos, posicionamento e técnica.
+
+5
+00:00:28,181 --> 00:00:35,395
+E, por fim, confirmação do tubo, cuidados pós-intubação, o plano para falha e as complicações.
+
+6
+00:00:37,245 --> 00:00:42,137
+A decisão de intubar se apoia em três perguntas clássicas.
+
+7
+00:00:42,287 --> 00:00:54,018
+Primeira: o paciente consegue manter e proteger a própria via aérea? Rebaixamento de consciência, perda de reflexos protetores e obstrução iminente sugerem que não.
+
+8
+00:00:54,168 --> 00:01:01,124
+Segunda: há falha de oxigenação ou de ventilação, mesmo com suporte não invasivo adequado?
+
+9
+00:01:01,274 --> 00:01:11,327
+Terceira: qual é o curso clínico esperado? Deterioração previsível, transporte ou procedimentos podem justificar uma via aérea definitiva.
+
+10
+00:01:11,477 --> 00:01:19,015
+Glasgow menor ou igual a 8 é um sinal de alerta útil, mas não deve ser usado como critério isolado.
+
+11
+00:01:20,865 --> 00:01:26,466
+Antes da técnica, revise a anatomia que importa para a laringoscopia.
+
+12
+00:01:26,616 --> 00:01:35,573
+A língua é a principal estrutura a ser deslocada. Logo atrás dela fica a valécula, onde se apoia a ponta da lâmina curva.
+
+13
+00:01:35,723 --> 00:01:43,002
+A epiglote protege a entrada da laringe. Ao tracionar a valécula, ela se eleva e expõe a glote.
+
+14
+00:01:43,152 --> 00:01:51,205
+Na glote estão as pregas vocais. Anteriormente fica a traqueia, destino do tubo; posteriormente, o esôfago.
+
+15
+00:01:51,355 --> 00:02:01,924
+Na visão do laringoscópio, a epiglote aparece no alto, as pregas vocais formam um V invertido e as aritenoides ficam embaixo, na porção posterior.
+
+16
+00:02:03,774 --> 00:02:09,569
+Toda intubação começa com uma pergunta: esta via aérea pode ser difícil?
+
+17
+00:02:09,719 --> 00:02:16,740
+O mnemônico LEMON ajuda. Olhe externamente: trauma facial, barba, obesidade, pescoço curto.
+
+18
+00:02:16,890 --> 00:02:25,395
+Avalie a regra 3-3-2: três dedos de abertura oral, três do mento ao hioide e dois do hioide à cartilagem tireoide.
+
+19
+00:02:25,545 --> 00:02:32,566
+Mallampati, obstrução ou obesidade e a mobilidade cervical completam a avaliação anatômica.
+
+20
+00:02:32,716 --> 00:02:46,447
+Mas a via aérea também pode ser fisiologicamente difícil: hipoxemia, hipotensão, acidose metabólica grave e disfunção de ventrículo direito aumentam o risco de colapso e de parada peri-intubação.
+
+21
+00:02:48,297 --> 00:02:55,640
+Na emergência e na terapia intensiva, a técnica de referência é a sequência rápida de intubação.
+
+22
+00:02:55,790 --> 00:03:02,166
+Ela pode ser organizada nos sete Ps, distribuídos ao longo de uma linha do tempo.
+
+23
+00:03:02,316 --> 00:03:08,047
+Preparação, pré-oxigenação e pré-otimização acontecem antes da indução.
+
+24
+00:03:08,197 --> 00:03:18,056
+No tempo zero, paralisia com indução. Em seguida, posicionamento e proteção, passagem do tubo com confirmação e cuidados pós-intubação.
+
+25
+00:03:19,906 --> 00:03:26,605
+Preparação: use um checklist. O mnemônico SOAP-ME organiza o que precisa estar pronto.
+
+26
+00:03:26,755 --> 00:03:33,389
+Sucção ligada e testada; oxigênio com máscara, bolsa-válvula-máscara e cateter nasal.
+
+27
+00:03:33,539 --> 00:03:47,463
+Via aérea: laringoscópio testado, tubos de tamanho adequado — em geral 7,0 a 7,5 em mulheres e 7,5 a 8,0 em homens — fio-guia, bougie, seringa, dispositivo supraglótico e kit de cricotireoidostomia.
+
+28
+00:03:47,613 --> 00:03:54,440
+Farmacologia: drogas aspiradas, rotuladas e com doses calculadas, incluindo vasopressor.
+
+29
+00:03:54,590 --> 00:04:04,579
+Monitorização com capnografia, acesso venoso funcionante, equipe com funções definidas e o plano para falha verbalizado antes de começar.
+
+30
+00:04:06,429 --> 00:04:15,579
+Pré-oxigenação: o objetivo é substituir o nitrogênio dos pulmões por oxigênio, criando uma reserva para o período de apneia.
+
+31
+00:04:15,729 --> 00:04:24,492
+Ofereça oxigênio a 100% por pelo menos três minutos, ou oito respirações de capacidade vital, com a cabeceira elevada.
+
+32
+00:04:24,642 --> 00:04:34,050
+O tempo até a dessaturação varia muito: é bem menor em obesos, crianças e pacientes críticos. Abaixo de 90%, a queda se acelera.
+
+33
+00:04:34,200 --> 00:04:47,479
+Mantenha cateter nasal em alto fluxo durante a apneia — é a oxigenação apneica. Em pacientes críticos, a ventilação suave com bolsa-válvula-máscara após a indução também reduz a hipoxemia.
+
+34
+00:04:47,629 --> 00:04:59,360
+No estudo PREOXI, em adultos críticos, a pré-oxigenação com ventilação não invasiva reduziu a hipoxemia durante a intubação em comparação com a máscara de oxigênio.
+
+35
+00:05:01,210 --> 00:05:08,811
+Pré-otimização: a indução e a ventilação com pressão positiva podem precipitar colapso hemodinâmico.
+
+36
+00:05:08,961 --> 00:05:17,079
+Hipotenso? Trate antes: volume quando indicado e vasopressor, como a noradrenalina, pronto ou já em infusão.
+
+37
+00:05:17,229 --> 00:05:24,766
+Reduza a dose do indutor em pacientes em choque e esteja preparado para a hipotensão pós-intubação.
+
+38
+00:05:24,916 --> 00:05:33,808
+Na acidose metabólica grave, minimize o tempo de apneia e ajuste a ventilação para preservar a compensação respiratória.
+
+39
+00:05:35,658 --> 00:05:45,582
+Na sequência rápida, um indutor e um bloqueador neuromuscular são administrados em sequência, sem titulação, logo após a pré-oxigenação.
+
+40
+00:05:45,732 --> 00:05:54,495
+Etomidato e cetamina são os indutores mais usados em pacientes instáveis. Propofol e midazolam causam mais hipotensão.
+
+41
+00:05:54,645 --> 00:06:08,376
+A succinilcolina tem início rápido e curta duração, mas é contraindicada em hipercalemia, queimaduras ou esmagamento após 24 a 72 horas, doenças neuromusculares e história de hipertermia maligna.
+
+42
+00:06:08,526 --> 00:06:18,708
+O rocurônio em 1,2 miligrama por quilo oferece condições de intubação semelhantes, com duração mais longa e reversão possível com sugamadex.
+
+43
+00:06:18,858 --> 00:06:26,718
+As doses são referências para adultos, por quilo de peso: confira sempre o protocolo da sua instituição.
+
+44
+00:06:28,568 --> 00:06:36,169
+Posicionamento: alinhe o meato acústico externo com a fúrcula esternal, com a face paralela ao teto.
+
+45
+00:06:36,319 --> 00:06:44,437
+Essa é a posição olfativa, ou sniffing position, obtida com coxim sob a cabeça e extensão atlanto-occipital.
+
+46
+00:06:44,587 --> 00:06:50,769
+Em obesos, use uma rampa sob ombros e cabeça para atingir o mesmo alinhamento.
+
+47
+00:06:50,919 --> 00:06:57,940
+Na suspeita de lesão cervical, mantenha a estabilização manual em linha, sem hiperextensão.
+
+48
+00:06:59,790 --> 00:07:05,392
+Laringoscopia direta com lâmina curva, tipo Macintosh, passo a passo.
+
+49
+00:07:05,542 --> 00:07:12,821
+Segure o laringoscópio com a mão esquerda e abra a boca com a direita, em movimento de tesoura.
+
+50
+00:07:12,971 --> 00:07:21,024
+Introduza a lâmina pelo lado direito da boca, deslocando a língua para a esquerda, e avance até a valécula.
+
+51
+00:07:21,174 --> 00:07:30,324
+Tracione ao longo do eixo do cabo, para cima e para frente. Não faça movimento de báscula: os dentes não são ponto de apoio.
+
+52
+00:07:30,474 --> 00:07:38,269
+A epiglote se eleva e a glote aparece. Se a visão for ruim, a manipulação laríngea externa pode ajudar.
+
+53
+00:07:38,419 --> 00:07:47,698
+Passe o tubo pelo canto direito da boca, vendo-o atravessar as pregas vocais, até o cuff ficar 1 a 2 centímetros abaixo delas.
+
+54
+00:07:47,848 --> 00:07:54,676
+Insufle o cuff, retire o fio-guia segurando firmemente o tubo e siga para a confirmação.
+
+55
+00:07:56,526 --> 00:08:02,773
+A classificação de Cormack-Lehane descreve o que se vê durante a laringoscopia.
+
+56
+00:08:02,923 --> 00:08:10,589
+Grau 1: glote totalmente visível. Grau 2: visão parcial, em geral apenas a porção posterior da glote.
+
+57
+00:08:10,739 --> 00:08:15,760
+Grau 3: apenas a epiglote. Grau 4: nem a epiglote é visível.
+
+58
+00:08:15,910 --> 00:08:27,898
+Em visões grau 2 ou 3, o bougie, um introdutor flexível com ponta angulada, permite cateterizar a traqueia e guiar o tubo. Sentir os anéis traqueais confirma o trajeto.
+
+59
+00:08:29,748 --> 00:08:37,350
+A videolaringoscopia mostra a glote em uma tela, sem a necessidade de alinhar os eixos da via aérea.
+
+60
+00:08:37,500 --> 00:08:46,650
+Lâminas tipo Macintosh permitem visão direta e indireta. Lâminas hiperanguladas exigem fio-guia moldado e treino específico.
+
+61
+00:08:46,800 --> 00:08:56,595
+Atenção: com lâminas anguladas, uma visão perfeita não garante a passagem do tubo. Uma visão um pouco mais distante costuma facilitar.
+
+62
+00:08:56,745 --> 00:09:07,766
+No estudo DEVICE, com adultos críticos na emergência e na UTI, o videolaringoscópio aumentou o sucesso na primeira tentativa: 85,1 contra 70,8 por cento.
+
+63
+00:09:09,616 --> 00:09:17,024
+Confirmação: a capnografia em forma de onda é o padrão para confirmar a posição traqueal do tubo.
+
+64
+00:09:17,174 --> 00:09:26,776
+Uma onda que persiste por vários ciclos indica tubo na traqueia. Sem onda, considere o tubo no lugar errado até prova em contrário.
+
+65
+00:09:26,926 --> 00:09:38,334
+Complementam a confirmação: ver o tubo passar pelas pregas vocais, expansão torácica simétrica e ausculta — primeiro o epigástrio, depois os campos pulmonares.
+
+66
+00:09:38,484 --> 00:09:47,118
+A saturação cai tardiamente e não serve para confirmar. Na parada cardíaca, a onda pode ser baixa, mas deve existir.
+
+67
+00:09:47,268 --> 00:09:59,321
+Verifique a profundidade, em geral cerca de 21 centímetros na comissura labial em mulheres e 23 em homens, e confirme no raio-X: ponta 3 a 5 centímetros acima da carina.
+
+68
+00:10:01,171 --> 00:10:06,321
+Pós-intubação: o procedimento não termina quando o tubo entra.
+
+69
+00:10:06,471 --> 00:10:13,944
+Fixe o tubo, registre a profundidade e ajuste a pressão do cuff entre 20 e 30 centímetros de água.
+
+70
+00:10:14,094 --> 00:10:25,373
+Inicie ventilação protetora, com volume corrente de 6 a 8 mililitros por quilo de peso predito, PEEP adequada e frequência ajustada à necessidade metabólica.
+
+71
+00:10:25,523 --> 00:10:33,447
+Inicie analgesia e sedação logo, sobretudo após o rocurônio: o paciente paralisado pode estar consciente.
+
+72
+00:10:33,597 --> 00:10:41,392
+Reavalie a pressão arterial, solicite radiografia de tórax e gasometria, e considere sonda orogástrica.
+
+73
+00:10:43,242 --> 00:10:51,489
+E se a intubação falhar? Ter um plano antes de começar é o que separa uma tentativa difícil de uma catástrofe.
+
+74
+00:10:51,639 --> 00:11:02,531
+Plano A: laringoscopia, com no máximo três tentativas, mais uma por um operador mais experiente, mudando algo a cada tentativa e oxigenando entre elas.
+
+75
+00:11:02,681 --> 00:11:12,089
+Plano B: dispositivo supraglótico de segunda geração para restabelecer a oxigenação. Se oxigenar, pare e pense no próximo passo.
+
+76
+00:11:12,239 --> 00:11:21,131
+Plano C: ventilação com máscara facial, idealmente a quatro mãos e com cânula orofaríngea. Considere acordar o paciente.
+
+77
+00:11:21,281 --> 00:11:31,140
+Plano D: se não intuba e não oxigena, declare a situação e realize cricotireoidostomia imediatamente, pela técnica bisturi-bougie-tubo.
+
+78
+00:11:31,290 --> 00:11:40,118
+Este fluxo se baseia nas diretrizes da Difficult Airway Society, de 2015. Treine-o em simulação antes de precisar dele.
+
+79
+00:11:41,968 --> 00:11:46,860
+Complicações: conhecê-las é a melhor forma de preveni-las.
+
+80
+00:11:47,010 --> 00:11:59,902
+A intubação esofágica não reconhecida é fatal e evitável com capnografia. A intubação seletiva, em geral no brônquio principal direito, é detectada pela profundidade e pela ausculta.
+
+81
+00:12:00,052 --> 00:12:06,944
+Hipoxemia, hipotensão, aspiração e trauma de dentes e da via aérea também são frequentes.
+
+82
+00:12:07,094 --> 00:12:18,695
+No estudo internacional INTUBE, quase metade dos pacientes críticos teve um evento adverso maior durante a intubação, principalmente instabilidade cardiovascular.
+
+83
+00:12:20,545 --> 00:12:26,921
+Resumindo: avalie anatomia e fisiologia, prepare com checklist e pré-oxigene bem.
+
+84
+00:12:27,071 --> 00:12:33,769
+Ressuscite antes de intubar, posicione corretamente e confirme sempre com capnografia.
+
+85
+00:12:33,919 --> 00:12:39,263
+E conheça o seu plano A, B, C e D antes de pegar o laringoscópio.
+
+86
+00:12:41,113 --> 00:12:44,963
+As principais referências estão na tela.
+
+87
+00:12:45,113 --> 00:12:51,489
+Bons estudos, e pratique em simulação. A segurança do paciente começa no preparo.
