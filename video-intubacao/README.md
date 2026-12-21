@@ -1,15 +1,19 @@
-# Vídeo explicativo: Intubação Orotraqueal em 1 minuto
+# Vídeo explicativo narrado: Intubação Orotraqueal em 1 minuto
 
-Vídeo educacional (pt-BR, 1920×1080, 30 fps, **60 s**) para médicos e estudantes da área da saúde.
-Resume a sequência rápida de intubação, da pré-oxigenação ao plano para falha.
+Vídeo educacional (pt-BR, 1920×1080, 30 fps, **60 s**) **com animações e narração**, para médicos e
+estudantes da área da saúde. Resume a sequência rápida de intubação, da pré-oxigenação ao plano para falha.
 
-- `intubacao-1min.mp4`: vídeo final, com legendas na própria imagem e sem narração.
-- `intubacao-1min.srt`: as mesmas legendas, com tempos, para tradução ou narração.
-- `index.html`: código-fonte do vídeo de 1 minuto.
+- `intubacao-narrado-1min.mp4`: vídeo final, com narração e legendas sincronizadas.
+- `intubacao-narrado-1min.srt`: legendas com tempos.
+- `narracao.wav`: trilha de narração isolada.
+- `build_narrado.py`: roteiro da narração; gera a voz, ajusta os tempos e escreve `index.html` e `narracao.wav`.
+- `index.html`: código-fonte do vídeo narrado (gerado por `build_narrado.py`).
 - `versao-completa.html`: versão estendida, com cerca de 13 min e 20 capítulos (anatomia, LEMON,
-  SOAP-ME, Cormack-Lehane, videolaringoscopia, pós-intubação, complicações e referências).
-  O vídeo dela não foi renderizado; gere-o com o comando abaixo, se quiser.
+  SOAP-ME, Cormack-Lehane, videolaringoscopia, pós-intubação, complicações e referências), sem narração.
+  O vídeo dela não foi renderizado.
 - `render.js`: renderiza quadro a quadro (Playwright + ffmpeg).
+
+A narração é sintética: voz `pf_dora` do modelo aberto Kokoro, rodando localmente, a 1,12× da velocidade normal.
 
 ## Roteiro (60 s)
 
@@ -25,17 +29,20 @@ Resume a sequência rápida de intubação, da pré-oxigenação ao plano para f
 
 ## Como gerar novamente
 
-Requisitos: Node.js, Playwright com Chromium e ffmpeg.
+Requisitos: Node.js, Playwright com Chromium, ffmpeg e Python com `kokoro-onnx` e `soundfile`.
+Os modelos (`kokoro-v1.0.onnx` e `voices-v1.0.bin`) estão em
+github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0.
 
 ```bash
-node render.js info                          # duração + gera o .srt
-node render.js preview ./frames 120 445      # quadros PNG nos segundos indicados
-node render.js video intubacao-1min.mp4 30 4        # 30 fps, 4 processos
-SRC=versao-completa.html node render.js video versao-completa.mp4   # versão longa
+KOKORO_DIR=/caminho/dos/modelos python build_narrado.py     # voz + tempos + index.html
+AUDIO=narracao.wav node render.js video intubacao-narrado-1min.mp4 30 4
+node render.js info                                         # regenera o .srt
+node render.js preview ./frames 10 35                       # quadros PNG nos segundos indicados
 ```
 
-Para mudar um texto, edite a lista `<ol class="caps">` da cena em `index.html`.
-O tempo de cada legenda vem do atributo `data-dur`; sem ele, é calculado pelo número de caracteres.
+Para mudar uma fala, edite `SCRIPT` em `build_narrado.py`: cada passo tem a legenda e o texto falado.
+O script ajusta a velocidade até 1,15× para caber em 60 s e para com erro se o roteiro ficar longo demais.
+Para outra voz, use `VOICE=pm_alex` (masculina).
 
 > Conteúdo educacional. Doses e condutas devem seguir os protocolos institucionais e o julgamento clínico.
 > Fonte: Inter (SIL Open Font License, ver `fonts/LICENSE-Inter.txt`).

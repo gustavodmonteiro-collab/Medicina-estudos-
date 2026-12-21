@@ -2,7 +2,7 @@
 // Usage:
 //   node render.js info                      -> duration and SRT
 //   node render.js preview <outdir> t1 t2... -> PNG frames at given seconds
-//   node render.js video <out.mp4> [fps] [workers]
+//   node render.js video <out.mp4> [fps] [workers]   (AUDIO=trilha.wav para incluir narração)
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
@@ -48,7 +48,7 @@ async function segment(browser, out, fps, f0, f1) {
 
   if (mode === 'info') {
     console.log('duration', total.toFixed(1), 's');
-    fs.writeFileSync(path.join(__dirname, SRC.replace(/\.html$/, '') === 'index' ? 'intubacao-1min.srt' : 'versao-completa.srt'),
+    fs.writeFileSync(path.join(__dirname, SRC.replace(/\.html$/, '') === 'index' ? 'intubacao-narrado-1min.srt' : 'versao-completa.srt'),
       caps.map((c, i) => `${i + 1}\n${srtTime(c.start)} --> ${srtTime(c.end)}\n${c.text}\n`).join('\n'));
   } else if (mode === 'preview') {
     const [dir, ...times] = args;
@@ -69,7 +69,10 @@ async function segment(browser, out, fps, f0, f1) {
     }));
     fs.writeFileSync(path.join(tmp, 'list.txt'), parts.map(p => `file '${p}'`).join('\n'));
     await new Promise(r => spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'list.txt'),
-      '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-shortest', '-c:v', 'copy', '-c:a', 'aac', '-movflags', '+faststart', out], { stdio: 'inherit' }).on('close', r));
+      ...(process.env.AUDIO
+        ? ['-i', path.resolve(process.env.AUDIO), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,apad', '-ac', '2']
+        : ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo']),
+      '-shortest', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out], { stdio: 'inherit' }).on('close', r));
     fs.rmSync(tmp, { recursive: true });
     console.log('done', out);
   }

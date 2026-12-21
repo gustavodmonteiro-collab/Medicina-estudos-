@@ -1,0 +1,115 @@
+1
+00:00:00,200 --> 00:00:02,183
+Intubação orotraqueal em 1 minuto.
+
+2
+00:00:02,783 --> 00:00:04,845
+Use a sequência rápida de intubação.
+
+3
+00:00:04,995 --> 00:00:07,812
+Antes da indução: preparar, pré-oxigenar, otimizar.
+
+4
+00:00:07,962 --> 00:00:09,982
+Depois: indução, tubo e confirmação.
+
+5
+00:00:10,582 --> 00:00:12,301
+Pré-oxigene por 3 minutos.
+
+6
+00:00:12,451 --> 00:00:14,929
+Obesos e críticos dessaturam mais rápido.
+
+7
+00:00:15,079 --> 00:00:17,075
+Mantenha o cateter nasal na apneia.
+
+8
+00:00:17,225 --> 00:00:19,944
+Nos críticos, a VNI ajuda.
+
+9
+00:00:20,544 --> 00:00:22,700
+Indutor e bloqueador em doses plenas.
+
+10
+00:00:22,850 --> 00:00:25,052
+Etomidato ou cetamina nos instáveis.
+
+11
+00:00:25,202 --> 00:00:27,610
+Succinilcolina: veja as contraindicações.
+
+12
+00:00:27,760 --> 00:00:30,066
+Ou rocurônio, reversível com sugamadex.
+
+13
+00:00:30,666 --> 00:00:32,194
+Na laringoscopia direta:
+
+14
+00:00:32,344 --> 00:00:34,035
+mão esquerda no laringoscópio,
+
+15
+00:00:34,185 --> 00:00:36,067
+entre pela direita até a valécula,
+
+16
+00:00:36,217 --> 00:00:38,162
+tracione para cima e para frente.
+
+17
+00:00:38,312 --> 00:00:40,258
+A epiglote sobe e expõe a glote.
+
+18
+00:00:40,408 --> 00:00:42,253
+Passe o tubo pelas pregas vocais
+
+19
+00:00:42,403 --> 00:00:43,817
+e insufle o cuff (balonete).
+
+20
+00:00:44,417 --> 00:00:46,044
+Confirme com capnografia.
+
+21
+00:00:46,194 --> 00:00:47,522
+Sem onda: tubo errado.
+
+22
+00:00:47,672 --> 00:00:49,363
+Ausculte e observe o tórax.
+
+23
+00:00:49,513 --> 00:00:50,705
+Depois, raio-X.
+
+24
+00:00:51,305 --> 00:00:51,987
+Se falhar:
+
+25
+00:00:52,137 --> 00:00:53,715
+A: até três tentativas.
+
+26
+00:00:53,865 --> 00:00:54,994
+B: supraglótico.
+
+27
+00:00:55,144 --> 00:00:56,357
+C: máscara facial.
+
+28
+00:00:56,507 --> 00:00:57,993
+D: cricotireoidostomia.
+
+29
+00:00:58,143 --> 00:00:59,602
+Treine em simulação!

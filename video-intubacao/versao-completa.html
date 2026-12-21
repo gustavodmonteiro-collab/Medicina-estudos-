@@ -726,7 +726,7 @@ const ANIM={
    const tg=el.querySelector('.tongue');tg.setAttribute('transform',`translate(${10*pb},${30*pb}) scale(${1-0.05*pb},${1-0.12*pb})`);
    const lf=el.querySelector('.lift');const pl=ease((lt-S[3]-0.3*K)/(0.8*K));lf.style.opacity=pl*(1-ease((lt-S[5])/0.8));
    lf.setAttribute('transform',`translate(${-8*Math.sin(clamp(lt-S[3])*Math.PI*2)*pl},${-12*Math.sin(clamp(lt-S[3])*Math.PI*2)*pl})`);
-   const nr=el.querySelector('.norock .nr');const pn=ease((lt-S[3]-2.5*K)/0.6);nr.style.opacity=pn*(1-ease((lt-S[4])/0.6));
+   const nr=el.querySelector('.norock .nr');const pn=ease((lt-S[3]-(window.NR??2.5*K))/0.5);nr.style.opacity=pn*(1-ease((lt-S[4])/0.6));
    const pe=easeIO((lt-S[4]-0.3*K)/(1.6*K));
    el.querySelector('.epi').setAttribute('transform',`rotate(${-24*pe} 352 460)`);
    const gl=el.querySelector('.glowG');gl.style.opacity=pe*(0.55+0.45*Math.sin(lt*5));
