@@ -35,7 +35,7 @@ SRC=versao-completa.html node render.js video versao-completa.mp4   # versão lo
 ```
 
 Para mudar um texto, edite a lista `<ol class="caps">` da cena em `index.html`.
-O tempo de cada legenda é calculado pelo número de caracteres.
+O tempo de cada legenda vem do atributo `data-dur`; sem ele, é calculado pelo número de caracteres.
 
 > Conteúdo educacional. Doses e condutas devem seguir os protocolos institucionais e o julgamento clínico.
 > Fonte: Inter (SIL Open Font License, ver `fonts/LICENSE-Inter.txt`).
