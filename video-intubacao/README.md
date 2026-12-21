@@ -27,6 +27,22 @@ A narração é sintética: voz `pf_dora` do modelo aberto Kokoro, rodando local
 | 43–51 s | Confirmação por capnografia (traqueal × esofágico) |
 | 51–60 s | Plano para falha A-B-C-D (DAS 2015) |
 
+## Narração com voz própria
+
+O roteiro para gravar está em [`roteiro-narracao.md`](roteiro-narracao.md): 29 falas em 7 cenas,
+gravadas em um arquivo por cena (`cena1` … `cena7`), com 2 s de pausa entre as falas.
+Com os arquivos em `gravacao/`:
+
+```bash
+GRAVACAO_DIR=gravacao python build_narrado.py      # separa as falas e ajusta os tempos
+AUDIO=narracao.wav node render.js video intubacao-narrado-1min.mp4 30 4
+node render.js info                                # atualiza o .srt
+```
+
+O script confere se cada cena tem o número certo de falas e diz qual regravar se não tiver.
+Se a leitura passar de 1 minuto, acelera até 10% sem mudar o tom (`MAX_TEMPO` muda o limite).
+`python build_narrado.py --roteiro` regenera o roteiro a partir das falas definidas no script.
+
 ## Como gerar novamente
 
 Requisitos: Node.js, Playwright com Chromium, ffmpeg e Python com `kokoro-onnx` e `soundfile`.
