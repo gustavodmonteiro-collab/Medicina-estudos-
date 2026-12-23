@@ -150,12 +150,12 @@ function pgHome(){
     return `<a class="room${xs.length||x.id==='abs'?'':' off'}" href="#/materia/${x.id}" style="--acc:${x.c}${x.id==='abs'?';grid-column:1/-1;min-height:0':''}">${hj?`<span class="due">${hj} hoje</span>`:''}<span class="ic" aria-hidden="true">${ROOMIC[x.id]||'📘'}</span><span><h2>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</h2><span class="s">${esc(ROOMSUB[x.id]||'')}</span></span>${xs.length?`<span><span class="bar"><i style="width:${pc}%"></i></span><span class="pct">${pc}% fixado · ${t.n} cards e questões</span></span>`:(x.id==='abs'?`<span class="pct">${P.CASOS.length} casos sim/não para treinar</span>`:'<span class="pct">Ainda sem conteúdo</span>')}</a>`}).join('');
   const stk=streak();
   return {title:'Início',html:`<div class="home">
-   <div class="topstats"><h1>Plataforma S4<small>Medicina UFC Sobral · 4º semestre</small></h1><div class="pills"><span class="pill" title="Dias seguidos estudando">🔥 ${stk} ${stk===1?'dia':'dias'}</span><span class="pill" title="Cards e questões fixados">🎯 ${fpct}%</span><span class="pill" title="Aulas estudadas">📚 ${done}/${LESSONS.length}</span></div></div>
-   ${fraseHtml()}
+   <div class="topstats"><h1>Hoje</h1><div class="pills"><span class="pill" title="Dias seguidos estudando">🔥 ${stk} ${stk===1?'dia':'dias'}</span><span class="pill" title="Cards e questões fixados">🎯 ${fpct}%</span><span class="pill" title="Aulas estudadas">📚 ${done}/${LESSONS.length}</span></div></div>
    <section class="today"><div class="ring" style="--p:${fpct};--c:var(--sm)" role="img" aria-label="${fpct}% dos cards e questões fixados"><b>${fpct}%</b></div><div><h2>Revisão de hoje</h2><p class="lead">${lead}</p><p class="note">Errou, volta hoje mesmo; acertou, volta em 1, 3, 7, 15 e 30 dias. Fixado = acertou 3 vezes seguidas.</p><div class="links">${go}${cont}</div></div></section>
    <div class="rooms">${rooms}</div>
    <div class="gos"><a class="go" href="#/osce" data-g="osce"><span class="die" aria-hidden="true">🩺</span><span><b>Treinar OSCE</b><span>Estações com caso, cronômetro e checklist, roteiro de anamnese e casos sim/não</span></span></a>
    <a class="go" href="#/jogo/roleta"><span class="die" aria-hidden="true">🎲</span><span><b>Roleta</b><span>Um jogo sorteado (revisão, ligações ou verdadeiro ou falso) de uma matéria sorteada</span></span></a></div>
+   ${fraseHtml()}
   <section class="sec ckin"><h2 style="color:var(--pk)">Check-in de hoje</h2>${ckHtml(false)}</section>
   <section class="sec"><h2>Mapa do semestre</h2><p class="note">Toque num quadradinho para marcar a aula como estudada; toque de novo para revisada.</p>${mapHtml()}</section>
   <div class="cards">
@@ -495,7 +495,9 @@ function pgDicas(){const T=D.DICAS;
 }
 function pgMais(){
   const n=Object.keys(S).length;
-  return {title:'Mais',html:`<div class="page"><section class="sec"><p class="crumb"><a href="#/">Início</a> › Mais</p><h1>Backup e ajustes</h1>
+  const hub=[['#/materia/fc','💊','Farmacoclínica','var(--fc)'],['#/materia/afp','🔬','AFP','var(--afp)'],['#/materia/sm','🩺','Semiologia','var(--sm)'],['#/materia/dp','🧠','Psicopatologia','var(--dp)'],['#/materia/abs','🏥','ABS4','var(--cy)'],['#/casos','🕵️','Casos sim/não','var(--cy)'],['#/checkin','💬','Check-in','var(--pk)'],['#/treino','🖼️','Treino de slides','var(--pk)'],['#/sons','🔊','Sons','var(--pu)'],['#/erros','❌','Meus erros','var(--fc)'],['#/calendario','📅','Calendário','var(--dp)'],['#/dicas','💡','Dicas do S4','var(--or)']];
+  return {title:'Mais',html:`<div class="page"><section class="sec"><p class="crumb"><a href="#/">Início</a> › Mais</p><h1>Mais</h1><div class="hub">${hub.map(([h,i,t,c])=>`<a class="hubi" href="${h}" style="--acc:${c}"><span class="ic" aria-hidden="true">${i}</span><b>${t}</b></a>`).join('')}</div></section>
+  <section class="sec"><h2>Backup e ajustes</h2>
   <p class="note">${esc(syncMsg)} Você tem ${n} registros salvos (aulas, questões, provas, simulados).</p>
   <div class="cards"><div class="card" style="--c:var(--sm)"><h3>Exportar backup</h3><p class="note">Baixa um arquivo .json com todo o seu progresso. Guarde no Drive ou mande para você mesmo.</p><div class="links"><button class="btn" data-act="export">Baixar backup</button><button class="cbtn" style="--c:var(--sm)" data-act="copy">Copiar como texto</button></div></div>
   <div class="card" style="--c:var(--afp)"><h3>Importar backup</h3><p class="note">Escolha o arquivo ou cole o texto do backup.</p><input type="file" accept=".json,application/json" data-act="file" aria-label="Arquivo de backup"><textarea data-act="paste" placeholder="…ou cole aqui o texto do backup" style="margin-top:8px;min-height:70px"></textarea>
@@ -522,8 +524,8 @@ function pg404(){return {title:'Não encontrado',html:`<section class="sec"><h1>
 /* ---------- rotas ---------- */
 const MODF={};
 const NAV=[['#/','Início','var(--ink)'],['#/materia/fc','Farmaco','var(--fc)'],['#/materia/afp','AFP','var(--afp)'],['#/materia/sm','Semio','var(--sm)'],['#/materia/dp','Psicopato','var(--dp)'],['#/materia/abs','ABS4','var(--cy)'],['#/revisao','Revisão','var(--or)'],['#/checkin','Check-in','var(--pk)'],['#/simulado','Simulado','var(--cy)'],['#/treino','Treino','var(--pk)'],['#/sons','Sons','var(--pu)'],['#/calendario','Calendário','var(--dp)'],['#/dicas','Dicas','var(--or)'],['#/mais','Mais','var(--mute)']];
-const TABS=[['#/','Início','home'],['#/revisao','Revisão','rev'],['#/simulado','Simulado','sim'],['#/sons','Sons','son'],['#/mais','Mais','mais']];
-const ICO={"home": "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", "rev": "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7", "sim": "M9 3h6M12 3v3M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 13V9", "son": "M3 12h3l3-7 4 14 3-9 2 2h3", "mais": "M5 12h.01M12 12h.01M19 12h.01"};
+const TABS=[['#/','Início','home'],['#/revisao','Revisão','rev'],['#/osce','OSCE','osce'],['#/simulado','Simulado','sim'],['#/mais','Mais','mais']];
+const ICO={"home": "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", "rev": "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7", "sim": "M9 3h6M12 3v3M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 13V9", "son": "M3 12h3l3-7 4 14 3-9 2 2h3", "mais": "M5 12h.01M12 12h.01M19 12h.01", "osce": "M6 3v6a4 4 0 0 0 8 0V3M10 13v3a5 5 0 0 0 10 0v-2M20 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"};
 function tabHtml(cur){const due=loaded?dueList().length:0;return TABS.map(([h,t,i])=>{const on=h==='#/'?cur==='#/':cur.startsWith(h);return `<a href="${h}" ${on?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg>${t}${h==='#/revisao'&&due?`<span class="badge">${due}</span>`:''}</a>`}).join('')}
 function navHtml(cur){const due=loaded?dueList().length:0;return NAV.map(([h,t,c])=>{const on=h==='#/'?cur==='#/':cur.startsWith(h);return `<a href="${h}" style="--t:${c}" ${on?'aria-current="page"':''}>${t}${h==='#/revisao'&&due?` <span class="badge" aria-label="${due} pendentes">${due}</span>`:''}</a>`}).join('')}
 function resolve(){
@@ -563,6 +565,7 @@ function route(keepScroll){
   document.getElementById('nav').innerHTML='<div class="wrap">'+navHtml(h)+'</div>';
   const tb=document.getElementById('tabbar');if(tb)tb.innerHTML=tabHtml(h);
   document.title=(pg.title?pg.title+' · ':'')+'Plataforma S4';
+  document.querySelectorAll('#app .crumb').forEach(c=>{const as=c.querySelectorAll('a');const a=as[as.length-1];if(a)c.innerHTML=`<a class="back" href="${a.getAttribute('href')}">‹ ${esc(a.textContent)}</a>`});
   if(pg.after)pg.after();
   if(pg.last)try{localStorage.setItem(LAST,JSON.stringify({h,t:pg.last}))}catch(e){}
   if(changed&&!keepScroll){window.scrollTo(0,0);const h1=app.querySelector('h1');if(h1&&!first&&!h.startsWith('#/busca')){h1.setAttribute('tabindex','-1');h1.focus({preventScroll:true})}
@@ -644,6 +647,7 @@ window.addEventListener('offline',()=>{document.getElementById('net').textConten
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
 if(!navigator.onLine)document.getElementById('net').textContent='offline';
 /* busca: mantém o campo com o termo da rota */
+{const sb=document.getElementById('sbtn'),hd=document.querySelector('.hd');if(sb)sb.addEventListener('click',()=>{const o=hd.classList.toggle('s-open');sb.setAttribute('aria-expanded',o);if(o)document.getElementById('q').focus()});if(location.hash.startsWith('#/busca')){hd.classList.add('s-open');sb.setAttribute('aria-expanded','true')}}
 window.addEventListener('hashchange',()=>{const q=document.getElementById('q');if(q&&!location.hash.startsWith('#/busca')&&document.activeElement!==q)q.value=''});
 {const m=location.hash.match(/^#\/busca\/(.*)/);if(m)try{document.getElementById('q').value=decodeURIComponent(m[1])}catch(e){}}
 
