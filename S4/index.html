@@ -6,7 +6,7 @@
 <title>Plataforma S4</title>
 <meta name="description" content="Plataforma de estudos do S4 de Medicina (UFC Sobral): aulas com resumo e questões, revisão espaçada, simulados, calendário de provas e simulador de sons de semiologia.">
 <meta name="claude:search" content="Plataforma de estudos do 4º semestre de Medicina: aulas de Farmacoclínica, Anatomofisiopatologia, Semiologia e Psicopatologia com resumos e questões, revisão espaçada, simulados, calendário de provas, simulador de percussão e ausculta. Visual claro em cartões, no estilo de jogo, com pinturas clássicas de domínio público: cada sala tem a sua obra e o início mostra uma obra por dia, com título, autor e ano.">
-<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1712" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,21 +15,22 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="S4">
-<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<div id="fx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="net"></i></div>
+<div id="fx" aria-hidden="true"></div>
 <a class="skip" href="#app">Pular para o conteúdo</a>
 <header class="site">
-  <div class="hd"><a class="logo" href="#/"><i></i><span>S4<small>Medicina UFC Sobral · 4º semestre</small></span></a><span id="net" class="net" role="status"></span><button class="sbtn" id="sbtn" type="button" aria-label="Buscar" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+  <div class="hd"><a class="logo" href="#/"><i></i><span>S4<small>Medicina UFC Sobral · 4º semestre</small></span></a>
+    <nav class="nav" id="nav" aria-label="Principal"></nav>
+    <span id="net" class="net" role="status"></span><button class="sbtn" id="sbtn" type="button" aria-label="Buscar" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><a class="avatar" href="#/checkin" aria-label="Seu check-in de hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></a>
     <form id="search" role="search"><input id="q" name="q" type="search" placeholder="Buscar aula, doença, fármaco…" aria-label="Buscar na plataforma" autocomplete="off"></form></div>
-  <nav class="nav" id="nav" aria-label="Principal"></nav>
 </header>
 <main id="app" class="band" tabindex="-1"><div class="wrap"><p class="empty">Carregando…</p></div></main>
 <nav class="tabbar" id="tabbar" aria-label="Atalhos"></nav>
-<footer class="band"><div class="wrap">Plataforma S4 · UFC Sobral. Conteúdo para estudo, a partir de material de turmas anteriores: confira sempre com a aula. <a href="#/mais">Backup e sobre</a></div></footer>
+<footer class="band"><div class="wrap"><p class="motto">Scientia et Humanitas</p><p>Sobral, Ceará — MMXXIV</p><p class="note">Plataforma S4 · UFC Sobral. Conteúdo para estudo, a partir de material de turmas anteriores: confira sempre com a aula. <a href="#/mais">Backup e sobre</a></p></div></footer>
 <noscript><p style="padding:20px">Ative o JavaScript para usar a plataforma.</p></noscript>
 <script src="js/data.js" defer></script><script src="js/obras.js" defer></script><script src="js/pratica.js" defer></script>
 <script src="sons.js" defer></script>

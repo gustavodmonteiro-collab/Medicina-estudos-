@@ -1,8 +1,8 @@
 /* Service worker da Plataforma S4: funciona offline depois da primeira visita. */
-const V='s4-v22';
+const V='s4-v23';
 const SHELL=['./','index.html','css/app.css','js/data.js','js/pratica.js','js/obras.js','js/anima.js','js/app.js','sons.js',
 'conteudo/aulas.json','conteudo/treinos.json','manifest.webmanifest',
-'fonts/figtree-latin.woff2','fonts/bricolage-latin.woff2','icons/icon.svg','icons/icon-192.png'];
+'fonts/cinzel-latin.woff2','fonts/cormorant-latin.woff2','fonts/cormorant-italic-latin.woff2','icons/icon.svg','icons/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
