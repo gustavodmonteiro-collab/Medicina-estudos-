@@ -112,7 +112,7 @@ const MAT=[
  {id:'dp',name:'Psicopatologia',c:'var(--dp)',sub:'DP4, 2ª parte, com o Prof. Rafael Nobre. As 10 aulas foram resumidas a partir do “Resumo aulas psicopato” (Drive da Gisele, 2025).',
   fontes:[['Resumo aulas psicopato (2025)','Base das 10 aulas: afetividade, sensopercepção, pensamento, volição, linguagem, memória, síndromes, personalidade, delirium e demências, atenção e consciência'],['Psicopatologia: compilado, provas UNINTA, direcionamento da prova prática e OSCE (2025)','Para treinar']],
   falta:'Psicologia Médica (1ª parte da DP4) não tem fonte nas pastas.'},
- {id:'abs',name:'ABS4',c:'var(--cy)',sub:'Assistência Básica à Saúde.',fontes:[],falta:'Nenhuma das pastas tem material de ABS4.'}
+ {id:'abs',name:'ABS4',c:'var(--abs)',sub:'Assistência Básica à Saúde.',fontes:[],falta:'Nenhuma das pastas tem material de ABS4.'}
 ];
 MOD.forEach(m=>{
   m.ls=m.ls.map((l,i)=>({id:m.id+'-'+String(i+1).padStart(2,'0'),n:i+1,a:l[0],t:l[1],p:l[2],m:l[3]}));

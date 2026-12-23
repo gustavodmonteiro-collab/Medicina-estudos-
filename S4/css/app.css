@@ -114,7 +114,7 @@ form.add{display:grid;gap:8px;margin-top:12px}
 .today{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
 .today h2{font-size:24px}
 .today .lead{margin:4px 0 10px}
-.ring{--p:0;width:108px;height:108px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(closest-side,var(--panel) 76%,transparent 78%),conic-gradient(var(--c) calc(var(--p)*1%),var(--chip) 0)}
+.ring{--p:0;width:108px;height:108px;border-radius:50%;flex:none;display:grid;place-items:center;--pr:var(--p);background:radial-gradient(closest-side,var(--panel) 76%,transparent 78%),conic-gradient(var(--c) calc(var(--pr)*1%),var(--chip) 0)}
 .ring b{font:800 28px/1 var(--f-d);color:var(--c)}
 .go{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:var(--r);padding:16px 18px;text-align:left;color:#fff;text-decoration:none;background:linear-gradient(110deg,var(--sm),var(--afp) 40%,var(--dp) 70%,var(--fc));box-shadow:var(--shadow)}
 .go b{display:block;font:800 20px var(--f-d)}
@@ -357,7 +357,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
   .snd-row{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:420px){.rooms{gap:10px}.room{padding:16px 12px 14px;min-height:160px}.room h2{font-size:19px}.lig{gap:8px}.node{font-size:13.5px;padding:9px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html:not(.anim-force) *,html:not(.anim-force) *::before,html:not(.anim-force) *::after{animation:none!important;transition:none!important}}
 @media print{header.site,.tabbar,.btn,.cbtn,.chk,footer{display:none!important}body{background:#fff;color:#000}.sec,.panel,.card,.cont{box-shadow:none;border-color:#ccc}}
 
 @media all{.cells{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}.cell{height:44px}}
@@ -377,6 +377,163 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .oci:has(input:checked){border-color:var(--acc,var(--sm));background:color-mix(in srgb,var(--acc,var(--sm)) 8%,var(--panel))}
 .qopts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
 .qopts .f{height:auto;min-height:44px;padding:8px 14px;text-align:left;line-height:1.3}
+
+/* ---------- Obras: cores das salas tiradas da obra de cada sala ----------
+   Farmacoclínica: vermelho do manto (David) · AFP: azul do céu (Michelangelo) · Semiologia: verde do pincel (Böcklin)
+   Psicopatologia: azul-escuro do lenço (Courbet) · ABS4: âmbar da lanterna (Gérôme). Contraste ≥ 4,5 nos dois modos. */
+:root{--fc:#9d3f25;--afp:#3b689b;--sm:#2f744f;--dp:#49508d;--abs:#9c6011}
+@media (prefers-color-scheme:dark){:root{--fc:#e47758;--afp:#6598d2;--sm:#51c888;--dp:#8b92d0;--abs:#f49a25}}
+.logo i{background:var(--logo-img,linear-gradient(135deg,var(--sm),var(--afp) 45%,var(--dp) 70%,var(--fc))) center/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.obra{--oa:var(--ol)}
+@media (prefers-color-scheme:dark){.obra{--oa:var(--od)}}
+.obra img{display:block;width:100%;object-fit:cover;background:#2a2622}
+.obra.hero{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--oa);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.obra.hero img{aspect-ratio:16/7;max-height:360px}
+.obody{padding:14px 18px 16px;display:grid;gap:4px}
+.olab{margin:0;font-size:13px;font-weight:800;color:var(--oa)}
+.olab a{color:inherit}
+.otit{font-size:clamp(20px,2.6vw,26px)}
+.omet{margin:0;font-size:14px;color:var(--mute)}
+.omed{margin:4px 0 0;font-size:14.5px;line-height:1.45}
+.opin{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.obody .links{margin-top:8px}
+.obody .links button[aria-pressed=true].cbtn{background:var(--oa);color:#fff;border-color:var(--oa)}
+@media (prefers-color-scheme:dark){.obody .links button[aria-pressed=true].cbtn{color:#14161c}}
+.ogal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:12px}
+.obra.card-o{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--oa);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.obra.card-o img{aspect-ratio:4/3}
+.obra.card-o .obody{flex:1;align-content:start}
+.obra.card-o .links{margin-top:auto;padding-top:8px}
+/* faixa da obra no topo de cada cartão de sala */
+.room .art{display:block;margin:-18px -16px 4px;height:84px;background-size:cover;position:relative;border-bottom:4px solid var(--acc)}
+.room::before{display:none}
+.room .art em{position:absolute;right:8px;bottom:6px;max-width:calc(100% - 16px);font:600 11.5px/1.25 var(--f-b);font-style:normal;color:#fff;background:rgba(14,12,10,.72);padding:3px 7px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room .due{z-index:1}
+@media(max-width:420px){.room .art{margin:-16px -12px 4px;height:70px}}
+/* faixa da obra no alto de cada sala */
+.obra.sala{margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);border-bottom:5px solid var(--oa);background:var(--panel)}
+.obra.sala img{aspect-ratio:16/5;min-height:140px;max-height:240px}
+.obra.sala figcaption{padding:10px 14px 12px;display:grid;gap:2px;font-size:14px}
+.obra.sala figcaption b{font:800 17px/1.2 var(--f-d)}
+.obra.sala figcaption span{color:var(--mute)}
+.obra.sala figcaption .omed{color:var(--ink)}
+.obra.sala figcaption a{color:var(--oa);font-weight:700;font-size:13.5px;justify-self:start;min-height:32px;display:inline-flex;align-items:center}
+@media (prefers-color-scheme:dark){.obra .btn{color:#14161c}}
+
+/* ---------- Animações (js/anima.js). O visual continua o mesmo: fundo claro, cartões e a obra de cada sala;
+   aqui só entra movimento. Desligam com "reduzir movimento" do aparelho ou em Mais → Animações. ---------- */
+@property --pr{syntax:'<number>';inherits:false;initial-value:0}
+@property --tp{syntax:'<number>';inherits:true;initial-value:1}
+:root{--ez:cubic-bezier(.2,.7,.2,1)}
+.no-anim *,.no-anim *::before,.no-anim *::after{animation:none!important;transition:none!important}
+.no-anim .ocv,.no-anim .ocard,.no-anim .otoque{display:none!important}
+.no-anim .ostage img{opacity:1!important;transform:none!important}
+
+/* obra do dia: palco das partículas */
+.ostage{position:relative;overflow:hidden;background:color-mix(in srgb,var(--oa) 7%,var(--panel));touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.ostage img,.ocv{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.03);transition:transform .5s var(--ez),opacity .8s ease}
+.ostage img{transition:transform .5s var(--ez),opacity .9s ease}
+.ocv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.ostage.fx-run img{opacity:0;transition:opacity .25s ease}
+.ostage.fx-run .ocv{opacity:1;transition:none}
+.ostage.fx-done .ocv{opacity:0}
+.ostage.fx-rip .ocv{opacity:1;transition:none}
+/* selo do autor, como carimbo */
+.selo{position:absolute;top:12px;left:12px;z-index:2;display:grid;justify-items:center;line-height:1;padding:7px 10px 6px;border-radius:9px;background:var(--oa);color:#fff;
+  font:800 12.5px var(--f-d);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-4deg);outline:1.5px solid var(--oa);outline-offset:2px;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+.selo i{font:700 10.5px var(--f-b);font-style:normal;letter-spacing:.12em;opacity:.85;margin-top:3px}
+@media (prefers-color-scheme:dark){.selo{color:#14161c}}
+/* cartão do título no meio da troca */
+.ocard{position:absolute;left:50%;top:50%;z-index:2;display:grid;gap:2px;text-align:center;max-width:min(86%,460px);padding:12px 18px;border-radius:16px;
+  background:color-mix(in srgb,var(--panel) 86%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);box-shadow:var(--shadow);
+  opacity:0;transform:translate(-50%,-40%) scale(.96);transition:opacity .45s ease,transform .6s var(--ez);pointer-events:none}
+.ocard.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media(max-width:600px){.ocard{left:calc(50% - 30px)}}
+.ocard b{font:800 clamp(17px,2.4vw,24px)/1.15 var(--f-d);color:var(--oa)}
+.ocard span{font-size:13px;color:var(--mute);font-weight:600}
+/* botões redondos: o de próxima obra tem um anel que respira */
+.orb{position:absolute;z-index:3;display:grid;place-items:center;border-radius:50%;border:0;background:var(--panel);color:var(--oa);box-shadow:0 8px 22px -10px rgba(0,0,0,.55);padding:0}
+.orb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.orb.next{right:14px;bottom:14px;width:54px;height:54px}
+.orb.prev{right:78px;bottom:19px;width:44px;height:44px;opacity:.92}
+.orb.prev svg{width:20px;height:20px}
+.orb.next::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--oa);opacity:.55;animation:respira 2.8s ease-in-out infinite;pointer-events:none}
+.orb.next::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--oa);opacity:0;animation:onda 2.8s ease-out infinite;pointer-events:none}
+@keyframes respira{0%,100%{transform:scale(.94);opacity:.35}50%{transform:scale(1.04);opacity:.75}}
+@keyframes onda{0%{transform:scale(.95);opacity:.45}70%,100%{transform:scale(1.45);opacity:0}}
+.otoque{position:absolute;left:12px;bottom:12px;z-index:2;margin:0;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none}
+.hero.fx-new .otoque{animation:dica 4.6s both;animation-delay:calc(2300ms - var(--oel,0ms))}
+@keyframes dica{0%{opacity:0;transform:translateY(6px)}12%,80%{opacity:1;transform:none}100%{opacity:0}}
+@media(max-width:420px){.selo{top:9px;left:9px;font-size:11px;padding:6px 8px 5px}.orb.next{right:10px;bottom:10px;width:48px;height:48px}.orb.prev{right:66px;bottom:12px}.ocard{padding:8px 12px;top:42%;max-width:64%}.ocard b{font-size:15px}.ocard span{font-size:11.5px}.ocard.on{transform:translate(-50%,-50%)}}
+/* nome da obra entra palavra por palavra, e o selo bate como carimbo */
+.hero.fx-new .otit span{display:inline-block;animation:palavra .7s var(--ez) both;animation-delay:calc(var(--i)*70ms + 700ms - var(--oel,0ms))}
+.hero.fx-new .omet,.hero.fx-new .omed,.hero.fx-new .olab{animation:sobe .6s var(--ez) both;animation-delay:calc(1150ms - var(--oel,0ms))}
+.hero.fx-new .olab{animation-delay:calc(500ms - var(--oel,0ms))}
+.hero.fx-new .selo{animation:carimbo .55s var(--ez) both;animation-delay:calc(1650ms - var(--oel,0ms))}
+@keyframes palavra{from{opacity:0;transform:translateY(.55em);filter:blur(5px)}}
+@keyframes sobe{from{opacity:0;transform:translateY(8px)}}
+@keyframes carimbo{0%{opacity:0;transform:rotate(-16deg) scale(1.9)}55%{opacity:1;transform:rotate(-2deg) scale(.92)}100%{opacity:1;transform:rotate(-4deg) scale(1)}}
+
+/* entrada das telas: devagar, em cascata; se o app redesenhar no meio, continua de onde estava (--el) */
+#app.pg-in .wrap>*:not(.home):not(.page):not(.cols),#app.pg-in .home>*:not(.rooms),#app.pg-in .page>*,#app.pg-in .cols>*,#app.pg-in .rooms>.room,#app.pg-in .ogal>*{animation:entra .6s var(--ez) both;animation-delay:calc(var(--dl,0ms) - var(--el,0ms))}
+#app.pg-in .home>*:nth-child(2),#app.pg-in .page>*:nth-child(2),#app.pg-in .cols>*:nth-child(2),#app.pg-in .ogal>*:nth-child(2){--dl:70ms}
+#app.pg-in .home>*:nth-child(3),#app.pg-in .page>*:nth-child(3),#app.pg-in .ogal>*:nth-child(3){--dl:140ms}
+#app.pg-in .home>*:nth-child(4),#app.pg-in .ogal>*:nth-child(4){--dl:210ms}
+#app.pg-in .home>*:nth-child(n+5),#app.pg-in .ogal>*:nth-child(n+5){--dl:280ms}
+#app.pg-in .rooms>.room:nth-child(1){--dl:240ms}#app.pg-in .rooms>.room:nth-child(2){--dl:300ms}#app.pg-in .rooms>.room:nth-child(3){--dl:360ms}
+#app.pg-in .rooms>.room:nth-child(4){--dl:420ms}#app.pg-in .rooms>.room:nth-child(5){--dl:480ms}
+#app.pg-in .room .art{animation:faixa .9s var(--ez) both;animation-delay:calc(var(--dl,0ms) + 160ms - var(--el,0ms))}
+#app.pg-in .ring{animation:anel 1.2s var(--ez) both;animation-delay:calc(260ms - var(--el,0ms))}
+#app.pg-in .obra.sala img{animation:aproxima 2s var(--ez) both;animation-delay:calc(0ms - var(--el,0ms))}
+#app.pg-in .bar i{animation:enche .9s var(--ez) both;animation-delay:calc(300ms - var(--el,0ms))}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+@keyframes faixa{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes anel{from{--pr:0}}
+@keyframes aproxima{from{transform:scale(1.12);filter:saturate(.5) brightness(1.08)}}
+@keyframes enche{from{width:0}}
+
+/* cortina da troca de sala, na cor da obra da sala */
+.cortina{--oa:var(--ol);position:fixed;inset:0;z-index:70;pointer-events:none;display:grid;place-items:center;background:var(--oa);color:#fff;animation:cortina 1.05s cubic-bezier(.7,0,.2,1) both}
+@media (prefers-color-scheme:dark){.cortina{--oa:var(--od);color:#14161c}}
+.cortina::before{content:"";position:absolute;inset:0;background:var(--bgi) var(--bgp)/cover no-repeat;opacity:.2;mix-blend-mode:luminosity}
+.cin{position:relative;text-align:center;padding:0 24px;max-width:720px;animation:cin 1.05s both}
+.cin h2{font:800 clamp(30px,6.2vw,62px)/1.04 var(--f-d);margin:6px 0 8px}
+.csala{margin:0;font:800 12.5px var(--f-b);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.caut{margin:0;font-size:15px;font-weight:600;opacity:.9}
+@keyframes cortina{0%{clip-path:inset(100% 0 0 0)}27%,66%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}
+@keyframes cin{0%,10%{opacity:0;transform:translateY(34px)}34%,64%{opacity:1;transform:none}90%,100%{opacity:0;transform:translateY(-26px)}}
+
+/* toque nos botões e cartões */
+.btn,.cbtn,.f,.orb,.node,.chk button,.vfb button,.game,.go,.room,.mod,.cell{transition:transform .16s var(--ez),box-shadow .25s ease,border-color .2s ease,background-color .2s ease,filter .2s ease}
+.btn:active,.cbtn:active,.f:active,.orb:active,.node:active,.chk button:active,.vfb button:active{transform:scale(.95)}
+.room:active,.game:active,.go:active{transform:scale(.985)}
+@media(hover:hover){.room:hover,.game:hover,.go:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(27,29,36,.05),0 18px 32px -16px rgba(27,29,36,.35)}
+  .orb:hover{transform:scale(1.06)}}
+
+/* retorno de acerto e erro: rápido, sem atrasar o treino */
+.qz.fx-ok{animation:acerto .6s ease-out}
+.qz.fx-bad{animation:shake .35s}
+.fx-in{animation:aparece .28s ease-out both}
+.fx-next{animation:proxima .26s ease-out both}
+.bar.fx-ok{animation:barok .7s ease-out}.bar.fx-bad{animation:barbad .7s ease-out}
+.node.fx-ok,.fx-pop{animation:pulo .38s var(--ez)}
+.sim-timer.fx-start{animation:pulo .4s var(--ez)}
+.result{animation:aparece .45s var(--ez) both}
+@keyframes acerto{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 45%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+@keyframes aparece{from{opacity:0;transform:translateY(-5px)}}
+@keyframes proxima{from{opacity:0;transform:translateX(16px)}}
+@keyframes barok{0%{box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 40%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes barbad{0%{box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 40%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes pulo{50%{transform:scale(1.07)}}
+
+/* cronômetros com anel do tempo que resta */
+.sim-timer.ring-t{display:inline-flex;align-items:center;gap:9px;--tc:var(--dp);transition:--tp .5s linear,color .3s}
+.sim-timer.ring-t::before{content:"";width:26px;height:26px;border-radius:50%;flex:none;background:conic-gradient(var(--tc) calc(var(--tp)*360deg),var(--chip) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px))}
+.sim-timer.ring-t.low{--tc:var(--bad)}
+.sim-timer.ring-t.low::before{animation:batida 1s ease-in-out infinite}
+@keyframes batida{50%{transform:scale(1.14)}}
+
 @media all{.gos{grid-template-columns:1fr}}
 
 /* formato de app em uma coluna, como a Arena M3 */

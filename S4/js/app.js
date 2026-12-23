@@ -95,6 +95,26 @@ const examForm=()=>`<form class="add" data-form="exam"><input name="n" placehold
 /* ---------- salas (matérias) ---------- */
 const ROOMIC={fc:'💊',afp:'🔬',sm:'🩺',dp:'🧠',abs:'🏥'};
 const ROOMSUB={fc:'Profa. Lissiana · 4 provas, a última de antibióticos',afp:'Veruska e Marcondes · teórica + slide teste',sm:'Prof. Geison · quiz, CBCR, slide teste e OSCE',dp:'Anied, Rafael e Trícia · teórica + teste de slides',abs:'Prof. Timbó · provas sem aviso e casos em equipe'};
+
+/* ---------- obras de arte: uma por sala e uma por dia no início ---------- */
+const OBK='s4-obra-v1';let OBOFF=0;
+const obraPin=()=>{try{const v=localStorage.getItem(OBK)||'';return OBRABY[v]?v:''}catch(e){return ''}};
+function obraHoje(){const p=obraPin(),n=OBRAS.length,base=p?OBRAS.indexOf(OBRABY[p]):dayIdx();return OBRAS[(((base+OBOFF)%n)+n)%n]}
+const obraVars=o=>`--ol:${o.l};--od:${o.d}`;
+const obraImg=(o,cls)=>`<img class="${cls||''}" src="${o.img}" alt="${esc(o.t)}, de ${esc(o.a)}" style="object-position:${o.pos}" decoding="async">`;
+const obraMeta=o=>`${esc(o.a)} · ${esc(o.y)} · ${esc(o.loc)}`;
+function obraSalaDe(id){return Object.keys(SALA_OBRA).find(k=>SALA_OBRA[k]===id)}
+const obraCurto=a=>/Michelangelo/.test(a)?'Michelangelo':String(a).split(' ').pop();
+const obraAno=y=>(String(y).match(/\d{4}/)||[''])[0];
+const obraPalavras=t=>esc(t).split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ');
+function obraHero(){const o=obraHoje(),p=obraPin(),fix=p===o.id;
+  const lab=fix?'Obra fixada no início':OBOFF?'Olhando outra obra':'Obra do dia';
+  return `<section class="obra hero" style="${obraVars(o)}" aria-label="${lab}"><div class="ostage" data-ob="${o.id}">${obraImg(o)}<span class="selo" aria-hidden="true"><b>${esc(obraCurto(o.a))}</b><i>${esc(obraAno(o.y))}</i></span><div class="ocard" aria-hidden="true"><b>${esc(o.t)}</b><span>${esc(o.a)}</span></div><button class="orb prev" data-act="ob-prev" aria-label="Obra anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="orb next" data-act="ob-next" aria-label="Próxima obra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="otoque" aria-hidden="true">Toque na pintura</p></div><div class="obody"><p class="olab">${lab}</p><h2 class="otit">${obraPalavras(o.t)}</h2><p class="omet">${obraMeta(o)}</p>${o.med?`<p class="omed">${esc(o.med)}</p>`:''}
+   <div class="links"><button class="cbtn" style="--c:var(--oa)" data-act="ob-next">Próxima obra</button><button class="btn" style="--acc:var(--oa)" data-act="ob-fix" aria-pressed="${fix}">${fix?'Soltar (voltar a girar)':'Fixar esta'}</button><a class="cbtn" style="--c:var(--oa)" href="#/obras">Ver as ${OBRAS.length} obras</a></div></div></section>`}
+function pgObras(){const p=obraPin();
+  return {title:'Obras',html:`<section class="sec"><p class="crumb"><a href="#/">Início</a> › Obras</p><h1>As obras da plataforma</h1><p class="note">Cada sala tem a sua obra, como gancho de memória da matéria. No início, a obra muda todo dia; fixe a que você preferir. Todas são de domínio público, com imagem do Wikimedia Commons.</p>
+   <div class="ogal">${OBRAS.map(o=>{const sl=obraSalaDe(o.id),x=sl&&MATBY[sl];return `<article class="obra card-o" style="${obraVars(o)}">${obraImg(o)}<div class="obody">${x?`<p class="olab">Sala: <a href="#/materia/${x.id}">${esc(x.name)}</a></p>`:''}<h2 class="otit">${esc(o.t)}</h2><p class="omet">${obraMeta(o)}</p>${o.med?`<p class="omed">${esc(o.med)}</p>`:''}<p class="opin">${esc(o.pin)} · cor de destaque: ${esc(o.cor)}</p>
+    <div class="links"><button class="cbtn" style="--c:var(--oa)" data-act="ob-pin" data-ob="${o.id}" aria-pressed="${p===o.id}">${p===o.id?'Fixada no início ✓':'Fixar no início'}</button></div></div></article>`}).join('')}</div></section>`}}
 function streak(){const ds=new Set(Object.values(S).map(v=>v&&v.at).filter(Boolean));let n=0,d=today();if(!ds.has(d))d=addDays(d,-1);while(ds.has(d)){n++;d=addDays(d,-1)}return n}
 const best=k=>get('best-'+k).v;
 /* ---------- frase do dia e check-in ---------- */
@@ -147,10 +167,11 @@ function pgHome(){
   const go=tot?`<a class="btn" href="#/revisao">Começar revisão (${tot})</a>`:`<a class="btn" href="#/materia/sm">Estudar Semiologia</a>`;
   const cont=last&&last.h?`<a class="cbtn" style="--c:var(--sm)" href="${esc(last.h)}">Continuar: ${esc(last.t)}</a>`:'';
   const rooms=MAT.map(x=>{const xs=matItems(x.id),t=stats(xs),nw=Math.min(newList().filter(c=>c.a===x.id).length,newMax()),hj=t.due+nw,pc=t.n?Math.round(t.fix/t.n*100):0;
-    return `<a class="room${xs.length||x.id==='abs'?'':' off'}" href="#/materia/${x.id}" style="--acc:${x.c}${x.id==='abs'?';grid-column:1/-1;min-height:0':''}">${hj?`<span class="due">${hj} hoje</span>`:''}<span class="ic" aria-hidden="true">${ROOMIC[x.id]||'📘'}</span><span><h2>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</h2><span class="s">${esc(ROOMSUB[x.id]||'')}</span></span>${xs.length?`<span><span class="bar"><i style="width:${pc}%"></i></span><span class="pct">${pc}% fixado · ${t.n} cards e questões</span></span>`:(x.id==='abs'?`<span class="pct">${P.CASOS.length} casos sim/não para treinar</span>`:'<span class="pct">Ainda sem conteúdo</span>')}</a>`}).join('');
+    return `<a class="room${xs.length||x.id==='abs'?'':' off'}" href="#/materia/${x.id}" style="--acc:${x.c}${x.id==='abs'?';grid-column:1/-1;min-height:0':''}">${(o=>o?`<span class="art" aria-hidden="true" style="background-image:url(${o.img});background-position:${o.pos}"><em>${esc(o.t)} · ${esc(o.a)}</em></span>`:'')(OBRABY[SALA_OBRA[x.id]])}${hj?`<span class="due">${hj} hoje</span>`:''}<span class="ic" aria-hidden="true">${ROOMIC[x.id]||'📘'}</span><span><h2>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</h2><span class="s">${esc(ROOMSUB[x.id]||'')}</span></span>${xs.length?`<span><span class="bar"><i style="width:${pc}%"></i></span><span class="pct">${pc}% fixado · ${t.n} cards e questões</span></span>`:(x.id==='abs'?`<span class="pct">${P.CASOS.length} casos sim/não para treinar</span>`:'<span class="pct">Ainda sem conteúdo</span>')}</a>`}).join('');
   const stk=streak();
   return {title:'Início',html:`<div class="home">
    <div class="topstats"><h1>Hoje</h1><div class="pills"><span class="pill" title="Dias seguidos estudando">🔥 ${stk} ${stk===1?'dia':'dias'}</span><span class="pill" title="Cards e questões fixados">🎯 ${fpct}%</span><span class="pill" title="Aulas estudadas">📚 ${done}/${LESSONS.length}</span></div></div>
+   ${obraHero()}
    <section class="today"><div class="ring" style="--p:${fpct};--c:var(--sm)" role="img" aria-label="${fpct}% dos cards e questões fixados"><b>${fpct}%</b></div><div><h2>Revisão de hoje</h2><p class="lead">${lead}</p><p class="note">Errou, volta hoje mesmo; acertou, volta em 1, 3, 7, 15 e 30 dias. Fixado = acertou 3 vezes seguidas.</p><div class="links">${go}${cont}</div></div></section>
    <div class="rooms">${rooms}</div>
    <div class="gos"><a class="go" href="#/osce" data-g="osce"><span class="die" aria-hidden="true">🩺</span><span><b>Treinar OSCE</b><span>Estações com caso, cronômetro e checklist, roteiro de anamnese e casos sim/não</span></span></a>
@@ -175,7 +196,7 @@ const row=(l,showMod)=>`<li style="--c:${C[l.a]}"><span class="n">${l.a==='sm'?'
 function pgMateria(x){
   const ls=byMat(x.id),done=ls.filter(l=>lvl(l.id)>0).length,com=ls.filter(l=>CONT[l.id]).length;
   const F=D.FORMATOS[x.id]||{treinos:[],outros:[]},fcN=FC.filter(c=>c.a===x.id).length,qN=QS.filter(q=>q.a===x.id&&q.mod!=='treino').length;
-  let h=`<div class="cols"><section class="sec" style="--c:${x.c};--acc:${x.c}"><p class="crumb"><a href="#/">Início</a> › Salas › ${esc(x.name)}</p><div class="rhead" style="--acc:${x.c}"><span class="ic" aria-hidden="true">${ROOMIC[x.id]||'📘'}</span><div><h1 style="color:${x.c};margin:0">${esc(x.name)}</h1><p class="note" style="margin:2px 0 0">${esc(ROOMSUB[x.id]||'')}</p></div></div><p class="note">${esc(x.sub)}</p>`;
+  let h=`<div class="cols"><section class="sec" style="--c:${x.c};--acc:${x.c}"><p class="crumb"><a href="#/">Início</a> › Salas › ${esc(x.name)}</p>${(o=>o?`<figure class="obra sala" style="${obraVars(o)}">${obraImg(o)}<figcaption><b>${esc(o.t)}</b><span>${obraMeta(o)}</span>${o.med?`<span class="omed">${esc(o.med)}</span>`:''}<a href="#/obras">Sobre as obras</a></figcaption></figure>`:'')(OBRABY[SALA_OBRA[x.id]])}<div class="rhead" style="--acc:${x.c}"><span class="ic" aria-hidden="true">${ROOMIC[x.id]||'📘'}</span><div><h1 style="color:${x.c};margin:0">${esc(x.name)}</h1><p class="note" style="margin:2px 0 0">${esc(ROOMSUB[x.id]||'')}</p></div></div><p class="note">${esc(x.sub)}</p>`;
   if(ls.length){
     const t=stats(matItems(x.id)),nw=Math.min(newList().filter(c=>c.a===x.id).length,newMax()),pc=t.n?Math.round(t.fix/t.n*100):0;
     h+=`<div class="bar" role="img" aria-label="${pc}% fixado"><i style="width:${pc}%"></i></div><p class="note">${pc}% fixado (${t.fix} de ${t.n} cards e questões) · ${done} de ${ls.length} aulas estudadas · ${com} com resumo</p>
@@ -326,12 +347,12 @@ function pgJogo(tipo,mat){
 function ligTap(side,key){const g=GAME,r=g.rounds[g.ri];g.shake=null;
   if(side==='L'){g.sel=key;return rerender()}
   if(!g.sel){toast('Toque primeiro num termo, à esquerda.');return}
-  if(g.sel===key){g.done.add(key);g.sel=null;if(r.every(c=>g.done.has(c.key))){g.ri++;if(g.ri>=g.rounds.length){g.end=true;gameSave()}}}
+  if(g.sel===key){g.done.add(key);g.sel=null;fx('[data-lg="L:'+cssq(key)+'"]','fx-ok');fx('[data-lg="R:'+cssq(key)+'"]','fx-ok');if(r.every(c=>g.done.has(c.key))){g.ri++;fx('.lig','fx-next');if(g.ri>=g.rounds.length){g.end=true;gameSave()}}}
   else{g.miss.add(g.sel);g.shake=g.sel}
   rerender();
 }
-function vfAnswer(v){const g=GAME,it=g.items[g.i];if(g.ans!=null)return;g.ans=v;const ok=v===it.v;g.res.push(ok);if(!ok)grade(it.c.key,false);rerender()}
-function vfNext(){const g=GAME;g.ans=null;g.i++;if(g.i>=g.items.length){g.end=true;gameSave()}rerender()}
+function vfAnswer(v){const g=GAME,it=g.items[g.i];if(g.ans!=null)return;g.ans=v;const ok=v===it.v;fx('.fb','fx-in');fx('.progress i:nth-child('+(g.res.length+1)+')','fx-pop');g.res.push(ok);if(!ok)grade(it.c.key,false);rerender()}
+function vfNext(){const g=GAME;g.ans=null;fx('.vfcard','fx-next');g.i++;if(g.i>=g.items.length){g.end=true;gameSave()}rerender()}
 /* ---------- prática: OSCE, anamnese e casos sim/não ---------- */
 const P=window.S4PRAT||{OSCE:[],ANAM:{itens:[],casos:[]},CASOS:[]};
 let OS=null,OST=0,CS=null;
@@ -343,7 +364,7 @@ function pgOsceList(){
   <p class="lead">Como funciona: leia o caso, aperte <b>Começar</b> e faça a estação em voz alta ou num colega, sem olhar o roteiro. Ao terminar, marque o que você fez de verdade: a nota é a porcentagem do checklist.</p>${AVISO}
   <h2>Anamnese</h2><div class="games"><a class="game" style="--acc:var(--or)" href="#/osce/anamnese"><span class="ic" aria-hidden="true">📋</span><span><b>Anamnese completa</b><span>Paciente sorteado, 10 minutos, ${P.ANAM.itens.length} partes do roteiro para conferir</span></span><span class="best">${get('osce-anamnese').v!=null?'última '+get('osce-anamnese').v+'%':'novo'}</span></a></div>`;
   for(const m of ['M1','M2'])h+=`<h2>Estações do ${m}</h2><div class="games">${P.OSCE.filter(s=>s.mod===m).map(card).join('')}</div>`;
-  h+=`<h2>Outros treinos práticos</h2><div class="games"><a class="game" style="--acc:var(--cy)" href="#/casos"><span class="ic" aria-hidden="true">🕵️</span><span><b>Casos sim/não (ABS)</b><span>Perguntas de sim ou não até o diagnóstico</span></span><span class="best">${P.CASOS.length} casos</span></a></div>`;
+  h+=`<h2>Outros treinos práticos</h2><div class="games"><a class="game" style="--acc:var(--abs)" href="#/casos"><span class="ic" aria-hidden="true">🕵️</span><span><b>Casos sim/não (ABS)</b><span>Perguntas de sim ou não até o diagnóstico</span></span><span class="best">${P.CASOS.length} casos</span></a></div>`;
   return {title:'OSCE',html:h+'</section>'};
 }
 function osceGet(id){if(id==='anamnese')return {id,t:'Anamnese completa',min:10,caso:'',itens:P.ANAM.itens,anam:true};return P.OSCE.find(s=>s.id===id)}
@@ -352,7 +373,7 @@ function pgOsce(id){
   const s=osceGet(id);if(!s)return pg404();
   if(!OS||OS.id!==id)OS={id,fase:'caso',ticks:new Set(),t0:0,t1:0,caso:s.anam?P.ANAM.casos[Math.floor(Math.random()*P.ANAM.casos.length)]:s.caso,ver:false};
   const caso=OS.caso,acc=s.anam?'var(--or)':'var(--sm)';
-  let h=`<section class="sec" style="--acc:${acc};--c:${acc};max-width:820px;margin:0 auto"><p class="crumb"><a href="#/">Início</a> › <a href="#/osce">OSCE</a> › ${esc(s.t)}</p><div class="sim-top"><h1 style="margin:0">${s.anam?'📋':'🩺'} ${esc(s.t)}</h1>${OS.fase==='caso'||OS.fase==='fazendo'?`<span class="sim-timer" id="os-timer" aria-live="off">${s.min}:00</span>`:''}</div>
+  let h=`<section class="sec" style="--acc:${acc};--c:${acc};max-width:820px;margin:0 auto"><p class="crumb"><a href="#/">Início</a> › <a href="#/osce">OSCE</a> › ${esc(s.t)}</p><div class="sim-top"><h1 style="margin:0">${s.anam?'📋':'🩺'} ${esc(s.t)}</h1>${OS.fase==='caso'||OS.fase==='fazendo'?`<span class="sim-timer ring-t" id="os-timer" aria-live="off" style="--tp:1">${s.min}:00</span>`:''}</div>
   <div class="vfcard" style="--acc:${acc}"><span class="note" style="margin:0">${s.anam?'Paciente':'Caso'} · ${s.min} minutos</span><span class="stmt">${esc(caso)}</span>${s.anam?'<span class="note" style="margin:0">Faça a anamnese completa, em voz alta com um colega ou escrevendo abaixo.</span>':''}</div>`;
   if(OS.fase==='caso'){
     h+=`<div class="links"><button class="btn" data-os="go">Começar (${s.min} min)</button><button class="cbtn" style="--c:var(--mute)" data-os="ver">${OS.ver?'Esconder':'Estudar'} o roteiro</button>${s.anam?'<button class="cbtn" style="--c:var(--mute)" data-os="outro">Outro paciente</button>':''}</div>
@@ -370,9 +391,9 @@ function pgOsce(id){
   h+=AVISO+'</section>';
   return {title:s.t,html:h,last:'OSCE · '+s.t,after:()=>{clearInterval(OST);if(OS&&OS.fase==='fazendo'){OST=setInterval(osTick,500);osTick()}}};
 }
-function osTick(){const el=document.getElementById('os-timer');if(!el||!OS||OS.fase!=='fazendo')return clearInterval(OST);const s=osceGet(OS.id),l=s.min*60-Math.floor((Date.now()-OS.t0)/1000),v=Math.abs(l);el.textContent=(l<0?'−':'')+Math.floor(v/60)+':'+pad(v%60);el.classList.toggle('low',l<60)}
+function osTick(){const el=document.getElementById('os-timer');if(!el||!OS||OS.fase!=='fazendo')return clearInterval(OST);const s=osceGet(OS.id),l=s.min*60-Math.floor((Date.now()-OS.t0)/1000),v=Math.abs(l);el.textContent=(l<0?'−':'')+Math.floor(v/60)+':'+pad(v%60);el.classList.toggle('low',l<60);el.classList.add('ring-t');el.style.setProperty('--tp',Math.max(0,l/(s.min*60)).toFixed(4))}
 function osAct(a){const s=osceGet(OS.id);
-  if(a==='go'){OS.fase='fazendo';OS.t0=Date.now();OS.ver=false}
+  if(a==='go'){OS.fase='fazendo';OS.t0=Date.now();OS.ver=false;fx('#os-timer','fx-start')}
   else if(a==='ver')OS.ver=!OS.ver;
   else if(a==='outro'){OS=null;return route()}
   else if(a==='fim'){OS.fase='conferir';OS.t1=Date.now();clearInterval(OST)}
@@ -381,20 +402,20 @@ function osAct(a){const s=osceGet(OS.id);
   rerender();
 }
 function pgCasos(id){
-  if(!id){let h=`<section class="sec" style="--acc:var(--cy);--c:var(--cy)"><p class="crumb"><a href="#/">Início</a> › <a href="#/materia/abs">ABS4</a> › Casos</p><h1>🕵️ Casos sim/não</h1>
+  if(!id){let h=`<section class="sec" style="--acc:var(--abs);--c:var(--abs)"><p class="crumb"><a href="#/">Início</a> › <a href="#/materia/abs">ABS4</a> › Casos</p><h1>🕵️ Casos sim/não</h1>
     <p class="lead">No formato do Prof. Timbó: cada pergunta só tem resposta sim ou não (com um detalhe). Chegue ao diagnóstico gastando o mínimo de perguntas. Dica do Cícero: cada pergunta deve eliminar metade das hipóteses.</p>
-    <p class="note">Casos escritos pela plataforma para treino, com base na clínica da atenção básica; não são casos do professor.</p><div class="games">${P.CASOS.map(c=>{const v=get('caso-'+c.id);return `<a class="game" style="--acc:var(--cy)" href="#/casos/${c.id}"><span class="ic" aria-hidden="true">🕵️</span><span><b>${esc(c.t)}</b><span>${esc(c.abre)}</span></span><span class="best">${v.ok?'acertou com '+v.v+(v.v===1?' pergunta':' perguntas'):v.at?'tentou':'novo'}</span></a>`}).join('')}</div></section>`;
+    <p class="note">Casos escritos pela plataforma para treino, com base na clínica da atenção básica; não são casos do professor.</p><div class="games">${P.CASOS.map(c=>{const v=get('caso-'+c.id);return `<a class="game" style="--acc:var(--abs)" href="#/casos/${c.id}"><span class="ic" aria-hidden="true">🕵️</span><span><b>${esc(c.t)}</b><span>${esc(c.abre)}</span></span><span class="best">${v.ok?'acertou com '+v.v+(v.v===1?' pergunta':' perguntas'):v.at?'tentou':'novo'}</span></a>`}).join('')}</div></section>`;
     return {title:'Casos sim/não',html:h}}
   const c=P.CASOS.find(x=>x.id===id);if(!c)return pg404();
   if(!CS||CS.id!==id)CS={id,asked:[],dx:false,pick:null,ord:shuffle(c.ops.map((o,i)=>i))};
   const v=get('caso-'+id);
-  let h=`<section class="sec" style="--acc:var(--cy);--c:var(--cy);max-width:820px;margin:0 auto"><p class="crumb"><a href="#/">Início</a> › <a href="#/casos">Casos</a> › ${esc(c.t)}</p><div class="sim-top"><h1 style="margin:0">🕵️ ${esc(c.t)}</h1><span class="pill">${CS.asked.length} ${CS.asked.length===1?'pergunta':'perguntas'}</span></div>
-  <div class="vfcard" style="--acc:var(--cy)"><span class="note" style="margin:0">Caso${v.ok?' · seu recorde: '+v.v+' perguntas':''}</span><span class="stmt">${esc(c.abre)}</span></div>`;
+  let h=`<section class="sec" style="--acc:var(--abs);--c:var(--abs);max-width:820px;margin:0 auto"><p class="crumb"><a href="#/">Início</a> › <a href="#/casos">Casos</a> › ${esc(c.t)}</p><div class="sim-top"><h1 style="margin:0">🕵️ ${esc(c.t)}</h1><span class="pill">${CS.asked.length} ${CS.asked.length===1?'pergunta':'perguntas'}</span></div>
+  <div class="vfcard" style="--acc:var(--abs)"><span class="note" style="margin:0">Caso${v.ok?' · seu recorde: '+v.v+' perguntas':''}</span><span class="stmt">${esc(c.abre)}</span></div>`;
   if(CS.asked.length)h+=`<ol class="osl">${CS.asked.map(i=>`<li><b>${esc(c.pergs[i][0])}</b><small>${esc(c.pergs[i][1])}</small></li>`).join('')}</ol>`;
   if(CS.pick==null&&!CS.dx){const rest=c.pergs.map((_,i)=>i).filter(i=>!CS.asked.includes(i));
     h+=`${rest.length?`<h2>Perguntar</h2><div class="qopts">${rest.map(i=>`<button class="f" data-cq="${i}">${esc(c.pergs[i][0])}</button>`).join('')}</div>`:''}<div class="links"><button class="btn" data-cq="dx">Já sei o diagnóstico</button></div>`}
   else if(CS.pick==null){h+=`<h2>Qual é o diagnóstico?</h2><div class="qopts">${CS.ord.map(i=>`<button class="f" data-cp="${i}">${esc(c.ops[i])}</button>`).join('')}</div><div class="links"><button class="cbtn" style="--c:var(--mute)" data-cq="voltar">Voltar a perguntar</button></div>`}
-  else{const ok=CS.pick===c.ok;h+=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Acertou':'Errou'}: ${esc(c.ops[c.ok])}</b>, com ${CS.asked.length} ${CS.asked.length===1?'pergunta':'perguntas'}.<br>${esc(c.exp)}</div><div class="links"><button class="btn" data-cq="again">Tentar de novo</button><a class="cbtn" style="--c:var(--cy)" href="#/casos">Outros casos</a></div>`}
+  else{const ok=CS.pick===c.ok;h+=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Acertou':'Errou'}: ${esc(c.ops[c.ok])}</b>, com ${CS.asked.length} ${CS.asked.length===1?'pergunta':'perguntas'}.<br>${esc(c.exp)}</div><div class="links"><button class="btn" data-cq="again">Tentar de novo</button><a class="cbtn" style="--c:var(--abs)" href="#/casos">Outros casos</a></div>`}
   return {title:c.t,html:h+'</section>',last:'Caso · '+c.t};
 }
 function csAct(d){const c=P.CASOS.find(x=>x.id===CS.id);
@@ -423,8 +444,8 @@ function simFmt(mat,i){const x=MATBY[mat],F=i<0?{t:'Simulado de '+x.name,n:10,mi
   if(simBegin(pool,F.n,F.t+(i<0?'':' · '+x.name),(F.min||0)*60,F.perq,F.pen)){location.hash==='#/simulado'?route():location.hash='#/simulado'}}
 function simEnd(){if(!SIM||SIM.end)return;SIM.end=Date.now();clearInterval(SIMT);const ok=SIM.res.filter(Boolean).length;put('sim-'+SIM.t0,{label:SIM.label,n:SIM.qs.length,ok,resp:SIM.res.length,secs:Math.round((SIM.end-SIM.t0)/1000),date:today()});route()}
 function simTick(){if(!SIM||SIM.end)return clearInterval(SIMT);const el=document.getElementById('sim-timer');if(!el)return;
-  if(SIM.perq){if(SIM.show)return;const l=SIM.perq-Math.floor((Date.now()-SIM.qt0)/1000);if(l<=0){toast('Tempo da questão esgotado: conta como erro.');grade(SIM.qs[SIM.i].key,false);SIM.res[SIM.i]=false;SIM.i++;SIM.qt0=Date.now();if(SIM.i>=SIM.qs.length)simEnd();else rerender();return}el.textContent='⏲ '+l+' s';el.classList.toggle('low',l<=10);return}const left=SIM.lim?SIM.lim-Math.floor((Date.now()-SIM.t0)/1000):Math.floor((Date.now()-SIM.t0)/1000);
-  if(SIM.lim&&left<=0){toast('Tempo esgotado!');return simEnd()}const v=Math.abs(left);el.textContent=(SIM.lim?'⏱ ':'')+Math.floor(v/60)+':'+pad(v%60);el.classList.toggle('low',!!SIM.lim&&left<60)}
+  if(SIM.perq){if(SIM.show)return;const l=SIM.perq-Math.floor((Date.now()-SIM.qt0)/1000);if(l<=0){toast('Tempo da questão esgotado: conta como erro.');grade(SIM.qs[SIM.i].key,false);SIM.res[SIM.i]=false;SIM.i++;SIM.qt0=Date.now();if(SIM.i>=SIM.qs.length)simEnd();else rerender();return}el.textContent='⏲ '+l+' s';el.classList.toggle('low',l<=10);el.classList.add('ring-t');el.style.setProperty('--tp',Math.max(0,l/SIM.perq).toFixed(4));return}const left=SIM.lim?SIM.lim-Math.floor((Date.now()-SIM.t0)/1000):Math.floor((Date.now()-SIM.t0)/1000);
+  if(SIM.lim&&left<=0){toast('Tempo esgotado!');return simEnd()}const v=Math.abs(left);el.textContent=(SIM.lim?'⏱ ':'')+Math.floor(v/60)+':'+pad(v%60);el.classList.toggle('low',!!SIM.lim&&left<60);if(SIM.lim){el.classList.add('ring-t');el.style.setProperty('--tp',Math.max(0,left/SIM.lim).toFixed(4))}}
 function pgSimulado(){
   let h=`<section class="sec"><p class="crumb"><a href="#/">Início</a> › Simulado</p><h1>Simulado</h1>`;
   if(SIM&&!SIM.end){const x=SIM.qs[SIM.i];
@@ -502,6 +523,7 @@ function pgMais(){
   <div class="cards"><div class="card" style="--c:var(--sm)"><h3>Exportar backup</h3><p class="note">Baixa um arquivo .json com todo o seu progresso. Guarde no Drive ou mande para você mesmo.</p><div class="links"><button class="btn" data-act="export">Baixar backup</button><button class="cbtn" style="--c:var(--sm)" data-act="copy">Copiar como texto</button></div></div>
   <div class="card" style="--c:var(--afp)"><h3>Importar backup</h3><p class="note">Escolha o arquivo ou cole o texto do backup.</p><input type="file" accept=".json,application/json" data-act="file" aria-label="Arquivo de backup"><textarea data-act="paste" placeholder="…ou cole aqui o texto do backup" style="margin-top:8px;min-height:70px"></textarea>
    <div class="links"><button class="btn" data-act="merge">Juntar com o atual</button><button class="cbtn" style="--c:var(--fc)" data-act="replace">${RESETARM==='replace'?'Clique de novo: substituir tudo':'Substituir tudo'}</button></div></div>
+  <div class="card" style="--c:var(--dp)"><h3>Animações</h3><p class="note">${window.S4FX?({on:'Ligadas: a obra do início se forma em partículas, a troca de sala tem cortina e os acertos e erros dão retorno.',off:'Desligadas por você: tudo aparece parado, sem movimento.',sys:'Desligadas porque o aparelho pede menos movimento (Acessibilidade → Movimento → Reduzir movimento).'})[S4FX.state()]:'Indisponíveis neste navegador.'}</p>${window.S4FX?`<button class="btn" data-act="anim" aria-pressed="${!S4FX.off()}">${S4FX.off()?'Ligar animações':'Desligar animações'}</button>`:''}</div>
   <div class="card" style="--c:var(--pu)"><h3>Instalar no celular</h3><p class="note">No Android/Chrome: menu ⋮ → "Instalar app". No iPhone (Safari): Compartilhar → "Adicionar à Tela de Início". Depois funciona offline.</p>${installEvt?'<button class="btn" data-act="install">Instalar agora</button>':''}</div></div></section>
   <section class="sec"><h2 style="color:var(--dp)">Avaliações práticas e materiais</h2><div class="grid3">${D.PRATICAS.map(([t,ls,u])=>`<div><h3>${esc(t)}</h3><ul>${ls.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${u?`<p>${ext(u,'Abrir no Notion')}</p>`:''}</div>`).join('')}</div></section>
   <section class="sec cl"><h2 style="color:var(--or)">Para o hospital</h2><div>${D.CHECK.map((c,i)=>`<label><input type="checkbox" data-ck="chk-${i}" ${get('chk-'+i).on?'checked':''}> ${esc(c)}</label>`).join('')}</div><p class="note" style="margin:10px 0 0">HRN, Santa Casa e Hospital do Coração. Leve o roteiro de anamnese impresso (Manual de Semiotécnica, p. 6–15).</p><button class="f" data-act="unck">Desmarcar tudo</button></section>
@@ -523,7 +545,7 @@ function pg404(){return {title:'Não encontrado',html:`<section class="sec"><h1>
 
 /* ---------- rotas ---------- */
 const MODF={};
-const NAV=[['#/','Início','var(--ink)'],['#/materia/fc','Farmaco','var(--fc)'],['#/materia/afp','AFP','var(--afp)'],['#/materia/sm','Semio','var(--sm)'],['#/materia/dp','Psicopato','var(--dp)'],['#/materia/abs','ABS4','var(--cy)'],['#/revisao','Revisão','var(--or)'],['#/checkin','Check-in','var(--pk)'],['#/simulado','Simulado','var(--cy)'],['#/treino','Treino','var(--pk)'],['#/sons','Sons','var(--pu)'],['#/calendario','Calendário','var(--dp)'],['#/dicas','Dicas','var(--or)'],['#/mais','Mais','var(--mute)']];
+const NAV=[['#/','Início','var(--ink)'],['#/materia/fc','Farmaco','var(--fc)'],['#/materia/afp','AFP','var(--afp)'],['#/materia/sm','Semio','var(--sm)'],['#/materia/dp','Psicopato','var(--dp)'],['#/materia/abs','ABS4','var(--abs)'],['#/revisao','Revisão','var(--or)'],['#/checkin','Check-in','var(--pk)'],['#/simulado','Simulado','var(--cy)'],['#/treino','Treino','var(--pk)'],['#/sons','Sons','var(--pu)'],['#/calendario','Calendário','var(--dp)'],['#/dicas','Dicas','var(--or)'],['#/mais','Mais','var(--mute)']];
 const TABS=[['#/','Início','home'],['#/revisao','Revisão','rev'],['#/osce','OSCE','osce'],['#/simulado','Simulado','sim'],['#/mais','Mais','mais']];
 const ICO={"home": "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", "rev": "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7", "sim": "M9 3h6M12 3v3M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 13V9", "son": "M3 12h3l3-7 4 14 3-9 2 2h3", "mais": "M5 12h.01M12 12h.01M19 12h.01", "osce": "M6 3v6a4 4 0 0 0 8 0V3M10 13v3a5 5 0 0 0 10 0v-2M20 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"};
 function tabHtml(cur){const due=loaded?dueList().length:0;return TABS.map(([h,t,i])=>{const on=h==='#/'?cur==='#/':cur.startsWith(h);return `<a href="${h}" ${on?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg>${t}${h==='#/revisao'&&due?`<span class="badge">${due}</span>`:''}</a>`}).join('')}
@@ -545,6 +567,7 @@ function resolve(){
     case 'calendario':return pgCalendario(p[1]);
     case 'busca':return pgBusca(p.slice(1).join('/'));
     case 'mais':return pgMais();
+    case 'obras':return pgObras();
     case 'dicas':return pgDicas();
     case 'checkin':return pgCheckin();
     case 'jogo':return pgJogo(p[1],p[2]);
@@ -555,24 +578,30 @@ function resolve(){
   }
   return pg404();
 }
+function setLogo(){try{const o=obraHoje();document.documentElement.style.setProperty('--logo-img',`url("${new URL(o.img,location.href).href}")`)}catch(e){}}
 let curHash=null;
 function route(keepScroll){
   const h=location.hash||'#/',first=curHash===null,changed=h!==curHash;curHash=h;
   if(changed&&window.SONS&&!h.startsWith('#/sons'))SONS.stop();
   const y=window.scrollY,ae=document.activeElement,aeSel=ae&&ae.id?'#'+ae.id:null;
   let pg;try{pg=resolve()}catch(e){console.error(e);pg={title:'Erro',html:`<section class="sec"><h1>Algo deu errado</h1><p class="note">${esc(e.message)}</p><a class="btn" href="#/">Voltar ao início</a></section>`}}
+  if(window.S4FX)try{S4FX.before(h,changed,first)}catch(e){}
   app.innerHTML='<div class="wrap">'+pg.html+'</div>';
   document.getElementById('nav').innerHTML='<div class="wrap">'+navHtml(h)+'</div>';
   const tb=document.getElementById('tabbar');if(tb)tb.innerHTML=tabHtml(h);
+  setLogo();
   document.title=(pg.title?pg.title+' · ':'')+'Plataforma S4';
   document.querySelectorAll('#app .crumb').forEach(c=>{const as=c.querySelectorAll('a');const a=as[as.length-1];if(a)c.innerHTML=`<a class="back" href="${a.getAttribute('href')}">‹ ${esc(a.textContent)}</a>`});
   if(pg.after)pg.after();
+  if(window.S4FX)try{S4FX.after(h,changed,first)}catch(e){console.error(e)}
   if(pg.last)try{localStorage.setItem(LAST,JSON.stringify({h,t:pg.last}))}catch(e){}
   if(changed&&!keepScroll){window.scrollTo(0,0);const h1=app.querySelector('h1');if(h1&&!first&&!h.startsWith('#/busca')){h1.setAttribute('tabindex','-1');h1.focus({preventScroll:true})}
     const cur=document.querySelector('.nav a[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'})}
   else{window.scrollTo(0,y);if(aeSel){const el=document.querySelector(aeSel);if(el)el.focus({preventScroll:true})}}
 }
 const rerender=()=>route(true);
+const fx=(sel,cls)=>{if(window.S4FX)S4FX.mark(sel,cls)};
+const cssq=v=>window.CSS&&CSS.escape?CSS.escape(v):String(v).replace(/["\\]/g,'\\$&');
 
 /* ---------- eventos ---------- */
 document.addEventListener('click',e=>{
@@ -585,21 +614,21 @@ document.addEventListener('click',e=>{
   else if(ds.game==='again'){if(GAME){GAME=gameNew(GAME.tipo,GAME.mat);rerender()}}
   else if(ds.fmt){const [m,i]=ds.fmt.split(':');simFmt(m,+i)}
   else if(ds.cin){const c=Object.assign({},ckToday(),{[ds.cin]:+ds.cv});CK[today()]=c;ckSave();rerender()}
-  else if(ds.rev){if(ds.rev==='start')revStart(ds.f||undefined,ds.id||undefined);else if(!REV)return;else if(ds.rev==='show'){REV.show=true;rerender()}else if(ds.rev==='end'){REV.end=true;rerender()}else revAnswer(ds.rev==='1')}
+  else if(ds.rev){if(ds.rev==='start')revStart(ds.f||undefined,ds.id||undefined);else if(!REV)return;else if(ds.rev==='show'){REV.show=true;fx('.qz.rv .qa','fx-in');rerender()}else if(ds.rev==='end'){REV.end=true;rerender()}else{fx('.qz.rv','fx-next');fx('#app .bar',ds.rev==='1'?'fx-ok':'fx-bad');revAnswer(ds.rev==='1')}}
   else if(ds.jump){const el=document.getElementById(ds.jump);if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})}}
   else if(ds.cyc){const v=lvl(ds.cyc);put(ds.cyc,v===0?{d:true}:v===1?{d:true,r:true}:{d:false,r:false});rerender()}
   else if(ds.set){const cur=get(ds.set);const nv=!cur[ds.f];put(ds.set,ds.f==='r'&&nv?{r:true,d:true}:{[ds.f]:nv});rerender()}
-  else if(ds.show){SHOW.add(ds.show);rerender()}
-  else if(ds.grade){grade(ds.grade,ds.v==='1');SHOW.delete(ds.grade);if(!location.hash.startsWith('#/revisao'))SHOW.add(ds.grade);rerender();if(location.hash.startsWith('#/revisao'))toast(ds.v==='1'?'Boa! Volta mais tarde para fixar.':'Volta amanhã para revisar.')}
+  else if(ds.show){SHOW.add(ds.show);fx('#q-'+cssq(ds.show)+' .qa','fx-in');rerender()}
+  else if(ds.grade){fx('#q-'+cssq(ds.grade),ds.v==='1'?'fx-ok':'fx-bad');grade(ds.grade,ds.v==='1');SHOW.delete(ds.grade);if(!location.hash.startsWith('#/revisao'))SHOW.add(ds.grade);rerender();if(location.hash.startsWith('#/revisao'))toast(ds.v==='1'?'Boa! Volta mais tarde para fixar.':'Volta amanhã para revisar.')}
   else if(ds.reset){if(RESETARM!==ds.reset){RESETARM=ds.reset;rerender();return}RESETARM=null;Object.keys(S).filter(k=>k.startsWith('tq-'+ds.reset+'-')).forEach(drop);rerender()}
   else if(ds.x){drop(ds.x);rerender()}
   else if(ds.fil){const m=(location.hash.match(/^#\/(\w+)/)||[])[1];MODF[m]=ds.fil;rerender()}
   else if(ds.simfrom){SIMCFG.aula=ds.simfrom;SIMCFG.n=50;e.preventDefault();SIM=null;location.hash='#/simulado';setTimeout(simStart,0)}
   else if(ds.sim){if(!SIM)return;
-    if(ds.sim==='show'){SIM.show=true;rerender()}
+    if(ds.sim==='show'){SIM.show=true;fx('#app .qz .qa','fx-in');rerender()}
     else if(ds.sim==='end')simEnd();
     else if(ds.sim==='again'){SIM=null;rerender()}
-    else{const ok=ds.sim==='1';grade(SIM.qs[SIM.i].key,ok);SIM.res[SIM.i]=ok;SIM.show=false;SIM.i++;SIM.qt0=Date.now();if(SIM.i>=SIM.qs.length)simEnd();else rerender()}}
+    else{const ok=ds.sim==='1';fx('#app .qz','fx-next');fx('#app .bar',ok?'fx-ok':'fx-bad');grade(SIM.qs[SIM.i].key,ok);SIM.res[SIM.i]=ok;SIM.show=false;SIM.i++;SIM.qt0=Date.now();if(SIM.i>=SIM.qs.length)simEnd();else rerender()}}
   else if(ds.act)act(ds.act,b);
 });
 function act(a,b){
@@ -609,6 +638,9 @@ function act(a,b){
     if(a==='replace'&&RESETARM!=='replace'){RESETARM='replace';const ta=document.querySelector('[data-act=paste]'),keep=ta&&ta.value;rerender();const t2=document.querySelector('[data-act=paste]');if(t2&&keep)t2.value=keep;return}
     doImport(txt,a);IMPORT=null}
   else if(a==='frase'){FROFF++;rerender()}
+  else if(a==='anim'&&window.S4FX){S4FX.toggle();toast(S4FX.off()?'Animações desligadas.':'Animações ligadas.');rerender()}
+  else if(a==='ob-prev'||a==='ob-next'){OBOFF+=a==='ob-next'?1:-1;setLogo();rerender()}
+  else if(a==='ob-fix'||a==='ob-pin'){const id=a==='ob-pin'?b.dataset.ob:obraHoje().id,cur=obraPin();try{if(cur===id)localStorage.removeItem(OBK);else localStorage.setItem(OBK,id)}catch(e){toast('Não consegui guardar neste navegador.')}OBOFF=0;toast(cur===id?'A obra do início volta a mudar todo dia.':'Obra fixada no início.');setLogo();rerender()}
   else if(a==='install'&&installEvt){installEvt.prompt();installEvt=null}
   else if(a==='unck'){D.CHECK.forEach((c,i)=>put('chk-'+i,{on:false}));rerender()}
   else if(a==='wipe'){if(RESETARM!=='wipe'){RESETARM='wipe';rerender();return}RESETARM=null;Object.keys(S).forEach(drop);toast('Progresso apagado.');route()}
@@ -636,9 +668,9 @@ document.addEventListener('keydown',e=>{
   if(GAME&&GAME.tipo==='vf'&&!GAME.end&&location.hash.startsWith('#/jogo/vf')&&!e.target.closest('input,textarea,select')){const k=e.key.toLowerCase();
     if(GAME.ans==null&&(k==='v'||k==='f')){e.preventDefault();vfAnswer(k==='v')}else if(GAME.ans!=null&&(k===' '||k==='enter')){e.preventDefault();vfNext()}return}
   if(REV&&!REV.end&&location.hash.startsWith('#/revisao')&&!e.target.closest('input,textarea,select,button,a')){
-    if(e.key===' '&&!REV.show){e.preventDefault();REV.show=true;rerender()}else if(REV.show&&(e.key==='1'||e.key==='2')){e.preventDefault();revAnswer(e.key==='1')}return}
+    if(e.key===' '&&!REV.show){e.preventDefault();REV.show=true;fx('.qz.rv .qa','fx-in');rerender()}else if(REV.show&&(e.key==='1'||e.key==='2')){e.preventDefault();fx('.qz.rv','fx-next');fx('#app .bar',e.key==='1'?'fx-ok':'fx-bad');revAnswer(e.key==='1')}return}
   if(!SIM||SIM.end||!location.hash.startsWith('#/simulado')||e.target.closest('input,textarea,select'))return;
-  if(e.key===' '&&!SIM.show){e.preventDefault();SIM.show=true;rerender()}
+  if(e.key===' '&&!SIM.show){e.preventDefault();SIM.show=true;fx('#app .qz .qa','fx-in');rerender()}
   else if(SIM.show&&(e.key==='1'||e.key==='2')){const b=document.querySelector(`[data-sim="${e.key==='1'?1:0}"]`);if(b)b.click()}
 });
 window.addEventListener('hashchange',()=>{RESETARM=null;route()});
