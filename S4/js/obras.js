@@ -34,8 +34,43 @@ const OBRAS=[
   pin:'No lugar do pin de Ícaro em gravura (ilustração moderna, sem autor antigo)',med:''},
  {id:'fausto',t:'Fausto e Mefistófeles',a:'Eugène Delacroix',y:'1827–1828',loc:'Wallace Collection, Londres',img:'obras/fausto.webp',pos:'50% 40%',l:'#9c281c',d:'#ed6d5e',cor:'vermelho da cortina',
   pin:'No lugar do pin do homem à mesa com o demônio (imagem sem autor antigo, parece feita por IA)',
-  med:'No Fausto de Goethe, o doutor abre a peça lamentando ter estudado filosofia, direito, medicina e teologia, e mesmo assim não saber nada.'}
+  med:'No Fausto de Goethe, o doutor abre a peça lamentando ter estudado filosofia, direito, medicina e teologia, e mesmo assim não saber nada.'},
+ {id:'atenas',t:'A Escola de Atenas',a:'Rafael Sanzio',y:'1509–1511',loc:'Palácio Apostólico, Vaticano',img:'obras/atenas.webp',pos:'50% 55%',l:'#7b5d1f',d:'#d2ae5c',cor:'ouro da abóbada',tema:['filosofia'],
+  pin:'Obra principal pedida no redesign',
+  med:'Platão aponta para o alto, Aristóteles estende a mão para a terra: a ideia e a observação. A clínica precisa das duas, a hipótese e o exame do paciente.'},
+ {id:'tulp',t:'A Lição de Anatomia do Dr. Tulp',a:'Rembrandt van Rijn',y:'1632',loc:'Mauritshuis, Haia',img:'obras/tulp.webp',pos:'50% 45%',l:'#7a4a22',d:'#d39b62',cor:'âmbar da luz sobre o corpo',tema:['medicina','anatomia'],
+  pin:'Fundo pedido para Semiologia',
+  med:'Tulp mostra os flexores do antebraço e, com a outra mão, imita o movimento que eles fazem: anatomia ligada à função, como no exame físico.'},
+ {id:'vesalio',t:'De humani corporis fabrica (lâmina dos músculos)',a:'Andreas Vesalius',y:'1543',loc:'Basileia, edição de Johannes Oporinus',img:'obras/vesalio.webp',pos:'50% 30%',l:'#6b5232',d:'#c9a77a',cor:'sépia do papel antigo',tema:['anatomia','medicina'],
+  pin:'Fundo pedido para AFP',
+  med:'Vesálio dissecou com as próprias mãos e corrigiu erros de Galeno que passaram mil anos sem contestação: conferir na fonte, não só no livro.'},
+ {id:'venus',t:'O Nascimento de Vênus',a:'Sandro Botticelli',y:'c. 1484–1486',loc:'Galeria Uffizi, Florença',img:'obras/venus.webp',pos:'50% 40%',l:'#3f6a6a',d:'#8cc3c0',cor:'verde-água do mar',tema:['mitologia'],
+  pin:'Lista de obras do dia',
+  med:'Vênus apoia o peso numa perna só, numa pose que nenhuma coluna real sustentaria por muito tempo: olhar a postura também é semiologia.'},
+ {id:'ronda',t:'A Ronda da Noite',a:'Rembrandt van Rijn',y:'1642',loc:'Rijksmuseum, Amsterdã',img:'obras/ronda.webp',pos:'50% 45%',l:'#7a5a1c',d:'#e0b25a',cor:'dourado do tenente',tema:['filosofia'],
+  pin:'Lista de obras do dia',
+  med:'Cada pessoa da companhia tem um papel e a luz guia o olhar para o centro: como numa equipe de saúde, alguém conduz e todos agem juntos.'},
+ {id:'galileu',t:'Galileu diante do Santo Ofício',a:'Cristiano Banti',y:'1857',loc:'Coleção particular',img:'obras/galileu.webp',pos:'50% 40%',l:'#8a3a2a',d:'#e08a74',cor:'vermelho da mesa do tribunal',tema:['filosofia'],
+  pin:'Lista de obras do dia',
+  med:'Galileu sustentou o que observou contra a autoridade da época. A medicina baseada em evidência começa nesse gesto.'},
+ {id:'hipocrates',t:'Hipócrates (gravura a partir de busto antigo)',a:'Peter Paul Rubens',y:'1638',loc:'Gravura, National Library of Medicine',img:'obras/hipocrates.webp',pos:'50% 30%',l:'#5c4e3d',d:'#c4b394',cor:'cinza do mármore',tema:['medicina'],
+  pin:'Medalhão pedido para Farmacoclínica',
+  med:'“Primeiro, não fazer mal.” Em farmacologia, isso é pesar efeito e efeito adverso antes de cada prescrição.'},
+ {id:'galeno',t:'Galeno (litografia)',a:'Pierre Roch Vigneron',y:'c. 1865',loc:'Wellcome Collection, Londres',img:'obras/galeno.webp',pos:'50% 30%',l:'#8a4a2a',d:'#dd9468',cor:'terracota da gravura',tema:['medicina'],
+  pin:'Bustos de Hipócrates, Galeno e Avicena',
+  med:'Galeno provou, ligando o ureter, que a urina vem dos rins, e não da bexiga: um dos primeiros experimentos de fisiologia.'},
+ {id:'avicena',t:'Avicena (miniatura)',a:'Autor desconhecido',y:'miniatura persa',loc:'Wikimedia Commons',img:'obras/avicena.webp',pos:'50% 40%',l:'#2f5f6e',d:'#86c2cf',cor:'azul da moldura',tema:['medicina','filosofia'],
+  pin:'Bustos de Hipócrates, Galeno e Avicena',
+  med:'O Cânone da Medicina de Avicena já falava em testar um remédio em várias pessoas e observar a dose: a semente do ensaio clínico.'},
+ {id:'botanica',t:'Atropa belladonna',a:'Köhler’s Medizinal-Pflanzen',y:'1887',loc:'Gera-Untermhaus, Franz Eugen Köhler',img:'obras/botanica.webp',pos:'50% 40%',l:'#3b6a48',d:'#8cc39a',cor:'verde da folha',tema:['medicina'],
+  pin:'Fundo pedido para Farmacoclínica (ervas medicinais antigas)',
+  med:'Da beladona vem a atropina, antagonista muscarínico: midríase, taquicardia, boca seca. “Seco como um osso, vermelho como beterraba, cego como um morcego.”'},
+ {id:'fildes',t:'O Médico',a:'Luke Fildes',y:'1891',loc:'Tate Britain, Londres',img:'obras/fildes.webp',pos:'50% 45%',l:'#7a5a2a',d:'#d8ad6c',cor:'luz do lampião',tema:['medicina'],
+  pin:'Fundo pedido para ABS4 (cuidado na casa do paciente)',
+  med:'O médico passa a noite na casa de uma família pobre, ao lado da criança doente. É a visita domiciliar e o vínculo que a atenção básica pede.'},
 ];
 /* Uma obra fixa por sala: vira o gancho de memória da matéria */
-const SALA_OBRA={fc:'socrates',afp:'criacao',sm:'bocklin',dp:'courbet',abs:'diogenes'};
+const SALA_OBRA={fc:'hipocrates',afp:'vesalio',sm:'tulp',dp:'courbet',abs:'fildes'};
+/* fundo em movimento da sala, quando difere do medalhão */
+const SALA_FUNDO={fc:'botanica'};
 const OBRABY=Object.fromEntries(OBRAS.map(o=>[o.id,o]));
