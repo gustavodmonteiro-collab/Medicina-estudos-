@@ -783,6 +783,133 @@ footer a{color:#d2ae5c}
 .tab h3 a::after{display:none}
 .tab .cont-l{position:static}
 .tab .cont-l::after{content:"";position:absolute;inset:0;border-radius:inherit}
+
+/* =====================================================================
+   LEGIBILIDADE (23/12): mesma fonte (Cormorant Garamond e Cinzel), mas maior,
+   mais encorpada e com texto secundário mais escuro. Contraste medido em fundo claro:
+   texto principal 16,9:1, texto secundário 9,9:1, dourado de links 7,2:1 (mínimo WCAG AA: 4,5:1).
+   ===================================================================== */
+:root{--mute:#4a3d2e;--goldt:#6b4f14;--ink2:#2a231a}
+@media (prefers-color-scheme:dark){:root{--mute:#d6c8ab;--goldt:#e2c277}}
+body{font-size:19.5px;line-height:1.6;font-weight:600;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+@media (max-width:700px){body{font-size:20.5px}}
+.note,.empty,.crumb,.qi,.src,.qm,.sync,.mini small,.pv li span,.les .t small,.les .mat,.res li p,.game span,.tab .s,.fcl dd,.result p,.fb small,.dica-aula summary small,.legend,.mnote,.ckl small,.omet,.frase figcaption{font-weight:600}
+.note{font-size:17.5px;line-height:1.5}
+.empty{font-size:17.5px}
+.crumb{font-size:16.5px}
+.qi{font-size:16.5px}
+.src,.sync{font-size:16px}
+.mini small,.pv li span,.les .t small,.res li p,.fcl dd{font-size:16.5px}
+.les .mat{font-size:15.5px}
+.pv li,.res li a,.mini li{font-size:18.5px}
+.game span{font-size:17px}
+.tab .s{font-size:17px}
+.legend{font-size:16px}
+.cont{font-size:19.5px;line-height:1.6}
+.cont li{padding:5px 0 5px 20px}
+.cont h2{font-size:clamp(19px,2.3vw,22px)}
+.qz{padding:16px 18px}
+.qz>b{font-size:20.5px;line-height:1.4}
+.qz .qa,.qz.rv .qa{font-size:19.5px;line-height:1.55;color:var(--ink)}
+.fb{font-size:18.5px}
+.f{font-size:17.5px;font-weight:700}
+.pill{font-size:16.5px;font-weight:700}
+.chip{font-size:13.5px}
+.lead{font-size:20px}
+.node{font-size:17.5px;font-weight:700;line-height:1.35}
+.vfcard .stmt,.qz .q{font-size:20.5px}
+.btn{font-size:14.5px}
+.cbtn{font-size:13.5px}
+.tabbar a{font-size:12px!important}
+footer .note{font-size:16px}
+input,select,textarea{font-size:17.5px}
+.form-row label{font-size:16.5px}
+/* botões coloridos: fundo um pouco mais escuro para o texto claro passar de 4,5:1 */
+.btn[style]:not(.gold){background:color-mix(in srgb,var(--acc,var(--stone)) 82%,#000)}
+/* tamanho do texto escolhido em Mais (só na área de estudo) */
+#app>.wrap{zoom:var(--tz,1)}
+.tzprev{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--panel));border-radius:0 10px 10px 0;font-size:19.5px}
+
+/* selo da questão: nova, acertou ou errou */
+.qst{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px}
+.qb{display:inline-flex;align-items:center;gap:5px;font:700 12.5px/1 var(--f-d);letter-spacing:.07em;text-transform:uppercase;padding:5px 10px 4px;border-radius:99px;border:1px solid;white-space:nowrap}
+.qb::before{font:800 13px/1 var(--f-b)}
+.qb.nova{color:var(--goldt);border-color:color-mix(in srgb,var(--gold) 65%,transparent);background:color-mix(in srgb,var(--gold) 12%,var(--panel))}.qb.nova::before{content:"✦"}
+.qb.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,transparent);background:var(--okbg)}.qb.ok::before{content:"✓"}
+.qb.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:var(--badbg)}.qb.bad::before{content:"✕"}
+.qm{font-size:16px;color:var(--mute)}
+.qfil{margin:8px 0 6px}.qfil small{font:700 13px var(--f-d);opacity:.8;margin-left:2px}
+.salvo{margin:0;font-size:15.5px;font-style:italic}
+
+/* baterias em andamento */
+.runs h2{margin-bottom:2px}
+.runl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.runl li,.runbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));border-left:4px solid var(--gold);border-radius:12px;background:color-mix(in srgb,var(--gold) 6%,var(--panel))}
+.runl li>span:first-child{display:grid;gap:2px}.runl small{color:var(--mute);font-size:16px}
+.runl .links,.runbox .links,.runbox .mini .links{margin:0;gap:8px;flex-wrap:nowrap}
+.runbox{display:block;margin:6px 0 14px}.runbox p{margin:0 0 8px}
+.runbox .mini li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.runbox .mini li small{flex-basis:100%}
+.runbox .mini .links{margin-left:auto}
+.runl li,.runbox{animation:entra .4s var(--ez) both}
+
+/* =====================================================================
+   TREINOS MAIS DINÂMICOS (23/12): mesma identidade (mármore, ouro, Cinzel),
+   movimento curto e rápido, que não atrasa a resposta. Tudo some com
+   "reduzir movimento" do aparelho ou com Mais → Animações desligadas (regra .no-anim).
+   ===================================================================== */
+/* Ligações */
+.ligtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 10px}
+.ligtop .rnd{margin:0}.rnd b{font:700 15px var(--f-d);letter-spacing:.06em;color:var(--goldt);text-transform:uppercase}
+.rnd.r-in b{display:inline-block;animation:carimbo .5s var(--ez) both}
+.lpill{font-variant-numeric:tabular-nums}
+.lig{position:relative;gap:10px 18px}
+.lig .col{gap:10px}
+.node{position:relative;min-height:60px;padding:12px 14px;border-width:1.5px!important;transition:transform .18s var(--ez),box-shadow .25s ease,border-color .2s ease,background-color .2s ease}
+@media (hover:hover){.node:not(:disabled):hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc,var(--gold)) 60%,var(--line))!important;box-shadow:0 10px 18px -14px rgba(60,40,10,.6)}}
+.node.sel{transform:translateY(-3px);background:color-mix(in srgb,var(--acc,var(--gold)) 11%,var(--panel))!important;border-color:var(--acc,var(--gold))!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc,var(--gold)) 30%,transparent),0 12px 20px -14px color-mix(in srgb,var(--acc,var(--gold)) 80%,#000)}
+.node.sel::before{content:"";position:absolute;left:-1px;top:10%;bottom:10%;width:4px;border-radius:4px;background:var(--acc,var(--gold))}
+.node.sel-in{animation:selin .3s var(--ez)}
+.node.done{background:var(--okbg)!important;border-color:color-mix(in srgb,var(--ok) 70%,transparent)!important;color:var(--ink2);padding-right:42px;cursor:default}
+.node.done::after{content:attr(data-n);position:absolute;right:9px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;font:700 11.5px/1 var(--f-d);letter-spacing:0;box-shadow:0 0 0 2px var(--panel)}
+.node.done.fx-ok{animation:casou .5s var(--ez)}
+.node.done.fx-ok::after{animation:carimbo .45s var(--ez) both}
+.node.nope{animation:nope .5s ease}
+.node.shake{animation:shake .35s}
+.lig.r-new .node{animation:entra .36s var(--ez) both;animation-delay:calc(var(--i,0)*50ms)}
+.lig.fx-next{animation:none}
+.liga{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2;animation:somel 1s ease forwards}
+.liga path{fill:none;stroke:var(--gold);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:traca .38s var(--ez) forwards;filter:drop-shadow(0 1px 2px rgba(60,40,10,.35))}
+.liga circle{fill:var(--gold);transform-box:fill-box;transform-origin:center;animation:carimbo .4s var(--ez) both}
+@keyframes traca{to{stroke-dashoffset:0}}
+@keyframes somel{0%,62%{opacity:1}100%{opacity:0}}
+@keyframes selin{0%{transform:scale(.97)}60%{transform:translateY(-4px) scale(1.02)}100%{transform:translateY(-3px)}}
+@keyframes casou{0%{transform:scale(1)}40%{transform:scale(1.045);box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 25%,transparent)}100%{transform:none;box-shadow:0 0 0 0 transparent}}
+@keyframes nope{0%,100%{transform:none}20%{transform:translateX(-5px);border-color:var(--bad)}40%{transform:translateX(5px);background:var(--badbg)}60%{transform:translateX(-3px)}}
+/* barra de rodadas que enche a cada par */
+.progress.lp{gap:6px}
+.progress.lp i{position:relative;overflow:hidden;height:8px;background:color-mix(in srgb,var(--gold) 16%,var(--chip))}
+.progress.lp i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--f,0%);border-radius:inherit;background:linear-gradient(90deg,#9b7a2f,#d2ae5c)}
+.progress.lp i.cur{box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent)}
+.progress.lp i.fx-grow::after{animation:enchef .45s var(--ez)}
+@keyframes enchef{from{width:var(--f0,0%)}}
+/* todas as barras crescem do valor anterior até o novo */
+.bar{overflow:hidden;border-radius:9px}
+.bar>i.fx-grow,.bar>span.fx-grow{animation:cresce .5s var(--ez)}
+@keyframes cresce{from{width:var(--w0,0%)}}
+.bar>i{position:relative}
+.bar>i::after{content:"";position:absolute;right:0;top:-2px;bottom:-2px;width:3px;border-radius:2px;background:#f3d98f;box-shadow:0 0 8px 2px rgba(243,217,143,.7);opacity:0}
+.bar>i.fx-grow::after{animation:brilho .7s ease}
+@keyframes brilho{0%,30%{opacity:1}100%{opacity:0}}
+/* cartões de questão (revisão, simulado) e verdadeiro ou falso */
+.qz.rv.fx-next,.qz.sq.fx-next,.vfcard.fx-next{animation:vira .32s var(--ez) both}
+@keyframes vira{from{opacity:0;transform:translateY(10px) scale(.985)}}
+.vfcard.fx-ok{animation:acerto .6s ease-out}.vfcard.fx-bad{animation:shake .35s}
+.qz .qa.fx-in{animation:revela .3s var(--ez) both}
+@keyframes revela{from{opacity:0;transform:translateY(-6px);clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.qz.rv .qst,.qz.sq .qst{animation:entra .3s var(--ez) both}
+.vfb button,.qz .row .btn{transition:transform .16s var(--ez),box-shadow .2s ease,filter .2s ease}
+@media (hover:hover){.vfb button:hover,.qz .row .btn:hover{transform:translateY(-2px);box-shadow:0 10px 18px -12px rgba(60,40,10,.6)}}
+@media(max-width:420px){.node{font-size:16.5px;padding:11px 12px;min-height:58px}.node.done{padding-right:38px}.lig{gap:8px 10px}}
 .kb.grav img{filter:sepia(.85) brightness(.62) contrast(1.1)}
 .medal img[src*="hipocrates"],.medal img[src*="vesalio"],.medal img[src*="galeno"]{filter:sepia(.6)}
 .ksala .kin h1{font-size:clamp(22px,2.9vw,38px)!important;min-width:0}

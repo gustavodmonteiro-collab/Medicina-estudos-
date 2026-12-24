@@ -196,6 +196,15 @@ function countUp(el){
 
 /* ---------- ganchos chamados pelo app ---------- */
 let marks=[],enterT=0,enterTo=0,prevHash=null,obraT=0,obraId=null;
+/* barras de progresso: o app redesenha a tela a cada resposta; guardo a largura anterior para a barra crescer do ponto
+   onde estava até o novo valor, em vez de pular */
+const BARS={};
+function bars(h){const go=!off();
+  document.querySelectorAll('#app .bar>i,#app .bar>span').forEach((b,j)=>{const k=h+'|b'+j,w=b.style.width,p=BARS[k];BARS[k]=w;
+    if(go&&p!=null&&p!==w){b.style.setProperty('--w0',p);b.classList.remove('fx-grow');void b.offsetWidth;b.classList.add('fx-grow')}});
+  document.querySelectorAll('#app [data-grow]').forEach(b=>{const k=h+'|'+b.dataset.grow,w=b.style.getPropertyValue('--f'),p=BARS[k];BARS[k]=w;
+    if(go&&p!=null&&p!==w){b.style.setProperty('--f0',p);b.classList.remove('fx-grow');void b.offsetWidth;b.classList.add('fx-grow')}});
+}
 const S4FX={
   off,
   state(){const u=user();return u==='0'?'off':u==='1'?'on':mq.matches?'sys':'on'},
@@ -211,6 +220,7 @@ const S4FX={
     const app=document.getElementById('app'),t=now();
     if(changed){prevHash=h;enterT=t}
     const q=marks;marks=[];
+    try{bars(h)}catch(e){}
     if(off()){app.classList.remove('pg-in');const s=document.querySelector('.ostage');if(s)s.classList.add('fx-done');return}
     /* entrada da tela: se o app redesenhar no meio (dados chegando), a animação continua de onde estava */
     const el=t-enterT;

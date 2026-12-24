@@ -798,6 +798,133 @@ footer a{color:#d2ae5c}
 .tab h3 a::after{display:none}
 .tab .cont-l{position:static}
 .tab .cont-l::after{content:"";position:absolute;inset:0;border-radius:inherit}
+
+/* =====================================================================
+   LEGIBILIDADE (23/12): mesma fonte (Cormorant Garamond e Cinzel), mas maior,
+   mais encorpada e com texto secundário mais escuro. Contraste medido em fundo claro:
+   texto principal 16,9:1, texto secundário 9,9:1, dourado de links 7,2:1 (mínimo WCAG AA: 4,5:1).
+   ===================================================================== */
+:root{--mute:#4a3d2e;--goldt:#6b4f14;--ink2:#2a231a}
+@media (prefers-color-scheme:dark){:root{--mute:#d6c8ab;--goldt:#e2c277}}
+body{font-size:19.5px;line-height:1.6;font-weight:600;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+@media (max-width:700px){body{font-size:20.5px}}
+.note,.empty,.crumb,.qi,.src,.qm,.sync,.mini small,.pv li span,.les .t small,.les .mat,.res li p,.game span,.tab .s,.fcl dd,.result p,.fb small,.dica-aula summary small,.legend,.mnote,.ckl small,.omet,.frase figcaption{font-weight:600}
+.note{font-size:17.5px;line-height:1.5}
+.empty{font-size:17.5px}
+.crumb{font-size:16.5px}
+.qi{font-size:16.5px}
+.src,.sync{font-size:16px}
+.mini small,.pv li span,.les .t small,.res li p,.fcl dd{font-size:16.5px}
+.les .mat{font-size:15.5px}
+.pv li,.res li a,.mini li{font-size:18.5px}
+.game span{font-size:17px}
+.tab .s{font-size:17px}
+.legend{font-size:16px}
+.cont{font-size:19.5px;line-height:1.6}
+.cont li{padding:5px 0 5px 20px}
+.cont h2{font-size:clamp(19px,2.3vw,22px)}
+.qz{padding:16px 18px}
+.qz>b{font-size:20.5px;line-height:1.4}
+.qz .qa,.qz.rv .qa{font-size:19.5px;line-height:1.55;color:var(--ink)}
+.fb{font-size:18.5px}
+.f{font-size:17.5px;font-weight:700}
+.pill{font-size:16.5px;font-weight:700}
+.chip{font-size:13.5px}
+.lead{font-size:20px}
+.node{font-size:17.5px;font-weight:700;line-height:1.35}
+.vfcard .stmt,.qz .q{font-size:20.5px}
+.btn{font-size:14.5px}
+.cbtn{font-size:13.5px}
+.tabbar a{font-size:12px!important}
+footer .note{font-size:16px}
+input,select,textarea{font-size:17.5px}
+.form-row label{font-size:16.5px}
+/* botões coloridos: fundo um pouco mais escuro para o texto claro passar de 4,5:1 */
+.btn[style]:not(.gold){background:color-mix(in srgb,var(--acc,var(--stone)) 82%,#000)}
+/* tamanho do texto escolhido em Mais (só na área de estudo) */
+#app>.wrap{zoom:var(--tz,1)}
+.tzprev{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--panel));border-radius:0 10px 10px 0;font-size:19.5px}
+
+/* selo da questão: nova, acertou ou errou */
+.qst{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px}
+.qb{display:inline-flex;align-items:center;gap:5px;font:700 12.5px/1 var(--f-d);letter-spacing:.07em;text-transform:uppercase;padding:5px 10px 4px;border-radius:99px;border:1px solid;white-space:nowrap}
+.qb::before{font:800 13px/1 var(--f-b)}
+.qb.nova{color:var(--goldt);border-color:color-mix(in srgb,var(--gold) 65%,transparent);background:color-mix(in srgb,var(--gold) 12%,var(--panel))}.qb.nova::before{content:"✦"}
+.qb.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,transparent);background:var(--okbg)}.qb.ok::before{content:"✓"}
+.qb.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:var(--badbg)}.qb.bad::before{content:"✕"}
+.qm{font-size:16px;color:var(--mute)}
+.qfil{margin:8px 0 6px}.qfil small{font:700 13px var(--f-d);opacity:.8;margin-left:2px}
+.salvo{margin:0;font-size:15.5px;font-style:italic}
+
+/* baterias em andamento */
+.runs h2{margin-bottom:2px}
+.runl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.runl li,.runbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));border-left:4px solid var(--gold);border-radius:12px;background:color-mix(in srgb,var(--gold) 6%,var(--panel))}
+.runl li>span:first-child{display:grid;gap:2px}.runl small{color:var(--mute);font-size:16px}
+.runl .links,.runbox .links,.runbox .mini .links{margin:0;gap:8px;flex-wrap:nowrap}
+.runbox{display:block;margin:6px 0 14px}.runbox p{margin:0 0 8px}
+.runbox .mini li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.runbox .mini li small{flex-basis:100%}
+.runbox .mini .links{margin-left:auto}
+.runl li,.runbox{animation:entra .4s var(--ez) both}
+
+/* =====================================================================
+   TREINOS MAIS DINÂMICOS (23/12): mesma identidade (mármore, ouro, Cinzel),
+   movimento curto e rápido, que não atrasa a resposta. Tudo some com
+   "reduzir movimento" do aparelho ou com Mais → Animações desligadas (regra .no-anim).
+   ===================================================================== */
+/* Ligações */
+.ligtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 10px}
+.ligtop .rnd{margin:0}.rnd b{font:700 15px var(--f-d);letter-spacing:.06em;color:var(--goldt);text-transform:uppercase}
+.rnd.r-in b{display:inline-block;animation:carimbo .5s var(--ez) both}
+.lpill{font-variant-numeric:tabular-nums}
+.lig{position:relative;gap:10px 18px}
+.lig .col{gap:10px}
+.node{position:relative;min-height:60px;padding:12px 14px;border-width:1.5px!important;transition:transform .18s var(--ez),box-shadow .25s ease,border-color .2s ease,background-color .2s ease}
+@media (hover:hover){.node:not(:disabled):hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc,var(--gold)) 60%,var(--line))!important;box-shadow:0 10px 18px -14px rgba(60,40,10,.6)}}
+.node.sel{transform:translateY(-3px);background:color-mix(in srgb,var(--acc,var(--gold)) 11%,var(--panel))!important;border-color:var(--acc,var(--gold))!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc,var(--gold)) 30%,transparent),0 12px 20px -14px color-mix(in srgb,var(--acc,var(--gold)) 80%,#000)}
+.node.sel::before{content:"";position:absolute;left:-1px;top:10%;bottom:10%;width:4px;border-radius:4px;background:var(--acc,var(--gold))}
+.node.sel-in{animation:selin .3s var(--ez)}
+.node.done{background:var(--okbg)!important;border-color:color-mix(in srgb,var(--ok) 70%,transparent)!important;color:var(--ink2);padding-right:42px;cursor:default}
+.node.done::after{content:attr(data-n);position:absolute;right:9px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;font:700 11.5px/1 var(--f-d);letter-spacing:0;box-shadow:0 0 0 2px var(--panel)}
+.node.done.fx-ok{animation:casou .5s var(--ez)}
+.node.done.fx-ok::after{animation:carimbo .45s var(--ez) both}
+.node.nope{animation:nope .5s ease}
+.node.shake{animation:shake .35s}
+.lig.r-new .node{animation:entra .36s var(--ez) both;animation-delay:calc(var(--i,0)*50ms)}
+.lig.fx-next{animation:none}
+.liga{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2;animation:somel 1s ease forwards}
+.liga path{fill:none;stroke:var(--gold);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:traca .38s var(--ez) forwards;filter:drop-shadow(0 1px 2px rgba(60,40,10,.35))}
+.liga circle{fill:var(--gold);transform-box:fill-box;transform-origin:center;animation:carimbo .4s var(--ez) both}
+@keyframes traca{to{stroke-dashoffset:0}}
+@keyframes somel{0%,62%{opacity:1}100%{opacity:0}}
+@keyframes selin{0%{transform:scale(.97)}60%{transform:translateY(-4px) scale(1.02)}100%{transform:translateY(-3px)}}
+@keyframes casou{0%{transform:scale(1)}40%{transform:scale(1.045);box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 25%,transparent)}100%{transform:none;box-shadow:0 0 0 0 transparent}}
+@keyframes nope{0%,100%{transform:none}20%{transform:translateX(-5px);border-color:var(--bad)}40%{transform:translateX(5px);background:var(--badbg)}60%{transform:translateX(-3px)}}
+/* barra de rodadas que enche a cada par */
+.progress.lp{gap:6px}
+.progress.lp i{position:relative;overflow:hidden;height:8px;background:color-mix(in srgb,var(--gold) 16%,var(--chip))}
+.progress.lp i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--f,0%);border-radius:inherit;background:linear-gradient(90deg,#9b7a2f,#d2ae5c)}
+.progress.lp i.cur{box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent)}
+.progress.lp i.fx-grow::after{animation:enchef .45s var(--ez)}
+@keyframes enchef{from{width:var(--f0,0%)}}
+/* todas as barras crescem do valor anterior até o novo */
+.bar{overflow:hidden;border-radius:9px}
+.bar>i.fx-grow,.bar>span.fx-grow{animation:cresce .5s var(--ez)}
+@keyframes cresce{from{width:var(--w0,0%)}}
+.bar>i{position:relative}
+.bar>i::after{content:"";position:absolute;right:0;top:-2px;bottom:-2px;width:3px;border-radius:2px;background:#f3d98f;box-shadow:0 0 8px 2px rgba(243,217,143,.7);opacity:0}
+.bar>i.fx-grow::after{animation:brilho .7s ease}
+@keyframes brilho{0%,30%{opacity:1}100%{opacity:0}}
+/* cartões de questão (revisão, simulado) e verdadeiro ou falso */
+.qz.rv.fx-next,.qz.sq.fx-next,.vfcard.fx-next{animation:vira .32s var(--ez) both}
+@keyframes vira{from{opacity:0;transform:translateY(10px) scale(.985)}}
+.vfcard.fx-ok{animation:acerto .6s ease-out}.vfcard.fx-bad{animation:shake .35s}
+.qz .qa.fx-in{animation:revela .3s var(--ez) both}
+@keyframes revela{from{opacity:0;transform:translateY(-6px);clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.qz.rv .qst,.qz.sq .qst{animation:entra .3s var(--ez) both}
+.vfb button,.qz .row .btn{transition:transform .16s var(--ez),box-shadow .2s ease,filter .2s ease}
+@media (hover:hover){.vfb button:hover,.qz .row .btn:hover{transform:translateY(-2px);box-shadow:0 10px 18px -12px rgba(60,40,10,.6)}}
+@media(max-width:420px){.node{font-size:16.5px;padding:11px 12px;min-height:58px}.node.done{padding-right:38px}.lig{gap:8px 10px}}
 .kb.grav img{filter:sepia(.85) brightness(.62) contrast(1.1)}
 .medal img[src*="hipocrates"],.medal img[src*="vesalio"],.medal img[src*="galeno"]{filter:sepia(.6)}
 .ksala .kin h1{font-size:clamp(22px,2.9vw,38px)!important;min-width:0}
@@ -5661,6 +5788,15 @@ function countUp(el){
 
 /* ---------- ganchos chamados pelo app ---------- */
 let marks=[],enterT=0,enterTo=0,prevHash=null,obraT=0,obraId=null;
+/* barras de progresso: o app redesenha a tela a cada resposta; guardo a largura anterior para a barra crescer do ponto
+   onde estava até o novo valor, em vez de pular */
+const BARS={};
+function bars(h){const go=!off();
+  document.querySelectorAll('#app .bar>i,#app .bar>span').forEach((b,j)=>{const k=h+'|b'+j,w=b.style.width,p=BARS[k];BARS[k]=w;
+    if(go&&p!=null&&p!==w){b.style.setProperty('--w0',p);b.classList.remove('fx-grow');void b.offsetWidth;b.classList.add('fx-grow')}});
+  document.querySelectorAll('#app [data-grow]').forEach(b=>{const k=h+'|'+b.dataset.grow,w=b.style.getPropertyValue('--f'),p=BARS[k];BARS[k]=w;
+    if(go&&p!=null&&p!==w){b.style.setProperty('--f0',p);b.classList.remove('fx-grow');void b.offsetWidth;b.classList.add('fx-grow')}});
+}
 const S4FX={
   off,
   state(){const u=user();return u==='0'?'off':u==='1'?'on':mq.matches?'sys':'on'},
@@ -5676,6 +5812,7 @@ const S4FX={
     const app=document.getElementById('app'),t=now();
     if(changed){prevHash=h;enterT=t}
     const q=marks;marks=[];
+    try{bars(h)}catch(e){}
     if(off()){app.classList.remove('pg-in');const s=document.querySelector('.ostage');if(s)s.classList.add('fx-done');return}
     /* entrada da tela: se o app redesenhar no meio (dados chegando), a animação continua de onde estava */
     const el=t-enterT;
@@ -5720,14 +5857,23 @@ const okDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''));
 const fmt=s=>{const d=parse(s);return d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})};
 
 /* ---------- estado ---------- */
-const KEY='s4-state-v1',LAST='s4-last-route';
+const KEY='s4-state-v1',LAST='s4-last-route',PK='s4-pend-v1';
 let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
 if(typeof S!=='object'||Array.isArray(S))S={};
 let col=null,syncMsg='Progresso salvo neste aparelho. Faça backup em Mais → Backup.';
 const get=k=>S[k]||{};
 const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Não consegui salvar neste navegador (memória cheia ou modo privado). Exporte um backup.');return false}};
-function put(k,v){S[k]=Object.assign({},get(k),v,{k});saveLocal();if(col)col.doc(k).set(S[k]).catch(()=>setSync('Não consegui salvar na conta agora; ficou salvo neste aparelho.'))}
-function drop(k){delete S[k];saveLocal();if(col)col.doc(k).delete().catch(()=>{})}
+/* cada mudança vai na hora para o aparelho e para a conta; o que não chegou à conta fica numa fila (PEND) e é reenviado
+   quando a conexão volta. "-chave" na fila = apagar. Cada registro leva ts (hora da mudança): na sincronização vale o mais novo. */
+let PEND=new Set();try{const p=JSON.parse(localStorage.getItem(PK)||'[]');if(Array.isArray(p))PEND=new Set(p)}catch(e){}
+const savePend=()=>{try{localStorage.setItem(PK,JSON.stringify([...PEND]))}catch(e){}};
+function sendOne(k){if(!col)return;const del=k[0]==='-',id=del?k.slice(1):k;
+  if(!del&&!S[id]){PEND.delete(k);savePend();return}
+  let p;try{p=del?col.doc(id).delete():col.doc(id).set(S[id])}catch(e){p=Promise.reject(e)}
+  Promise.resolve(p).then(()=>{if(PEND.delete(k))savePend()}).catch(()=>setSync('Não consegui salvar na conta agora: ficou salvo neste aparelho e vai para a conta quando a conexão voltar.'))}
+const flush=()=>{if(col)[...PEND].forEach(sendOne)};
+function put(k,v){S[k]=Object.assign({},get(k),v,{k,ts:Date.now()});saveLocal();PEND.delete('-'+k);PEND.add(k);savePend();sendOne(k)}
+function drop(k){delete S[k];saveLocal();PEND.delete(k);PEND.add('-'+k);savePend();sendOne('-'+k)}
 const lvl=k=>{const s=get(k);return s.r?2:s.d?1:0};
 function setSync(t){syncMsg=t;const el=document.getElementById('sync');if(el)el.textContent=t}
 
@@ -5739,7 +5885,7 @@ const MATBY=Object.fromEntries(MAT.map(x=>[x.id,x]));
 const byMat=id=>LESSONS.filter(l=>l.a===id);
 const matOf=l=>MATBY[l.a];
 const lessonName=l=>(l.a==='sm'?'Semio ':'')+l.mod.name+' · '+l.t;
-let CONT={},TREINOS=[],QS=[],FC=[],ALL=[],loaded=false;
+let CONT={},TREINOS=[],QS=[],FC=[],ALL=[],ITEMBY={},loaded=false;
 const hs=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
 /* flashcards: cada item "Termo: explicação" do resumo vira um card (frente = termo, verso = explicação) */
 const FCRE=/^([^:]{2,70}):\s+(.{6,})$/;
@@ -5750,9 +5896,13 @@ function buildQS(){
     (CONT[id].questoes||[]).forEach((x,i)=>QS.push(Object.assign({key:'tq-c-'+id+'-'+(i+1),q:x.q,r:x.r,tipo:'Questão'},base)));
     (CONT[id].secoes||[]).forEach(sec=>(sec.itens||[]).forEach(it=>{const m=FCRE.exec(it);if(m)FC.push(Object.assign({key:'fc-'+id+'-'+hs(sec.h+'|'+m[1]),q:m[1],r:m[2],ctx:sec.h,tipo:'Flashcard'},base))}))}
   for(const t of TREINOS)t.questoes.forEach((x,i)=>QS.push({key:'tq-'+t.id+'-'+(i+1),q:x.q,r:x.r,img:x.img,src:t.titulo,href:'#/treino/'+t.id,mod:'treino',a:'sm',tipo:'Slide test'}));
-  ALL=QS.concat(FC);
+  ALL=QS.concat(FC);ITEMBY=Object.fromEntries(ALL.map(x=>[x.key,x]));
 }
-/* revisão espaçada (cards e questões): errou → volta hoje mesmo; acertou → 1, 3, 7, 15, 30, 60 dias */
+const invItem=c=>Object.assign({},c,{key:'rv-'+c.key,q:'Qual é o termo? '+c.r,r:c.q,tipo:'Nomeie'});
+function itemBy(k){if(ITEMBY[k])return ITEMBY[k];if(String(k).startsWith('rv-')){const c=ITEMBY[k.slice(3)];return c?invItem(c):null}return null}
+/* revisão espaçada (cards e questões): acertou de primeira → 1, 3, 7, 15, 30, 60 dias.
+   Errou → volta amanhã; acertando, volta em 3 e depois em 7 dias (e segue 15, 30, 60). Acertar a mesma questão de novo
+   no dia em que errou não adia: ela volta amanhã do mesmo jeito. */
 const IV=[1,3,7,15,30,60],FIX=3;
 /* check-in do dia: fica só neste aparelho (não vai para a conta nem para o backup) */
 const CKK='s4-checkin-v1';let CK={};try{CK=JSON.parse(localStorage.getItem(CKK)||'{}')||{}}catch(e){CK={}}
@@ -5763,9 +5913,26 @@ const newMax=()=>({leve:0,bom:30}[ckMode()]??20);
 const dueOf=k=>{const s=get(k);return s.due||(s.v===0?today():null)};
 function grade(k,ok){
   const s=get(k),t=today();let st=s.st||0,ne=s.ne||0,due;
-  if(!ok){ne++;st=0;due=t}else{st=Math.min(st+1,IV.length);due=addDays(t,IV[st-1])}
-  put(k,{v:ok?1:0,st,ne,due,at:t});
+  const na=tent(s)+1,nok=(s.nok!=null?s.nok:(s.v===1?1:0))+(ok?1:0);
+  if(!ok){ne++;st=0;due=addDays(t,1)}
+  else if(s.v===0&&s.at===t){due=s.due&&s.due>t?s.due:addDays(t,1)}
+  else if(st===0&&ne>0){st=2;due=addDays(t,3)}
+  else{st=Math.min(st+1,IV.length);due=addDays(t,IV[st-1])}
+  put(k,{v:ok?1:0,st,ne,due,at:t,na,nok});
+  const dk='dia-'+t,d=get(dk);put(dk,{n:(d.n||0)+1,ok:(d.ok||0)+(ok?1:0),date:t});
 }
+/* selo de cada questão: nova, acertou ou errou, quantas vezes e quando foi a última */
+function tent(s){return s.na||(s.at?1:0)}
+const quando=d=>!d?'':d===today()?'hoje':d===addDays(today(),-1)?'ontem':parse(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+const qstate=k=>{const s=get(k);return !tent(s)?'nova':s.v===1?'certa':'errada'};
+function qbadge(k){const s=get(k),n=tent(s);
+  if(!n)return '<span class="qst"><span class="qb nova">Nova<\/span><span class="qm">ainda não respondida<\/span><\/span>';
+  const ok=s.v===1;return `<span class="qst"><span class="qb ${ok?'ok':'bad'}">${ok?'Acertou':'Errou'}<\/span><span class="qm">${n} ${n===1?'vez':'vezes'} · última ${quando(s.at)}${!ok&&s.due?' · volta '+(s.due<=today()?'hoje':s.due===addDays(today(),1)?'amanhã':'em '+quando(s.due)):''}<\/span><\/span>`}
+const QFS=[['todas','Todas'],['nova','Só novas'],['errada','Só as que errei'],['pend','Novas + erradas']];
+const qfOk=(x,f)=>!f||f==='todas'||(f==='pend'?qstate(x.key)!=='certa':qstate(x.key)===f);
+const QF={};
+function qfBar(xs,cur){return `<div class="filters qfil" role="group" aria-label="Filtrar questões">${QFS.map(([v,t])=>`<button class="f" data-qf="${v}" aria-pressed="${cur===v}">${t} <small>${xs.filter(x=>qfOk(x,v)).length}<\/small><\/button>`).join('')}<\/div>`}
+function hoje(){const d=get('dia-'+today());return {n:d.n||0,ok:d.ok||0}}
 const isDue=x=>{const d=dueOf(x.key);return !!d&&d<=today()};
 const dueList=()=>ALL.filter(isDue);
 /* cards novos: flashcards ainda não vistos das aulas que você marcou como estudadas */
@@ -5774,13 +5941,19 @@ function stats(xs){const due=xs.filter(isDue).length,fix=xs.filter(x=>(get(x.key
 const matItems=id=>ALL.filter(x=>x.a===id);
 const todayCount=()=>{const d=dueList().length;return {d,n:Math.min(newList().length,newMax())}};
 
+/* ---------- tamanho do texto (só neste aparelho) ---------- */
+const TZK='s4-tz',TZS=[['1','Normal'],['1.1','Grande'],['1.2','Maior'],['1.32','Máximo']];
+const tz=()=>{try{const v=localStorage.getItem(TZK);return TZS.some(x=>x[0]===v)?v:'1'}catch(e){return '1'}};
+function setTz(v){try{localStorage.setItem(TZK,v)}catch(e){}applyTz()}
+function applyTz(){document.documentElement.style.setProperty('--tz',tz());document.documentElement.classList.toggle('tz-up',tz()!=='1')}
+applyTz();
 /* ---------- utilidades de interface ---------- */
 let toastT=0;
 function toast(msg){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),4200)}
 const SHOW=new Set();
 function quizCard(key,n,x,extra){
   const st=get(key),sh=SHOW.has(key);
-  return `<div class="qz${st.v===1?' ok':st.v===0?' bad':''}" id="q-${esc(key)}"><b>${n?n+'. ':''}${esc(x.q)}<\/b>${x.img?`<p class="qi">Imagem: ${esc(x.img)}<\/p>`:''}${extra||''}
+  return `<div class="qz${st.v===1?' ok':st.v===0?' bad':''}" id="q-${esc(key)}">${qbadge(key)}<b>${n?n+'. ':''}${esc(x.q)}<\/b>${x.img?`<p class="qi">Imagem: ${esc(x.img)}<\/p>`:''}${extra||''}
    ${sh?`<div class="qa">${esc(x.r)}<\/div><div class="row"><button class="f" data-grade="${esc(key)}" data-v="1" aria-pressed="${st.v===1}">Acertei<\/button><button class="f" data-grade="${esc(key)}" data-v="0" aria-pressed="${st.v===0}">Errei<\/button><\/div>`
    :`<div class="row"><button class="f" data-show="${esc(key)}">Mostrar resposta<\/button><\/div>`}<\/div>`;
 }
@@ -5870,6 +6043,13 @@ function mapHtml(){
   <div class="legend"><span><i style="background:var(--fc)"><\/i>Farmacoclínica<\/span><span><i style="background:var(--afp)"><\/i>Anatomofisiopatologia<\/span><span><i style="background:var(--sm)"><\/i>Semiologia<\/span><span><i style="background:var(--dp)"><\/i>Psicopatologia<\/span><span>Contorno = a estudar · meio cheio = estudada · cheio com ✓ = revisada · cada linha é uma matéria (M1 e M2 juntos, na ordem das aulas)<\/span><\/div>
   <div class="sync" id="sync">${esc(syncMsg)}<\/div>`;
 }
+function runsHtml(){if(!loaded)return '';const out=[];
+  for(const x of Object.values(S)){if(!x||!x.k)continue;
+    if(x.k.startsWith('sim-')&&x.run&&!x.fin)out.push({ts:x.ts||0,t:'Simulado · '+x.label,d:`parou na questão ${Math.min((x.run.i||0)+1,x.n)} de ${x.n} · ${x.ok} ${x.ok===1?'acerto':'acertos'}`,go:`data-simgo="${esc(x.k.slice(4))}"`,dr:`data-simdrop="${esc(x.k.slice(4))}"`});
+    else if(x.k.startsWith('run-rev-')&&x.qk&&x.i<x.qk.length)out.push({ts:x.ts||0,t:'Revisão'+(x.name?' · '+x.name:' de hoje'),d:`parou no card ${x.i+1} de ${x.qk.length} · ${x.ok||0} acertos e ${x.bad||0} erros`,go:`data-revgo="${esc(x.k)}"`,dr:`data-rundrop="${esc(x.k)}"`});
+    else if(x.k.startsWith('run-g-')&&x.gk&&MATBY[x.mat]){const lig=x.tipo==='lig';out.push({ts:x.ts||0,t:(lig?'Ligações':'Verdadeiro ou falso')+' · '+MATBY[x.mat].name,d:lig?`rodada ${(x.ri||0)+1} de ${(x.rounds||[]).length}`:`frase ${(x.res||[]).length+1} de ${(x.items||[]).length}`,href:`#/jogo/${x.tipo}/${x.mat}`,dr:`data-rundrop="${esc(x.k)}"`})}}
+  if(!out.length)return '';out.sort((a,b)=>b.ts-a.ts);
+  return `<section class="sec runs"><h2>Continuar de onde parou<\/h2><p class="note">Baterias que você deixou no meio. O que já respondeu está salvo no seu desempenho.<\/p><ul class="runl">${out.slice(0,4).map(r=>`<li><span><b>${esc(r.t)}<\/b><small>${esc(r.d)}<\/small><\/span><span class="links">${r.href?`<a class="btn" href="${r.href}">Continuar<\/a>`:`<button class="btn" ${r.go}>Continuar<\/button>`}<button class="f" ${r.dr}>Encerrar<\/button><\/span><\/li>`).join('')}<\/ul><\/section>`}
 function pgHome(){
   let last=null;try{last=JSON.parse(localStorage.getItem(LAST)||'null')}catch(e){}
   const {d:due,n:nnew}=todayCount(),tot=due+nnew,next=exams().filter(e=>e.date>=today()).slice(0,3);
@@ -5885,10 +6065,10 @@ function pgHome(){
   return {title:'Início',html:`<div class="home">
    <section class="khero" aria-label="Plataforma S4">${kbImg(ho)}<div class="veil"><\/div>${dust()}<div class="kin">${LAUREL}<h1>Plataforma S4<\/h1><p class="ksub">Medicina UFC Sobral · 4º semestre<\/p><p class="kq">Estudar é dialogar com séculos de saber<\/p>
     <div class="kact"><a class="btn gold" href="#/revisao">Revisar agora<\/a><span class="kcount"><b>${loaded?tot:'…'}<\/b> ${tot===1?'card para hoje':'cards para hoje'}<\/span>${cont}<\/div><p class="klead">${lead}<\/p><\/div><small class="kcred">${esc(ho.t)} · ${esc(ho.a)}, ${esc(ho.y)}<\/small><\/section>
-   <div class="hgrid"><div class="hmain">
-   <div class="topstats"><h2>Disciplinas<\/h2><div class="pills"><span class="pill" title="Dias seguidos estudando">${stk} ${stk===1?'dia seguido':'dias seguidos'}<\/span><span class="pill" title="Cards e questões fixados">${fpct}% fixado<\/span><span class="pill" title="Aulas estudadas">${done} de ${LESSONS.length} aulas<\/span><\/div><\/div>
+   <div class="hgrid"><div class="hmain">${runsHtml()}
+   <div class="topstats"><h2>Disciplinas<\/h2><div class="pills"><span class="pill" title="Dias seguidos estudando">${stk} ${stk===1?'dia seguido':'dias seguidos'}<\/span><span class="pill" title="Cards e questões fixados">${fpct}% fixado<\/span><span class="pill" title="Aulas estudadas">${done} de ${LESSONS.length} aulas<\/span>${(h=>h.n?`<span class="pill" title="Respostas de hoje, de qualquer bateria (terminada ou não)">hoje: ${h.n} ${h.n===1?'resposta':'respostas'} · ${Math.round(h.ok/h.n*100)}%<\/span>`:'')(hoje())}<\/div><\/div>
    <div class="tabs">${MAT.map(tabHtml2).join('')}<\/div>
-   <section class="today"><div class="ring" style="--p:${fpct};--c:var(--gold)" role="img" aria-label="${fpct}% dos cards e questões fixados">${LAUREL}<b>${fpct}%<\/b><\/div><div><h2>Revisão de hoje<\/h2><p class="note">Errou, volta hoje mesmo; acertou, volta em 1, 3, 7, 15 e 30 dias. Fixado = acertou 3 vezes seguidas.<\/p><div class="links">${go}<\/div><\/div><\/section>
+   <section class="today"><div class="ring" style="--p:${fpct};--c:var(--gold)" role="img" aria-label="${fpct}% dos cards e questões fixados">${LAUREL}<b>${fpct}%<\/b><\/div><div><h2>Revisão de hoje<\/h2><p class="note">Errou, volta amanhã e depois em 3 e 7 dias; acertou de primeira, volta em 1, 3, 7, 15 e 30 dias. Fixado = acertou 3 vezes seguidas.<\/p><div class="links">${go}<\/div><\/div><\/section>
    <div class="gos"><a class="go" href="#/osce"><span><b>Treinar OSCE<\/b><span>Estações com caso, cronômetro e checklist, roteiro de anamnese e casos sim/não<\/span><\/span><\/a>
    <a class="go" href="#/jogo/roleta"><span><b>Roleta<\/b><span>Um jogo sorteado (revisão, ligações ou verdadeiro ou falso) de uma matéria sorteada<\/span><\/span><\/a><\/div>
   <section class="sec ckin"><h2>Check-in de hoje<\/h2>${ckHtml(false)}<\/section>
@@ -5896,7 +6076,7 @@ function pgHome(){
   <\/div><aside class="haside">${obraHero()}${fraseHtml()}<\/aside><\/div>
   <div class="cards">
    <div class="card" style="--c:var(--cy)"><h2>Continuar de onde parei<\/h2>${last&&last.h?`<p>${esc(last.t)}<\/p><div class="links"><a class="btn" href="${esc(last.h)}">Continuar<\/a><\/div>`:'<p class="note">Abra uma aula, treino ou simulado e ele aparece aqui.<\/p>'}<\/div>
-   <div class="card" style="--c:var(--fc)"><h2>Meus erros<\/h2><p class="big">${loaded?ALL.filter(x=>get(x.key).v===0).length:'…'}<\/p><p class="note">cards e questões cuja última resposta foi "Errei": voltam na revisão de hoje.<\/p><div class="links"><a class="cbtn" style="--c:var(--fc)" href="#/erros">Ver erros<\/a><\/div><\/div>
+   <div class="card" style="--c:var(--fc)"><h2>Meus erros<\/h2><p class="big">${loaded?ALL.filter(x=>get(x.key).v===0).length:'…'}<\/p><p class="note">cards e questões cuja última resposta foi "Errei": voltam na revisão do dia seguinte, depois em 3 e 7 dias.<\/p><div class="links"><a class="cbtn" style="--c:var(--fc)" href="#/erros">Ver erros<\/a><\/div><\/div>
    <div class="card" style="--c:var(--dp)"><h2>Próximas provas<\/h2>${next.length?`<ul class="mini">${next.map(e=>{const d=diffDays(today(),e.date);return `<li><b>${esc(e.name)}<\/b><small>${fmt(e.date)} · ${d===0?'é hoje!':d===1?'amanhã':'em '+d+' dias'}<\/small><\/li>`}).join('')}<\/ul>`:'<p class="note">Nenhuma prova cadastrada.<\/p>'}<div class="links"><a class="cbtn" style="--c:var(--dp)" href="#/calendario">Calendário<\/a><\/div><\/div>
   <\/div>
   <div class="cards">
@@ -5916,7 +6096,7 @@ function pgMateria(x){
     const t=stats(matItems(x.id)),nw=Math.min(newList().filter(c=>c.a===x.id).length,newMax()),pc=t.n?Math.round(t.fix/t.n*100):0;
     h+=`<div class="bar" role="img" aria-label="${pc}% fixado"><i style="width:${pc}%"><\/i><\/div><p class="note">${pc}% fixado (${t.fix} de ${t.n} cards e questões) · ${done} de ${ls.length} aulas estudadas · ${com} com resumo<\/p>
     <h2>Jogos<\/h2><div class="games">
-     <a class="game" style="--acc:${x.c}" href="#/revisao/${x.id}"><span class="ic" aria-hidden="true">🔁<\/span><span><b>Revisão espaçada<\/b><span>Um card por vez; errou volta hoje, acertou espaça<\/span><\/span><span class="best">${t.due+nw} hoje<\/span><\/a>
+     <a class="game" style="--acc:${x.c}" href="#/revisao/${x.id}"><span class="ic" aria-hidden="true">🔁<\/span><span><b>Revisão espaçada<\/b><span>Um card por vez; errou volta amanhã, acertou espaça<\/span><\/span><span class="best">${t.due+nw} hoje<\/span><\/a>
      ${fcN>=8?`<a class="game" style="--acc:${x.c}" href="#/jogo/lig/${x.id}"><span class="ic" aria-hidden="true">🔗<\/span><span><b>Ligações<\/b><span>Ligue o termo à explicação: 3 rodadas de 4<\/span><\/span><span class="best">${best('lig-'+x.id)!=null?'recorde '+best('lig-'+x.id)+'/12':'novo'}<\/span><\/a>
      <a class="game" style="--acc:${x.c}" href="#/jogo/vf/${x.id}"><span class="ic" aria-hidden="true">✅<\/span><span><b>Verdadeiro ou falso<\/b><span>10 frases dos resumos; algumas com a explicação trocada<\/span><\/span><span class="best">${best('vf-'+x.id)!=null?'recorde '+best('vf-'+x.id)+'/10':'novo'}<\/span><\/a>`:''}
      ${qN?`<button class="game" style="--acc:${x.c}" data-fmt="${x.id}:-1"><span class="ic" aria-hidden="true">⏱️<\/span><span><b>Simulado da matéria<\/b><span>10 questões sorteadas, 10 minutos<\/span><\/span><span class="best">${qN} questões<\/span><\/button>`:''}
@@ -5961,9 +6141,10 @@ function pgLesson(l){
   h+=`<label class="field" style="margin:12px 0">Minhas anotações<textarea data-note="${l.id}" placeholder="Ex.: cai na AP1; revisar slide 12">${esc(s.nt||'')}<\/textarea><\/label>`;
   if(c){
     h+='<div class="cont" id="j-res">'+(c.secoes||[]).map(sec=>`<h2>${esc(sec.h)}<\/h2><ul>${(sec.itens||[]).map(x=>`<li>${esc(x)}<\/li>`).join('')}<\/ul>`).join('');
-    if(fcs.length)h+=`<h2 id="j-fc">Flashcards (${fcs.length})<\/h2><p class="note">Frente e verso tirados do resumo acima. Treine um por vez: o que você errar volta hoje mesmo; o que acertar volta em 1, 3, 7, 15 e 30 dias.<\/p><p><a class="btn" href="${tr}">Treinar ${fcs.length} flashcards${nq?' + '+nq+' questões':''}<\/a><\/p>
+    if(fcs.length)h+=`<h2 id="j-fc">Flashcards (${fcs.length})<\/h2><p class="note">Frente e verso tirados do resumo acima. Treine um por vez: o que você errar volta amanhã e depois em 3 e 7 dias; o que acertar de primeira volta em 1, 3, 7, 15 e 30 dias.<\/p><p><a class="btn" href="${tr}">Treinar ${fcs.length} flashcards${nq?' + '+nq+' questões':''}<\/a><\/p>
      <details class="fcl"><summary>Ver todos os flashcards<\/summary><dl>${fcs.map(x=>{const st=get(x.key);return `<div${(st.st||0)>=FIX?' class="fix"':st.v===0?' class="bad"':''}><dt>${esc(x.q)}<\/dt><dd>${esc(x.r)}<\/dd><\/div>`}).join('')}<\/dl><\/details>`;
-    if(nq)h+=`<h2 id="j-q">Para testar<\/h2>`+c.questoes.map((x,j)=>quizCard('tq-c-'+l.id+'-'+(j+1),j+1,x)).join('');
+    if(nq){const xs=c.questoes.map((x,j)=>Object.assign({key:'tq-c-'+l.id+'-'+(j+1),n:j+1},x)),qf=QF[location.hash]||'todas',vis=xs.filter(x=>qfOk(x,qf));
+      h+=`<h2 id="j-q">Para testar<\/h2>`+qfBar(xs,qf)+(vis.map(x=>quizCard(x.key,x.n,x)).join('')||'<p class="empty">Nenhuma questão nesse filtro.<\/p>')}
     if(c.fonte)h+=`<p class="src">Fonte: ${esc(c.fonte)}<\/p>`;
     h+='<\/div>';
     if(/NÃO é do professor|não é do professor|base geral/i.test(c.fonte||''))h+=`<p class="warn">Atenção: parte deste resumo é conteúdo geral, não do material do professor. Confira na aula.<\/p>`;
@@ -5975,15 +6156,16 @@ function pgLesson(l){
 }
 function pgTreinos(){
   return {title:'Treino',html:`<section class="sec"><p class="crumb"><a href="#/">Início<\/a> › Treino<\/p><h1>Treino<\/h1><p class="note">Responda de cabeça, abra a resposta e marque se acertou. O que você errar entra na revisão espaçada.<\/p>
-  ${!loaded?'<p class="empty">Carregando…<\/p>':TREINOS.length?`<ul class="res">${TREINOS.map(t=>{const ok=t.questoes.filter((x,i)=>get('tq-'+t.id+'-'+(i+1)).v===1).length;return `<li><a href="#/treino/${esc(t.id)}">${esc(t.titulo)}<\/a><p>${t.questoes.length} questões · ${ok} acertos<\/p><\/li>`}).join('')}<\/ul>`:'<p class="empty">Nenhum treino ainda.<\/p>'}
+  ${!loaded?'<p class="empty">Carregando…<\/p>':TREINOS.length?`<ul class="res">${TREINOS.map(t=>{const ok=t.questoes.filter((x,i)=>get('tq-'+t.id+'-'+(i+1)).v===1).length;const fe=t.questoes.filter((x,i)=>tent(get('tq-'+t.id+'-'+(i+1)))).length;return `<li><a href="#/treino/${esc(t.id)}">${esc(t.titulo)}<\/a><p>${t.questoes.length} questões · ${fe} feitas · ${ok} acertos<\/p><\/li>`}).join('')}<\/ul>`:'<p class="empty">Nenhum treino ainda.<\/p>'}
   <div class="grp">Questões das aulas<\/div><p class="note">${QS.filter(x=>x.mod!=='treino').length} questões nos resumos das aulas. Use o <a href="#/simulado">simulado<\/a> para sortear.<\/p><\/section>`};
 }
 function pgTreino(id){
   const t=TREINOS.find(x=>x.id===id);if(!t)return loaded?pg404():{title:'Treino',html:'<p class="empty">Carregando…<\/p>'};
   const done=t.questoes.filter((x,i)=>get('tq-'+t.id+'-'+(i+1)).v!==undefined).length,ok=t.questoes.filter((x,i)=>get('tq-'+t.id+'-'+(i+1)).v===1).length;
+  const xs=t.questoes.map((x,i)=>Object.assign({key:'tq-'+t.id+'-'+(i+1),n:i+1},x)),qf=QF[location.hash]||'todas',vis=xs.filter(x=>qfOk(x,qf));
   return {title:t.titulo,last:t.titulo,html:`<section class="sec"><p class="crumb"><a href="#/">Início<\/a> › <a href="#/treino">Treino<\/a><\/p><h1>${esc(t.titulo)}<\/h1>
   <p class="note">${esc(t.aviso||'')} ${esc(t.fonte||'')}<\/p><p class="score">${ok}/${t.questoes.length} acertos${done?` · ${done} respondidas`:''}<\/p>
-  ${t.questoes.map((x,i)=>quizCard('tq-'+t.id+'-'+(i+1),i+1,x)).join('')}
+  ${qfBar(xs,qf)}${vis.map(x=>quizCard(x.key,x.n,x)).join('')||'<p class="empty">Nenhuma questão nesse filtro.<\/p>'}
   <div class="row" style="display:flex;margin:8px 0 24px"><button class="btn ghost" data-reset="${esc(t.id)}">${RESETARM===t.id?'Clique de novo para confirmar':'Zerar placar deste treino'}<\/button><\/div><\/section>`};
 }
 /* sessão de revisão: um card por vez; errou → volta para o fim da fila */
@@ -6000,21 +6182,31 @@ function pgRevisao(f,id){
   let h=`<section class="sec"><p class="crumb"><a href="#/">Início<\/a> › <a href="#/revisao">Revisão<\/a>${sc.crumb?' › '+sc.crumb:''}<\/p><h1 style="color:${sc.c}">${aula?'Treinar: '+esc(sc.name):'Revisão de hoje'+(sc.name?' · '+esc(sc.name):'')}<\/h1>`;
   if(REV&&REV.key===sc.key&&!REV.end){const x=REV.q[REV.i],st=get(x.key);
     h+=`<div class="sim-top"><span class="note" style="margin:0">${REV.i+1} de ${REV.q.length} · ${REV.ok} acertos · ${REV.bad} erros<\/span><\/div><div class="bar"><i style="width:${REV.i/REV.q.length*100}%"><\/i><\/div>
-    <div class="qz rv" style="--c:${C[x.a]||'var(--or)'}"><p class="qi"><span class="chip">${esc(x.tipo)}<\/span>${x.ctx?esc(x.ctx)+' · ':''}<a href="${x.href}">${esc(x.src)}<\/a>${st.at?'':' · novo'}<\/p><b>${esc(x.q)}<\/b>${x.img?`<p class="qi">Imagem: ${esc(x.img)}<\/p>`:''}
+    <div class="qz rv" style="--c:${C[x.a]||'var(--or)'}">${qbadge(x.key)}<p class="qi"><span class="chip">${esc(x.tipo)}<\/span>${x.ctx?esc(x.ctx)+' · ':''}<a href="${x.href}">${esc(x.src)}<\/a><\/p><b>${esc(x.q)}<\/b>${x.img?`<p class="qi">Imagem: ${esc(x.img)}<\/p>`:''}
     ${REV.show?`<div class="qa">${esc(x.r)}<\/div><div class="row"><button class="btn" data-rev="1">Acertei <span class="kbd">1<\/span><\/button><button class="btn ghost" data-rev="0">Errei <span class="kbd">2<\/span><\/button><\/div>`:`<div class="row"><button class="btn" data-rev="show">Mostrar ${x.tipo==='Flashcard'?'verso':'resposta'} <span class="kbd">espaço<\/span><\/button><\/div>`}<\/div>
-    <div class="row" style="display:flex"><button class="f" data-rev="end">Encerrar agora<\/button><\/div><\/section>`;
+    <div class="row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="f" data-rev="end">Encerrar agora<\/button><span class="note salvo">Cada resposta já fica salva. Se sair, continua daqui.<\/span><\/div><\/section>`;
     return {title:'Revisão',html:h,last:aula?'Treino: '+sc.name:'Revisão de hoje'};
   }
-  if(REV&&REV.key===sc.key&&REV.end)h+=`<div class="done"><p class="big">${REV.ok}/${REV.ok+REV.bad}<\/p><p>Sessão encerrada: ${REV.ok} ${REV.ok===1?'acerto':'acertos'} e ${REV.bad} ${REV.bad===1?'erro':'erros'}. O que você errou volta ainda hoje; o que acertou foi espaçado.<\/p><\/div>`;
+  const rr=(!REV||REV.key!==sc.key)?get(revRunKey(sc.key)):{};
+  if(rr.qk&&rr.i<rr.qk.length)h+=`<div class="runbox"><p><b>Sessão em andamento<\/b>: parou no card ${rr.i+1} de ${rr.qk.length} (${rr.ok||0} acertos e ${rr.bad||0} erros, já salvos).<\/p><div class="links"><button class="btn" data-revgo="${esc(revRunKey(sc.key))}">Continuar<\/button><button class="f" data-rundrop="${esc(revRunKey(sc.key))}">Encerrar<\/button><\/div><\/div>`;
+  if(REV&&REV.key===sc.key&&REV.end)h+=`<div class="done"><p class="big">${REV.ok}/${REV.ok+REV.bad}<\/p><p>Sessão encerrada: ${REV.ok} ${REV.ok===1?'acerto':'acertos'} e ${REV.bad} ${REV.bad===1?'erro':'erros'}, tudo salvo. O que você errou volta amanhã; o que acertou foi espaçado.<\/p><\/div>`;
   const n=aula?sc.due+sc.nw+0:sc.due+sc.nw;
   h+=`<p class="lead">${aula?`${ALL.filter(x=>x.id===id).length} itens nesta aula: ${sc.due} para hoje e ${sc.nw} nunca vistos.`:n?`<b>${n}<\/b> para agora: ${sc.due} ${sc.due===1?'vencido':'vencidos'} + ${sc.nw} ${sc.nw===1?'novo':'novos'}.`:'Nada vencido agora.'}<\/p>
-  <p class="note">Um card por vez. Errou, volta ainda nesta sessão e hoje; acertou, volta em 1, 3, 7, 15, 30 e 60 dias. Os novos são os flashcards das aulas que você marcou como estudadas (até ${newMax()} por vez).<\/p>
+  <p class="note">Um card por vez, e cada resposta é salva na hora. Errou, repete ainda nesta sessão e volta amanhã, depois em 3 e 7 dias; acertou de primeira, volta em 1, 3, 7, 15, 30 e 60 dias. Os novos são os flashcards das aulas que você marcou como estudadas (até ${newMax()} por vez).<\/p>
   <div class="links">${aula||n?`<button class="btn" data-rev="start" data-f="${esc(f||'')}" data-id="${esc(id||'')}">${REV&&REV.key===sc.key?'Nova sessão':'Começar'}${aula?'':' ('+n+')'}<\/button>`:''}<a class="cbtn" style="--c:var(--cy)" href="${sc.back}">${aula?'Voltar à aula':'Estudar aulas'}<\/a><\/div>`;
   if(!aula){h+=`<h2 style="margin-top:28px">Por matéria<\/h2><div class="mods revm">${MAT.map(x=>[x,matItems(x.id)]).filter(r=>r[1].length).map(([x,xs])=>{const t=stats(xs),nw=Math.min(newList().filter(c=>c.a===x.id).length,newMax());return `<a class="mod" href="#/revisao/${x.id}" style="--c:${x.c}" ${sc.key===x.id?'aria-current="page"':''}><span>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}<\/span><i><u style="width:${Math.round(t.fix/t.n*100)}%"><\/u><\/i><em>${t.due+nw} hoje<\/em><\/a><p class="note mnote">${t.fix} de ${t.n} fixados · ${t.seen} já vistos<\/p>`}).join('')}<\/div>${sc.key?'<p><a href="#/revisao">Todas as matérias<\/a><\/p>':''}`}
   return {title:'Revisão',html:h+'<\/section>'};
 }
-function revStart(f,id){const sc=revScope(f,id);const q=sc.queue();if(!q.length){toast('Nada para revisar aqui agora.');return}REV={key:sc.key,q,i:0,show:false,ok:0,bad:0,rep:{}};rerender();window.scrollTo(0,0)}
-function revAnswer(ok){const x=REV.q[REV.i];grade(x.key,ok);if(ok)REV.ok++;else{REV.bad++;REV.rep[x.key]=(REV.rep[x.key]||0)+1;if(REV.rep[x.key]<=2)REV.q.push(x)}REV.show=false;REV.i++;if(REV.i>=REV.q.length)REV.end=true;rerender()}
+function revStart(f,id){const sc=revScope(f,id);const q=sc.queue();if(!q.length){toast('Nada para revisar aqui agora.');return}REV={key:sc.key,f:f||'',id:id||'',name:sc.name,q,i:0,show:false,ok:0,bad:0,rep:{}};revSave();rerender();window.scrollTo(0,0)}
+function revAnswer(ok){const x=REV.q[REV.i];grade(x.key,ok);if(ok)REV.ok++;else{REV.bad++;REV.rep[x.key]=(REV.rep[x.key]||0)+1;if(REV.rep[x.key]<=2)REV.q.push(x)}REV.show=false;REV.i++;if(REV.i>=REV.q.length)REV.end=true;revSave();rerender()}
+/* sessão de revisão guardada na conta a cada resposta: dá para sair e continuar depois, até em outro aparelho */
+const revRunKey=key=>'run-rev-'+(String(key||'tudo').replace(/[^\w-]/g,'-'));
+function revSave(){if(!REV)return;const rk=revRunKey(REV.key);if(REV.end){if(get(rk).k)drop(rk);return}
+  put(rk,{key:REV.key,f:REV.f||'',id:REV.id||'',name:REV.name||'',qk:REV.q.map(x=>x.key),i:REV.i,ok:REV.ok,bad:REV.bad,rep:REV.rep,date:today()})}
+function revResume(rk){const r=get(rk);if(!r.qk||!loaded)return false;const q=r.qk.map(itemBy).filter(Boolean);
+  if(!q.length||r.i>=q.length){drop(rk);toast('Essa sessão já tinha terminado.');return false}
+  REV={key:r.key,f:r.f,id:r.id,name:r.name,q,i:r.i,show:false,ok:r.ok||0,bad:r.bad||0,rep:Object.assign({},r.rep||{})};
+  const h=r.f==='aula'?'#/revisao/aula/'+r.id:r.f?'#/revisao/'+r.f:'#/revisao';if(location.hash===h)rerender();else location.hash=h;return true}
 function pgErros(){
   const w=ALL.filter(x=>get(x.key).ne>0||get(x.key).v===0),still=w.filter(x=>get(x.key).v===0),fixed=w.filter(x=>get(x.key).v!==0);
   const item=x=>quizCard(x.key,0,x,`<p class="qi"><span class="chip">${esc(x.tipo||'Questão')}<\/span><a href="${x.href}">${esc(x.src)}<\/a> · errou ${get(x.key).ne||1}×${dueOf(x.key)?' · revisão em '+fmt(dueOf(x.key)):''}<\/p>`);
@@ -6032,7 +6224,21 @@ function gameNew(tipo,mat){const pool=shuffle(gamePool(mat));
   const items=pool.slice(0,10).map((c,i)=>{if(i%2===0)return {c,st:c.r,v:true};const same=FC.filter(o=>o.id===c.id&&o.key!==c.key&&o.r!==c.r),oth=same.length?same:pool.filter(o=>o.key!==c.key&&o.r!==c.r);const o=oth[Math.floor(Math.random()*oth.length)];return o?{c,st:o.r,v:false}:{c,st:c.r,v:true}});
   return {k:tipo+'/'+mat,tipo,mat,items:shuffle(items),i:0,res:[],ans:null,end:false};
 }
-function gameSave(){const g=GAME,k=g.tipo+'-'+g.mat,sc=g.tipo==='lig'?g.rounds.length*4-g.miss.size:g.res.filter(Boolean).length;g.score=sc;const b=best(k);g.rec=b==null||sc>b;if(g.rec)put('best-'+k,{v:sc,at:today()})}
+function gameSave(){const g=GAME,k=g.tipo+'-'+g.mat,sc=g.tipo==='lig'?g.rounds.length*4-g.miss.size:g.res.filter(Boolean).length;g.score=sc;const b=best(k);g.rec=b==null||sc>b;if(g.rec)put('best-'+k,{v:sc,at:today()});gameRun()}
+/* partida guardada a cada jogada (uma por jogo e matéria): sair no meio e voltar continua de onde parou */
+const gameRunKey=g=>'run-g-'+g.tipo+'-'+g.mat;
+function gameRun(){const g=GAME;if(!g)return;const rk=gameRunKey(g);if(g.end){if(get(rk).k)drop(rk);return}
+  const o={gk:g.k,tipo:g.tipo,mat:g.mat,date:today()};
+  if(g.tipo==='lig')Object.assign(o,{rounds:g.rounds.map(r=>r.map(c=>c.key).join('|')),ri:g.ri,done:[...g.done],miss:[...g.miss],right:Object.fromEntries(Object.entries(g.right).map(([i,r])=>['r'+i,r.map(c=>c.key).join('|')])),pairN:g.pairN||{}});
+  else Object.assign(o,{items:g.items.map(it=>({c:it.c.key,st:it.st,v:it.v})),i:g.i,res:g.res});
+  put(rk,o)}
+function gameResume(tipo,mat){const r=get('run-g-'+tipo+'-'+mat);if(!r.gk||!loaded)return null;
+  if(tipo==='lig'){const rounds=(r.rounds||[]).map(s=>String(s).split('|').map(itemBy).filter(Boolean)).filter(x=>x.length===4);if(!rounds.length||r.ri>=rounds.length)return null;
+    const right={};Object.entries(r.right||{}).forEach(([i,s])=>{const x=String(s).split('|').map(itemBy).filter(Boolean);if(x.length===4)right[+String(i).slice(1)]=x});
+    return {k:r.gk,tipo,mat,rounds,ri:r.ri,sel:null,done:new Set(r.done||[]),miss:new Set(r.miss||[]),shake:null,right,pairN:Object.assign({},r.pairN||{}),end:false,resumed:true}}
+  const items=(r.items||[]).map(o=>{const c=itemBy(o.c);return c?{c,st:o.st,v:o.v}:null}).filter(Boolean),res=(r.res||[]).slice();
+  if(!items.length||res.length>=items.length)return null;
+  return {k:r.gk,tipo,mat,items,i:res.length,res,ans:null,end:false,resumed:true}}
 function pgJogo(tipo,mat){
   if(tipo==='roleta'){const ms=MAT.filter(x=>FC.some(c=>c.a===x.id));const m=ms[Math.floor(Math.random()*ms.length)];const g=['lig','vf','rev'][Math.floor(Math.random()*3)];
     if(!loaded)return {title:'Roleta',html:'<section class="sec"><h1>Roleta<\/h1><p class="empty">Carregando…<\/p><\/section>'};
@@ -6040,18 +6246,22 @@ function pgJogo(tipo,mat){
   const x=MATBY[mat];if(!x||!['lig','vf'].includes(tipo))return pg404();
   if(!loaded)return {title:'Jogo',html:'<section class="sec"><p class="empty">Carregando…<\/p><\/section>'};
   if(gamePool(mat).length<8)return {title:'Jogo',html:`<section class="sec"><h1>${esc(x.name)}<\/h1><p class="empty">Ainda não há flashcards suficientes nesta matéria para o jogo.<\/p><a class="btn" href="#/materia/${mat}">Voltar à sala<\/a><\/section>`};
-  if(!GAME||GAME.k!==tipo+'/'+mat)GAME=gameNew(tipo,mat);
+  if(!GAME||GAME.k!==tipo+'/'+mat){GAME=gameResume(tipo,mat);if(GAME)toast('Partida retomada de onde você parou.');else GAME=gameNew(tipo,mat)}
   const g=GAME,nome=tipo==='lig'?'Ligações':'Verdadeiro ou falso';
   let h=`<section class="sec" style="--acc:${x.c};--c:${x.c};max-width:760px;margin:0 auto"><p class="crumb"><a href="#/">Início<\/a> › <a href="#/materia/${mat}">${esc(x.name)}<\/a> › ${nome}<\/p><div class="sim-top"><h1 style="color:${x.c};margin:0">${tipo==='lig'?'🔗':'✅'} ${nome}<\/h1>${best(tipo+'-'+mat)!=null?`<span class="pill">Recorde ${best(tipo+'-'+mat)}/${tipo==='lig'?12:10}<\/span>`:''}<\/div>`;
   if(g.end){const n=tipo==='lig'?g.rounds.length*4:g.items.length;
-    h+=`<div class="result"><p class="big">${g.score}/${n}<\/p><p>${tipo==='lig'?'pares ligados de primeira':'acertos'}${g.rec?' · novo recorde!':''}<\/p>${tipo==='vf'&&g.res.some(r=>!r)?'<p>As frases que você errou entraram na revisão de hoje.<\/p>':''}<div class="links"><button class="btn" data-game="again">Jogar de novo<\/button><a class="cbtn" style="--c:${x.c}" href="#/revisao/${mat}">Revisão de ${esc(x.name)}<\/a><a class="cbtn" style="--c:var(--mute)" href="#/materia/${mat}">Voltar à sala<\/a><\/div><\/div><\/section>`;
+    h+=`<div class="result"><p class="big">${g.score}/${n}<\/p><p>${tipo==='lig'?'pares ligados de primeira':'acertos'}${g.rec?' · novo recorde!':''}<\/p>${tipo==='vf'&&g.res.some(r=>!r)?'<p>As frases que você errou entram na revisão de amanhã.<\/p>':''}<div class="links"><button class="btn" data-game="again">Jogar de novo<\/button><a class="cbtn" style="--c:${x.c}" href="#/revisao/${mat}">Revisão de ${esc(x.name)}<\/a><a class="cbtn" style="--c:var(--mute)" href="#/materia/${mat}">Voltar à sala<\/a><\/div><\/div><\/section>`;
     return {title:nome,html:h,last:nome+' · '+x.name}}
-  if(tipo==='lig'){const r=g.rounds[g.ri],right=g.right[g.ri]||(g.right[g.ri]=shuffle(r));
-    h+=`<div class="progress">${g.rounds.map((_,i)=>`<i class="${i<g.ri?'on':i===g.ri?'on" style="opacity:.45':''}"><\/i>`).join('')}<\/div><p class="note">Rodada ${g.ri+1} de ${g.rounds.length}: toque num termo e depois na explicação certa.<\/p>
-    <div class="lig"><div class="col">${r.map(c=>`<button class="node${g.done.has(c.key)?' done':g.sel===c.key?' sel':''}${g.shake===c.key?' shake':''}" data-lg="L:${esc(c.key)}" ${g.done.has(c.key)?'disabled':''}>${esc(c.q)}<\/button>`).join('')}<\/div>
-    <div class="col">${right.map(c=>`<button class="node${g.done.has(c.key)?' done':''}" data-lg="R:${esc(c.key)}" ${g.done.has(c.key)?'disabled':''}>${esc(clip(c.r,120))}<\/button>`).join('')}<\/div><\/div>
-    <p class="src">Cards de: ${[...new Set(r.map(c=>c.src))].map(t=>esc(t)).join(' · ')}<\/p><\/section>`;
-    return {title:nome,html:h,last:nome+' · '+x.name}}
+  if(tipo==='lig'){const r=g.rounds[g.ri],right=g.right[g.ri]||(g.right[g.ri]=shuffle(r)),fresh=g.shownR!==g.ri;g.shownR=g.ri;g.pairN=g.pairN||{};
+    const nd=r.filter(c=>g.done.has(c.key)).length,allDone=[...g.done],first=allDone.filter(k=>!g.miss.has(k)).length,RN=['','I','II','III','IV'];
+    const node=(c,side)=>{const dn=g.done.has(c.key),cls=['node'];if(dn)cls.push('done');if(side==='L'&&!dn&&g.sel===c.key)cls.push('sel');if(side==='L'&&g.fxSel===c.key)cls.push('sel-in');if(side==='L'&&g.shake===c.key)cls.push('shake');if(side==='R'&&g.nope===c.key)cls.push('nope');
+      return `<button class="${cls.join(' ')}" data-lg="${side}:${esc(c.key)}" ${dn?`disabled data-n="${RN[g.pairN[c.key]]||'✓'}" aria-label="${esc(side==='L'?c.q:clip(c.r,120))}: ligado"`:side==='L'?`aria-pressed="${g.sel===c.key}"`:''}>${esc(side==='L'?c.q:clip(c.r,120))}<\/button>`};
+    h+=`<div class="progress lp">${g.rounds.map((rr,i)=>{const f=i<g.ri?100:i===g.ri?Math.round(nd/rr.length*100):0;return `<i class="${i<g.ri?'on':i===g.ri?'cur':''}" style="--f:${f}%" data-grow="lig${i}"><\/i>`}).join('')}<\/div>
+    <div class="ligtop"><p class="note rnd${fresh?' r-in':''}"><b>Rodada ${g.ri+1}<\/b> de ${g.rounds.length} · toque num termo e depois na explicação certa.<\/p><span class="pill lpill" aria-live="polite">${first} de ${allDone.length} de primeira<\/span><\/div>
+    <div class="lig${fresh?' r-new':''}"><div class="col">${r.map((c,i)=>node(c,'L').replace('<button ',`<button style="--i:${i}" `)).join('')}<\/div>
+    <div class="col">${right.map((c,i)=>node(c,'R').replace('<button ',`<button style="--i:${i+2}" `)).join('')}<\/div><\/div>
+    <p class="src">Cards de: ${[...new Set(r.map(c=>c.src))].map(t=>esc(t)).join(' · ')}<\/p><p class="note salvo">Cada ligação fica salva: se sair, a partida continua daqui.<\/p><\/section>`;
+    return {title:nome,html:h,last:nome+' · '+x.name,after:()=>{const k=g.fxPair;g.fxPair=null;g.fxSel=null;g.nope=null;if(k)ligLine(k)}}}
   const it=g.items[g.i];
   h+=`<div class="progress">${g.items.map((_,i)=>`<i class="${i<g.res.length?(g.res[i]?'ok':'bad'):''}"><\/i>`).join('')}<\/div>
   <div class="vfcard"><span class="note" style="margin:0">${esc(it.c.ctx)} · ${esc(it.c.src)}<\/span><span class="term">${esc(it.c.q)}<\/span><span class="stmt">${esc(it.st)}<\/span><\/div>
@@ -6059,15 +6269,25 @@ function pgJogo(tipo,mat){
   :`<div class="fb ${g.ans===it.v?'ok':'bad'}"><b>${g.ans===it.v?'Certo!':'Errou.'}<\/b> ${it.v?'A frase está correta.':'A explicação era de outro termo.'}${it.v?'':`<br><b>${esc(it.c.q)}:<\/b> ${esc(it.c.r)}`}<small><a href="${it.c.href}">${esc(it.c.src)}<\/a><\/small><\/div><div class="row"><button class="btn" data-vf="next">${g.i+1<g.items.length?'Próxima':'Ver resultado'} <span class="kbd">espaço<\/span><\/button><\/div>`}<\/section>`;
   return {title:nome,html:h,last:nome+' · '+x.name};
 }
-function ligTap(side,key){const g=GAME,r=g.rounds[g.ri];g.shake=null;
-  if(side==='L'){g.sel=key;return rerender()}
-  if(!g.sel){toast('Toque primeiro num termo, à esquerda.');return}
-  if(g.sel===key){g.done.add(key);g.sel=null;fx('[data-lg="L:'+cssq(key)+'"]','fx-ok');fx('[data-lg="R:'+cssq(key)+'"]','fx-ok');if(r.every(c=>g.done.has(c.key))){g.ri++;fx('.lig','fx-next');if(g.ri>=g.rounds.length){g.end=true;gameSave()}}}
-  else{g.miss.add(g.sel);g.shake=g.sel}
-  rerender();
+function ligTap(side,key){const g=GAME,r=g.rounds[g.ri];if(g.wait)return;g.shake=null;g.nope=null;
+  if(side==='L'){g.sel=g.sel===key?null:key;g.fxSel=g.sel;return rerender()}
+  if(!g.sel){toast('Toque primeiro num termo, à esquerda.');g.nope=key;return rerender()}
+  if(g.sel===key){g.pairN=g.pairN||{};g.pairN[key]=r.filter(c=>g.done.has(c.key)).length+1;g.done.add(key);g.sel=null;g.fxPair=key;fx('[data-lg="L:'+cssq(key)+'"]','fx-ok');fx('[data-lg="R:'+cssq(key)+'"]','fx-ok');fx('.lpill','fx-pop');
+    if(r.every(c=>g.done.has(c.key))){g.wait=true;gameRun();rerender();
+      setTimeout(()=>{g.wait=false;if(GAME!==g)return;g.ri++;if(g.ri>=g.rounds.length){g.end=true;gameSave()}else gameRun();if(location.hash.startsWith('#/jogo/lig'))rerender()},window.S4FX&&S4FX.off()?0:620);return}}
+  else{g.miss.add(g.sel);g.shake=g.sel;g.nope=key}
+  gameRun();rerender();
 }
-function vfAnswer(v){const g=GAME,it=g.items[g.i];if(g.ans!=null)return;g.ans=v;const ok=v===it.v;fx('.fb','fx-in');fx('.progress i:nth-child('+(g.res.length+1)+')','fx-pop');g.res.push(ok);if(!ok)grade(it.c.key,false);rerender()}
-function vfNext(){const g=GAME;g.ans=null;fx('.vfcard','fx-next');g.i++;if(g.i>=g.items.length){g.end=true;gameSave()}rerender()}
+/* traço dourado ligando o par certo (some sozinho) */
+function ligLine(k){if(window.S4FX&&S4FX.off())return;const box=document.querySelector('.lig');if(!box)return;
+  const a=box.querySelector('[data-lg="L:'+cssq(k)+'"]'),b=box.querySelector('[data-lg="R:'+cssq(k)+'"]');if(!a||!b)return;
+  const R=box.getBoundingClientRect(),z=box.offsetWidth?R.width/box.offsetWidth:1,ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+  const x1=(ra.right-R.left)/z-10,y1=(ra.top+ra.height/2-R.top)/z,x2=(rb.left-R.left)/z+10,y2=(rb.top+rb.height/2-R.top)/z,mx=(x1+x2)/2;
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','liga');s.setAttribute('aria-hidden','true');
+  s.innerHTML=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} C${mx.toFixed(1)} ${y1.toFixed(1)} ${mx.toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" pathLength="1"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="5"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="5"/>`;
+  box.appendChild(s);setTimeout(()=>s.remove(),1000)}
+function vfAnswer(v){const g=GAME,it=g.items[g.i];if(g.ans!=null)return;g.ans=v;const ok=v===it.v;fx('.fb','fx-in');fx('.progress i:nth-child('+(g.res.length+1)+')','fx-pop');fx('.vfcard',ok?'fx-ok':'fx-bad');g.res.push(ok);if(!ok)grade(it.c.key,false);gameRun();rerender()}
+function vfNext(){const g=GAME;g.ans=null;fx('.vfcard','fx-next');g.i++;if(g.i>=g.items.length){g.end=true;gameSave()}else gameRun();rerender()}
 /* ---------- prática: OSCE, anamnese e casos sim/não ---------- */
 const P=window.S4PRAT||{OSCE:[],ANAM:{itens:[],casos:[]},CASOS:[]};
 let OS=null,OST=0,CS=null;
@@ -6141,48 +6361,58 @@ function csAct(d){const c=P.CASOS.find(x=>x.id===CS.id);
   rerender();
 }
 /* ---------- simulado ---------- */
-let SIM=null,SIMT=0;const SIMCFG={escopo:'m1',n:10,min:10,aula:null};
-function simPool(cfg){
-  if(cfg.aula)return QS.filter(x=>x.key.startsWith('tq-c-'+cfg.aula+'-'));
-  if(cfg.escopo==='erros')return QS.filter(x=>get(x.key).ne>0||get(x.key).v===0);
-  if(cfg.escopo==='tudo')return QS.slice();
-  return QS.filter(x=>x.mod===cfg.escopo);
+let SIM=null,SIMT=0;const SIMCFG={escopo:'m1',n:10,min:10,aula:null,fil:'todas'};
+function simPool(cfg){const f=cfg.fil||'todas',ok=x=>qfOk(x,f);
+  if(cfg.aula)return QS.filter(x=>x.key.startsWith('tq-c-'+cfg.aula+'-')&&ok(x));
+  if(cfg.escopo==='erros')return QS.filter(x=>(get(x.key).ne>0||get(x.key).v===0)&&ok(x));
+  if(cfg.escopo==='tudo')return QS.filter(ok);
+  return QS.filter(x=>x.mod===cfg.escopo&&ok(x));
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function simBegin(pool,n,label,lim,perq,pen){pool=shuffle(pool);if(!pool.length){toast('Não há questões nesse grupo ainda.');return false}
-  SIM={qs:pool.slice(0,n),i:0,res:[],show:false,t0:Date.now(),qt0:Date.now(),lim:lim||0,perq:perq||0,pen:pen||0,label};return true}
-function simStart(){if(simBegin(simPool(SIMCFG),SIMCFG.n,SIMCFG.aula?BYID[SIMCFG.aula].t:({m1:'M1',m2:'M2',treino:'Treinos',tudo:'Tudo',erros:'Meus erros'})[SIMCFG.escopo],SIMCFG.min*60))route();SIMCFG.aula=null}
+  const t=Date.now();SIM={id:t,qs:pool.slice(0,n),i:0,res:[],show:false,t0:t,qt0:t,lim:lim||0,perq:perq||0,pen:pen||0,label};simSave();return true}
+/* o simulado é salvo a cada resposta (e ao sair da tela): aparece no histórico mesmo sem terminar e dá para continuar */
+function simSave(){if(!SIM)return;const ok=SIM.res.filter(v=>v===true).length,el=Math.max(0,Math.round(((SIM.end||SIM.pausedAt||Date.now())-SIM.t0)/1000));
+  put('sim-'+SIM.id,{label:SIM.label,n:SIM.qs.length,ok,resp:SIM.res.filter(v=>v!=null).length,secs:el,date:get('sim-'+SIM.id).date||today(),fin:!!SIM.end,
+    run:SIM.end?null:{qk:SIM.qs.map(x=>x.key),res:SIM.res.map(v=>v==null?null:v),i:SIM.i,lim:SIM.lim,perq:SIM.perq,pen:SIM.pen}})}
+function simResume(id){id=+id;if(SIM&&SIM.id===id&&!SIM.end)return true;const r=get('sim-'+id),u=r.run;if(!u||!loaded)return false;
+  const qs=(u.qk||[]).map(itemBy).filter(Boolean);if(!qs.length){put('sim-'+id,{fin:true,run:null});toast('As questões desse simulado mudaram; não deu para continuar.');return false}
+  const t=Date.now();clearInterval(SIMT);SIM={id,qs,i:Math.min(u.i||0,qs.length),res:(u.res||[]).slice(0,qs.length),show:false,t0:t-(r.secs||0)*1000,qt0:t,lim:u.lim||0,perq:u.perq||0,pen:u.pen||0,label:r.label};
+  if(SIM.i>=SIM.qs.length){SIM.end=Date.now();simSave()}return true}
+const simRuns=()=>Object.values(S).filter(x=>x&&x.k&&x.k.startsWith('sim-')&&x.run&&!x.fin).sort((a,b)=>(b.ts||0)-(a.ts||0));
+function simStart(){const fl={nova:' · só novas',errada:' · só erradas',pend:' · novas e erradas'}[SIMCFG.fil]||'';if(simBegin(simPool(SIMCFG),SIMCFG.n,(SIMCFG.aula?BYID[SIMCFG.aula].t:({m1:'M1',m2:'M2',treino:'Treinos',tudo:'Tudo',erros:'Meus erros'})[SIMCFG.escopo])+fl,SIMCFG.min*60))route();SIMCFG.aula=null}
 function simFmt(mat,i){const x=MATBY[mat],F=i<0?{t:'Simulado de '+x.name,n:10,min:10}:D.FORMATOS[mat].treinos[i];let pool;
   if(F.treino)pool=QS.filter(q=>q.key.startsWith('tq-'+F.treino+'-'));
-  else if(F.inverso)pool=FC.filter(c=>c.a===mat).map(c=>Object.assign({},c,{key:'rv-'+c.key,q:'Qual é o termo? '+c.r,r:c.q,tipo:'Nomeie'}));
+  else if(F.inverso)pool=FC.filter(c=>c.a===mat).map(invItem);
   else pool=QS.filter(q=>q.a===mat&&q.mod!=='treino'&&(!F.tema||norm(BYID[q.id].t).includes(F.tema)));
   if(simBegin(pool,F.n,F.t+(i<0?'':' · '+x.name),(F.min||0)*60,F.perq,F.pen)){location.hash==='#/simulado'?route():location.hash='#/simulado'}}
-function simEnd(){if(!SIM||SIM.end)return;SIM.end=Date.now();clearInterval(SIMT);const ok=SIM.res.filter(Boolean).length;put('sim-'+SIM.t0,{label:SIM.label,n:SIM.qs.length,ok,resp:SIM.res.length,secs:Math.round((SIM.end-SIM.t0)/1000),date:today()});route()}
-function simTick(){if(!SIM||SIM.end)return clearInterval(SIMT);const el=document.getElementById('sim-timer');if(!el)return;
-  if(SIM.perq){if(SIM.show)return;const l=SIM.perq-Math.floor((Date.now()-SIM.qt0)/1000);if(l<=0){toast('Tempo da questão esgotado: conta como erro.');grade(SIM.qs[SIM.i].key,false);SIM.res[SIM.i]=false;SIM.i++;SIM.qt0=Date.now();if(SIM.i>=SIM.qs.length)simEnd();else rerender();return}el.textContent='⏲ '+l+' s';el.classList.toggle('low',l<=10);el.classList.add('ring-t');el.style.setProperty('--tp',Math.max(0,l/SIM.perq).toFixed(4));return}const left=SIM.lim?SIM.lim-Math.floor((Date.now()-SIM.t0)/1000):Math.floor((Date.now()-SIM.t0)/1000);
+function simEnd(){if(!SIM||SIM.end)return;if(SIM.pausedAt){SIM.t0+=Date.now()-SIM.pausedAt;SIM.pausedAt=0}SIM.end=Date.now();clearInterval(SIMT);simSave();route()}
+function simTick(){if(!SIM||SIM.end)return clearInterval(SIMT);if(SIM.pausedAt)return;const el=document.getElementById('sim-timer');if(!el)return;
+  if(SIM.perq){if(SIM.show)return;const l=SIM.perq-Math.floor((Date.now()-SIM.qt0)/1000);if(l<=0){toast('Tempo da questão esgotado: conta como erro.');grade(SIM.qs[SIM.i].key,false);SIM.res[SIM.i]=false;SIM.i++;SIM.qt0=Date.now();if(SIM.i>=SIM.qs.length)simEnd();else{simSave();rerender()}return}el.textContent='⏲ '+l+' s';el.classList.toggle('low',l<=10);el.classList.add('ring-t');el.style.setProperty('--tp',Math.max(0,l/SIM.perq).toFixed(4));return}const left=SIM.lim?SIM.lim-Math.floor((Date.now()-SIM.t0)/1000):Math.floor((Date.now()-SIM.t0)/1000);
   if(SIM.lim&&left<=0){toast('Tempo esgotado!');return simEnd()}const v=Math.abs(left);el.textContent=(SIM.lim?'⏱ ':'')+Math.floor(v/60)+':'+pad(v%60);el.classList.toggle('low',!!SIM.lim&&left<60);if(SIM.lim){el.classList.add('ring-t');el.style.setProperty('--tp',Math.max(0,left/SIM.lim).toFixed(4))}}
 function pgSimulado(){
   let h=`<section class="sec"><p class="crumb"><a href="#/">Início<\/a> › Simulado<\/p><h1>Simulado<\/h1>`;
   if(SIM&&!SIM.end){const x=SIM.qs[SIM.i];
     h+=`<div class="sim-top"><span class="note" style="margin:0">${esc(SIM.label)} · questão ${SIM.i+1} de ${SIM.qs.length}<\/span><span class="sim-timer" id="sim-timer" aria-live="off"><\/span><\/div><div class="bar"><i style="width:${SIM.i/SIM.qs.length*100}%"><\/i><\/div>
-    <div class="qz"><b>${esc(x.q)}<\/b>${x.img?`<p class="qi">Imagem: ${esc(x.img)}<\/p>`:''}<p class="qi">${esc(x.src)}<\/p>
+    <div class="qz sq">${qbadge(x.key)}<b>${esc(x.q)}<\/b>${x.img?`<p class="qi">Imagem: ${esc(x.img)}<\/p>`:''}<p class="qi">${esc(x.src)}<\/p>
     ${SIM.show?`<div class="qa">${esc(x.r)}<\/div><div class="row"><button class="btn" data-sim="1">Acertei <span class="kbd">1<\/span><\/button><button class="btn ghost" data-sim="0">Errei <span class="kbd">2<\/span><\/button><\/div>`:`<div class="row"><button class="btn" data-sim="show">Mostrar resposta <span class="kbd">espaço<\/span><\/button><\/div>`}<\/div>
-    <div class="row" style="display:flex;gap:8px"><button class="f" data-sim="end">Encerrar agora<\/button><\/div>`;
+    <div class="row" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="f" data-sim="end">Encerrar agora<\/button><span class="note salvo">Cada resposta já fica salva. Se sair, o tempo pausa e você continua daqui.<\/span><\/div>`;
   }else if(SIM&&SIM.end){const ok=SIM.res.filter(Boolean).length,n=SIM.qs.length,secs=Math.round((SIM.end-SIM.t0)/1000);
-    h+=`<div class="result"><h2>Resultado<\/h2><p class="big">${ok}/${n}<\/p><p>Nota ${(ok/n*10).toFixed(1).replace('.',',')} · ${SIM.res.length} respondidas · ${Math.floor(secs/60)} min ${secs%60} s${SIM.pen?`<br>No estilo do quiz (cada acerto +2, cada erro −${SIM.pen}, pelo relato do veterano): <b>${ok*2-(n-ok)*SIM.pen} pontos<\/b>`:''}<\/p>
+    h+=`<div class="result"><h2>Resultado<\/h2><p class="big">${ok}/${n}<\/p><p>Nota ${(ok/n*10).toFixed(1).replace('.',',')} · ${SIM.res.filter(v=>v!=null).length} respondidas · ${Math.floor(secs/60)} min ${secs%60} s${SIM.pen?`<br>No estilo do quiz (cada acerto +2, cada erro −${SIM.pen}, pelo relato do veterano): <b>${ok*2-(n-ok)*SIM.pen} pontos<\/b>`:''}<\/p>
     <div class="links"><button class="btn" data-sim="again">Novo simulado<\/button><a class="cbtn" style="--c:var(--fc)" href="#/erros">Ver meus erros<\/a><\/div><\/div>
     ${SIM.qs.map((x,i)=>SIM.res[i]===false?`<div class="qz bad"><b>${esc(x.q)}<\/b><div class="qa">${esc(x.r)}<\/div><p class="qi"><a href="${x.href}">${esc(x.src)}<\/a><\/p><\/div>`:'').join('')}`;
   }else{
-    const counts={m1:simPool({escopo:'m1'}).length,m2:simPool({escopo:'m2'}).length,treino:simPool({escopo:'treino'}).length,tudo:QS.length,erros:simPool({escopo:'erros'}).length};
-    const hist=Object.values(S).filter(x=>x&&x.k&&x.k.startsWith('sim-')).sort((a,b)=>b.k.localeCompare(a.k)).slice(0,8);
-    h+=`<p class="note">Questões abertas sorteadas. Pense na resposta, abra e seja honesto: as que você errar entram na revisão espaçada.<\/p>
-    <form class="form-row" data-form="sim"><label>Conteúdo<select name="escopo">${[['m1','M1'],['m2','M2'],['treino','Treinos (Slide Test)'],['tudo','Tudo'],['erros','Só meus erros']].map(([v,t])=>`<option value="${v}" ${SIMCFG.escopo===v?'selected':''}>${t} (${counts[v]})<\/option>`).join('')}<\/select><\/label>
+    const fl=SIMCFG.fil||'todas',counts={m1:simPool({escopo:'m1',fil:fl}).length,m2:simPool({escopo:'m2',fil:fl}).length,treino:simPool({escopo:'treino',fil:fl}).length,tudo:simPool({escopo:'tudo',fil:fl}).length,erros:simPool({escopo:'erros',fil:fl}).length};
+    const runs=simRuns(),hist=Object.values(S).filter(x=>x&&x.k&&x.k.startsWith('sim-')&&!(x.run&&!x.fin)).sort((a,b)=>b.k.localeCompare(a.k)).slice(0,8),hj=hoje();
+    h+=`${runs.length?`<div class="runbox"><p><b>Em andamento<\/b>: as respostas já estão salvas no seu desempenho.<\/p><ul class="mini">${runs.slice(0,5).map(x=>{const id=x.k.slice(4);return `<li><b>${esc(x.label)}<\/b> — parou na ${Math.min((x.run.i||0)+1,x.n)}ª de ${x.n} · ${x.ok} ${x.ok===1?'acerto':'acertos'}<small>${fmt(x.date)}${x.run.lim?' · faltam '+Math.max(0,Math.ceil((x.run.lim-x.secs)/60))+' min':''}<\/small><span class="links"><button class="btn" data-simgo="${esc(id)}">Continuar<\/button><button class="f" data-simdrop="${esc(id)}">Encerrar<\/button><\/span><\/li>`}).join('')}<\/ul><\/div>`:''}
+    <p class="note">Questões abertas sorteadas. Pense na resposta, abra e seja honesto: as que você errar entram na revisão espaçada.${hj.n?` Hoje: <b>${hj.n}<\/b> ${hj.n===1?'resposta':'respostas'}, ${Math.round(hj.ok/hj.n*100)}% de acerto.`:''}<\/p>
+    <form class="form-row" data-form="sim"><label>Quais<select name="fil">${QFS.map(([v,t])=>`<option value="${v}" ${fl===v?'selected':''}>${t}<\/option>`).join('')}<\/select><\/label><label>Conteúdo<select name="escopo">${[['m1','M1'],['m2','M2'],['treino','Treinos (Slide Test)'],['tudo','Tudo'],['erros','Só meus erros']].map(([v,t])=>`<option value="${v}" ${SIMCFG.escopo===v?'selected':''}>${t} (${counts[v]})<\/option>`).join('')}<\/select><\/label>
     <label>Questões<select name="n">${[5,10,20,30,50].map(v=>`<option ${SIMCFG.n===v?'selected':''}>${v}<\/option>`).join('')}<\/select><\/label>
     <label>Tempo<select name="min">${[[0,'Sem limite'],[5,'5 min'],[10,'10 min'],[20,'20 min'],[30,'30 min'],[60,'60 min']].map(([v,t])=>`<option value="${v}" ${SIMCFG.min===v?'selected':''}>${t}<\/option>`).join('')}<\/select><\/label>
     <button class="btn">Começar<\/button><\/form>
-    ${hist.length?`<div class="grp">Últimos simulados<\/div><ul class="mini">${hist.map(x=>`<li><b>${esc(x.label)}<\/b> — ${x.ok}/${x.n} (nota ${(x.ok/x.n*10).toFixed(1).replace('.',',')})<small>${fmt(x.date)} · ${Math.floor(x.secs/60)} min<\/small><\/li>`).join('')}<\/ul>`:''}`;
+    ${hist.length?`<div class="grp">Últimos simulados<\/div><ul class="mini">${hist.map(x=>`<li><b>${esc(x.label)}<\/b> — ${x.ok}/${x.n} (nota ${(x.ok/x.n*10).toFixed(1).replace('.',',')})${x.resp!=null&&x.resp<x.n?` · encerrado com ${x.resp} de ${x.n} respondidas`:''}<small>${fmt(x.date)} · ${Math.floor((x.secs||0)/60)} min<\/small><\/li>`).join('')}<\/ul>`:''}`;
   }
-  return {title:'Simulado',html:h+'<\/section>',last:SIM&&!SIM.end?'Simulado em andamento':null,after:()=>{if(SIM&&!SIM.end){clearInterval(SIMT);SIMT=setInterval(simTick,500);simTick()}}};
+  return {title:'Simulado',html:h+'<\/section>',last:SIM&&!SIM.end?'Simulado em andamento':null,after:()=>{if(SIM&&!SIM.end){if(SIM.pausedAt){const d=Date.now()-SIM.pausedAt;SIM.t0+=d;SIM.qt0+=d;SIM.pausedAt=0}clearInterval(SIMT);SIMT=setInterval(simTick,500);simTick()}}};
 }
 /* ---------- calendário ---------- */
 function pgCalendario(start){
@@ -6238,6 +6468,7 @@ function pgMais(){
   <div class="cards"><div class="card" style="--c:var(--sm)"><h3>Exportar backup<\/h3><p class="note">Baixa um arquivo .json com todo o seu progresso. Guarde no Drive ou mande para você mesmo.<\/p><div class="links"><button class="btn" data-act="export">Baixar backup<\/button><button class="cbtn" style="--c:var(--sm)" data-act="copy">Copiar como texto<\/button><\/div><\/div>
   <div class="card" style="--c:var(--afp)"><h3>Importar backup<\/h3><p class="note">Escolha o arquivo ou cole o texto do backup.<\/p><input type="file" accept=".json,application/json" data-act="file" aria-label="Arquivo de backup"><textarea data-act="paste" placeholder="…ou cole aqui o texto do backup" style="margin-top:8px;min-height:70px"><\/textarea>
    <div class="links"><button class="btn" data-act="merge">Juntar com o atual<\/button><button class="cbtn" style="--c:var(--fc)" data-act="replace">${RESETARM==='replace'?'Clique de novo: substituir tudo':'Substituir tudo'}<\/button><\/div><\/div>
+  <div class="card" style="--c:var(--gold)"><h3>Tamanho do texto<\/h3><p class="note">Aumenta toda a parte de estudo (resumos, questões e botões). Vale só para este aparelho.<\/p><div class="filters" role="group" aria-label="Tamanho do texto">${TZS.map(([v,t])=>`<button class="f" data-tz="${v}" aria-pressed="${tz()===v}">${t}<\/button>`).join('')}<\/div><p class="tzprev">Exemplo: qual é o mecanismo de ação dos betabloqueadores?<\/p><\/div>
   <div class="card" style="--c:var(--dp)"><h3>Animações<\/h3><p class="note">${window.S4FX?({on:'Ligadas: a obra do início se forma em partículas, a troca de sala tem cortina e os acertos e erros dão retorno.',off:'Desligadas por você: tudo aparece parado, sem movimento.',sys:'Desligadas porque o aparelho pede menos movimento (Acessibilidade → Movimento → Reduzir movimento).'})[S4FX.state()]:'Indisponíveis neste navegador.'}<\/p>${window.S4FX?`<button class="btn" data-act="anim" aria-pressed="${!S4FX.off()}">${S4FX.off()?'Ligar animações':'Desligar animações'}<\/button>`:''}<\/div>
   <div class="card" style="--c:var(--pu)"><h3>Instalar no celular<\/h3><p class="note">No Android/Chrome: menu ⋮ → "Instalar app". No iPhone (Safari): Compartilhar → "Adicionar à Tela de Início". Depois funciona offline.<\/p>${installEvt?'<button class="btn" data-act="install">Instalar agora<\/button>':''}<\/div><\/div><\/section>
   <section class="sec"><h2 style="color:var(--dp)">Avaliações práticas e materiais<\/h2><div class="grid3">${D.PRATICAS.map(([t,ls,u])=>`<div><h3>${esc(t)}<\/h3><ul>${ls.map(x=>`<li>${esc(x)}<\/li>`).join('')}<\/ul>${u?`<p>${ext(u,'Abrir no Notion')}<\/p>`:''}<\/div>`).join('')}<\/div><\/section>
@@ -6252,8 +6483,8 @@ function doImport(txt,mode){
   if(!st)return toast('Esse arquivo não é um backup da Plataforma S4.');
   const clean={};for(const k in st){const v=st[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&/^[\w-]{1,80}$/.test(k))clean[k]=Object.assign({},v,{k})}
   if(mode==='replace'){for(const k of Object.keys(S))if(!clean[k])drop(k)}
-  for(const k in clean){S[k]=mode==='replace'?clean[k]:Object.assign({},S[k]||{},clean[k]);if(col)col.doc(k).set(S[k]).catch(()=>{})}
-  saveLocal();if(o.sons)try{localStorage.setItem('s4-sons-v1',JSON.stringify(o.sons))}catch(e){}
+  for(const k in clean){S[k]=Object.assign(mode==='replace'?{}:(S[k]||{}),clean[k],{ts:Date.now()});PEND.add(k)}
+  saveLocal();savePend();flush();if(o.sons)try{localStorage.setItem('s4-sons-v1',JSON.stringify(o.sons))}catch(e){}
   toast('Backup importado: '+Object.keys(clean).length+' registros.');RESETARM=null;route();
 }
 function pg404(){return {title:'Não encontrado',html:`<section class="sec"><h1>Página não encontrada<\/h1><p class="note">Esse endereço não existe (talvez a aula tenha mudado de número).<\/p><a class="btn" href="#/">Voltar ao início<\/a><\/section>`}}
@@ -6299,6 +6530,7 @@ let curHash=null;
 function route(keepScroll){
   const h=location.hash||'#/',first=curHash===null,changed=h!==curHash;curHash=h;
   if(changed&&window.SONS&&!h.startsWith('#/sons'))SONS.stop();
+  if(changed&&SIM&&!SIM.end&&!SIM.pausedAt&&!h.startsWith('#/simulado')){SIM.pausedAt=Date.now();clearInterval(SIMT);simSave()}
   const y=window.scrollY,ae=document.activeElement,aeSel=ae&&ae.id?'#'+ae.id:null;
   let pg;try{pg=resolve()}catch(e){console.error(e);pg={title:'Erro',html:`<section class="sec"><h1>Algo deu errado<\/h1><p class="note">${esc(e.message)}<\/p><a class="btn" href="#/">Voltar ao início<\/a><\/section>`}}
   if(window.S4FX)try{S4FX.before(h,changed,first)}catch(e){}
@@ -6324,6 +6556,12 @@ document.addEventListener('click',e=>{
   if(e.target.closest('.skip')){e.preventDefault();app.focus();app.scrollIntoView();return}
   const b=e.target.closest('button,a[data-simfrom]');if(!b)return;const ds=b.dataset;
   if(ds.obf!==undefined){OBF=ds.obf;rerender()}
+  else if(ds.qf){QF[location.hash]=ds.qf;rerender()}
+  else if(ds.tz){setTz(ds.tz);rerender()}
+  else if(ds.simgo){if(simResume(ds.simgo)){location.hash==='#/simulado'?route():location.hash='#/simulado'}}
+  else if(ds.simdrop){if(SIM&&SIM.id===+ds.simdrop&&!SIM.end){SIM.end=Date.now();clearInterval(SIMT);simSave();SIM=null}else put('sim-'+ds.simdrop,{fin:true,run:null});toast('Simulado encerrado. As respostas continuam no seu desempenho.');rerender()}
+  else if(ds.revgo){revResume(ds.revgo)}
+  else if(ds.rundrop){const k=ds.rundrop;if(REV&&revRunKey(REV.key)===k)REV=null;if(GAME&&gameRunKey(GAME)===k)GAME=null;drop(k);toast('Encerrado. As respostas continuam no seu desempenho.');rerender()}
   else if(ds.os&&OS){osAct(ds.os)}
   else if((ds.cq!=null||ds.cp!=null)&&CS){csAct(ds)}
   else if(ds.lg){const [sd,...k]=ds.lg.split(':');if(GAME)ligTap(sd,k.join(':'))}
@@ -6331,7 +6569,7 @@ document.addEventListener('click',e=>{
   else if(ds.game==='again'){if(GAME){GAME=gameNew(GAME.tipo,GAME.mat);rerender()}}
   else if(ds.fmt){const [m,i]=ds.fmt.split(':');simFmt(m,+i)}
   else if(ds.cin){const c=Object.assign({},ckToday(),{[ds.cin]:+ds.cv});CK[today()]=c;ckSave();rerender()}
-  else if(ds.rev){if(ds.rev==='start')revStart(ds.f||undefined,ds.id||undefined);else if(!REV)return;else if(ds.rev==='show'){REV.show=true;fx('.qz.rv .qa','fx-in');rerender()}else if(ds.rev==='end'){REV.end=true;rerender()}else{fx('.qz.rv','fx-next');fx('#app .bar',ds.rev==='1'?'fx-ok':'fx-bad');revAnswer(ds.rev==='1')}}
+  else if(ds.rev){if(ds.rev==='start')revStart(ds.f||undefined,ds.id||undefined);else if(!REV)return;else if(ds.rev==='show'){REV.show=true;fx('.qz.rv .qa','fx-in');rerender()}else if(ds.rev==='end'){REV.end=true;revSave();rerender()}else{fx('.qz.rv','fx-next');fx('#app .bar',ds.rev==='1'?'fx-ok':'fx-bad');revAnswer(ds.rev==='1')}}
   else if(ds.jump){const el=document.getElementById(ds.jump);if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})}}
   else if(ds.cyc){const v=lvl(ds.cyc);put(ds.cyc,v===0?{d:true}:v===1?{d:true,r:true}:{d:false,r:false});rerender()}
   else if(ds.set){const cur=get(ds.set);const nv=!cur[ds.f];put(ds.set,ds.f==='r'&&nv?{r:true,d:true}:{[ds.f]:nv});rerender()}
@@ -6345,7 +6583,7 @@ document.addEventListener('click',e=>{
     if(ds.sim==='show'){SIM.show=true;fx('#app .qz .qa','fx-in');rerender()}
     else if(ds.sim==='end')simEnd();
     else if(ds.sim==='again'){SIM=null;rerender()}
-    else{const ok=ds.sim==='1';fx('#app .qz','fx-next');fx('#app .bar',ok?'fx-ok':'fx-bad');grade(SIM.qs[SIM.i].key,ok);SIM.res[SIM.i]=ok;SIM.show=false;SIM.i++;SIM.qt0=Date.now();if(SIM.i>=SIM.qs.length)simEnd();else rerender()}}
+    else{const ok=ds.sim==='1';fx('#app .qz','fx-next');fx('#app .bar',ok?'fx-ok':'fx-bad');grade(SIM.qs[SIM.i].key,ok);SIM.res[SIM.i]=ok;SIM.show=false;SIM.i++;SIM.qt0=Date.now();if(SIM.i>=SIM.qs.length)simEnd();else{simSave();rerender()}}}
   else if(ds.act)act(ds.act,b);
 });
 function act(a,b){
@@ -6360,10 +6598,11 @@ function act(a,b){
   else if(a==='ob-fix'||a==='ob-pin'){const id=a==='ob-pin'?b.dataset.ob:obraHoje().id,cur=obraPin();try{if(cur===id)localStorage.removeItem(OBK);else localStorage.setItem(OBK,id)}catch(e){toast('Não consegui guardar neste navegador.')}OBOFF=0;toast(cur===id?'A obra do início volta a mudar todo dia.':'Obra fixada no início.');setLogo();rerender()}
   else if(a==='install'&&installEvt){installEvt.prompt();installEvt=null}
   else if(a==='unck'){D.CHECK.forEach((c,i)=>put('chk-'+i,{on:false}));rerender()}
-  else if(a==='wipe'){if(RESETARM!=='wipe'){RESETARM='wipe';rerender();return}RESETARM=null;Object.keys(S).forEach(drop);toast('Progresso apagado.');route()}
+  else if(a==='wipe'){if(RESETARM!=='wipe'){RESETARM='wipe';rerender();return}RESETARM=null;Object.keys(S).forEach(drop);REV=null;GAME=null;SIM=null;toast('Progresso apagado.');route()}
 }
 document.addEventListener('change',e=>{
   const t=e.target,ds=t.dataset;
+  if(t.name==='fil'&&t.closest('[data-form=sim]')){SIMCFG.fil=t.value;const E=n=>t.form.elements[n];SIMCFG.escopo=E('escopo').value;SIMCFG.n=+E('n').value;SIMCFG.min=+E('min').value;rerender();return}
   if(ds.osi!==undefined&&OS){const i=+ds.osi;t.checked?OS.ticks.add(i):OS.ticks.delete(i);return}
   if(ds.date!==undefined){if(t.value&&!okDate(t.value))return;put(ds.date,{dt:t.value});toast(t.value?'Data salva: '+fmt(t.value):'Data removida')}
   else if(ds.note!==undefined)put(ds.note,{nt:t.value});
@@ -6379,7 +6618,7 @@ let qT=0;
 document.addEventListener('submit',e=>{const f=e.target;
   if(f.id==='search'){e.preventDefault();const v=f.q.value.trim();if(v)location.hash='#/busca/'+encodeURIComponent(v);return}
   if(f.dataset.form==='exam'){e.preventDefault();const n=f.n.value.trim(),d=f.d.value;if(!n||!okDate(d))return toast('Preencha o nome e a data da prova.');put('exam-'+Date.now(),{name:n.slice(0,120),date:d});toast('Prova adicionada: '+n);rerender()}
-  if(f.dataset.form==='sim'){e.preventDefault();SIMCFG.escopo=f.escopo.value;SIMCFG.n=+f.n.value;SIMCFG.min=+f.min.value;simStart()}
+  if(f.dataset.form==='sim'){e.preventDefault();const E=n=>f.elements[n];SIMCFG.escopo=E('escopo').value;SIMCFG.n=+E('n').value;SIMCFG.min=+E('min').value;SIMCFG.fil=E('fil')?E('fil').value:'todas';simStart()}
 });
 document.addEventListener('keydown',e=>{
   if(GAME&&GAME.tipo==='vf'&&!GAME.end&&location.hash.startsWith('#/jogo/vf')&&!e.target.closest('input,textarea,select')){const k=e.key.toLowerCase();
@@ -6414,25 +6653,41 @@ Promise.all([
   rerender();
 });
 
-/* ---------- sincronização com a conta (só dentro do claude.ai) ---------- */
+/* ---------- sincronização com a conta (só dentro do claude.ai) ----------
+   Cada registro é um documento em data/users/<id>/ (privado). Ao juntar, vale o registro com a hora (ts) mais nova;
+   o que só existe neste aparelho sobe; o que foi apagado em outro aparelho sai daqui também. */
 (async()=>{
   if(!window.claude||!window.claude.use)return;
+  const slow=setTimeout(()=>{if(!col)setSync('Ainda conectando à sua conta. Enquanto isso, cada resposta fica salva neste aparelho e sobe depois.')},10000);
   try{
     const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
-    if(!db||!user)return;const id=await user.id();if(!id)return;
-    const c=db.collection('data/users/'+id);let first=true;
+    if(!db||!user){clearTimeout(slow);return}const id=await user.id();if(!id){clearTimeout(slow);return}
+    const c=db.collection('data/users/'+id);let SEEN=null;
     c.onSnapshot(snap=>{
-      if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
-      const remote={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.k)remote[v.k]=v});
       const live=!(snap.metadata&&snap.metadata.fromCache);
-      if(first&&live){first=false;col=c;for(const k in S)if(!remote[k])c.doc(k).set(S[k]).catch(()=>{})}
-      else if(live&&col){Object.keys(S).filter(k=>(k.startsWith('exam-')||k.startsWith('sim-'))&&!remote[k]).forEach(k=>delete S[k])}
-      Object.assign(S,remote);saveLocal();
-      setSync('Progresso sincronizado com sua conta: aparece igual no celular e no computador.');
-      const a=document.activeElement;if(!(a&&a.matches('input,textarea,select')))rerender();
-    },()=>setSync('Sem sincronização agora; o progresso fica salvo neste aparelho.'));
-  }catch(e){}
+      if(!live&&!snap.docs.length)return;
+      const remote={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.k)remote[v.k]=v});
+      let ch=false;
+      if(live&&SEEN)for(const k of SEEN)if(!remote[k]&&S[k]&&!PEND.has(k)){delete S[k];ch=true}
+      for(const k in remote){const r=remote[k],l=S[k];if(PEND.has('-'+k))continue;
+        if(!l||(r.ts||0)>(l.ts||0)||(!r.ts&&!l.ts&&JSON.stringify(r)!==JSON.stringify(l))){S[k]=Object.assign({},r);ch=true}
+        else if((l.ts||0)>(r.ts||0))PEND.add(k)}
+      if(live){
+        if(!SEEN)for(const k in S)if(!remote[k])PEND.add(k);
+        SEEN=new Set(Object.keys(remote));
+        if(!col){col=c;clearTimeout(slow)}
+        savePend();flush();
+        setSync('Progresso sincronizado com sua conta: cada resposta é salva na hora e aparece igual no celular e no computador.');
+      }
+      if(ch){saveLocal();const a=document.activeElement;if(!(a&&a.matches('input,textarea,select')))rerender()}
+    },()=>{clearTimeout(slow);setSync('Sem sincronização agora; o progresso fica salvo neste aparelho.')});
+  }catch(e){clearTimeout(slow)}
 })();
+window.addEventListener('online',flush);
+/* ao trocar de aba, bloquear o celular ou fechar: guarda a bateria em andamento */
+const saveRuns=()=>{try{if(SIM&&!SIM.end){if(location.hash.startsWith('#/simulado')&&!SIM.pausedAt){SIM.pausedAt=Date.now();simSave()}else simSave()}if(REV&&!REV.end)revSave();if(GAME&&!GAME.end)gameRun()}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveRuns();else if(SIM&&!SIM.end&&SIM.pausedAt&&location.hash.startsWith('#/simulado')){const d=Date.now()-SIM.pausedAt;SIM.t0+=d;SIM.qt0+=d;SIM.pausedAt=0}});
+window.addEventListener('pagehide',saveRuns);
 
 /* ---------- PWA (fora do claude.ai) ---------- */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude|anthropic/.test(location.hostname)){
