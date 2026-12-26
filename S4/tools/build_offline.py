@@ -1,6 +1,6 @@
 """Gera S4-offline.html: a plataforma inteira num arquivo só, que abre sem internet.
 Uso: python3 tools/build_offline.py  (rode de dentro da pasta S4)"""
-import base64,json,re,os
+import os,base64,json,re,os
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rd=lambda p:open(os.path.join(R,p),encoding='utf-8').read()
 def uri(p,mime):return f'data:{mime};base64,'+base64.b64encode(open(os.path.join(R,p),'rb').read()).decode()
@@ -20,6 +20,8 @@ data='window.S4OFF={offline:true,aulas:'+rd('conteudo/aulas.json')+',treinos:'+r
 # scripts na ordem do index.html (assim um script novo entra sozinho)
 srcs=re.findall(r'<script src="([^"]+)" defer></script>',h)
 js=[data]+[ob if f=='js/obras.js' else app if f=='js/app.js' else rd(f) for f in srcs]
+# a foto da tela (js/foto.js) carrega a biblioteca sob demanda; no arquivo off-line ela já vai junto
+if 'js/foto.js' in srcs and os.path.exists('js/lib/html2canvas-pro.min.js'):js.insert(1+srcs.index('js/foto.js'),rd('js/lib/html2canvas-pro.min.js'))
 h=re.sub(r'<link rel="(manifest|preload|apple-touch-icon)"[^>]*>\n?','',h)
 h=h.replace('<link rel="icon" href="icons/icon.svg" type="image/svg+xml">','<link rel="icon" href="'+uri('icons/icon.svg','image/svg+xml')+'" type="image/svg+xml">')
 h=h.replace('<link rel="stylesheet" href="css/app.css">','<style>'+css.replace('</','<\\/')+'</style>')

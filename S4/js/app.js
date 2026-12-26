@@ -9,7 +9,8 @@ MOD.forEach(m=>{const n=+String(m.id).replace(/\D/g,'')||0;m.rn=n?'Módulo '+(RO
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const ext=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
+/* links: tudo abre dentro da plataforma (rotas #/…); endereço externo só se algum dado antigo ainda trouxer um */
+const ext=(u,t)=>String(u||'')[0]==='#'?`<a href="${esc(u)}">${t}</a>`:`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
 
 /* ---------- datas (sempre no fuso local) ---------- */
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -61,8 +62,10 @@ function buildQS(){
   for(const id in CONT){const l=BYID[id];if(!l)continue;const base={src:lessonName(l),href:lessonHref(l),mod:l.mod.id,a:l.a,id};
     (CONT[id].questoes||[]).forEach((x,i)=>QS.push(Object.assign({key:'tq-c-'+id+'-'+(i+1),q:x.q,r:x.r,tipo:'Questão'},base)));
     (CONT[id].secoes||[]).forEach(sec=>(sec.itens||[]).forEach(it=>{const m=FCRE.exec(it);if(m)FC.push(Object.assign({key:'fc-'+id+'-'+hs(sec.h+'|'+m[1]),q:m[1],r:m[2],ctx:sec.h,tipo:'Flashcard'},base))}))}
-  for(const t of TREINOS)t.questoes.forEach((x,i)=>QS.push({key:'tq-'+t.id+'-'+(i+1),q:x.q,r:x.r,img:x.img,src:t.titulo,href:'#/treino/'+t.id,mod:'treino',a:'sm',tipo:'Slide test'}));
+  for(const t of TREINOS)t.questoes.forEach((x,i)=>QS.push({key:'tq-'+t.id+'-'+(i+1),q:x.q,r:x.r,img:x.img,im:x.im,wh:x.wh,src:t.titulo,href:'#/treino/'+t.id,mod:'treino',a:'sm',tipo:'Slide test'}));
   if(window.S4AULA)try{QS.push(...S4AULA.items())}catch(e){console.error(e)}
+  if(window.S4ACERVO)try{const r=S4ACERVO.items();QS.push(...r.qs);FC.push(...r.fc)}catch(e){console.error(e)}
+  if(window.S4FLASH)try{FC.push(...S4FLASH.items())}catch(e){console.error(e)}
   ALL=QS.concat(FC);ITEMBY=Object.fromEntries(ALL.map(x=>[x.key,x]));
 }
 const invItem=c=>Object.assign({},c,{key:'rv-'+c.key,q:'Qual é o termo? '+c.r,r:c.q,tipo:'Nomeie'});
@@ -118,10 +121,16 @@ applyTz();
 let toastT=0;
 function toast(msg){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),4200)}
 const SHOW=new Set();
+/* foto da questão; se não carregar, fica a descrição em texto */
+/* cartas dos Slide Tests (js/flash.js): frente e verso são recortes das telas */
+const qImg=x=>x.fi&&window.S4FLASH?S4FLASH.front(x):x.pk?`<span class="cimg"><img class="qfoto" data-pk="${esc(x.pk)}" alt="${esc(x.img||'Imagem da carta')}"${x.wh?` width="${+x.wh[0]}" height="${+x.wh[1]}"`:''} decoding="async"></span>`:!x.img?'':x.im?`<img class="qfoto" src="${esc(x.im)}" alt="${esc(x.img)}" width="${x.wh?+x.wh[0]:300}" height="${x.wh?+x.wh[1]:200}" loading="lazy" onerror="this.outerHTML='<p class=qi>Imagem: '+this.alt+'</p>'">`:`<p class="qi">Imagem: ${esc(x.img)}</p>`;
+/* verso com imagem (cartas do acervo) e resposta em texto só quando existe */
+const qAns=x=>x.fi&&window.S4FLASH?`<div class="qa">${S4FLASH.back(x)}</div>`:(x.rpk?`<span class="cimg"><img class="qfoto" data-pk="${esc(x.rpk)}" alt="Resposta"${x.rwh?` width="${+x.rwh[0]}" height="${+x.rwh[1]}"`:''} decoding="async"></span>`:'')+(x.r?`<div class="qa">${esc(x.r)}</div>`:'')+(x.fonte?`<p class="qi">${esc(x.fonte)}</p>`:'');
+const qTxt=(x,n)=>x.fi&&!x.fi.t&&window.S4FLASH?S4FLASH.head(x)+(n?`<b>${n}.</b>`:''):`<b>${n?n+'. ':''}${esc(x.q)}</b>`;
 function quizCard(key,n,x,extra){
   const st=get(key),sh=SHOW.has(key);
-  return `<div class="qz${st.v===1?' ok':st.v===0?' bad':''}" id="q-${esc(key)}">${qbadge(key)}<b>${n?n+'. ':''}${esc(x.q)}</b>${x.img?`<p class="qi">Imagem: ${esc(x.img)}</p>`:''}${extra||''}
-   ${sh?`<div class="qa">${esc(x.r)}</div><div class="row"><button class="f" data-grade="${esc(key)}" data-v="1" aria-pressed="${st.v===1}">Acertei</button><button class="f" data-grade="${esc(key)}" data-v="0" aria-pressed="${st.v===0}">Errei</button></div>`
+  return `<div class="qz${st.v===1?' ok':st.v===0?' bad':''}" id="q-${esc(key)}">${qbadge(key)}${qTxt(x,n)}${qImg(x)}${extra||''}
+   ${sh?`${qAns(x)}<div class="row"><button class="f" data-grade="${esc(key)}" data-v="1" aria-pressed="${st.v===1}">Acertei</button><button class="f" data-grade="${esc(key)}" data-v="0" aria-pressed="${st.v===0}">Errei</button></div>`
    :`<div class="row"><button class="f" data-show="${esc(key)}">Mostrar resposta</button></div>`}</div>`;
 }
 function statusBtns(l,big){const s=get(l.id);return `<span class="chk"><button aria-pressed="${!!s.d}" data-set="${l.id}" data-f="d" title="Marcar como estudada">${big?'Estudada':'Est.'}</button><button aria-pressed="${!!s.r}" data-set="${l.id}" data-f="r" title="Marcar como revisada">${big?'Revisada':'Rev.'}</button></span>`}
@@ -169,11 +178,11 @@ function modHtml(m){const xs=ALL.filter(x=>x.mod===m.id),t=stats(xs),pc=t.n?Math
    <div class="ring sm" style="--p:${pc}" role="img" aria-label="${pc}% do módulo fixado">${LAUREL}<b>${pc}%</b></div></header>
    <ul class="mdisc">${areas.map(a=>{const x=MATBY[a],o=OBRABY[SALA_OBRA[a]],ys=xs.filter(y=>y.a===a),u=stats(ys),q=ys.length?Math.round(u.fix/ys.length*100):0,n=m.all.filter(l=>l.a===a).length,d=u.due+Math.min(newList().filter(c=>c.mod===m.id&&c.a===a).length,newMax());
      return `<li style="--acc:${x.c}"><span class="medal" aria-hidden="true">${o?`<img src="${o.img}" alt="" style="object-position:${o.pos}">`:''}</span><div><a href="#/${m.id}/${a}"><b>${esc(x.name==='Anatomofisiopatologia'?'AFP — Anatomofisiopatologia':x.name)}</b></a><span>${n} aulas · ${ys.length} cards e questões · ${q}% fixado</span><span class="bar" role="img" aria-label="${q}% fixado"><i style="width:${q}%"></i></span></div>${d?`<span class="mdue">${d} hoje</span>`:''}</li>`}).join('')}</ul>
-   <div class="links"><a class="btn gold" href="#/revisao/${m.id}">Revisar o ${esc(m.rn)}${hj?` · ${hj}`:''}</a>${qn?`<button class="cbtn" data-msim="${m.id}">Simulado do módulo</button>`:''}<a class="cbtn" href="#/${m.id}">Abrir o módulo</a></div></article>`}
+   <div class="links"><a class="btn gold" href="#/revisao/${m.id}">Revisar o ${esc(m.rn)}${hj?` · ${hj}`:''}</a>${qn?`<button class="cbtn" data-msim="${m.id}">Simulado do módulo</button>`:''}${window.S4FLASH&&S4FLASH.n(S4FLASH.deckDoMod(m.id))?`<a class="cbtn" href="#/cartas/${S4FLASH.deckDoMod(m.id)}">Cartas com imagem · ${S4FLASH.n(S4FLASH.deckDoMod(m.id))}</a>`:''}<a class="cbtn" href="#/${m.id}">Abrir o módulo</a></div></article>`}
 function modulosHtml(){const lon=MAT.filter(x=>!MODS().some(m=>m.all.some(l=>l.a===x.id)));
   return `<div class="mods">${MODS().map(modHtml).join('')}</div>${lon.length?`<div class="topstats"><h2>Ao longo do semestre</h2></div><p class="note">Disciplinas que não seguem a divisão em módulos.</p><div class="tabs">${lon.map(tabHtml2).join('')}</div>`:''}`}
 function pgTrilhas(){return {title:'Trilhas',html:`<section class="sec"><p class="crumb"><a href="#/">Início</a> › Trilhas</p><h1>Trilhas</h1><p class="note">As disciplinas do S4 separadas por módulo, e os treinos práticos.</p>${modulosHtml()}
-  <h2>Treinos</h2><div class="games"><a class="game" href="#/osce"><span class="ic" aria-hidden="true"></span><span><b>Treinar OSCE</b><span>Estações, anamnese e casos sim/não</span></span></a><a class="game" href="#/simulado"><span class="ic" aria-hidden="true"></span><span><b>Simulado</b><span>Questões com tempo e nota</span></span></a><a class="game" href="#/treino"><span class="ic" aria-hidden="true"></span><span><b>Treino de slides</b><span>Slide teste do Prof. Geison</span></span></a><a class="game" href="#/sons"><span class="ic" aria-hidden="true"></span><span><b>Sons</b><span>Simulador de sons da semiologia</span></span></a><a class="game" href="#/jogo/roleta"><span class="ic" aria-hidden="true"></span><span><b>Roleta</b><span>Um jogo sorteado</span></span></a></div></section>`}}
+  <h2>Treinos</h2><div class="games"><a class="game" href="#/osce"><span class="ic" aria-hidden="true"></span><span><b>Treinar OSCE</b><span>Estações, anamnese e casos sim/não</span></span></a><a class="game" href="#/simulado"><span class="ic" aria-hidden="true"></span><span><b>Simulado</b><span>Questões com tempo e nota</span></span></a><a class="game" href="#/treino"><span class="ic" aria-hidden="true"></span><span><b>Treino de slides</b><span>Slide teste do Prof. Geison</span></span></a><a class="game" href="#/slides"><span class="ic" aria-hidden="true"></span><span><b>Slide Tests</b><span>Provas antigas e simulados, com as imagens</span></span></a><a class="game" href="#/cartas"><span class="ic" aria-hidden="true"></span><span><b>Cartas com imagem</b><span>Frente e verso, na revisão espaçada</span></span></a><a class="game" href="#/acervo"><span class="ic" aria-hidden="true"></span><span><b>Acervo</b><span>Provas, resumos e mapas, aqui dentro</span></span></a><a class="game" href="#/sons"><span class="ic" aria-hidden="true"></span><span><b>Sons</b><span>Simulador de sons da semiologia</span></span></a><a class="game" href="#/jogo/roleta"><span class="ic" aria-hidden="true"></span><span><b>Roleta</b><span>Um jogo sorteado</span></span></a></div></section>`}}
 function obraHero(){const o=obraHoje(),p=obraPin(),fix=p===o.id;
   const lab=fix?'Obra fixada no início':OBOFF?'Olhando outra obra':'Obra do dia';
   return `<section class="obra hero" style="${obraVars(o)}" aria-label="${lab}"><div class="ostage" data-ob="${o.id}">${obraImg(o)}<span class="selo" aria-hidden="true"><b>${esc(obraCurto(o.a))}</b><i>${esc(obraAno(o.y))}</i></span><div class="ocard" aria-hidden="true"><b>${esc(o.t)}</b><span>${esc(o.a)}</span></div><button class="orb prev" data-act="ob-prev" aria-label="Obra anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="orb next" data-act="ob-next" aria-label="Próxima obra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="otoque" aria-hidden="true">Toque na pintura</p></div><div class="obody"><p class="olab">${lab}</p><h2 class="otit">${obraPalavras(o.t)}</h2><p class="omet">${obraMeta(o)}</p>${o.med?`<p class="omed">${esc(o.med)}</p>`:''}
@@ -290,7 +299,7 @@ function pgMateria(x){
     for(const m of MOD){const g=ls.filter(l=>l.mod===m);if(g.length)h+=`<div class="grp"><a class="gm" href="#/${m.id}">${esc(m.full)}</a><span>${g.length} aulas</span></div><ul class="les">${g.map(l=>row(l,true)).join('')}</ul>`}
   }else h+=`${x.id==='abs'?`<h2>Jogos</h2><div class="games"><a class="game fmt" style="--acc:${x.c}" href="#/casos"><span class="ic" aria-hidden="true">🕵️</span><span><b>Casos sim/não</b><span>No formato do Prof. Timbó: pergunte sim ou não até o diagnóstico, gastando o mínimo de perguntas</span></span><span class="best">${P.CASOS.filter(c=>get('caso-'+c.id).ok).length}/${P.CASOS.length}</span></a></div>`:''}<p class="empty">Ainda sem aulas. ${esc(x.falta)} Mande o plano ou o material de ${esc(x.name)} que eu adiciono.</p>${F.outros.length?`<h2>Como é avaliado</h2><ul class="outros">${F.outros.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}`;
   h+=`</section><aside><div class="panel"><h2>Fontes (material da veterana Eduarda)</h2>${x.fontes.length?`<ul class="pv">${x.fontes.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul>`:'<p class="note">Nenhuma fonte nas pastas.</p>'}
-   <p class="note" style="margin-top:10px">${ext(D.DRIVE21,'Pasta “S4” (2021)')} · ${ext(D.DRIVE25,'Pasta “S4 - Drive Gisele” (2025)')}<br>Abrem no Google Drive para quem tem acesso. Ainda vão chegar 6 cadernos do NotebookLM e o grupo do Telegram.</p></div>
+   <p class="note" style="margin-top:10px"><a href="#/acervo">Acervo: o material das pastas da veterana aqui dentro</a> (resumos, mapas mentais, provas e cartas com imagem).<br>Ainda vão chegar 6 cadernos do NotebookLM e o grupo do Telegram.</p></div>
    ${x.falta?`<div class="panel"><h2>Sem fonte</h2><p class="note">${esc(x.falta)}</p></div>`:''}
    ${(()=>{const d=D.DICAS.mat.find(d=>d.id===x.id);return d?`<div class="panel">${dicaBloco(d,false)}</div>`:D.DICAS.faltam.includes(x.id)?`<div class="panel"><h2>Dicas do S4</h2><p class="note">As dicas de ${esc(x.name)} ainda vão chegar. <a href="#/dicas">Ver as outras</a></p></div>`:''})()}
    <div class="panel"><h2>Próximas provas</h2>${examList()}</div></aside></div>`;
@@ -309,7 +318,7 @@ function pgModule(m){
   if(!m.all.length)h+=`<p class="empty">${esc(m.sub)}</p>`;
   if(ls.length)h+=`<div class="grp">${m.id==='dp'?'Psicopatologia':'Farmacoclínica e AFP'}<span>${ls.length} aulas</span></div><ul class="les">${ls.map(l=>row(l)).join('')}</ul>`;
   if(se.length)h+=`<div class="grp">Semiologia (Prof. Geison)<span>${se.length} aulas</span></div><ul class="les">${se.map(l=>row(l)).join('')}</ul>`;
-  h+=`</section><aside>${m.pv.length?`<div class="panel"><h2>Provas antigas e treinos</h2><ul class="pv">${m.pv.map(([t,d,u])=>`<li>${ext(u,esc(t))}<span>${esc(d)}</span></li>`).join('')}</ul><p class="note" style="margin-top:10px">Abre o Notion do veterano em outra aba.</p></div>`:''}
+  h+=`</section><aside>${m.pv.length?`<div class="panel"><h2>Provas antigas e treinos</h2><ul class="pv">${m.pv.map(([t,d,u])=>`<li>${u[0]==='#'?`<a href="${esc(u)}">${esc(t)}</a>`:ext(u,esc(t))}<span>${esc(d)}</span></li>`).join('')}</ul>${m.pv.some(x=>x[2][0]!=='#')?'<p class="note" style="margin-top:10px">Os itens com ↗ abrem fora da plataforma.</p>':'<p class="note" style="margin-top:10px">Tudo abre aqui dentro. O que ainda não foi trazido está listado em cada item.</p>'}</div>`:''}
    <div class="panel"><h2>Próximas provas</h2>${examList()}</div></aside></div>`;
   return {title:m.full,html:h};
 }
@@ -333,13 +342,14 @@ function pgLesson(l){
     if(/NÃO é do professor|não é do professor|base geral/i.test(c.fonte||''))h+=`<p class="warn">Atenção: parte deste resumo é conteúdo geral, não do material do professor. Confira na aula.</p>`;
   }else h+=`<p class="warn">${loaded?'Esta aula ainda não tem resumo na plataforma. Use o material do Notion enquanto isso.':'Carregando conteúdo…'}</p>`;
   h+=`<nav class="pn" aria-label="Aulas vizinhas">${prev?`<a class="cbtn" href="${lessonHref(prev)}">← ${esc(prev.t)}</a>`:'<span></span>'}${next?`<a class="cbtn" href="${lessonHref(next)}">${esc(next.t)} →</a>`:''}</nav></section>
-  <aside>${fcs.length+nq?(()=>{const t=stats(fcs.concat(QS.filter(q=>q.id===l.id)));return `<div class="panel"><h3>Nesta aula</h3><p class="note">${c?'Resumo · ':''}${fcs.length} flashcards · ${nq} questões${dk?' · dica do professor':''}</p><div class="bar" role="img" aria-label="${t.fix} de ${t.n} fixados"><i style="width:${Math.round(t.fix/t.n*100)}%"></i></div><p class="note">${t.fix} de ${t.n} fixados · ${t.due} para hoje · ${t.n-t.seen} nunca vistos</p><a class="btn" href="${tr}">Treinar esta aula</a></div>`})():''}<div class="panel"><h3>Material</h3><p>${esc(l.m||'—')}</p>${l.dr?`<p class="note">No Drive da veterana: ${esc(l.dr)}</p>`:''}<div class="links">${m.links.slice(0,1).map(([t,u])=>`<a class="cbtn" style="--c:var(--cy)" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div></div>
+  <aside>${fcs.length+nq?(()=>{const t=stats(fcs.concat(QS.filter(q=>q.id===l.id)));return `<div class="panel"><h3>Nesta aula</h3><p class="note">${c?'Resumo · ':''}${fcs.length} flashcards · ${nq} questões${dk?' · dica do professor':''}</p><div class="bar" role="img" aria-label="${t.fix} de ${t.n} fixados"><i style="width:${Math.round(t.fix/t.n*100)}%"></i></div><p class="note">${t.fix} de ${t.n} fixados · ${t.due} para hoje · ${t.n-t.seen} nunca vistos</p><a class="btn" href="${tr}">Treinar esta aula</a></div>`})():''}<div class="panel"><h3>Material</h3><p>${esc(l.m||'—')}</p>${l.dr?`<p class="note">No Drive da veterana: ${esc(l.dr)}</p>`:''}<div class="links">${m.links.slice(0,1).map(([t,u])=>`<a class="cbtn" style="--c:var(--cy)" href="${esc(u)}"${String(u)[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(t)}</a>`).join('')}</div></div>
   ${c&&c.questoes&&c.questoes.length?`<div class="panel"><h3>Treinar</h3><p class="note">${c.questoes.length} questões desta aula.</p><a class="btn" href="#/simulado" data-simfrom="${l.id}">Simulado só desta aula</a></div>`:''}</aside></div>`;
   return {title:l.t,html:h,last:lessonName(l)};
 }
 function pgTreinos(){
   return {title:'Treino',html:`<section class="sec"><p class="crumb"><a href="#/">Início</a> › Treino</p><h1>Treino</h1><p class="note">Responda de cabeça, abra a resposta e marque se acertou. O que você errar entra na revisão espaçada.</p>
   ${!loaded?'<p class="empty">Carregando…</p>':TREINOS.length?`<ul class="res">${TREINOS.map(t=>{const ok=t.questoes.filter((x,i)=>get('tq-'+t.id+'-'+(i+1)).v===1).length;const fe=t.questoes.filter((x,i)=>tent(get('tq-'+t.id+'-'+(i+1)))).length;return `<li><a href="#/treino/${esc(t.id)}">${esc(t.titulo)}</a><p>${t.questoes.length} questões · ${fe} feitas · ${ok} acertos</p></li>`}).join('')}</ul>`:'<p class="empty">Nenhum treino ainda.</p>'}
+  ${window.S4SLIDES?`<div class="grp">Slide Tests</div><ul class="res">${S4SLIDES.GR.filter(x=>!x[3]).map(([g,t,s])=>{const r=S4SLIDES.resumo(g);return `<li><a href="#/slides/${g}">${t}</a><p>${s} · ${r.n} arquivos · ${r.p} telas</p></li>`}).join('')}</ul>`:''}
   <div class="grp">Questões das aulas</div><p class="note">${QS.filter(x=>x.mod!=='treino').length} questões nos resumos das aulas. Use o <a href="#/simulado">simulado</a> para sortear.</p></section>`};
 }
 function pgTreino(id){
@@ -356,6 +366,8 @@ let REV=null;
 function revScope(f,id){
   if(f==='aula'&&BYID[id]){const l=BYID[id],xs=ALL.filter(x=>x.id===id);const due=xs.filter(isDue),nv=xs.filter(x=>!get(x.key).at),rest=xs.filter(x=>!isDue(x)&&get(x.key).at);
     return {key:'aula/'+id,name:l.t,c:C[l.a],crumb:`<a href="#/materia/${l.a}">${esc(matOf(l).name)}</a> › <a href="${lessonHref(l)}">${esc(l.t)}</a>`,due:due.length,nw:nv.length,queue:()=>shuffle(due).concat(shuffle(nv),shuffle(rest)),back:lessonHref(l)}}
+  if(f==='baralho'&&window.S4ACERVO){const b=S4ACERVO.bar(id);if(b){const xs=ALL.filter(x=>x.bar===id),due=xs.filter(isDue),nv=xs.filter(x=>!get(x.key).at),rest=xs.filter(x=>!isDue(x)&&get(x.key).at);
+    return {key:'baralho/'+id,name:b.t,c:C[b.a]||'var(--or)',crumb:`<a href="#/cartas">Cartas</a> › <a href="#/cartas/${esc(id)}">${esc(b.t)}</a>`,due:due.length,nw:nv.length,queue:()=>shuffle(due).concat(shuffle(nv),shuffle(rest)),back:'#/cartas/'+id,aula:true}}}
   const md=!MATBY[f]&&MOD.find(o=>o.id===f&&/\d/.test(o.id));
   if(md){const in_=x=>x.mod===md.id,due=dueList().filter(in_),nw=newList().filter(in_).slice(0,newMax());
     return {key:'mod/'+md.id,name:md.rn,c:'var(--goldt)',crumb:esc(md.rn),due:due.length,nw:nw.length,queue:()=>shuffle(due).concat(nw),back:'#/'}}
@@ -364,12 +376,12 @@ function revScope(f,id){
 }
 function pgRevisao(f,id){
   if(!loaded)return {title:'Revisão',html:'<section class="sec"><h1>Revisão de hoje</h1><p class="empty">Carregando…</p></section>'};
-  const sc=revScope(f,id),aula=f==='aula';
+  const sc=revScope(f,id),aula=f==='aula'||!!sc.aula;
   let h=`<section class="sec"><p class="crumb"><a href="#/">Início</a> › <a href="#/revisao">Revisão</a>${sc.crumb?' › '+sc.crumb:''}</p><h1 style="color:${sc.c}">${aula?'Treinar: '+esc(sc.name):'Revisão de hoje'+(sc.name?' · '+esc(sc.name):'')}</h1>`;
   if(REV&&REV.key===sc.key&&!REV.end){const x=REV.q[REV.i],st=get(x.key);
     h+=`<div class="sim-top"><span class="note" style="margin:0">${REV.i+1} de ${REV.q.length} · ${REV.ok} acertos · ${REV.bad} erros</span></div><div class="bar"><i style="width:${REV.i/REV.q.length*100}%"></i></div>
-    <div class="qz rv" style="--c:${C[x.a]||'var(--or)'}">${qbadge(x.key)}<p class="qi"><span class="chip">${esc(x.tipo)}</span>${x.ctx?esc(x.ctx)+' · ':''}<a href="${x.href}">${esc(x.src)}</a></p><b>${esc(x.q)}</b>${x.img?`<p class="qi">Imagem: ${esc(x.img)}</p>`:''}
-    ${REV.show?`<div class="qa">${esc(x.r)}</div><div class="row"><button class="btn" data-rev="1">Acertei <span class="kbd">1</span></button><button class="btn ghost" data-rev="0">Errei <span class="kbd">2</span></button></div>`:`<div class="row"><button class="btn" data-rev="show">Mostrar ${x.tipo==='Flashcard'?'verso':'resposta'} <span class="kbd">espaço</span></button></div>`}</div>
+    <div class="qz rv" style="--c:${C[x.a]||'var(--or)'}">${qbadge(x.key)}<p class="qi"><span class="chip">${esc(x.tipo)}</span>${x.ctx?esc(x.ctx)+' · ':''}<a href="${x.href}">${esc(x.src)}</a></p>${qTxt(x)}${qImg(x)}
+    ${REV.show?`${qAns(x)}<div class="row"><button class="btn" data-rev="1">Acertei <span class="kbd">1</span></button><button class="btn ghost" data-rev="0">Errei <span class="kbd">2</span></button></div>`:`<div class="row"><button class="btn" data-rev="show">Mostrar ${x.tipo==='Flashcard'||x.tipo==='Carta com imagem'?'verso':'resposta'} <span class="kbd">espaço</span></button></div>`}</div>
     <div class="row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="f" data-rev="end">Encerrar agora</button><span class="note salvo">Cada resposta já fica salva. Se sair, continua daqui.</span></div></section>`;
     return {title:'Revisão',html:h,last:aula?'Treino: '+sc.name:'Revisão de hoje'};
   }
@@ -377,12 +389,13 @@ function pgRevisao(f,id){
   if(rr.qk&&rr.i<rr.qk.length)h+=`<div class="runbox"><p><b>Sessão em andamento</b>: parou no card ${rr.i+1} de ${rr.qk.length} (${rr.ok||0} acertos e ${rr.bad||0} erros, já salvos).</p><div class="links"><button class="btn" data-revgo="${esc(revRunKey(sc.key))}">Continuar</button><button class="f" data-rundrop="${esc(revRunKey(sc.key))}">Encerrar</button></div></div>`;
   if(REV&&REV.key===sc.key&&REV.end)h+=`<div class="done"><p class="big">${REV.ok}/${REV.ok+REV.bad}</p><p>Sessão encerrada: ${REV.ok} ${REV.ok===1?'acerto':'acertos'} e ${REV.bad} ${REV.bad===1?'erro':'erros'}, tudo salvo. O que você errou volta amanhã; o que acertou foi espaçado.</p></div>`;
   const n=aula?sc.due+sc.nw+0:sc.due+sc.nw;
-  h+=`<p class="lead">${aula?`${ALL.filter(x=>x.id===id).length} itens nesta aula: ${sc.due} para hoje e ${sc.nw} nunca vistos.`:n?`<b>${n}</b> para agora: ${sc.due} ${sc.due===1?'vencido':'vencidos'} + ${sc.nw} ${sc.nw===1?'novo':'novos'}.`:'Nada vencido agora.'}</p>
+  h+=`<p class="lead">${aula?`${sc.aula?due_n(sc):ALL.filter(x=>x.id===id).length} ${sc.aula?'cartas neste baralho':'itens nesta aula'}: ${sc.due} para hoje e ${sc.nw} nunca vistos.`:n?`<b>${n}</b> para agora: ${sc.due} ${sc.due===1?'vencido':'vencidos'} + ${sc.nw} ${sc.nw===1?'novo':'novos'}.`:'Nada vencido agora.'}</p>
   <p class="note">Um card por vez, e cada resposta é salva na hora. Errou, repete ainda nesta sessão e volta amanhã, depois em 3 e 7 dias; acertou de primeira, volta em 1, 3, 7, 15, 30 e 60 dias. Os novos são os flashcards das aulas que você marcou como estudadas (até ${newMax()} por vez).</p>
-  <div class="links">${aula||n?`<button class="btn" data-rev="start" data-f="${esc(f||'')}" data-id="${esc(id||'')}">${REV&&REV.key===sc.key?'Nova sessão':'Começar'}${aula?'':' ('+n+')'}</button>`:''}<a class="cbtn" style="--c:var(--cy)" href="${sc.back}">${aula?'Voltar à aula':'Estudar aulas'}</a></div>`;
+  <div class="links">${aula||n?`<button class="btn" data-rev="start" data-f="${esc(f||'')}" data-id="${esc(id||'')}">${REV&&REV.key===sc.key?'Nova sessão':'Começar'}${aula?'':' ('+n+')'}</button>`:''}<a class="cbtn" style="--c:var(--cy)" href="${sc.back}">${sc.aula?'Voltar ao baralho':aula?'Voltar à aula':'Estudar aulas'}</a></div>`;
   if(!aula){h+=`<h2 style="margin-top:28px">Por matéria</h2><div class="mods revm">${MAT.map(x=>[x,matItems(x.id)]).filter(r=>r[1].length).map(([x,xs])=>{const t=stats(xs),nw=Math.min(newList().filter(c=>c.a===x.id).length,newMax());return `<a class="mod" href="#/revisao/${x.id}" style="--c:${x.c}" ${sc.key===x.id?'aria-current="page"':''}><span>${esc(x.name==='Anatomofisiopatologia'?'AFP':x.name)}</span><i><u style="width:${Math.round(t.fix/t.n*100)}%"></u></i><em>${t.due+nw} hoje</em></a><p class="note mnote">${t.fix} de ${t.n} fixados · ${t.seen} já vistos</p>`}).join('')}</div>${sc.key?'<p><a href="#/revisao">Todas as matérias</a></p>':''}`}
   return {title:'Revisão',html:h+'</section>'};
 }
+const due_n=sc=>ALL.filter(x=>x.bar===sc.key.slice(8)).length;
 function revStart(f,id){const sc=revScope(f,id);const q=sc.queue();if(!q.length){toast('Nada para revisar aqui agora.');return}REV={key:sc.key,f:f||'',id:id||'',name:sc.name,q,i:0,show:false,ok:0,bad:0,rep:{}};revSave();rerender();window.scrollTo(0,0)}
 function revAnswer(ok){const x=REV.q[REV.i];grade(x.key,ok);if(ok)REV.ok++;else{REV.bad++;REV.rep[x.key]=(REV.rep[x.key]||0)+1;if(REV.rep[x.key]<=2)REV.q.push(x)}REV.show=false;REV.i++;if(REV.i>=REV.q.length)REV.end=true;revSave();rerender()}
 /* sessão de revisão guardada na conta a cada resposta: dá para sair e continuar depois, até em outro aparelho */
@@ -404,7 +417,7 @@ function pgErros(){
 /* ---------- jogos (no estilo da Arena) ---------- */
 let GAME=null;
 const clip=(t,n)=>t.length>n?t.slice(0,n-1).replace(/\s+\S*$/,'')+'…':t;
-function gamePool(mat){const all=FC.filter(c=>c.a===mat),st=all.filter(c=>lvl(c.id)>0);return st.length>=12?st:all}
+function gamePool(mat){const all=FC.filter(c=>c.a===mat&&!c.noGame),st=all.filter(c=>lvl(c.id)>0);return st.length>=12?st:all}
 function gameNew(tipo,mat){const pool=shuffle(gamePool(mat));
   if(tipo==='lig'){const rs=[];for(let r=0;r<3;r++)rs.push(pool.slice(r*4,r*4+4));return {k:tipo+'/'+mat,tipo,mat,rounds:rs.filter(r=>r.length===4),ri:0,sel:null,done:new Set(),miss:new Set(),shake:null,right:{},end:false}}
   const items=pool.slice(0,10).map((c,i)=>{if(i%2===0)return {c,st:c.r,v:true};const same=FC.filter(o=>o.id===c.id&&o.key!==c.key&&o.r!==c.r),oth=same.length?same:pool.filter(o=>o.key!==c.key&&o.r!==c.r);const o=oth[Math.floor(Math.random()*oth.length)];return o?{c,st:o.r,v:false}:{c,st:c.r,v:true}});
@@ -580,13 +593,13 @@ function pgSimulado(){
   let h=`<section class="sec"><p class="crumb"><a href="#/">Início</a> › Simulado</p><h1>Simulado</h1>`;
   if(SIM&&!SIM.end){const x=SIM.qs[SIM.i];
     h+=`<div class="sim-top"><span class="note" style="margin:0">${esc(SIM.label)} · questão ${SIM.i+1} de ${SIM.qs.length}</span><span class="sim-timer" id="sim-timer" aria-live="off"></span></div><div class="bar"><i style="width:${SIM.i/SIM.qs.length*100}%"></i></div>
-    <div class="qz sq">${qbadge(x.key)}<b>${esc(x.q)}</b>${x.img?`<p class="qi">Imagem: ${esc(x.img)}</p>`:''}<p class="qi">${esc(x.src)}</p>
-    ${SIM.show?`<div class="qa">${esc(x.r)}</div><div class="row"><button class="btn" data-sim="1">Acertei <span class="kbd">1</span></button><button class="btn ghost" data-sim="0">Errei <span class="kbd">2</span></button></div>`:`<div class="row"><button class="btn" data-sim="show">Mostrar resposta <span class="kbd">espaço</span></button></div>`}</div>
+    <div class="qz sq">${qbadge(x.key)}${qTxt(x)}${qImg(x)}<p class="qi">${esc(x.src)}</p>
+    ${SIM.show?`${qAns(x)}<div class="row"><button class="btn" data-sim="1">Acertei <span class="kbd">1</span></button><button class="btn ghost" data-sim="0">Errei <span class="kbd">2</span></button></div>`:`<div class="row"><button class="btn" data-sim="show">Mostrar resposta <span class="kbd">espaço</span></button></div>`}</div>
     <div class="row" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="f" data-sim="end">Encerrar agora</button><span class="note salvo">Cada resposta já fica salva. Se sair, o tempo pausa e você continua daqui.</span></div>`;
   }else if(SIM&&SIM.end){const ok=SIM.res.filter(Boolean).length,n=SIM.qs.length,secs=Math.round((SIM.end-SIM.t0)/1000);
     h+=`<div class="result"><h2>Resultado</h2><p class="big">${ok}/${n}</p><p>Nota ${(ok/n*10).toFixed(1).replace('.',',')} · ${SIM.res.filter(v=>v!=null).length} respondidas · ${Math.floor(secs/60)} min ${secs%60} s${SIM.pen?`<br>No estilo do quiz (cada acerto +2, cada erro −${SIM.pen}, pelo relato do veterano): <b>${ok*2-(n-ok)*SIM.pen} pontos</b>`:''}</p>
     <div class="links"><button class="btn" data-sim="again">Novo simulado</button><a class="cbtn" style="--c:var(--fc)" href="#/erros">Ver meus erros</a></div></div>
-    ${SIM.qs.map((x,i)=>SIM.res[i]===false?`<div class="qz bad"><b>${esc(x.q)}</b><div class="qa">${esc(x.r)}</div><p class="qi"><a href="${x.href}">${esc(x.src)}</a></p></div>`:'').join('')}`;
+    ${SIM.qs.map((x,i)=>SIM.res[i]===false?`<div class="qz bad">${qTxt(x)}${qImg(x)}${qAns(x)}<p class="qi"><a href="${x.href}">${esc(x.src)}</a></p></div>`:'').join('')}`;
   }else{
     const fl=SIMCFG.fil||'todas',counts={m1:simPool({escopo:'m1',fil:fl}).length,m2:simPool({escopo:'m2',fil:fl}).length,treino:simPool({escopo:'treino',fil:fl}).length,tudo:simPool({escopo:'tudo',fil:fl}).length,erros:simPool({escopo:'erros',fil:fl}).length};
     const runs=simRuns(),hist=Object.values(S).filter(x=>x&&x.k&&x.k.startsWith('sim-')&&!(x.run&&!x.fin)).sort((a,b)=>b.k.localeCompare(a.k)).slice(0,8),hj=hoje();
@@ -624,7 +637,7 @@ function pgBusca(qs){
     const all=head+' '+items.join(' ');if(!hit(all))continue;
     const sn=items.find(x=>words.some(w=>norm(x).includes(w)));
     res.push({s:hit(l.t)?3:hit(head)?2:1,h:`<li style="--c:${C[l.a]}"><a href="${lessonHref(l)}">${mark(l.t)}</a><p>${esc(l.mod.name)} · ${esc(l.p)}${sn?' — '+mark(sn.length>220?sn.slice(0,220)+'…':sn):''}</p></li>`})}
-  const qres=QS.filter(x=>hit(x.q+' '+x.r)).slice(0,30);
+  const qres=QS.concat(FC.filter(x=>x.fi)).filter(x=>hit(x.q+' '+x.r)).slice(0,30);
   const sons=(window.SONS&&SONS.index?SONS.index():[]).filter(x=>hit(x.nome+' '+x.txt));
   res.sort((a,b)=>b.s-a.s);
   return {title:'Busca: '+qs,html:`<section class="sec"><h1>Busca: “${esc(qs)}”</h1><p class="note">${res.length} aulas · ${qres.length} questões · ${sons.length} sons</p>
@@ -647,8 +660,8 @@ function pgDicas(){const T=D.DICAS;
 }
 function pgMais(){
   const n=Object.keys(S).length;
-  const hub=[['#/modo-aula','🎙️','Modo aula','var(--fc)'],['#/materia/fc','💊','Farmacoclínica','var(--fc)'],['#/materia/afp','🔬','AFP','var(--afp)'],['#/materia/sm','🩺','Semiologia','var(--sm)'],['#/materia/dp','🧠','Psicopatologia','var(--dp)'],['#/materia/abs','🏥','ABS4','var(--cy)'],['#/casos','🕵️','Casos sim/não','var(--cy)'],['#/checkin','💬','Check-in','var(--pk)'],['#/treino','🖼️','Treino de slides','var(--pk)'],['#/sons','🔊','Sons','var(--pu)'],['#/erros','❌','Meus erros','var(--fc)'],['#/calendario','📅','Calendário','var(--dp)'],['#/dicas','💡','Dicas do S4','var(--or)']];
-  return {title:'Mais',html:`<div class="page"><section class="sec"><p class="crumb"><a href="#/">Início</a> › Mais</p><h1>Mais</h1><div class="hub">${hub.map(([h,i,t,c])=>`<a class="hubi" href="${h}" style="--acc:${c}"><span class="ic" aria-hidden="true">${i}</span><b>${t}</b></a>`).join('')}</div>${window.S4OFF?`<p class="omed-box"><b>Versão off-line</b> Você está usando o arquivo off-line: funciona sem internet. O progresso fica salvo neste arquivo, neste navegador; para levar para outro lugar, use o Backup.</p>`:`<div class="omed-box"><b>Usar sem internet</b> Baixe a plataforma inteira num arquivo só (4,4 MB, com aulas, questões, obras e fontes) e abra no celular ou no computador, mesmo sem internet. O progresso de lá é separado do daqui: para levar, faça o Backup aqui e restaure no arquivo. <p style="margin:10px 0 0"><a class="btn gold" href="S4-offline.html" download="Plataforma-S4-offline.html">Baixar versão off-line</a></p></div>`}</section>
+  const hub=[['#/modo-aula','🎙️','Modo aula','var(--fc)'],['#/acervo','📚','Acervo','var(--gold)'],['#/cartas','🃏','Cartas com imagem','var(--sm)'],['#/materia/fc','💊','Farmacoclínica','var(--fc)'],['#/materia/afp','🔬','AFP','var(--afp)'],['#/materia/sm','🩺','Semiologia','var(--sm)'],['#/materia/dp','🧠','Psicopatologia','var(--dp)'],['#/materia/abs','🏥','ABS4','var(--cy)'],['#/casos','🕵️','Casos sim/não','var(--cy)'],['#/checkin','💬','Check-in','var(--pk)'],['#/treino','🖼️','Treino de slides','var(--pk)'],['#/slides','🗂️','Slide Tests','var(--sm)'],['#/sons','🔊','Sons','var(--pu)'],['#/erros','❌','Meus erros','var(--fc)'],['#/calendario','📅','Calendário','var(--dp)'],['#/dicas','💡','Dicas do S4','var(--or)']];
+  return {title:'Mais',html:`<div class="page"><section class="sec"><p class="crumb"><a href="#/">Início</a> › Mais</p><h1>Mais</h1><div class="hub">${hub.map(([h,i,t,c])=>`<a class="hubi" href="${h}" style="--acc:${c}"><span class="ic" aria-hidden="true">${i}</span><b>${t}</b></a>`).join('')}</div>${window.S4OFF?`<p class="omed-box"><b>Versão off-line</b> Você está usando o arquivo off-line: funciona sem internet. O progresso fica salvo neste arquivo, neste navegador; para levar para outro lugar, use o Backup.</p>`:`<div class="omed-box"><b>Usar sem internet</b> Baixe a plataforma inteira num arquivo só (cerca de 5 MB, com aulas, questões, obras e fontes) e abra no celular ou no computador, mesmo sem internet. O progresso de lá é separado do daqui: para levar, faça o Backup aqui e restaure no arquivo. <p style="margin:10px 0 0"><a class="btn gold" href="S4-offline.html" download="Plataforma-S4-offline.html">Baixar versão off-line</a></p></div>`}</section>
   <section class="sec"><h2>Backup e ajustes</h2>
   <p class="note">${esc(syncMsg)} Você tem ${n} registros salvos (aulas, questões, provas, simulados).</p>
   <div class="cards"><div class="card" style="--c:var(--sm)"><h3>Exportar backup</h3><p class="note">Baixa um arquivo .json com todo o seu progresso. Guarde no Drive ou mande para você mesmo.</p><div class="links"><button class="btn" data-act="export">Baixar backup</button><button class="cbtn" style="--c:var(--sm)" data-act="copy">Copiar como texto</button></div></div>
@@ -657,7 +670,7 @@ function pgMais(){
   <div class="card" style="--c:var(--gold)"><h3>Tamanho do texto</h3><p class="note">Aumenta toda a parte de estudo (resumos, questões e botões). Vale só para este aparelho.</p><div class="filters" role="group" aria-label="Tamanho do texto">${TZS.map(([v,t])=>`<button class="f" data-tz="${v}" aria-pressed="${tz()===v}">${t}</button>`).join('')}</div><p class="tzprev">Exemplo: qual é o mecanismo de ação dos betabloqueadores?</p></div>
   <div class="card" style="--c:var(--dp)"><h3>Animações</h3><p class="note">${window.S4FX?({on:'Ligadas: a obra do início se forma em partículas, a troca de sala tem cortina e os acertos e erros dão retorno.',off:'Desligadas por você: tudo aparece parado, sem movimento.',sys:'Desligadas porque o aparelho pede menos movimento (Acessibilidade → Movimento → Reduzir movimento).'})[S4FX.state()]:'Indisponíveis neste navegador.'}</p>${window.S4FX?`<button class="btn" data-act="anim" aria-pressed="${!S4FX.off()}">${S4FX.off()?'Ligar animações':'Desligar animações'}</button>`:''}</div>
   <div class="card" style="--c:var(--pu)"><h3>Instalar no celular</h3><p class="note">No Android/Chrome: menu ⋮ → "Instalar app". No iPhone (Safari): Compartilhar → "Adicionar à Tela de Início". Depois funciona offline.</p>${installEvt?'<button class="btn" data-act="install">Instalar agora</button>':''}</div></div></section>
-  <section class="sec"><h2 style="color:var(--dp)">Avaliações práticas e materiais</h2><div class="grid3">${D.PRATICAS.map(([t,ls,u])=>`<div><h3>${esc(t)}</h3><ul>${ls.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${u?`<p>${ext(u,'Abrir no Notion')}</p>`:''}</div>`).join('')}</div></section>
+  <section class="sec"><h2 style="color:var(--dp)">Avaliações práticas e materiais</h2><div class="grid3">${D.PRATICAS.map(([t,ls,u])=>`<div><h3>${esc(t)}</h3><ul>${ls.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${u?`<p>${ext(u,u[0]==='#'?'Ver aqui dentro':'Abrir no Notion')}</p>`:''}</div>`).join('')}</div></section>
   <section class="sec cl"><h2 style="color:var(--or)">Para o hospital</h2><div>${D.CHECK.map((c,i)=>`<label><input type="checkbox" data-ck="chk-${i}" ${get('chk-'+i).on?'checked':''}> ${esc(c)}</label>`).join('')}</div><p class="note" style="margin:10px 0 0">HRN, Santa Casa e Hospital do Coração. Leve o roteiro de anamnese impresso (Manual de Semiotécnica, p. 6–15).</p><button class="f" data-act="unck">Desmarcar tudo</button></section>
   <section class="sec"><h2 style="color:var(--cy)">Sobre</h2><p class="note">Base atual: material da veterana Eduarda (pastas do Google Drive “S4”, 2021, e “S4 - Drive Gisele”, 2025): os resumos de Semiologia e Psicopatologia foram refeitos a partir dele, e cada aula de Farmacoclínica e AFP indica onde aparece no Drive. Lista de aulas, professores e materiais do Notion público de turmas anteriores (2024.1/2025.1); a ordem pode mudar. Resumos e questões escritos a partir dos slides, para estudo — confira sempre com a aula. Sons sintetizados no navegador (aproximação didática). Visual inspirado na Arena M3. Fontes Bricolage Grotesque e Figtree (licença OFL).</p>
   <button class="f" data-act="wipe" style="border-color:var(--fc);color:var(--fc)">${RESETARM==='wipe'?'Clique de novo: apagar TODO o progresso deste aparelho':'Apagar todo o progresso'}</button></section></div>`};
@@ -694,6 +707,8 @@ function resolve(){
   if(m&&(p[1]==='aula'||p[1]==='semio')){const id=m.id+'-'+(p[1]==='semio'?'s':'')+pad(parseInt(p[2],10)||0);return BYID[id]?pgLesson(BYID[id]):pg404()}
   switch(p[0]){
     case 'treinos':case 'treino':return p[1]?pgTreino(p[1]):pgTreinos();
+    case 'flash':return (window.S4FLASH&&S4FLASH.page(p[1],p[2],p[3]))||pg404();
+    case 'slides':return (window.S4SLIDES&&S4SLIDES.page(p[1],p[2]))||pg404();
     case 'revisao':return pgRevisao(p[1],p[2]);
     case 'erros':return pgErros();
     case 'simulado':return pgSimulado();
@@ -707,6 +722,7 @@ function resolve(){
     case 'jogo':return pgJogo(p[1],p[2]);
     case 'osce':return pgOsce(p[1]);
     case 'casos':return pgCasos(p[1]);
+    case 'acervo':case 'cartas':case 'provas':return (window.S4ACERVO&&S4ACERVO.page(p))||pg404();
     case 'modo-aula':return (window.S4AULA&&S4AULA.page(p[1],p[2]))||pg404();
     case 'materia':case 'materias':return MATBY[p[1]]?pgMateria(MATBY[p[1]]):pg404();
     case 'sons':return {title:'Sons da semiologia',html:'<section class="sec" id="sons-root"></section>',last:'Simulador de sons',after:()=>{const el=document.getElementById('sons-root');window.SONS?SONS.render(el,p[1]||'percussao'):el.innerHTML='<p class="empty">O simulador não carregou. Recarregue a página.</p>'}};
@@ -828,6 +844,15 @@ if(!navigator.onLine)document.getElementById('net').textContent='offline';
 {const rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};let tk=0;window.addEventListener('scroll',()=>{if(tk||rm.matches)return;tk=requestAnimationFrame(()=>{tk=0;const y=window.scrollY;document.querySelectorAll('.kb').forEach(k=>k.style.setProperty('--py',Math.min(y*.25,140).toFixed(1)+'px'))})},{passive:true})}
 window.addEventListener('hashchange',()=>{const q=document.getElementById('q');if(q&&!location.hash.startsWith('#/busca')&&document.activeElement!==q)q.value=''});
 {const m=location.hash.match(/^#\/busca\/(.*)/);if(m)try{document.getElementById('q').value=decodeURIComponent(m[1])}catch(e){}}
+
+/* ---------- Slide Tests (js/slides.js) e foto da tela (js/foto.js) ---------- */
+if(window.S4SLIDES)S4SLIDES.init({get,putSoft,flushKey:k=>{if(PEND.has(k))sendOne(k)},toast});
+if(window.S4FLASH)S4FLASH.init({get,grade,isDue,FIX,esc,toast,qbadge,quizCard,qfBar,qfOk,qf:()=>QF[location.hash]||'todas',rerender:()=>rerender(),rebuild:()=>{if(loaded)buildQS()}});
+if(window.FOTO){FOTO.nome='S4';FOTO.aviso=toast}
+
+/* ---------- Acervo (js/acervo.js): documentos, cartas com imagem e provas clicáveis ---------- */
+if(window.S4ACERVO)S4ACERVO.init({get,put,putSoft,grade,esc,toast,today,qbadge,newMax,items:()=>ALL,rerender:()=>rerender(),rebuild:()=>{if(loaded)buildQS()},
+  simGo:(pool,n,label,lim)=>{if(simBegin(pool,n,label,lim))location.hash==='#/simulado'?route():location.hash='#/simulado'}});
 
 /* ---------- Modo aula (js/aula.js) ---------- */
 if(window.S4AULA)S4AULA.init({get,put,putSoft,drop,flushKey:k=>{if(PEND.has(k))sendOne(k)},S:()=>S,QS:()=>QS,esc,toast,today,fmt,quizCard,MAT,MATBY,rerender:()=>rerender(),rebuild:()=>{if(loaded)buildQS()},

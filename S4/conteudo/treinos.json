@@ -1,26 +1,41 @@
 [
  {
   "titulo": "Slide Test 1 — Prof. Geison (QuickSemio)",
-  "fonte": "Slide Teste Geison 1-1.pdf (Notion S4, Semiologia M1). Prints de 18 questões de resposta curta; as imagens originais não foram copiadas.",
-  "aviso": "Gabarito escrito por Claude a partir dos livros de semiologia, não do professor. Onde a resposta depende da imagem, está marcado 'confira na imagem'.",
+  "fonte": "Slide Teste Geison 1-1.pdf (Notion S4, Semiologia M1). 18 questões de resposta curta, com as fotos da prova.",
+  "aviso": "Gabarito escrito por Claude a partir dos livros de semiologia, não do professor.",
   "questoes": [
    {
     "n": 1,
     "img": "Pé com estímulo na planta (setas no hálux)",
     "q": "Que sinal é esse? Qual é o seu significado semiológico?",
-    "r": "Sinal de Babinski: extensão do hálux (com abertura em leque dos dedos) ao estímulo da borda lateral da planta. Indica lesão do trato corticoespinhal (1º neurônio motor)."
+    "r": "Sinal de Babinski: extensão do hálux (com abertura em leque dos dedos) ao estímulo da borda lateral da planta. Indica lesão do trato corticoespinhal (1º neurônio motor).",
+    "im": "slides/fotos/geison-1.webp",
+    "wh": [
+     299,
+     147
+    ]
    },
    {
     "n": 2,
-    "img": "Examinador percutindo o cotovelo do paciente sentado, braço semifletido",
+    "img": "Examinadora percutindo o tendão do tríceps, com o braço do paciente abduzido e o antebraço pendente",
     "q": "Que raiz(es) nervosa(s) está(ão) sendo testada(s)?",
-    "r": "Se for o reflexo bicipital (martelo sobre o tendão do bíceps, na fossa cubital): C5–C6. Se for o tricipital (tendão acima do olécrano): C6–C8, principalmente C7. Confira na imagem onde o martelo bate."
+    "r": "Reflexo tricipital: o martelo bate no tendão do tríceps, logo acima do olécrano, com o antebraço pendente. Raízes C6–C8, principalmente C7 (nervo radial).",
+    "im": "slides/fotos/geison-2.webp",
+    "wh": [
+     299,
+     168
+    ]
    },
    {
     "n": 3,
     "img": "Paciente em pé com a examinadora logo atrás",
     "q": "Que tipo de marcha está sendo testado na imagem? Com que objetivo?",
-    "r": "Provavelmente a marcha em tandem (pé ante pé), com a examinadora atrás para proteger contra queda. Avalia o equilíbrio dinâmico, sensível a ataxia cerebelar e a déficit proprioceptivo. Confira na imagem."
+    "r": "Marcha em tandem (pé ante pé), com a examinadora ao lado para proteger contra queda. Avalia o equilíbrio dinâmico: sensível a ataxia cerebelar e a déficit proprioceptivo.",
+    "im": "slides/fotos/geison-3.webp",
+    "wh": [
+     299,
+     168
+    ]
    },
    {
     "n": 4,
@@ -36,25 +51,45 @@
     "n": 6,
     "img": "Abdome com veias superficiais dilatadas ao redor do umbigo",
     "q": "Paciente apresenta o sinal ilustrado na imagem. Que síndrome ele apresenta?",
-    "r": "Circulação colateral tipo cabeça de medusa: síndrome de hipertensão portal."
+    "r": "Circulação colateral tipo cabeça de medusa: síndrome de hipertensão portal.",
+    "im": "slides/fotos/geison-6.webp",
+    "wh": [
+     299,
+     224
+    ]
    },
    {
     "n": 7,
-    "img": "Examinador elevando passivamente o braço do paciente, com o ombro estabilizado",
+    "img": "Paciente com os braços elevados à frente e polegares para baixo; examinador empurra para baixo e o paciente resiste (setas para cima)",
     "q": "Que teste é ilustrado na imagem? Qual é o seu significado semiológico?",
-    "r": "Teste de Neer (elevação passiva do braço em rotação interna). Dor indica síndrome do impacto subacromial / lesão do manguito rotador (principalmente supraespinhal)."
+    "r": "Teste de Jobe (lata vazia): braços elevados no plano da escápula, em rotação interna, com o polegar para baixo; o paciente resiste à força do examinador para baixo. Dor ou fraqueza indica tendinopatia ou ruptura do supraespinhal (manguito rotador). Não confunda com o de Neer, em que o examinador eleva passivamente o braço.",
+    "im": "slides/fotos/geison-7.webp",
+    "wh": [
+     299,
+     178
+    ]
    },
    {
     "n": 8,
     "img": "Mão com dedos pálidos e arroxeados",
     "q": "Paciente queixa-se de disfagia, associada a microstomia e ao sinal ilustrado na imagem. Apenas com base nesses dados, qual é a principal hipótese diagnóstica?",
-    "r": "Esclerose sistêmica (esclerodermia). O sinal é o fenômeno de Raynaud; disfagia por dismotilidade esofágica e microstomia completam o quadro."
+    "r": "Esclerose sistêmica (esclerodermia). O sinal é o fenômeno de Raynaud; disfagia por dismotilidade esofágica e microstomia completam o quadro.",
+    "im": "slides/fotos/geison-8.webp",
+    "wh": [
+     299,
+     255
+    ]
    },
    {
     "n": 9,
     "img": "Tórax masculino em perfil",
     "q": "A imagem ilustra um tórax típico. Como ele é denominado?",
-    "r": "Pectus excavatum (tórax de sapateiro) se o esterno está afundado; pectus carinatum (tórax de pombo) se o esterno se projeta para frente. Confira na imagem."
+    "r": "Pectus excavatum (tórax de sapateiro ou infundibuliforme): o esterno está afundado. Se ele se projetasse para a frente, seria pectus carinatum (tórax de pombo).",
+    "im": "slides/fotos/geison-9.webp",
+    "wh": [
+     299,
+     224
+    ]
    },
    {
     "n": 10,
@@ -80,7 +115,12 @@
     "n": 14,
     "img": "Paciente tentando fechar os olhos com força; um lado não fecha completamente",
     "q": "Que nervo craniano está lesado?",
-    "r": "Nervo facial (VII par): paralisia facial periférica, com fraqueza do orbicular do olho do lado afetado."
+    "r": "Nervo facial (VII par): paralisia facial periférica, com fraqueza do orbicular do olho do lado afetado.",
+    "im": "slides/fotos/geison-14.webp",
+    "wh": [
+     299,
+     271
+    ]
    },
    {
     "n": 15,
@@ -96,13 +136,23 @@
     "n": 17,
     "img": "Paciente deitado com quadril em flexão, abdução e rotação externa, examinador pressionando joelho e pelve",
     "q": "Durante o teste ilustrado, o paciente refere dor na articulação coxofemoral à esquerda. Qual é a principal hipótese diagnóstica?",
-    "r": "Teste de Patrick (FABERE). Dor na região inguinal / coxofemoral sugere doença da articulação do quadril, como osteoartrose coxofemoral. Dor na região sacroilíaca sugeriria sacroiliíte."
+    "r": "Teste de Patrick (FABERE). Dor na região inguinal / coxofemoral sugere doença da articulação do quadril, como osteoartrose coxofemoral. Dor na região sacroilíaca sugeriria sacroiliíte.",
+    "im": "slides/fotos/geison-17.webp",
+    "wh": [
+     299,
+     149
+    ]
    },
    {
     "n": 18,
     "img": "Olhos em três posições do olhar: um olho não se desloca para fora",
     "q": "Que nervo craniano está lesado?",
-    "r": "Nervo abducente (VI par): o olho afetado não faz abdução (paralisia do reto lateral)."
+    "r": "Nervo abducente (VI par), à esquerda do paciente: quando ele olha para a esquerda, o olho esquerdo não faz abdução (paralisia do reto lateral).",
+    "im": "slides/fotos/geison-18.webp",
+    "wh": [
+     299,
+     331
+    ]
    }
   ],
   "id": "geison-st1"

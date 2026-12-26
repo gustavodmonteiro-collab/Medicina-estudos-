@@ -41,12 +41,12 @@ const MOD=[
   ['Cefaleias','Quiz · mapas mentais Paulo Roberto (primárias e secundárias)'],
   ['Raciocínio Clínico','Resumo 2025 (Drive da Gisele)'],
   ['Anamnese e Exame Físico','Resumo 2025 (Drive da Gisele)']],
-  links:[['Página do M1 no Notion',L.m1],['Resumos de Semiologia',L.r1],['Quizzes de Semiologia',L.q1]],
-  pv:[['Slide Test 1 (Semiologia)','Slide Teste Geison 1-1 · T36 · T37 · simulados · Kahoot · monitorias · Atlas de Semiologia vol. 1 e 2 + Anki',L.st1],
-      ['Quizzes de Semiologia M1','12 quizzes + compilado',L.q1],
-      ['AP1 Farmacoclínica','9 provas de 2018.1 a 2024.1',L.m1],['AP2 Farmacoclínica','7 provas de 2019.2 a 2024.1 + questões de anti-hipertensivos',L.m1],
-      ['AP1 AFP','2022.2 (com correção) e 2024.1',L.m1],['AP2 AFP','2022.2 (com correção), 2023.2, 2024.1 e T38 + questões para revisão',L.m1],
-      ['1º OSCE','Estações 2024.1, rodízios e “O que cai no OSCE com imagens”',L.osce]]},
+  links:[['Acervo do M1','#/acervo'],['Resumos originais de Semiologia','#/slides/sm-rs1'],['Cartas do Slide Test 1','#/cartas/st1']],
+  pv:[['Slide Test 1 (Semiologia)','Aqui na plataforma: 11 provas, simulados e monitorias, com as imagens','#/slides/st1'],['Cartas com imagem do Slide Test 1','107 cartas, a imagem na frente e a resposta no verso, sem repetidas','#/cartas/st1'],['Atlas de Semiologia e Anki','Cartas e resumos com imagens aqui dentro; o atlas ainda falta trazer','#/acervo/atlas'],
+      ['Quizzes de Semiologia M1','12 quizzes + compilado: o que já está aqui e o que falta','#/acervo/quiz-m1'],
+      ['AP1 Farmacoclínica','9 provas de 2018.1 a 2024.1 e resumo da AP1','#/acervo/ap1-fc-m1'],['AP2 Farmacoclínica','7 provas de 2019.2 a 2024.1 + questões de anti-hipertensivos','#/acervo/ap2-fc-m1'],
+      ['AP1 AFP','2022.2 (com correção) e 2024.1 · mapas mentais aqui dentro','#/acervo/ap1-afp-m1'],['AP2 AFP','2022.2 (com correção), 2023.2, 2024.1 e T38 + questões para revisão','#/acervo/ap2-afp-m1'],
+      ['1º OSCE','Estações de 2024.1 com sorteio de rodada','#/acervo/osce1']]},
  {id:'m2',name:'M2',full:'M2 — Grandes Síndromes',sub:'Farmacoclínica, AFP e Semiologia das síndromes. No hospital entram exame físico e raciocínio clínico. Fecha com o 2º OSCE e o Slide Test 2.',
   ls:[
   ['fc','Betalactâmicos I e II','Lissiana','Slides I e II · resumo Paulo Roberto · monitoria · questões com gabarito'],
@@ -72,16 +72,16 @@ const MOD=[
   ['Síndrome Ictérica e Hepatoesplenomegalia','Quiz 2024.1'],
   ['Síndromes Pleuropulmonares','Quiz 2024.1 · resumo Amandha'],
   ['Diarreia, Constipação e Hemorragias Digestivas','Quiz antigo']],
-  links:[['Página do M2 no Notion',L.m2],['Resumos de Semiologia',L.r2],['Quizzes de Semiologia',L.q2]],
-  pv:[['Slide Test 2 (Semiologia)','2023.2 · 2024.1 · Mega Resumão Slide Test 2',L.st2],
-      ['Quizzes das síndromes','11 quizzes (antigos e 2024.1)',L.q2],
-      ['AP1 Farmacoclínica','6 provas de 2019.2 a 2024.1 + compilado de questões',L.m2],['AP2 Farmacoclínica','8 provas de T28 a 2024.1 (com gabarito) + compilado',L.m2],
-      ['AP1 e AP2 AFP','2024.1 (T36)',L.m2],['2º OSCE','Estações 2023.1 e 2024.1',L.osce]]},
+  links:[['Acervo do M2','#/acervo'],['Resumos originais de Semiologia','#/slides/sm-rs2'],['Cartas do Slide Test 2','#/cartas/st2']],
+  pv:[['Slide Test 2 (Semiologia)','Aqui na plataforma: 5 provas e resumos, com as imagens','#/slides/st2'],['Cartas com imagem do Slide Test 2','40 cartas, a pergunta na frente e a resposta no verso','#/cartas/st2'],
+      ['Quizzes das síndromes','11 quizzes (antigos e 2024.1)','#/acervo/quiz-m2'],
+      ['AP1 Farmacoclínica','6 provas de 2019.2 a 2024.1 + compilado de questões','#/acervo/ap1-fc-m2'],['AP2 Farmacoclínica','8 provas de T28 a 2024.1 (com gabarito) + compilado','#/acervo/ap2-fc-m2'],
+      ['AP1 e AP2 AFP','Prova de 2024, revisão, resumos e cartas de lâminas aqui dentro','#/acervo/afp-m2'],['2º OSCE','Estações 2023.1 e 2024.1 com sorteio de rodada','#/acervo/osce2']]},
  {id:'dp',name:'DP4',full:'Psicologia Médica e Psicopatologia',sub:'2ª parte (Psicopatologia), com o Prof. Rafael Nobre. Resumos a partir do “Resumo aulas psicopato” (Drive da Gisele, 2025). Leitura base: Cheniaux; para aprofundar, Dalgalarrondo. A 1ª parte (Psicologia Médica) ainda não tem fonte.',
   ls:[
   ['dp','Sensopercepção e Afetividade','Rafael Nobre','Slides 2024.1'],['dp','Pensamento e Juízo de Realidade','Rafael Nobre','Slides 2024.1'],['dp','Volição e Psicomotricidade','Rafael Nobre','Slides 2024.1 (vontade, psicomotricidade e linguagem)'],['dp','Síndromes Psicóticas','Rafael Nobre','Slides esquizofrenia e transtornos psicóticos'],['dp','Síndromes Depressivas e Maníacas','Rafael Nobre','Slides 2024.1'],['dp','Síndromes Conversivo-dissociativas e Somatoformes','Rafael Nobre','Slides síndromes neuróticas'],['dp','Síndromes Ansiosas','Rafael Nobre','Slides transtornos de ansiedade'],['dp','Transtornos de Personalidade','Rafael Nobre','Slides · relato de caso de transtorno dissociativo de identidade'],['dp','Linguagem e Memória','Rafael Nobre','Slides linguagem e memória'],['dp','Delirium e Demências','Rafael Nobre','Slides 2024.1']],
-  se:[],links:[['Página de DP4 no Notion',L.dp]],
-  pv:[['OSCE de Psicopatologia','Gabaritos 2023.2 e 2024.1 + vídeo com questões',L.dp],['Exame do estado mental','Exemplos de EM, súmula e roteiro · logbook com caso do professor',L.dp],['Anki','Conceitos em Psicopatologia · OSCE Psicopatologia',L.dp]]},
+  se:[],links:[['Acervo de Psicopatologia','#/acervo'],['Cartas de termos do exame do estado mental','#/cartas/dp-em']],
+  pv:[['Questões T34 e T35','38 questões clicáveis, com gabarito','#/provas/dp-t34-35'],['OSCE de Psicopatologia','Termos que caem, glossário e direcionamento da prova prática','#/acervo/osce-dp'],['Exame do estado mental','74 cartas de termos e o glossário original','#/acervo/em-dp'],['Anki','Cartas de termos aqui dentro no lugar do Anki','#/acervo/anki-dp']]},
  {id:'abs',name:'ABS4',full:'Assistência Básica à Saúde',sub:'Ainda sem conteúdo: mande o plano de ABS4 que eu adiciono as aulas aqui.',ls:[],se:[],links:[],pv:[]}
 ];
 /* Material da veterana Eduarda (pastas do Google Drive "S4", 2021, e "S4 - Drive Gisele", 2025): onde cada aula aparece */
@@ -122,9 +122,9 @@ MOD.forEach(m=>{
 });
 const CHECK=['Jaleco','Crachá','Máscara','Calça e sapato fechado','Estetoscópio','Martelo de reflexos','Lanterna, fita métrica e esfigmo','Roteiro de anamnese impresso'];
 const PRATICAS=[
- ['OSCE',['1º OSCE ao fim do M1 (anamnese e exame físico)','2º OSCE no M2','Estações antigas: 2023.1 (T34) e 2024.1 (T36)','Baralho Anki OSCE e “O que cai no OSCE com imagens”'],L.osce],
+ ['OSCE',['1º OSCE ao fim do M1 (anamnese e exame físico)','2º OSCE no M2','Estações antigas: 2023.1 (T34) e 2024.1 (T36)','Baralho Anki OSCE e “O que cai no OSCE com imagens”'],'#/acervo/osce1'],
  ['CBCR',['Relatório + apresentação em grupo','Exemplos de relatório e de slide','Sugestão de divisão de tarefas do grupo','Ir de jaleco e arrumado'],null],
- ['Materiais gerais',['Manual de Semiotécnica Médica','Exemplos de anamnese nota 10','Robbins — Perguntas e Respostas','Resumos e mapas mentais de AFP (Danielle Amaral, T38)'],N+'S4-Mario-s-Notion-1091193b50118067a828fa05bfea038f']
+ ['Materiais gerais',['Manual de Semiotécnica Médica','Exemplos de anamnese nota 10','Robbins — Perguntas e Respostas','Resumos e mapas mentais de AFP (Danielle Amaral, T38)'],'#/acervo/materiais']
 ];
 /* Dicas do S4: experiência de um veterano, não regra oficial; nomes conforme ele escreveu */
 const DICAS={autor:'Cícero (veterano, T3)',
