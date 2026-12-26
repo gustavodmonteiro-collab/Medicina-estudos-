@@ -1095,6 +1095,31 @@ input,select,textarea{font-size:17.5px}
 .fmodos{margin:14px 0 6px}.fmodos button:disabled{opacity:.45;cursor:default}
 .flist .qz{margin:12px 0}
 .sim-res{display:flex;align-items:baseline;gap:10px;margin:12px 0}.sim-res b{font:700 40px var(--f-d);color:var(--goldt)}
+.fexp{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent);border-radius:0 10px 10px 0;font-size:17px;line-height:1.5}
+.fexp b{display:block;font:600 12px var(--f-d);letter-spacing:.12em;text-transform:uppercase;color:var(--goldt);margin-bottom:2px}
+/* ---------- questões de múltipla escolha (js/mc.js) ---------- */
+.mcen{display:block;font:700 20px/1.4 var(--f-b);margin:6px 0 4px}
+.mctxt{font-size:18px;line-height:1.5;margin:6px 0 10px;padding:10px 12px;border:1px dashed color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:10px}
+.mcops{display:grid;gap:8px;margin:12px 0}
+.mcop{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:48px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:12px;background:var(--panel);color:inherit;font:500 17px/1.4 var(--f-b);cursor:pointer}
+.mcop i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);font:700 13px var(--f-d);font-style:normal;color:var(--goldt)}
+.mcop:hover:not(:disabled){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--panel))}
+.mcop:disabled{cursor:default;opacity:.75}
+.mcop.certa{opacity:1;border-color:#3f7a45;background:color-mix(in srgb,#3f7a45 14%,var(--panel))}.mcop.certa i{background:#3f7a45;border-color:#3f7a45;color:#fff}
+.mcop.errada{opacity:1;border-color:var(--terra);background:color-mix(in srgb,var(--terra) 14%,var(--panel))}.mcop.errada i{background:var(--terra);border-color:var(--terra);color:#fff}
+.mcexp{margin:6px 0 10px}.mcexp>p{margin:0 0 4px;font-size:18px}
+.mcgo{margin:14px 0}.mcgo button:disabled{opacity:.45;cursor:default}
+/* ---------- tirar dúvida (js/duvidas.js) ---------- */
+.duv-msgs{list-style:none;padding:0;margin:16px 0;display:grid;gap:16px}
+.duv-p{margin-left:auto;max-width:88%;padding:10px 14px;border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--gold) 16%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));font-size:17px}
+.duv-p p{margin:0}.duv-an{font-size:14px;opacity:.8;font-style:italic;margin-bottom:4px!important}
+.duv-r{margin-top:8px;padding:12px 16px;border-radius:16px 16px 16px 4px;background:var(--panel);border:1px solid var(--line);font-size:18px;line-height:1.55}
+.duv-r p{margin:0 0 8px}.duv-r ul{margin:0 0 8px;padding-left:20px}.duv-r li{margin:3px 0}.duv-r.erro{border-color:var(--terra)}
+.duv-sug{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.duv-sug .note{width:100%;margin:0}.duv-sug .f{text-align:left}
+.duv-anx{margin:10px 0;padding:10px 12px;border:1px dashed var(--gold);border-radius:12px;font-size:16px}.duv-anx b{font:600 12px var(--f-d);letter-spacing:.1em;text-transform:uppercase;color:var(--goldt)}.duv-anx p{margin:4px 0 8px}
+.duv-f textarea{width:100%;box-sizing:border-box;min-height:84px;padding:12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));background:var(--panel);color:inherit;font:400 18px/1.45 var(--f-b);resize:vertical}
+.duv-f .row{display:flex;gap:10px;align-items:center;margin-top:8px}
+.duv-b{margin-left:auto}
 </style>
 </head>
 <body>
@@ -6715,7 +6740,8 @@ window.S4AULA={init:a=>{api=a},page,items,count:sala=>aulas().filter(m=>!sala||m
     return `<button type="button" class="fim${cls?' '+cls:''}" data-fim="${d}|${n}" aria-label="Ampliar imagem: ${esc(alt)}" style="aspect-ratio:${Math.round(wh[0]*cw)}/${Math.round(wh[1]*ch)};background-size:${(100/cw).toFixed(2)}% ${(100/ch).toFixed(2)}%;background-position:${bx.toFixed(2)}% ${by.toFixed(2)}%"><\/button>`;
   }
   const front=x=>{const c=x.fi;return c.t?fim(c.f,'imagem da questão','sm'):fim(c.f,x.q)};
-  const back=x=>{const c=x.fi;return c.t||!c.b?esc(x.r):fim(c.b,x.r)+`<span class="vh">${esc(x.r)}<\/span>`};
+  const expl=x=>x.fi.e?`<p class="fexp"><b>Por quê<\/b>${esc(x.fi.e)}<\/p>`:'';
+  const back=x=>{const c=x.fi;return (c.t||!c.b?esc(x.r):fim(c.b,x.r)+`<span class="vh">${esc(x.r)}<\/span>`)+expl(x)};
   const head=x=>x.fi&&!x.fi.t?`<span class="vh">${esc(x.q)}<\/span>`:'';
 
   /* as imagens chegam depois do HTML: preenche cada .fim nova */
@@ -6767,7 +6793,7 @@ window.S4AULA={init:a=>{api=a},page,items,count:sala=>aulas().filter(m=>!sala||m
     const t=GR[g];if(!D)return {title:t.t,html:`<section class="sec">${cab(g)}<h1>Cartas · ${t.t}<\/h1>${semDados()}<\/section>`};
     const c=conta(g),f=A.qf(),xs=doG(g).filter(x=>A.qfOk(x,f));
     return {title:'Cartas · '+t.t,last:'Cartas · '+t.t,html:`<section class="sec">${cab(g)}<h1>Cartas com imagem · ${t.t}<\/h1><p class="note">${t.s} · ${c.n} cartas, sem as repetidas entre os arquivos · ${c.hoje} para revisar hoje · ${c.nov} novos · ${c.err} errados<\/p>
-    <div class="links fmodos"><button class="btn gold" data-fs="go" data-g="${g}" data-m="hoje">Estudar hoje · ${c.hoje} revisões + ${Math.min(c.nov,NOVOS)} novos<\/button><button class="cbtn" data-fs="go" data-g="${g}" data-m="erros"${c.err?'':' disabled'}>Só os que errei · ${c.err}<\/button><button class="cbtn" data-fs="go" data-g="${g}" data-m="novos"${c.nov?'':' disabled'}>Só novos<\/button><button class="cbtn" data-fs="go" data-g="${g}" data-m="todos">Todos, embaralhados<\/button><\/div>
+    <div class="links fmodos"><button class="btn gold" data-fs="go" data-g="${g}" data-m="hoje">Estudar hoje · ${c.hoje} revisões + ${Math.min(c.nov,NOVOS)} novos<\/button><button class="cbtn" data-fs="go" data-g="${g}" data-m="erros"${c.err?'':' disabled'}>Só os que errei · ${c.err}<\/button><button class="cbtn" data-fs="go" data-g="${g}" data-m="novos"${c.nov?'':' disabled'}>Só novos<\/button><button class="cbtn" data-fs="go" data-g="${g}" data-m="todos">Todos, embaralhados<\/button>${window.S4MC?`<a class="cbtn" href="#/questoes/${g}">Como múltipla escolha<\/a>`:''}<\/div>
     <h2>Todas as cartas<\/h2>${A.qfBar(doG(g),f)}<div class="flist">${xs.map((x,i)=>A.quizCard(x.key,i+1,x)).join('')||'<p class="empty">Nenhuma carta neste filtro.<\/p>'}<\/div><\/section>`};
   }
 
@@ -6784,7 +6810,7 @@ window.S4AULA={init:a=>{api=a},page,items,count:sala=>aulas().filter(m=>!sala||m
     <div class="sim-top"><span class="note" style="margin:0">${FS.i+1} de ${FS.q.length} · ${FS.ok} acertos · ${FS.bad} erros<\/span><\/div><div class="bar"><i style="width:${FS.i/FS.q.length*100}%"><\/i><\/div>
     <div class="qz rv fcard" id="q-${esc(x.key)}" style="--c:var(--sm)">${A.qbadge(x.key)}<p class="qi"><span class="chip">${esc(t.t)}<\/span>${esc(NOME[c.s]||c.s)} · <a href="#/slides/${c.s}/${c.f?c.f[1]:c.b?c.b[1]:1}">ver a tela original<\/a><\/p>
     ${c.t?`<b>${esc(x.q)}<\/b>`:''}${front(x)}${head(x)}
-    ${FS.show?`<div class="qa">${back(x)}<\/div><div class="row"><button class="btn" data-fs="1">Acertei <span class="kbd">1<\/span><\/button><button class="btn ghost" data-fs="0">Errei <span class="kbd">2<\/span><\/button><\/div>`
+    ${FS.show?`<div class="qa">${back(x)}<\/div><div class="row"><button class="btn" data-fs="1">Acertei <span class="kbd">1<\/span><\/button><button class="btn ghost" data-fs="0">Errei <span class="kbd">2<\/span><\/button>${window.S4DUV?S4DUV.botao('Carta do '+(NOME[x.fi.g]||'Slide Test')+'. Pergunta: '+x.q+' Resposta: '+(x.fi.o||x.r)+(x.fi.e?' Explicação: '+x.fi.e:'')):''}<\/div>`
     :`<div class="row"><button class="btn" data-fs="show">Mostrar resposta <span class="kbd">espaço<\/span><\/button><\/div>`}<\/div>
     <div class="row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="f" data-fs="end">Encerrar agora<\/button><span class="note salvo">Cada resposta já fica salva.<\/span><\/div><\/section>`};
   }
@@ -6809,12 +6835,235 @@ window.S4AULA={init:a=>{api=a},page,items,count:sala=>aulas().filter(m=>!sala||m
 
   window.S4FLASH={
     init(a){A=a;carrega()},
-    items:()=>IT,front,back,head,
+    items:()=>IT,front,back,head,expl,extra:()=>D&&D.extra,
     deckDoMod:m=>Object.keys(GR).find(g=>GR[g].mod===m),
     n:g=>D?doG(g).length:0,
     has:g=>!!GR[g],
     page(a,b,c){if(!a)return window.S4ACERVO?S4ACERVO.page(['cartas']):lista();if(a==='c')return um(b);if(!GR[a])return null;return b==='estudar'?estudo(a):deck(a)}
   };
+})();
+
+;
+/* Questões de múltipla escolha (#/questoes), montadas a partir do material da plataforma:
+   - Aulas: cada flashcard do resumo ("Termo: explicação") vira uma questão; as alternativas erradas são
+     outros termos (ou explicações) da mesma aula, para confundir de verdade.
+   - Slide Tests: cada carta com imagem (js/flash.js) vira uma questão de 4 alternativas; as erradas são
+     respostas do mesmo tipo (outro nervo, outra raiz, outro sinal…).
+   As alternativas são sorteadas sempre do mesmo jeito para cada questão (semente pela chave).
+   Cada resposta fica salva (chave mc-…) e conta no desempenho do dia. */
+(()=>{
+  let A=null,S=null;
+  const LET='ABCD';
+  const esc=s=>A.esc(s);
+  const nrm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+  const core=s=>nrm(String(s).split(/[:;(]/)[0]);
+  const hs=t=>{let h=2166136261;for(const c of String(t))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+  const rng=seed=>()=>{seed=Math.imul(seed^seed>>>15,2246822507)^Math.imul(seed^seed>>>13,3266489909);return ((seed^=seed>>>16)>>>0)/4294967296};
+  const mix=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const parece=(a,b)=>{const x=core(a),y=core(b);return !x||!y||x===y||x.includes(y)||y.includes(x)||nrm(a)===nrm(b)};
+  const nc=s=>(String(s).match(/\bNC\s+([IVX]+)/g)||[]).join(',');
+  /* escolhe 3 erradas diferentes da certa e entre si */
+  function erradas(certa,pool,r){const out=[];for(const p of mix(pool,r)){if(out.length===3)break;if(parece(p,certa)||out.some(o=>parece(o,p)))continue;if(nc(certa)&&nc(p)&&nc(p).split(',').some(v=>nc(certa).includes(v)))continue;out.push(p)}return out}
+
+  /* ---------- questões das aulas, a partir dos flashcards ---------- */
+  function deAulas(){
+    const FC=A.FC().filter(x=>x.id&&x.tipo==='Flashcard'&&!x.fi),porAula={};
+    FC.forEach(x=>(porAula[x.id]=porAula[x.id]||[]).push(x));
+    const qs=[];
+    for(const id in porAula){const xs=porAula[id];if(xs.length<4)continue;
+      for(const x of xs){const r=rng(hs(x.key)),irm=xs.filter(o=>o.key!==x.key);
+        const sec=irm.filter(o=>o.ctx===x.ctx);
+        /* termo nas alternativas quando são curtos; senão a explicação */
+        const termo=x.q.length<=60&&irm.filter(o=>o.q.length<=60).length>=3;
+        let certa,pool,enun;
+        if(termo){certa=x.q;pool=(sec.length>=3?sec:irm).map(o=>o.q);if(erradas(certa,pool,rng(1)).length<3)pool=irm.map(o=>o.q);enun=`${x.ctx?x.ctx+': ':''}a que corresponde a descrição abaixo?`}
+        else{certa=x.r;pool=(sec.length>=3?sec:irm).map(o=>o.r);if(erradas(certa,pool,rng(1)).length<3)pool=irm.map(o=>o.r);enun=`${x.ctx?x.ctx+' · ':''}${x.q}: qual alternativa está correta?`}
+        const er=erradas(certa,pool,r);if(er.length<3)continue;
+        const ops=mix([certa,...er],r);
+        qs.push({key:'mc-'+x.key,base:x,enun,txt:termo?x.r:'',ops,c:ops.indexOf(certa),a:x.a,mod:x.mod,id:x.id,src:x.src,href:x.href,exp:`${x.q}: ${x.r}`})}}
+    return qs;
+  }
+  /* ---------- questões dos Slide Tests, a partir das cartas com imagem ---------- */
+  function deSlides(){
+    if(!window.S4FLASH||!S4FLASH.items().length)return [];
+    const xs=S4FLASH.items().filter(x=>x.fi.o),ex=S4FLASH.extra()||{},qs=[];
+    for(const x of xs){const c=x.fi,r=rng(hs(x.key));
+      let pool=xs.filter(o=>o.key!==x.key&&o.fi.cat===c.cat).map(o=>o.fi.o).concat(ex[c.cat]||[],MAIS[c.cat]||[]);
+      /* primeiro as do mesmo jeito (Grau x Grau, mMRC x mMRC, Teste x Teste), depois o resto da categoria */
+      const p1=nrm(c.o).split(' ')[0],igual=pool.filter(o=>nrm(o).split(' ')[0]===p1);
+      let er=igual.length>=3?erradas(c.o,igual,r):[];
+      if(er.length<3)er=er.concat(erradas(c.o,pool.filter(o=>!er.includes(o)),r).filter(o=>!er.some(e=>parece(e,o)))).slice(0,3);
+      if(er.length<3)er=er.concat(erradas(c.o,xs.filter(o=>o.key!==x.key&&!er.includes(o.fi.o)).map(o=>o.fi.o),r).filter(o=>!er.some(e=>parece(e,o)))).slice(0,3);
+      if(er.length<3)continue;
+      const ops=mix([c.o,...er],r);
+      qs.push({key:'mc-'+x.key,base:x,enun:c.t?x.q:'Qual é a resposta para a imagem?',img:1,ops,c:ops.indexOf(c.o),a:'sm',mod:x.mod,g:c.g,src:x.src,href:'#/cartas/'+c.g,exp:'',fe:1})}
+    return qs;
+  }
+  const MAIS={grau:['Grau 2','Grau 4','mMRC 0','mMRC 2','mMRC 4','Tipo 1: constipação grave','Tipo 4: normal','Tipo 6: diarreia leve','Classe II da NYHA','Classe III da NYHA']};
+  let CACHE=null,CK='';
+  function todas(){const k=A.FC().length+':'+(window.S4FLASH?S4FLASH.items().length:0);if(CACHE&&CK===k)return CACHE;CK=k;CACHE=deAulas().concat(deSlides());return CACHE}
+
+  /* ---------- fontes ---------- */
+  const FONTES=[['tudo','Tudo'],['m1','Módulo I'],['m2','Módulo II'],['fc','Farmacoclínica'],['afp','AFP'],['sm','Semiologia'],['dp','Psicopatologia'],['st1','Slide Test 1'],['st2','Slide Test 2']];
+  function filtra(f){const xs=todas();if(!f||f==='tudo')return xs;
+    if(f.startsWith('aula-'))return xs.filter(x=>x.id===f.slice(5));
+    if(f==='st1'||f==='st2')return xs.filter(x=>x.g===f);
+    if(/^m\d$/.test(f))return xs.filter(x=>x.mod===f);
+    return xs.filter(x=>x.a===f)}
+  const est=x=>{const s=A.get(x.key);return !s.at?'nova':s.v===1?'certa':'errada'};
+  const nomeF=f=>f&&f.startsWith('aula-')?(A.aula(f.slice(5))||{}).t||'Aula':(FONTES.find(x=>x[0]===f)||FONTES[0])[1];
+
+  function comeca(f,n,modo){
+    let xs=filtra(f);
+    if(modo==='erros')xs=xs.filter(x=>est(x)==='errada');else if(modo==='novas')xs=xs.filter(x=>est(x)==='nova');
+    if(!xs.length){A.toast(modo==='erros'?'Nenhuma questão errada nesta fonte.':'Nenhuma questão nesta fonte.');return}
+    const r=Math.random;xs=mix(xs,r).slice(0,n);
+    S={f,n,modo,q:xs.map(x=>x.key),i:0,esc:null,res:[],end:false};
+    location.hash==='#/questoes/fazer'?A.rerender():location.hash='#/questoes/fazer';
+  }
+
+  const cab=x=>`<p class="crumb"><a href="#/">Início<\/a> › <a href="#/questoes">Questões<\/a>${x?' › '+x:''}<\/p>`;
+  function pgInicio(f0){
+    const xs=todas(),f=f0||'tudo';
+    const chips=FONTES.map(([v,t])=>{const ys=filtra(v);return ys.length?`<button class="f" data-mc="f" data-v="${v}" aria-pressed="${v===f}">${t} <small>${ys.length}<\/small><\/button>`:''}).join('');
+    const ys=filtra(f),ok=ys.filter(x=>est(x)==='certa').length,er=ys.filter(x=>est(x)==='errada').length,nv=ys.length-ok-er;
+    return {title:'Questões de múltipla escolha',html:`<section class="sec">${cab()}<h1>Questões de múltipla escolha<\/h1>
+    <p class="lead">${xs.length} questões feitas a partir dos resumos das aulas e dos Slide Tests. Quatro alternativas, correção na hora e a explicação logo abaixo.<\/p>
+    <p class="note">As alternativas erradas vêm do mesmo assunto (outros conceitos da mesma aula, outro nervo, outra raiz, outro sinal), para treinar a diferença entre eles.<\/p>
+    <h2>De onde<\/h2><div class="filters" role="group" aria-label="Fonte das questões">${f.startsWith('aula-')?`<button class="f" aria-pressed="true">${esc(nomeF(f))} <small>${ys.length}<\/small><\/button>`:''}${chips}<\/div>
+    <p class="note">${esc(nomeF(f))}: ${ys.length} questões · ${nv} inéditas · ${ok} certas · ${er} erradas na última vez<\/p>
+    <div class="links mcgo">${[10,20,30].map((n,i)=>`<button class="${i?'cbtn':'btn gold'}" data-mc="go" data-f="${f}" data-n="${n}">${n} questões<\/button>`).join('')}<button class="cbtn" data-mc="go" data-f="${f}" data-n="20" data-m="erros"${er?'':' disabled'}>Refazer as erradas · ${er}<\/button><button class="cbtn" data-mc="go" data-f="${f}" data-n="20" data-m="novas"${nv?'':' disabled'}>Só inéditas<\/button><\/div>
+    <p class="note">Questões geradas do material da plataforma: se alguma ficar ambígua, a explicação mostra o conteúdo original para conferir.<\/p><\/section>`};
+  }
+  let FSEL='tudo';
+  function pgFazer(){
+    if(!S)return pgInicio(FSEL);
+    const by=Object.fromEntries(todas().map(x=>[x.key,x]));
+    if(S.end||S.i>=S.q.length){const ok=S.res.filter(Boolean).length,n=S.res.length,pc=n?Math.round(ok/n*100):0,erros=S.q.slice(0,n).filter((k,i)=>!S.res[i]).map(k=>by[k]).filter(Boolean);
+      return {title:'Resultado',html:`<section class="sec">${cab('Resultado')}<h1>${pc>=70?'Muito bem':'Resultado'}<\/h1><div class="sim-res"><b>${ok} de ${n}<\/b><span>acertos (${pc}%)<\/span><\/div>
+      <div class="links"><button class="btn gold" data-mc="go" data-f="${S.f}" data-n="${S.n}">Outra rodada<\/button>${erros.length?`<button class="cbtn" data-mc="go" data-f="${S.f}" data-n="${S.n}" data-m="erros">Refazer as erradas<\/button>`:''}<a class="cbtn" href="#/questoes">Escolher outra fonte<\/a><\/div>
+      ${erros.length?`<h2>Revise as que errou<\/h2>${erros.map(x=>`<div class="qz bad"><b>${esc(x.enun)}<\/b>${x.txt?`<p class="mctxt">“${esc(x.txt)}”<\/p>`:''}<p class="qa">Certa: ${LET[x.c]}) ${esc(x.ops[x.c])}<\/p>${x.exp?`<p class="fexp"><b>Por quê<\/b>${esc(x.exp)}<\/p>`:x.fe&&window.S4FLASH?S4FLASH.expl(x.base):''}<p class="qi"><a href="${x.href}">${esc(x.src)}<\/a><\/p><\/div>`).join('')}`:''}<\/section>`}}
+    const x=by[S.q[S.i]];if(!x){S.i++;return pgFazer()}
+    const e=S.esc,done=e!=null,b=x.base;
+    return {title:'Questões',last:'Questões de múltipla escolha',html:`<section class="sec">${cab(esc(nomeF(S.f)))}
+    <div class="sim-top"><span class="note" style="margin:0">Questão ${S.i+1} de ${S.q.length} · ${S.res.filter(Boolean).length} acertos<\/span><\/div><div class="bar"><i style="width:${S.i/S.q.length*100}%"><\/i><\/div>
+    <div class="qz mcq${done?(e===x.c?' ok':' bad'):''}" id="q-${esc(x.key)}">${A.qbadge(x.key)}<p class="qi"><span class="chip">${esc(x.img?'Slide Test':(A.matNome(x.a)||''))}<\/span><a href="${x.href}">${esc(x.src)}<\/a><\/p>
+    <b class="mcen">${esc(x.enun)}<\/b>${x.txt?`<p class="mctxt">“${esc(x.txt)}”<\/p>`:''}${x.img&&window.S4FLASH?S4FLASH.front(b)+S4FLASH.head(b):''}
+    <div class="mcops" role="group" aria-label="Alternativas">${x.ops.map((o,i)=>`<button class="mcop${done&&i===x.c?' certa':''}${done&&i===e&&i!==x.c?' errada':''}" data-mc="op" data-i="${i}"${done?' disabled':''}><i>${LET[i]}<\/i><span>${esc(o)}<\/span><\/button>`).join('')}<\/div>
+    ${done?`<div class="mcexp" role="status"><p><b>${e===x.c?'Certo.':'Errado.'}<\/b> ${e===x.c?'':`A certa é a ${LET[x.c]}: ${esc(x.ops[x.c])}.`}<\/p>${x.exp?`<p class="fexp"><b>Por quê<\/b>${esc(x.exp)}<\/p>`:''}${x.fe&&window.S4FLASH?S4FLASH.expl(b):''}<\/div>
+    <div class="row">${window.S4DUV?S4DUV.botao('Questão de múltipla escolha ('+x.src+'). '+x.enun+(x.txt?' “'+x.txt+'”':'')+(x.img?' Pergunta da imagem: '+b.q:'')+' Alternativas: '+x.ops.map((o,i)=>LET[i]+') '+o).join('; ')+'. Certa: '+LET[x.c]+'. Eu marquei: '+LET[e]+'. '+(x.exp||(b.fi&&b.fi.e)||'')):''}<button class="btn" data-mc="next">${S.i+1<S.q.length?'Próxima':'Ver resultado'} <span class="kbd">espaço<\/span><\/button><\/div>`:'<p class="note">Toque na alternativa (ou use as teclas 1 a 4).<\/p>'}<\/div>
+    <div class="row" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="f" data-mc="end">Encerrar agora<\/button><span class="note salvo">Cada resposta já fica salva.<\/span><\/div><\/section>`};
+  }
+  function escolhe(i){if(!S||S.esc!=null||S.end)return;const x=todas().find(y=>y.key===S.q[S.i]);if(!x)return;S.esc=i;const ok=i===x.c;S.res[S.i]=ok;A.grade(x.key,ok);A.rerender()}
+  function prox(){if(!S||S.esc==null)return;S.i++;S.esc=null;A.rerender();window.scrollTo({top:0,behavior:'instant'})}
+  document.addEventListener('click',ev=>{const b=ev.target.closest('[data-mc]');if(!b||!A)return;const a=b.dataset.mc;
+    if(a==='f'){FSEL=b.dataset.v;location.hash==='#/questoes'?A.rerender():location.hash='#/questoes'}
+    else if(a==='go')comeca(b.dataset.f,+b.dataset.n,b.dataset.m);
+    else if(a==='op')escolhe(+b.dataset.i);
+    else if(a==='next')prox();
+    else if(a==='end'&&S){S.end=true;A.rerender()}});
+  document.addEventListener('keydown',ev=>{if(!S||S.end||location.hash!=='#/questoes/fazer'||ev.target.closest('input,textarea,select,dialog')||ev.metaKey||ev.ctrlKey||ev.altKey)return;
+    if(S.esc==null&&/^[1-4]$/.test(ev.key)){ev.preventDefault();escolhe(+ev.key-1)}
+    else if(S.esc!=null&&(ev.key===' '||ev.key==='Enter')){ev.preventDefault();prox()}});
+
+  window.S4MC={init(a){A=a},n:f=>A?filtra(f).length:0,
+    page(a,b){if(a==='fazer')return pgFazer();if(a==='aula'&&b){FSEL='aula-'+b;return pgInicio(FSEL)}if(a&&FONTES.some(x=>x[0]===a)){FSEL=a;return pgInicio(a)}return pgInicio(FSEL)}};
+})();
+
+;
+/* Tirar dúvida (#/duvidas): conversa com o Claude dentro da plataforma.
+   Antes de cada pergunta, procura nos resumos das aulas e nas cartas o que tem a ver com ela e manda junto,
+   para a resposta seguir o material do S4. Também abre com uma questão ou carta já anexada (botão "Tirar dúvida").
+   As conversas ficam só neste aparelho (localStorage). */
+(()=>{
+  let A=null,SAMPLE=null,PRONTO=false,ANEXO=null,ENV=false,ctl=null;
+  const K='s4-duvidas-v1',OFF=!!window.S4OFF;
+  let H=[];try{H=JSON.parse(localStorage.getItem(K)||'[]')||[]}catch(e){H=[]}
+  const salva=()=>{try{localStorage.setItem(K,JSON.stringify(H.slice(-40)))}catch(e){}};
+  const esc=s=>A.esc(s);
+  if(window.claude&&claude.use)claude.use('sample').then(s=>{SAMPLE=s;PRONTO=true;if(A&&location.hash.startsWith('#/duvidas'))A.rerender()}).catch(()=>{PRONTO=true});
+  else PRONTO=true;
+
+  /* ---------- busca no material ---------- */
+  const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ');
+  const PARE=new Set('qual quais como para pela pelo esse essa isso entre sobre onde quando porque porque fica sendo mais menos muito pode posso devo tenho dessa desse desta deste numa num uma umas uns que com sem nao sim por dos das nos nas aos ser estar tem ter ate tipo diferenca diferencas explica explique duvida'.split(' '));
+  const pals=t=>[...new Set(nrm(t).split(/\s+/).filter(w=>w.length>=4&&!PARE.has(w)))];
+  function contexto(perg){
+    const ws=pals(perg);if(!ws.length)return '';
+    const conta=t=>{const n=nrm(t);let s=0;for(const w of ws)if(n.includes(w))s++;return s};
+    const aulas=A.lessons().map(l=>{const c=A.cont(l.id),txt=c?(c.secoes||[]).map(s=>s.h+': '+(s.itens||[]).join(' ')).join(' '):'';return {l,c,s:conta(l.t)*3+conta(txt)}}).filter(x=>x.s>0&&x.c).sort((a,b)=>b.s-a.s).slice(0,3);
+    let out='';
+    for(const {l,c} of aulas){
+      const secs=(c.secoes||[]).map(s=>({h:s.h,it:(s.itens||[]),s:conta(s.h+' '+(s.itens||[]).join(' '))})).sort((a,b)=>b.s-a.s).slice(0,4);
+      out+=`\n## Aula: ${l.t} (${A.matNome(l.a)})\n`+secs.map(s=>`### ${s.h}\n- ${s.it.join('\n- ')}`).join('\n')+'\n';
+    }
+    const cartas=(window.S4FLASH?S4FLASH.items():[]).map(x=>({x,s:conta(x.q+' '+(x.fi.o||x.r)+' '+(x.fi.e||''))})).filter(y=>y.s>=Math.min(2,ws.length)).sort((a,b)=>b.s-a.s).slice(0,4);
+    if(cartas.length)out+='\n## Cartas dos Slide Tests\n'+cartas.map(({x})=>`- Pergunta: ${x.q} | Resposta: ${x.fi.o||x.r} | Explicação: ${x.fi.e||''}`).join('\n');
+    return out.slice(0,9000);
+  }
+  const INSTR=`Você é o tutor da Plataforma S4, de um estudante do 4º semestre de Medicina da UFC Sobral (disciplinas: Farmacoclínica, Anatomofisiopatologia, Semiologia, Psicopatologia e ABS).
+Responda sempre em português do Brasil, de forma clara e didática, como um bom monitor: comece pela resposta direta, depois explique o porquê em poucos parágrafos ou tópicos curtos.
+Quando o trecho do material da plataforma enviado abaixo tratar do assunto, baseie-se nele e diga de qual aula vem. Se o material não cobrir a dúvida, diga isso e responda pelo conhecimento médico padrão, sem inventar dados.
+Se houver erro no material ou numa resposta de gabarito antigo, aponte com educação. Para comparar duas coisas, use uma lista curta de diferenças. Termine, quando fizer sentido, com uma dica de como isso costuma cair em prova ou no OSCE.
+Use **negrito** só para termos-chave e listas com "- ". Não use tabelas nem títulos com #.`;
+
+  function msgs(perg,anexo){
+    const ctx=contexto(perg+' '+(anexo?anexo.t:''));
+    const atual=`${H.length?'':INSTR+'\n\n'}${anexo?`Estou estudando este item da plataforma:\n${anexo.t}\n\n`:''}${ctx?`Trechos do material da plataforma que podem ajudar:\n${ctx}\n\n`:''}Minha dúvida: ${perg}`;
+    const hist=H.slice(-8).flatMap(m=>[{role:'user',content:m.envio},{role:'assistant',content:m.r||'(sem resposta)'}]);
+    if(hist.length&&H.length)hist[0].content=INSTR+'\n\n'+hist[0].content;
+    return {lista:hist.concat([{role:'user',content:atual}]),envio:atual};
+  }
+
+  /* texto do Claude → HTML seguro: escapa tudo e só depois aplica negrito, listas e parágrafos */
+  function fmt(t){
+    const ls=esc(t).split('\n');let h='',lista=false;
+    for(let l of ls){l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1<\/b>');const m=l.match(/^\s*[-•*]\s+(.*)/);
+      if(m){if(!lista){h+='<ul>';lista=true}h+=`<li>${m[1]}<\/li>`;continue}
+      if(lista){h+='<\/ul>';lista=false}
+      if(l.trim())h+=`<p>${l.replace(/^#+\s*/,'')}<\/p>`}
+    return h+(lista?'<\/ul>':'');
+  }
+
+  async function pergunta(perg){
+    perg=perg.trim();if(!perg||ENV)return;
+    if(!SAMPLE){A.toast('O Claude não está disponível aqui. Abra a plataforma pelo app do Claude, com internet.');return}
+    const an=ANEXO;ANEXO=null;const {lista,envio}=msgs(perg,an);
+    const m={p:perg,an:an?an.t:'',envio,r:'',t:Date.now()};H.push(m);ENV=true;A.rerender();rola();
+    ctl=new AbortController();
+    try{const res=await SAMPLE(lista,{cache:false,signal:ctl.signal,onText:({text})=>{m.r=text;atualiza(m)}});m.r=res.text+(res.truncated?'\n\n(A resposta foi cortada. Peça para continuar.)':'')}
+    catch(e){m.r=m.r||(e&&e.code==='rate_limited'?'Muitas perguntas seguidas. Espere um pouco e tente de novo.':e&&e.code==='not_granted'?'O acesso ao Claude não foi liberado nesta página.':e&&e.name==='AbortError'?'(Você interrompeu a resposta.)':'Não consegui responder agora. Verifique a internet e tente de novo.');m.erro=1}
+    ENV=false;ctl=null;salva();A.rerender();rola();
+  }
+  const rola=()=>requestAnimationFrame(()=>{const u=document.querySelector('.duv-msgs li:last-child');if(u)u.scrollIntoView({block:'start',behavior:'smooth'})});
+  function atualiza(m){const el=document.querySelector('.duv-msgs li:last-child .duv-r');if(el)el.innerHTML=fmt(m.r)||'<p class="note">Pensando…<\/p>'}
+
+  const SUG=['Qual a diferença entre o sinal de Kernig e o de Brudzinski?','Como diferenciar derrame pleural de pneumotórax no exame físico?','Explique a escala de Levine para sopros','Quais são as raízes de cada reflexo profundo?','Qual a diferença entre icterícia por colestase e por hemólise?','Como funciona a receita de controle especial (notificação A, B e C)?'];
+
+  function pagina(){
+    const disp=!OFF&&SAMPLE;
+    return {title:'Tirar dúvida',last:'Tirar dúvida',html:`<section class="sec duv">${'<p class="crumb"><a href="#/">Início<\/a> › Tirar dúvida<\/p>'}<h1>Tirar dúvida<\/h1>
+    <p class="lead">Pergunte o que quiser sobre o S4. O Claude procura antes nos resumos das aulas e nas cartas da plataforma, e responde com base nesse material.<\/p>
+    ${OFF?'<p class="warn">No arquivo off-line não dá para falar com o Claude: abra a plataforma pelo app do Claude, com internet.<\/p>':!PRONTO?'<p class="note">Conectando ao Claude…<\/p>':!SAMPLE?'<p class="warn">O Claude não está disponível nesta visualização. Abra a plataforma pelo app do Claude (claude.ai), com internet.<\/p>':''}
+    ${H.length?`<ul class="duv-msgs">${H.map((m,i)=>`<li><div class="duv-p">${m.an?`<p class="duv-an">${esc(m.an.length>220?m.an.slice(0,220)+'…':m.an)}<\/p>`:''}<p>${esc(m.p)}<\/p><\/div><div class="duv-r${m.erro?' erro':''}" aria-live="${i===H.length-1&&ENV?'polite':'off'}">${m.r?fmt(m.r):'<p class="note">Pensando…<\/p>'}<\/div><\/li>`).join('')}<\/ul>`
+      :`<div class="duv-sug"><p class="note">Ideias para começar:<\/p>${SUG.map(s=>`<button class="f" data-duv="sug">${esc(s)}<\/button>`).join('')}<\/div>`}
+    ${ANEXO?`<div class="duv-anx"><b>Sobre este item<\/b><p>${esc(ANEXO.t.length>300?ANEXO.t.slice(0,300)+'…':ANEXO.t)}<\/p><button class="f" data-duv="tira">Tirar<\/button><\/div>`:''}
+    <form class="duv-f" data-duv-form><label class="vh" for="duv-q">Sua dúvida<\/label><textarea id="duv-q" rows="3" placeholder="${ANEXO?'O que você não entendeu neste item?':'Escreva sua dúvida…'}" ${disp?'':'disabled'}><\/textarea>
+    <div class="row">${ENV?'<button type="button" class="btn ghost" data-duv="para">Parar<\/button>':`<button class="btn gold" type="submit" ${disp?'':'disabled'}>Perguntar<\/button>`}${H.length?'<button type="button" class="f" data-duv="limpa">Nova conversa<\/button>':''}<\/div><\/form>
+    <p class="note">As respostas são geradas por IA a partir do material da plataforma: confira o que for importante com a aula e os livros. A conversa fica salva só neste aparelho.<\/p><\/section>`};
+  }
+  document.addEventListener('submit',e=>{const f=e.target.closest('[data-duv-form]');if(!f)return;e.preventDefault();const t=f.querySelector('textarea');const v=t.value;t.value='';pergunta(v)});
+  document.addEventListener('keydown',e=>{if(e.target.id==='duv-q'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.form.requestSubmit()}});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-duv]');if(!b||!A)return;const a=b.dataset.duv;
+    if(a==='sug')pergunta(b.textContent);
+    else if(a==='limpa'){if(ENV)return;H=[];salva();A.rerender()}
+    else if(a==='para'&&ctl)ctl.abort();
+    else if(a==='tira'){ANEXO=null;A.rerender()}
+    else if(a==='ask'){ANEXO={t:b.dataset.t||''};location.hash==='#/duvidas'?A.rerender():location.hash='#/duvidas';setTimeout(()=>{const t=document.getElementById('duv-q');if(t)t.focus()},250)}});
+
+  /* botão para pôr em qualquer questão ou carta: leva o texto do item junto */
+  const botao=t=>OFF?'':`<button type="button" class="f duv-b" data-duv="ask" data-t="${esc(String(t).slice(0,1500))}">Tirar dúvida<\/button>`;
+  window.S4DUV={init(a){A=a},page:pagina,botao};
 })();
 
 ;
@@ -6950,7 +7199,7 @@ const qTxt=(x,n)=>x.fi&&!x.fi.t&&window.S4FLASH?S4FLASH.head(x)+(n?`<b>${n}.<\/b
 function quizCard(key,n,x,extra){
   const st=get(key),sh=SHOW.has(key);
   return `<div class="qz${st.v===1?' ok':st.v===0?' bad':''}" id="q-${esc(key)}">${qbadge(key)}${qTxt(x,n)}${qImg(x)}${extra||''}
-   ${sh?`${qAns(x)}<div class="row"><button class="f" data-grade="${esc(key)}" data-v="1" aria-pressed="${st.v===1}">Acertei<\/button><button class="f" data-grade="${esc(key)}" data-v="0" aria-pressed="${st.v===0}">Errei<\/button><\/div>`
+   ${sh?`${qAns(x)}<div class="row"><button class="f" data-grade="${esc(key)}" data-v="1" aria-pressed="${st.v===1}">Acertei<\/button><button class="f" data-grade="${esc(key)}" data-v="0" aria-pressed="${st.v===0}">Errei<\/button>${window.S4DUV?S4DUV.botao((x.tipo||'Questão')+' ('+(x.src||'')+'). Pergunta: '+x.q+' Resposta: '+(x.fi?(x.fi.o||x.r)+(x.fi.e?' Explicação: '+x.fi.e:''):x.r)):''}<\/div>`
    :`<div class="row"><button class="f" data-show="${esc(key)}">Mostrar resposta<\/button><\/div>`}<\/div>`;
 }
 function statusBtns(l,big){const s=get(l.id);return `<span class="chk"><button aria-pressed="${!!s.d}" data-set="${l.id}" data-f="d" title="Marcar como estudada">${big?'Estudada':'Est.'}<\/button><button aria-pressed="${!!s.r}" data-set="${l.id}" data-f="r" title="Marcar como revisada">${big?'Revisada':'Rev.'}<\/button><\/span>`}
@@ -6998,11 +7247,11 @@ function modHtml(m){const xs=ALL.filter(x=>x.mod===m.id),t=stats(xs),pc=t.n?Math
    <div class="ring sm" style="--p:${pc}" role="img" aria-label="${pc}% do módulo fixado">${LAUREL}<b>${pc}%<\/b><\/div><\/header>
    <ul class="mdisc">${areas.map(a=>{const x=MATBY[a],o=OBRABY[SALA_OBRA[a]],ys=xs.filter(y=>y.a===a),u=stats(ys),q=ys.length?Math.round(u.fix/ys.length*100):0,n=m.all.filter(l=>l.a===a).length,d=u.due+Math.min(newList().filter(c=>c.mod===m.id&&c.a===a).length,newMax());
      return `<li style="--acc:${x.c}"><span class="medal" aria-hidden="true">${o?`<img src="${o.img}" alt="" style="object-position:${o.pos}">`:''}<\/span><div><a href="#/${m.id}/${a}"><b>${esc(x.name==='Anatomofisiopatologia'?'AFP — Anatomofisiopatologia':x.name)}<\/b><\/a><span>${n} aulas · ${ys.length} cards e questões · ${q}% fixado<\/span><span class="bar" role="img" aria-label="${q}% fixado"><i style="width:${q}%"><\/i><\/span><\/div>${d?`<span class="mdue">${d} hoje<\/span>`:''}<\/li>`}).join('')}<\/ul>
-   <div class="links"><a class="btn gold" href="#/revisao/${m.id}">Revisar o ${esc(m.rn)}${hj?` · ${hj}`:''}<\/a>${qn?`<button class="cbtn" data-msim="${m.id}">Simulado do módulo<\/button>`:''}${window.S4FLASH&&S4FLASH.n(S4FLASH.deckDoMod(m.id))?`<a class="cbtn" href="#/cartas/${S4FLASH.deckDoMod(m.id)}">Cartas com imagem · ${S4FLASH.n(S4FLASH.deckDoMod(m.id))}<\/a>`:''}<a class="cbtn" href="#/${m.id}">Abrir o módulo<\/a><\/div><\/article>`}
+   <div class="links"><a class="btn gold" href="#/revisao/${m.id}">Revisar o ${esc(m.rn)}${hj?` · ${hj}`:''}<\/a>${qn?`<button class="cbtn" data-msim="${m.id}">Simulado do módulo<\/button>`:''}${window.S4MC&&S4MC.n(m.id)?`<a class="cbtn" href="#/questoes/${m.id}">Múltipla escolha<\/a>`:''}${window.S4FLASH&&S4FLASH.n(S4FLASH.deckDoMod(m.id))?`<a class="cbtn" href="#/cartas/${S4FLASH.deckDoMod(m.id)}">Cartas com imagem · ${S4FLASH.n(S4FLASH.deckDoMod(m.id))}<\/a>`:''}<a class="cbtn" href="#/${m.id}">Abrir o módulo<\/a><\/div><\/article>`}
 function modulosHtml(){const lon=MAT.filter(x=>!MODS().some(m=>m.all.some(l=>l.a===x.id)));
   return `<div class="mods">${MODS().map(modHtml).join('')}<\/div>${lon.length?`<div class="topstats"><h2>Ao longo do semestre<\/h2><\/div><p class="note">Disciplinas que não seguem a divisão em módulos.<\/p><div class="tabs">${lon.map(tabHtml2).join('')}<\/div>`:''}`}
 function pgTrilhas(){return {title:'Trilhas',html:`<section class="sec"><p class="crumb"><a href="#/">Início<\/a> › Trilhas<\/p><h1>Trilhas<\/h1><p class="note">As disciplinas do S4 separadas por módulo, e os treinos práticos.<\/p>${modulosHtml()}
-  <h2>Treinos<\/h2><div class="games"><a class="game" href="#/osce"><span class="ic" aria-hidden="true"><\/span><span><b>Treinar OSCE<\/b><span>Estações, anamnese e casos sim/não<\/span><\/span><\/a><a class="game" href="#/simulado"><span class="ic" aria-hidden="true"><\/span><span><b>Simulado<\/b><span>Questões com tempo e nota<\/span><\/span><\/a><a class="game" href="#/treino"><span class="ic" aria-hidden="true"><\/span><span><b>Treino de slides<\/b><span>Slide teste do Prof. Geison<\/span><\/span><\/a><a class="game" href="#/slides"><span class="ic" aria-hidden="true"><\/span><span><b>Slide Tests<\/b><span>Provas antigas e simulados, com as imagens<\/span><\/span><\/a><a class="game" href="#/cartas"><span class="ic" aria-hidden="true"><\/span><span><b>Cartas com imagem<\/b><span>Frente e verso, na revisão espaçada<\/span><\/span><\/a><a class="game" href="#/acervo"><span class="ic" aria-hidden="true"><\/span><span><b>Acervo<\/b><span>Provas, resumos e mapas, aqui dentro<\/span><\/span><\/a><a class="game" href="#/sons"><span class="ic" aria-hidden="true"><\/span><span><b>Sons<\/b><span>Simulador de sons da semiologia<\/span><\/span><\/a><a class="game" href="#/jogo/roleta"><span class="ic" aria-hidden="true"><\/span><span><b>Roleta<\/b><span>Um jogo sorteado<\/span><\/span><\/a><\/div><\/section>`}}
+  <h2>Treinos<\/h2><div class="games"><a class="game" href="#/questoes"><span class="ic" aria-hidden="true"><\/span><span><b>Múltipla escolha<\/b><span>Questões das aulas e dos Slide Tests, com explicação<\/span><\/span><\/a><a class="game" href="#/duvidas"><span class="ic" aria-hidden="true"><\/span><span><b>Tirar dúvida<\/b><span>Pergunte ao Claude, com base no material do S4<\/span><\/span><\/a><a class="game" href="#/osce"><span class="ic" aria-hidden="true"><\/span><span><b>Treinar OSCE<\/b><span>Estações, anamnese e casos sim/não<\/span><\/span><\/a><a class="game" href="#/simulado"><span class="ic" aria-hidden="true"><\/span><span><b>Simulado<\/b><span>Questões com tempo e nota<\/span><\/span><\/a><a class="game" href="#/treino"><span class="ic" aria-hidden="true"><\/span><span><b>Treino de slides<\/b><span>Slide teste do Prof. Geison<\/span><\/span><\/a><a class="game" href="#/slides"><span class="ic" aria-hidden="true"><\/span><span><b>Slide Tests<\/b><span>Provas antigas e simulados, com as imagens<\/span><\/span><\/a><a class="game" href="#/cartas"><span class="ic" aria-hidden="true"><\/span><span><b>Cartas com imagem<\/b><span>Frente e verso, na revisão espaçada<\/span><\/span><\/a><a class="game" href="#/acervo"><span class="ic" aria-hidden="true"><\/span><span><b>Acervo<\/b><span>Provas, resumos e mapas, aqui dentro<\/span><\/span><\/a><a class="game" href="#/sons"><span class="ic" aria-hidden="true"><\/span><span><b>Sons<\/b><span>Simulador de sons da semiologia<\/span><\/span><\/a><a class="game" href="#/jogo/roleta"><span class="ic" aria-hidden="true"><\/span><span><b>Roleta<\/b><span>Um jogo sorteado<\/span><\/span><\/a><\/div><\/section>`}}
 function obraHero(){const o=obraHoje(),p=obraPin(),fix=p===o.id;
   const lab=fix?'Obra fixada no início':OBOFF?'Olhando outra obra':'Obra do dia';
   return `<section class="obra hero" style="${obraVars(o)}" aria-label="${lab}"><div class="ostage" data-ob="${o.id}">${obraImg(o)}<span class="selo" aria-hidden="true"><b>${esc(obraCurto(o.a))}<\/b><i>${esc(obraAno(o.y))}<\/i><\/span><div class="ocard" aria-hidden="true"><b>${esc(o.t)}<\/b><span>${esc(o.a)}<\/span><\/div><button class="orb prev" data-act="ob-prev" aria-label="Obra anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/><\/svg><\/button><button class="orb next" data-act="ob-next" aria-label="Próxima obra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/><\/svg><\/button><p class="otoque" aria-hidden="true">Toque na pintura<\/p><\/div><div class="obody"><p class="olab">${lab}<\/p><h2 class="otit">${obraPalavras(o.t)}<\/h2><p class="omet">${obraMeta(o)}<\/p>${o.med?`<p class="omed">${esc(o.med)}<\/p>`:''}
@@ -7153,7 +7402,7 @@ function pgLesson(l){
   h+=`<label class="field" style="margin:12px 0">Minhas anotações<textarea data-note="${l.id}" placeholder="Ex.: cai na AP1; revisar slide 12">${esc(s.nt||'')}<\/textarea><\/label>`;
   if(c){
     h+='<div class="cont" id="j-res">'+(c.secoes||[]).map(sec=>`<h2>${esc(sec.h)}<\/h2><ul>${(sec.itens||[]).map(x=>`<li>${esc(x)}<\/li>`).join('')}<\/ul>`).join('');
-    if(fcs.length)h+=`<h2 id="j-fc">Flashcards (${fcs.length})<\/h2><p class="note">Frente e verso tirados do resumo acima. Treine um por vez: o que você errar volta amanhã e depois em 3 e 7 dias; o que acertar de primeira volta em 1, 3, 7, 15 e 30 dias.<\/p><p><a class="btn" href="${tr}">Treinar ${fcs.length} flashcards${nq?' + '+nq+' questões':''}<\/a><\/p>
+    if(fcs.length)h+=`<h2 id="j-fc">Flashcards (${fcs.length})<\/h2><p class="note">Frente e verso tirados do resumo acima. Treine um por vez: o que você errar volta amanhã e depois em 3 e 7 dias; o que acertar de primeira volta em 1, 3, 7, 15 e 30 dias.<\/p><p class="links"><a class="btn" href="${tr}">Treinar ${fcs.length} flashcards${nq?' + '+nq+' questões':''}<\/a>${window.S4MC&&S4MC.n('aula-'+l.id)?`<a class="cbtn" href="#/questoes/aula/${l.id}">Múltipla escolha · ${S4MC.n('aula-'+l.id)}<\/a>`:''}<\/p>
      <details class="fcl"><summary>Ver todos os flashcards<\/summary><dl>${fcs.map(x=>{const st=get(x.key);return `<div${(st.st||0)>=FIX?' class="fix"':st.v===0?' class="bad"':''}><dt>${esc(x.q)}<\/dt><dd>${esc(x.r)}<\/dd><\/div>`}).join('')}<\/dl><\/details>`;
     if(nq){const xs=c.questoes.map((x,j)=>Object.assign({key:'tq-c-'+l.id+'-'+(j+1),n:j+1},x)),qf=QF[location.hash]||'todas',vis=xs.filter(x=>qfOk(x,qf));
       h+=`<h2 id="j-q">Para testar<\/h2>`+qfBar(xs,qf)+(vis.map(x=>quizCard(x.key,x.n,x)).join('')||'<p class="empty">Nenhuma questão nesse filtro.<\/p>')}
@@ -7480,7 +7729,7 @@ function pgDicas(){const T=D.DICAS;
 }
 function pgMais(){
   const n=Object.keys(S).length;
-  const hub=[['#/modo-aula','🎙️','Modo aula','var(--fc)'],['#/acervo','📚','Acervo','var(--gold)'],['#/cartas','🃏','Cartas com imagem','var(--sm)'],['#/materia/fc','💊','Farmacoclínica','var(--fc)'],['#/materia/afp','🔬','AFP','var(--afp)'],['#/materia/sm','🩺','Semiologia','var(--sm)'],['#/materia/dp','🧠','Psicopatologia','var(--dp)'],['#/materia/abs','🏥','ABS4','var(--cy)'],['#/casos','🕵️','Casos sim/não','var(--cy)'],['#/checkin','💬','Check-in','var(--pk)'],['#/treino','🖼️','Treino de slides','var(--pk)'],['#/slides','🗂️','Slide Tests','var(--sm)'],['#/sons','🔊','Sons','var(--pu)'],['#/erros','❌','Meus erros','var(--fc)'],['#/calendario','📅','Calendário','var(--dp)'],['#/dicas','💡','Dicas do S4','var(--or)']];
+  const hub=[['#/modo-aula','🎙️','Modo aula','var(--fc)'],['#/questoes','✅','Múltipla escolha','var(--gold)'],['#/duvidas','💬','Tirar dúvida','var(--sm)'],['#/acervo','📚','Acervo','var(--gold)'],['#/cartas','🃏','Cartas com imagem','var(--sm)'],['#/materia/fc','💊','Farmacoclínica','var(--fc)'],['#/materia/afp','🔬','AFP','var(--afp)'],['#/materia/sm','🩺','Semiologia','var(--sm)'],['#/materia/dp','🧠','Psicopatologia','var(--dp)'],['#/materia/abs','🏥','ABS4','var(--cy)'],['#/casos','🕵️','Casos sim/não','var(--cy)'],['#/checkin','💬','Check-in','var(--pk)'],['#/treino','🖼️','Treino de slides','var(--pk)'],['#/slides','🗂️','Slide Tests','var(--sm)'],['#/sons','🔊','Sons','var(--pu)'],['#/erros','❌','Meus erros','var(--fc)'],['#/calendario','📅','Calendário','var(--dp)'],['#/dicas','💡','Dicas do S4','var(--or)']];
   return {title:'Mais',html:`<div class="page"><section class="sec"><p class="crumb"><a href="#/">Início<\/a> › Mais<\/p><h1>Mais<\/h1><div class="hub">${hub.map(([h,i,t,c])=>`<a class="hubi" href="${h}" style="--acc:${c}"><span class="ic" aria-hidden="true">${i}<\/span><b>${t}<\/b><\/a>`).join('')}<\/div>${window.S4OFF?`<p class="omed-box"><b>Versão off-line<\/b> Você está usando o arquivo off-line: funciona sem internet. O progresso fica salvo neste arquivo, neste navegador; para levar para outro lugar, use o Backup.<\/p>`:`<div class="omed-box"><b>Usar sem internet<\/b> Baixe a plataforma inteira num arquivo só (cerca de 5 MB, com aulas, questões, obras e fontes) e abra no celular ou no computador, mesmo sem internet. O progresso de lá é separado do daqui: para levar, faça o Backup aqui e restaure no arquivo. <p style="margin:10px 0 0"><a class="btn gold" href="S4-offline.html" download="Plataforma-S4-offline.html">Baixar versão off-line<\/a><\/p><\/div>`}<\/section>
   <section class="sec"><h2>Backup e ajustes<\/h2>
   <p class="note">${esc(syncMsg)} Você tem ${n} registros salvos (aulas, questões, provas, simulados).<\/p>
@@ -7527,6 +7776,8 @@ function resolve(){
   if(m&&(p[1]==='aula'||p[1]==='semio')){const id=m.id+'-'+(p[1]==='semio'?'s':'')+pad(parseInt(p[2],10)||0);return BYID[id]?pgLesson(BYID[id]):pg404()}
   switch(p[0]){
     case 'treinos':case 'treino':return p[1]?pgTreino(p[1]):pgTreinos();
+    case 'duvidas':return window.S4DUV?S4DUV.page():pg404();
+    case 'questoes':return (window.S4MC&&loaded&&S4MC.page(p[1],p[2]))||(loaded?pg404():{title:'Questões',html:'<section class="sec"><h1>Questões<\/h1><p class="empty">Carregando…<\/p><\/section>'});
     case 'flash':return (window.S4FLASH&&S4FLASH.page(p[1],p[2],p[3]))||pg404();
     case 'slides':return (window.S4SLIDES&&S4SLIDES.page(p[1],p[2]))||pg404();
     case 'revisao':return pgRevisao(p[1],p[2]);
@@ -7668,6 +7919,8 @@ window.addEventListener('hashchange',()=>{const q=document.getElementById('q');i
 /* ---------- Slide Tests (js/slides.js) e foto da tela (js/foto.js) ---------- */
 if(window.S4SLIDES)S4SLIDES.init({get,putSoft,flushKey:k=>{if(PEND.has(k))sendOne(k)},toast});
 if(window.S4FLASH)S4FLASH.init({get,grade,isDue,FIX,esc,toast,qbadge,quizCard,qfBar,qfOk,qf:()=>QF[location.hash]||'todas',rerender:()=>rerender(),rebuild:()=>{if(loaded)buildQS()}});
+if(window.S4DUV)S4DUV.init({esc,toast,rerender:()=>rerender(),lessons:()=>LESSONS,cont:id=>CONT[id],matNome:a=>MATBY[a]?MATBY[a].name:''});
+if(window.S4MC)S4MC.init({get,grade,esc,toast,qbadge,FC:()=>FC,aula:id=>BYID[id],matNome:a=>MATBY[a]?MATBY[a].name:'',rerender:()=>rerender()});
 if(window.FOTO){FOTO.nome='S4';FOTO.aviso=toast}
 
 /* ---------- Acervo (js/acervo.js): documentos, cartas com imagem e provas clicáveis ---------- */

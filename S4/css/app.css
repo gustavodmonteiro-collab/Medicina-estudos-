@@ -1080,3 +1080,28 @@ input,select,textarea{font-size:17.5px}
 .fmodos{margin:14px 0 6px}.fmodos button:disabled{opacity:.45;cursor:default}
 .flist .qz{margin:12px 0}
 .sim-res{display:flex;align-items:baseline;gap:10px;margin:12px 0}.sim-res b{font:700 40px var(--f-d);color:var(--goldt)}
+.fexp{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent);border-radius:0 10px 10px 0;font-size:17px;line-height:1.5}
+.fexp b{display:block;font:600 12px var(--f-d);letter-spacing:.12em;text-transform:uppercase;color:var(--goldt);margin-bottom:2px}
+/* ---------- questões de múltipla escolha (js/mc.js) ---------- */
+.mcen{display:block;font:700 20px/1.4 var(--f-b);margin:6px 0 4px}
+.mctxt{font-size:18px;line-height:1.5;margin:6px 0 10px;padding:10px 12px;border:1px dashed color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:10px}
+.mcops{display:grid;gap:8px;margin:12px 0}
+.mcop{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:48px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:12px;background:var(--panel);color:inherit;font:500 17px/1.4 var(--f-b);cursor:pointer}
+.mcop i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);font:700 13px var(--f-d);font-style:normal;color:var(--goldt)}
+.mcop:hover:not(:disabled){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--panel))}
+.mcop:disabled{cursor:default;opacity:.75}
+.mcop.certa{opacity:1;border-color:#3f7a45;background:color-mix(in srgb,#3f7a45 14%,var(--panel))}.mcop.certa i{background:#3f7a45;border-color:#3f7a45;color:#fff}
+.mcop.errada{opacity:1;border-color:var(--terra);background:color-mix(in srgb,var(--terra) 14%,var(--panel))}.mcop.errada i{background:var(--terra);border-color:var(--terra);color:#fff}
+.mcexp{margin:6px 0 10px}.mcexp>p{margin:0 0 4px;font-size:18px}
+.mcgo{margin:14px 0}.mcgo button:disabled{opacity:.45;cursor:default}
+/* ---------- tirar dúvida (js/duvidas.js) ---------- */
+.duv-msgs{list-style:none;padding:0;margin:16px 0;display:grid;gap:16px}
+.duv-p{margin-left:auto;max-width:88%;padding:10px 14px;border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--gold) 16%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));font-size:17px}
+.duv-p p{margin:0}.duv-an{font-size:14px;opacity:.8;font-style:italic;margin-bottom:4px!important}
+.duv-r{margin-top:8px;padding:12px 16px;border-radius:16px 16px 16px 4px;background:var(--panel);border:1px solid var(--line);font-size:18px;line-height:1.55}
+.duv-r p{margin:0 0 8px}.duv-r ul{margin:0 0 8px;padding-left:20px}.duv-r li{margin:3px 0}.duv-r.erro{border-color:var(--terra)}
+.duv-sug{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.duv-sug .note{width:100%;margin:0}.duv-sug .f{text-align:left}
+.duv-anx{margin:10px 0;padding:10px 12px;border:1px dashed var(--gold);border-radius:12px;font-size:16px}.duv-anx b{font:600 12px var(--f-d);letter-spacing:.1em;text-transform:uppercase;color:var(--goldt)}.duv-anx p{margin:4px 0 8px}
+.duv-f textarea{width:100%;box-sizing:border-box;min-height:84px;padding:12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));background:var(--panel);color:inherit;font:400 18px/1.45 var(--f-b);resize:vertical}
+.duv-f .row{display:flex;gap:10px;align-items:center;margin-top:8px}
+.duv-b{margin-left:auto}

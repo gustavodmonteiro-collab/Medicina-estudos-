@@ -23,7 +23,8 @@
     return `<button type="button" class="fim${cls?' '+cls:''}" data-fim="${d}|${n}" aria-label="Ampliar imagem: ${esc(alt)}" style="aspect-ratio:${Math.round(wh[0]*cw)}/${Math.round(wh[1]*ch)};background-size:${(100/cw).toFixed(2)}% ${(100/ch).toFixed(2)}%;background-position:${bx.toFixed(2)}% ${by.toFixed(2)}%"></button>`;
   }
   const front=x=>{const c=x.fi;return c.t?fim(c.f,'imagem da questão','sm'):fim(c.f,x.q)};
-  const back=x=>{const c=x.fi;return c.t||!c.b?esc(x.r):fim(c.b,x.r)+`<span class="vh">${esc(x.r)}</span>`};
+  const expl=x=>x.fi.e?`<p class="fexp"><b>Por quê</b>${esc(x.fi.e)}</p>`:'';
+  const back=x=>{const c=x.fi;return (c.t||!c.b?esc(x.r):fim(c.b,x.r)+`<span class="vh">${esc(x.r)}</span>`)+expl(x)};
   const head=x=>x.fi&&!x.fi.t?`<span class="vh">${esc(x.q)}</span>`:'';
 
   /* as imagens chegam depois do HTML: preenche cada .fim nova */
@@ -75,7 +76,7 @@
     const t=GR[g];if(!D)return {title:t.t,html:`<section class="sec">${cab(g)}<h1>Cartas · ${t.t}</h1>${semDados()}</section>`};
     const c=conta(g),f=A.qf(),xs=doG(g).filter(x=>A.qfOk(x,f));
     return {title:'Cartas · '+t.t,last:'Cartas · '+t.t,html:`<section class="sec">${cab(g)}<h1>Cartas com imagem · ${t.t}</h1><p class="note">${t.s} · ${c.n} cartas, sem as repetidas entre os arquivos · ${c.hoje} para revisar hoje · ${c.nov} novos · ${c.err} errados</p>
-    <div class="links fmodos"><button class="btn gold" data-fs="go" data-g="${g}" data-m="hoje">Estudar hoje · ${c.hoje} revisões + ${Math.min(c.nov,NOVOS)} novos</button><button class="cbtn" data-fs="go" data-g="${g}" data-m="erros"${c.err?'':' disabled'}>Só os que errei · ${c.err}</button><button class="cbtn" data-fs="go" data-g="${g}" data-m="novos"${c.nov?'':' disabled'}>Só novos</button><button class="cbtn" data-fs="go" data-g="${g}" data-m="todos">Todos, embaralhados</button></div>
+    <div class="links fmodos"><button class="btn gold" data-fs="go" data-g="${g}" data-m="hoje">Estudar hoje · ${c.hoje} revisões + ${Math.min(c.nov,NOVOS)} novos</button><button class="cbtn" data-fs="go" data-g="${g}" data-m="erros"${c.err?'':' disabled'}>Só os que errei · ${c.err}</button><button class="cbtn" data-fs="go" data-g="${g}" data-m="novos"${c.nov?'':' disabled'}>Só novos</button><button class="cbtn" data-fs="go" data-g="${g}" data-m="todos">Todos, embaralhados</button>${window.S4MC?`<a class="cbtn" href="#/questoes/${g}">Como múltipla escolha</a>`:''}</div>
     <h2>Todas as cartas</h2>${A.qfBar(doG(g),f)}<div class="flist">${xs.map((x,i)=>A.quizCard(x.key,i+1,x)).join('')||'<p class="empty">Nenhuma carta neste filtro.</p>'}</div></section>`};
   }
 
@@ -92,7 +93,7 @@
     <div class="sim-top"><span class="note" style="margin:0">${FS.i+1} de ${FS.q.length} · ${FS.ok} acertos · ${FS.bad} erros</span></div><div class="bar"><i style="width:${FS.i/FS.q.length*100}%"></i></div>
     <div class="qz rv fcard" id="q-${esc(x.key)}" style="--c:var(--sm)">${A.qbadge(x.key)}<p class="qi"><span class="chip">${esc(t.t)}</span>${esc(NOME[c.s]||c.s)} · <a href="#/slides/${c.s}/${c.f?c.f[1]:c.b?c.b[1]:1}">ver a tela original</a></p>
     ${c.t?`<b>${esc(x.q)}</b>`:''}${front(x)}${head(x)}
-    ${FS.show?`<div class="qa">${back(x)}</div><div class="row"><button class="btn" data-fs="1">Acertei <span class="kbd">1</span></button><button class="btn ghost" data-fs="0">Errei <span class="kbd">2</span></button></div>`
+    ${FS.show?`<div class="qa">${back(x)}</div><div class="row"><button class="btn" data-fs="1">Acertei <span class="kbd">1</span></button><button class="btn ghost" data-fs="0">Errei <span class="kbd">2</span></button>${window.S4DUV?S4DUV.botao('Carta do '+(NOME[x.fi.g]||'Slide Test')+'. Pergunta: '+x.q+' Resposta: '+(x.fi.o||x.r)+(x.fi.e?' Explicação: '+x.fi.e:'')):''}</div>`
     :`<div class="row"><button class="btn" data-fs="show">Mostrar resposta <span class="kbd">espaço</span></button></div>`}</div>
     <div class="row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="f" data-fs="end">Encerrar agora</button><span class="note salvo">Cada resposta já fica salva.</span></div></section>`};
   }
@@ -117,7 +118,7 @@
 
   window.S4FLASH={
     init(a){A=a;carrega()},
-    items:()=>IT,front,back,head,
+    items:()=>IT,front,back,head,expl,extra:()=>D&&D.extra,
     deckDoMod:m=>Object.keys(GR).find(g=>GR[g].mod===m),
     n:g=>D?doG(g).length:0,
     has:g=>!!GR[g],
