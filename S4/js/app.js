@@ -5,7 +5,7 @@
 const D=window.S4DATA,{C,A,MOD,MAT}=D;
 const app=document.getElementById('app');
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
-MOD.forEach(m=>{const n=+String(m.id).replace(/\D/g,'')||0;m.rn='Módulo '+(ROM[n]||n);if(!m._f){m._f=1;m.full=String(m.full).replace(/^M\d+/,m.rn)}});
+MOD.forEach(m=>{const n=+String(m.id).replace(/\D/g,'')||0;m.rn=n?'Módulo '+(ROM[n]||n):m.name;if(!m._f){m._f=1;m.full=String(m.full).replace(/^M\d+/,m.rn)}});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
@@ -153,7 +153,23 @@ const LAUREL=`<svg class="laurel" viewBox="0 0 40 40" aria-hidden="true"><g fill
 function tabHtml2(x){const xs=matItems(x.id),t=stats(xs),nw=Math.min(newList().filter(c=>c.a===x.id).length,newMax()),hj=t.due+nw,pc=t.n?Math.round(t.fix/t.n*100):0,o=OBRABY[SALA_OBRA[x.id]],ls=byMat(x.id),nm=new Set(ls.map(l=>l.mod.id)).size;
     return `<article class="tab" style="--acc:${x.c}">${hj?`<span class="due">${hj} hoje</span>`:''}<span class="medal" aria-hidden="true">${o?`<img src="${o.img}" alt="" style="object-position:${o.pos}" decoding="async">`:''}</span><div class="tb"><h3>${esc(x.name==='Anatomofisiopatologia'?'AFP — Anatomofisiopatologia':x.name)}</h3><p class="s">${esc(ROOMSUB[x.id]||'')}</p>
      <p class="cnt">${xs.length?`${nm?ROM[nm]+(nm===1?' módulo':' módulos')+' · ':''}${t.n} cards e questões`:x.id==='abs'?`${P.CASOS.length} casos sim/não para treinar`:'Ainda sem conteúdo'}</p>${xs.length?`<span class="bar" role="img" aria-label="${pc}% fixado"><i style="width:${pc}%"></i></span>`:''}<div class="trow"><span class="pct">${xs.length?pc+'% fixado':''}</span><a class="cont-l" href="#/materia/${x.id}" aria-label="Continuar ${esc(x.name)}">Continuar ›</a></div></div>${o?`<small class="cred">${esc(o.t)} · ${esc(obraCurto(o.a))}, ${esc(obraAno(o.y))}</small>`:''}</article>`};
-function pgTrilhas(){return {title:'Trilhas',html:`<section class="sec"><p class="crumb"><a href="#/">Início</a> › Trilhas</p><h1>Trilhas</h1><p class="note">As cinco disciplinas do S4 e os treinos práticos.</p><div class="tabs">${MAT.map(tabHtml2).join('')}</div>
+/* início por módulo: cada módulo reúne as disciplinas que caem na mesma prova; Psicopatologia e ABS4 correm o semestre todo */
+const MODS=()=>MOD.filter(m=>/\d/.test(m.id)&&m.all.length);
+function modSim(id){const m=MOD.find(o=>o.id===id);if(!m)return;const pool=QS.filter(q=>q.mod===id);
+  if(simBegin(pool,15,'Simulado do '+m.rn+' · '+modTit(m),15*60)){location.hash==='#/simulado'?route():location.hash='#/simulado'}}
+const modTit=m=>String(m.full).split(' — ')[1]||m.full;
+function modHtml(m){const xs=ALL.filter(x=>x.mod===m.id),t=stats(xs),pc=t.n?Math.round(t.fix/t.n*100):0,areas=[...new Set(m.all.map(l=>l.a))],
+  nw=Math.min(newList().filter(c=>c.mod===m.id).length,newMax()),hj=t.due+nw,done=m.all.filter(l=>lvl(l.id)>0).length,
+  ex=exams().filter(e=>e.date>=today()&&new RegExp('\\b'+m.name+'\\b','i').test(e.name))[0],qn=QS.filter(q=>q.mod===m.id).length;
+  return `<article class="modt"><header><span class="rn" aria-hidden="true">${ROM[+m.id.replace(/\D/g,'')]||''}</span><div class="mh"><small>${esc(m.rn)}</small><h3>${esc(modTit(m))}</h3>
+   <p class="note">${m.all.length} aulas · ${t.n} cards e questões · ${done} estudadas${ex?` · <b>${esc(ex.name)}</b> em ${diffDays(today(),ex.date)} ${diffDays(today(),ex.date)===1?'dia':'dias'}`:''}</p></div>
+   <div class="ring sm" style="--p:${pc}" role="img" aria-label="${pc}% do módulo fixado">${LAUREL}<b>${pc}%</b></div></header>
+   <ul class="mdisc">${areas.map(a=>{const x=MATBY[a],o=OBRABY[SALA_OBRA[a]],ys=xs.filter(y=>y.a===a),u=stats(ys),q=ys.length?Math.round(u.fix/ys.length*100):0,n=m.all.filter(l=>l.a===a).length,d=u.due+Math.min(newList().filter(c=>c.mod===m.id&&c.a===a).length,newMax());
+     return `<li style="--acc:${x.c}"><span class="medal" aria-hidden="true">${o?`<img src="${o.img}" alt="" style="object-position:${o.pos}">`:''}</span><div><a href="#/${m.id}/${a}"><b>${esc(x.name==='Anatomofisiopatologia'?'AFP — Anatomofisiopatologia':x.name)}</b></a><span>${n} aulas · ${ys.length} cards e questões · ${q}% fixado</span><span class="bar" role="img" aria-label="${q}% fixado"><i style="width:${q}%"></i></span></div>${d?`<span class="mdue">${d} hoje</span>`:''}</li>`}).join('')}</ul>
+   <div class="links"><a class="btn gold" href="#/revisao/${m.id}">Revisar o ${esc(m.rn)}${hj?` · ${hj}`:''}</a>${qn?`<button class="cbtn" data-msim="${m.id}">Simulado do módulo</button>`:''}<a class="cbtn" href="#/${m.id}">Abrir o módulo</a></div></article>`}
+function modulosHtml(){const lon=MAT.filter(x=>!MODS().some(m=>m.all.some(l=>l.a===x.id)));
+  return `<div class="mods">${MODS().map(modHtml).join('')}</div>${lon.length?`<div class="topstats"><h2>Ao longo do semestre</h2></div><p class="note">Disciplinas que não seguem a divisão em módulos.</p><div class="tabs">${lon.map(tabHtml2).join('')}</div>`:''}`}
+function pgTrilhas(){return {title:'Trilhas',html:`<section class="sec"><p class="crumb"><a href="#/">Início</a> › Trilhas</p><h1>Trilhas</h1><p class="note">As disciplinas do S4 separadas por módulo, e os treinos práticos.</p>${modulosHtml()}
   <h2>Treinos</h2><div class="games"><a class="game" href="#/osce"><span class="ic" aria-hidden="true"></span><span><b>Treinar OSCE</b><span>Estações, anamnese e casos sim/não</span></span></a><a class="game" href="#/simulado"><span class="ic" aria-hidden="true"></span><span><b>Simulado</b><span>Questões com tempo e nota</span></span></a><a class="game" href="#/treino"><span class="ic" aria-hidden="true"></span><span><b>Treino de slides</b><span>Slide teste do Prof. Geison</span></span></a><a class="game" href="#/sons"><span class="ic" aria-hidden="true"></span><span><b>Sons</b><span>Simulador de sons da semiologia</span></span></a><a class="game" href="#/jogo/roleta"><span class="ic" aria-hidden="true"></span><span><b>Roleta</b><span>Um jogo sorteado</span></span></a></div></section>`}}
 function obraHero(){const o=obraHoje(),p=obraPin(),fix=p===o.id;
   const lab=fix?'Obra fixada no início':OBOFF?'Olhando outra obra':'Obra do dia';
@@ -230,8 +246,8 @@ function pgHome(){
    <section class="khero" aria-label="Plataforma S4">${kbImg(ho)}<div class="veil"></div>${dust()}<div class="kin">${LAUREL}<h1>Plataforma S4</h1><p class="ksub">Medicina UFC Sobral · 4º semestre</p><p class="kq">Estudar é dialogar com séculos de saber</p>
     <div class="kact"><a class="btn gold" href="#/revisao">Revisar agora</a><span class="kcount"><b>${loaded?tot:'…'}</b> ${tot===1?'card para hoje':'cards para hoje'}</span>${cont}</div><p class="klead">${lead}</p></div><small class="kcred">${esc(ho.t)} · ${esc(ho.a)}, ${esc(ho.y)}</small></section>
    <div class="hgrid"><div class="hmain">${runsHtml()}
-   <div class="topstats"><h2>Disciplinas</h2><div class="pills"><span class="pill" title="Dias seguidos estudando">${stk} ${stk===1?'dia seguido':'dias seguidos'}</span><span class="pill" title="Cards e questões fixados">${fpct}% fixado</span><span class="pill" title="Aulas estudadas">${done} de ${LESSONS.length} aulas</span>${(h=>h.n?`<span class="pill" title="Respostas de hoje, de qualquer bateria (terminada ou não)">hoje: ${h.n} ${h.n===1?'resposta':'respostas'} · ${Math.round(h.ok/h.n*100)}%</span>`:'')(hoje())}</div></div>
-   <div class="tabs">${MAT.map(tabHtml2).join('')}</div>
+   <div class="topstats"><h2>Módulos</h2><div class="pills"><span class="pill" title="Dias seguidos estudando">${stk} ${stk===1?'dia seguido':'dias seguidos'}</span><span class="pill" title="Cards e questões fixados">${fpct}% fixado</span><span class="pill" title="Aulas estudadas">${done} de ${LESSONS.length} aulas</span>${(h=>h.n?`<span class="pill" title="Respostas de hoje, de qualquer bateria (terminada ou não)">hoje: ${h.n} ${h.n===1?'resposta':'respostas'} · ${Math.round(h.ok/h.n*100)}%</span>`:'')(hoje())}</div></div>
+   ${modulosHtml()}
    <section class="today"><div class="ring" style="--p:${fpct};--c:var(--gold)" role="img" aria-label="${fpct}% dos cards e questões fixados">${LAUREL}<b>${fpct}%</b></div><div><h2>Revisão de hoje</h2><p class="note">Errou, volta amanhã e depois em 3 e 7 dias; acertou de primeira, volta em 1, 3, 7, 15 e 30 dias. Fixado = acertou 3 vezes seguidas.</p><div class="links">${go}</div></div></section>
    <div class="gos"><a class="go" href="#/osce"><span><b>Treinar OSCE</b><span>Estações com caso, cronômetro e checklist, roteiro de anamnese e casos sim/não</span></span></a>
    <a class="go" href="#/jogo/roleta"><span><b>Roleta</b><span>Um jogo sorteado (revisão, ligações ou verdadeiro ou falso) de uma matéria sorteada</span></span></a></div>
@@ -337,6 +353,9 @@ let REV=null;
 function revScope(f,id){
   if(f==='aula'&&BYID[id]){const l=BYID[id],xs=ALL.filter(x=>x.id===id);const due=xs.filter(isDue),nv=xs.filter(x=>!get(x.key).at),rest=xs.filter(x=>!isDue(x)&&get(x.key).at);
     return {key:'aula/'+id,name:l.t,c:C[l.a],crumb:`<a href="#/materia/${l.a}">${esc(matOf(l).name)}</a> › <a href="${lessonHref(l)}">${esc(l.t)}</a>`,due:due.length,nw:nv.length,queue:()=>shuffle(due).concat(shuffle(nv),shuffle(rest)),back:lessonHref(l)}}
+  const md=!MATBY[f]&&MOD.find(o=>o.id===f&&/\d/.test(o.id));
+  if(md){const in_=x=>x.mod===md.id,due=dueList().filter(in_),nw=newList().filter(in_).slice(0,newMax());
+    return {key:'mod/'+md.id,name:md.rn,c:'var(--goldt)',crumb:esc(md.rn),due:due.length,nw:nw.length,queue:()=>shuffle(due).concat(nw),back:'#/'}}
   const m=MATBY[f],in_=x=>!m||x.a===m.id,due=dueList().filter(in_),nw=newList().filter(in_).slice(0,newMax());
   return {key:m?m.id:'',name:m?m.name:'',c:m?m.c:'var(--or)',crumb:m?esc(m.name):'',due:due.length,nw:nw.length,queue:()=>shuffle(due).concat(nw),back:m?'#/materia/'+m.id:'#/'};
 }
@@ -668,6 +687,7 @@ function resolve(){
   const m=MOD.find(x=>x.id===p[0]);
   if(!p[0])return pgHome();
   if(m&&!p[1])return pgModule(m);
+  if(m&&MATBY[p[1]]&&!p[2]){MODF[m.id]=p[1];return pgModule(m)}
   if(m&&(p[1]==='aula'||p[1]==='semio')){const id=m.id+'-'+(p[1]==='semio'?'s':'')+pad(parseInt(p[2],10)||0);return BYID[id]?pgLesson(BYID[id]):pg404()}
   switch(p[0]){
     case 'treinos':case 'treino':return p[1]?pgTreino(p[1]):pgTreinos();
@@ -731,6 +751,7 @@ document.addEventListener('click',e=>{
   else if(ds.lg){const [sd,...k]=ds.lg.split(':');if(GAME)ligTap(sd,k.join(':'))}
   else if(ds.vf){if(!GAME)return;ds.vf==='next'?vfNext():vfAnswer(ds.vf==='1')}
   else if(ds.game==='again'){if(GAME){GAME=gameNew(GAME.tipo,GAME.mat);rerender()}}
+  else if(ds.msim){modSim(ds.msim)}
   else if(ds.fmt){const [m,i]=ds.fmt.split(':');simFmt(m,+i)}
   else if(ds.cin){const c=Object.assign({},ckToday(),{[ds.cin]:+ds.cv});CK[today()]=c;ckSave();rerender()}
   else if(ds.rev){if(ds.rev==='start')revStart(ds.f||undefined,ds.id||undefined);else if(!REV)return;else if(ds.rev==='show'){REV.show=true;fx('.qz.rv .qa','fx-in');rerender()}else if(ds.rev==='end'){REV.end=true;revSave();rerender()}else{fx('.qz.rv','fx-next');fx('#app .bar',ds.rev==='1'?'fx-ok':'fx-bad');revAnswer(ds.rev==='1')}}
