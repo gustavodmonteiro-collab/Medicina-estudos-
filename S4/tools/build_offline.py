@@ -17,7 +17,9 @@ b="fetch('conteudo/treinos.json').then(r=>r.ok?r.json():[]).catch(()=>[])"
 assert a in app and b in app
 app=app.replace(a,"Promise.resolve(window.S4OFF.aulas),").replace(b,"Promise.resolve(window.S4OFF.treinos)")
 data='window.S4OFF={offline:true,aulas:'+rd('conteudo/aulas.json')+',treinos:'+rd('conteudo/treinos.json')+'};'
-js=[data,rd('js/data.js'),ob,rd('js/pratica.js'),rd('sons.js'),rd('js/anima.js'),app]
+# scripts na ordem do index.html (assim um script novo entra sozinho)
+srcs=re.findall(r'<script src="([^"]+)" defer></script>',h)
+js=[data]+[ob if f=='js/obras.js' else app if f=='js/app.js' else rd(f) for f in srcs]
 h=re.sub(r'<link rel="(manifest|preload|apple-touch-icon)"[^>]*>\n?','',h)
 h=h.replace('<link rel="icon" href="icons/icon.svg" type="image/svg+xml">','<link rel="icon" href="'+uri('icons/icon.svg','image/svg+xml')+'" type="image/svg+xml">')
 h=h.replace('<link rel="stylesheet" href="css/app.css">','<style>'+css.replace('</','<\\/')+'</style>')

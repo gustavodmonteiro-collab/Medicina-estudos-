@@ -37,6 +37,8 @@ function sendOne(k){if(!col)return;const del=k[0]==='-',id=del?k.slice(1):k;
   Promise.resolve(p).then(()=>{if(PEND.delete(k))savePend()}).catch(()=>setSync('Não consegui salvar na conta agora: ficou salvo neste aparelho e vai para a conta quando a conexão voltar.'))}
 const flush=()=>{if(col)[...PEND].forEach(sendOne)};
 function put(k,v){S[k]=Object.assign({},get(k),v,{k,ts:Date.now()});saveLocal();PEND.delete('-'+k);PEND.add(k);savePend();sendOne(k)}
+/* para o Modo aula: grava na hora neste aparelho e deixa a ida para a conta na fila (flushKey manda) */
+function putSoft(k,v){S[k]=Object.assign({},get(k),v,{k,ts:Date.now()});saveLocal();PEND.delete('-'+k);PEND.add(k);savePend()}
 function drop(k){delete S[k];saveLocal();PEND.delete(k);PEND.add('-'+k);savePend();sendOne('-'+k)}
 const lvl=k=>{const s=get(k);return s.r?2:s.d?1:0};
 function setSync(t){syncMsg=t;const el=document.getElementById('sync');if(el)el.textContent=t}
@@ -60,6 +62,7 @@ function buildQS(){
     (CONT[id].questoes||[]).forEach((x,i)=>QS.push(Object.assign({key:'tq-c-'+id+'-'+(i+1),q:x.q,r:x.r,tipo:'Questão'},base)));
     (CONT[id].secoes||[]).forEach(sec=>(sec.itens||[]).forEach(it=>{const m=FCRE.exec(it);if(m)FC.push(Object.assign({key:'fc-'+id+'-'+hs(sec.h+'|'+m[1]),q:m[1],r:m[2],ctx:sec.h,tipo:'Flashcard'},base))}))}
   for(const t of TREINOS)t.questoes.forEach((x,i)=>QS.push({key:'tq-'+t.id+'-'+(i+1),q:x.q,r:x.r,img:x.img,src:t.titulo,href:'#/treino/'+t.id,mod:'treino',a:'sm',tipo:'Slide test'}));
+  if(window.S4AULA)try{QS.push(...S4AULA.items())}catch(e){console.error(e)}
   ALL=QS.concat(FC);ITEMBY=Object.fromEntries(ALL.map(x=>[x.key,x]));
 }
 const invItem=c=>Object.assign({},c,{key:'rv-'+c.key,q:'Qual é o termo? '+c.r,r:c.q,tipo:'Nomeie'});
@@ -271,7 +274,7 @@ const row=(l,showMod)=>`<li style="--c:${C[l.a]}"><span class="n">${l.a==='sm'?'
 function pgMateria(x){
   const ls=byMat(x.id),done=ls.filter(l=>lvl(l.id)>0).length,com=ls.filter(l=>CONT[l.id]).length;
   const F=D.FORMATOS[x.id]||{treinos:[],outros:[]},fcN=FC.filter(c=>c.a===x.id).length,qN=QS.filter(q=>q.a===x.id&&q.mod!=='treino').length;
-  let h=`<div class="cols"><section class="sec" style="--c:${x.c};--acc:${x.c}"><p class="crumb"><a href="#/">Início</a> › Salas › ${esc(x.name)}</p>${(o=>`<section class="khero ksala" style="--acc:${x.c}">${o?kbImg(OBRABY[(typeof SALA_FUNDO!=='undefined'&&SALA_FUNDO[x.id])]||o):''}<div class="veil"></div>${dust()}<div class="kin">${o?`<span class="medal" aria-hidden="true"><img src="${o.img}" alt="" style="object-position:${o.pos}"></span>`:''}<h1>${esc(x.name)}</h1><p class="ksub">${esc(ROOMSUB[x.id]||'')}</p></div>${o?(f=>`<small class="kcred">${esc(f.t)} · ${esc(f.a)}, ${esc(f.y)}</small>`)(OBRABY[(typeof SALA_FUNDO!=='undefined'&&SALA_FUNDO[x.id])]||o):''}</section>${o&&o.med?`<p class="omed-box"><b>${esc(o.t)}</b> ${esc(o.med)} <a href="#/obras">Acervo de arte</a></p>`:''}`)(OBRABY[SALA_OBRA[x.id]])}<p class="note">${esc(x.sub)}</p>`;
+  let h=`<div class="cols"><section class="sec" style="--c:${x.c};--acc:${x.c}"><p class="crumb"><a href="#/">Início</a> › Salas › ${esc(x.name)}</p>${(o=>`<section class="khero ksala" style="--acc:${x.c}">${o?kbImg(OBRABY[(typeof SALA_FUNDO!=='undefined'&&SALA_FUNDO[x.id])]||o):''}<div class="veil"></div>${dust()}<div class="kin">${o?`<span class="medal" aria-hidden="true"><img src="${o.img}" alt="" style="object-position:${o.pos}"></span>`:''}<h1>${esc(x.name)}</h1><p class="ksub">${esc(ROOMSUB[x.id]||'')}</p></div>${o?(f=>`<small class="kcred">${esc(f.t)} · ${esc(f.a)}, ${esc(f.y)}</small>`)(OBRABY[(typeof SALA_FUNDO!=='undefined'&&SALA_FUNDO[x.id])]||o):''}</section>${o&&o.med?`<p class="omed-box"><b>${esc(o.t)}</b> ${esc(o.med)} <a href="#/obras">Acervo de arte</a></p>`:''}`)(OBRABY[SALA_OBRA[x.id]])}<p class="note">${esc(x.sub)}</p><div class="games"><a class="game fmt" style="--acc:${x.c}" href="#/modo-aula/nova/${x.id}"><span class="ic" aria-hidden="true">🎙️</span><span><b>Modo aula</b><span>Grave a aula de ${esc(x.name)}: vira texto, resumo em ganchos e questões</span></span><span class="best">${window.S4AULA&&S4AULA.count(x.id)?S4AULA.count(x.id)+' gravadas':'novo'}</span></a></div>`;
   if(ls.length){
     const t=stats(matItems(x.id)),nw=Math.min(newList().filter(c=>c.a===x.id).length,newMax()),pc=t.n?Math.round(t.fix/t.n*100):0;
     h+=`<div class="bar" role="img" aria-label="${pc}% fixado"><i style="width:${pc}%"></i></div><p class="note">${pc}% fixado (${t.fix} de ${t.n} cards e questões) · ${done} de ${ls.length} aulas estudadas · ${com} com resumo</p>
@@ -567,7 +570,7 @@ function simStart(){const fl={nova:' · só novas',errada:' · só erradas',pend
 function simFmt(mat,i){const x=MATBY[mat],F=i<0?{t:'Simulado de '+x.name,n:10,min:10}:D.FORMATOS[mat].treinos[i];let pool;
   if(F.treino)pool=QS.filter(q=>q.key.startsWith('tq-'+F.treino+'-'));
   else if(F.inverso)pool=FC.filter(c=>c.a===mat).map(invItem);
-  else pool=QS.filter(q=>q.a===mat&&q.mod!=='treino'&&(!F.tema||norm(BYID[q.id].t).includes(F.tema)));
+  else pool=QS.filter(q=>q.a===mat&&q.mod!=='treino'&&(!F.tema||(BYID[q.id]&&norm(BYID[q.id].t).includes(F.tema))));
   if(simBegin(pool,F.n,F.t+(i<0?'':' · '+x.name),(F.min||0)*60,F.perq,F.pen)){location.hash==='#/simulado'?route():location.hash='#/simulado'}}
 function simEnd(){if(!SIM||SIM.end)return;if(SIM.pausedAt){SIM.t0+=Date.now()-SIM.pausedAt;SIM.pausedAt=0}SIM.end=Date.now();clearInterval(SIMT);simSave();route()}
 function simTick(){if(!SIM||SIM.end)return clearInterval(SIMT);if(SIM.pausedAt)return;const el=document.getElementById('sim-timer');if(!el)return;
@@ -644,7 +647,7 @@ function pgDicas(){const T=D.DICAS;
 }
 function pgMais(){
   const n=Object.keys(S).length;
-  const hub=[['#/materia/fc','💊','Farmacoclínica','var(--fc)'],['#/materia/afp','🔬','AFP','var(--afp)'],['#/materia/sm','🩺','Semiologia','var(--sm)'],['#/materia/dp','🧠','Psicopatologia','var(--dp)'],['#/materia/abs','🏥','ABS4','var(--cy)'],['#/casos','🕵️','Casos sim/não','var(--cy)'],['#/checkin','💬','Check-in','var(--pk)'],['#/treino','🖼️','Treino de slides','var(--pk)'],['#/sons','🔊','Sons','var(--pu)'],['#/erros','❌','Meus erros','var(--fc)'],['#/calendario','📅','Calendário','var(--dp)'],['#/dicas','💡','Dicas do S4','var(--or)']];
+  const hub=[['#/modo-aula','🎙️','Modo aula','var(--fc)'],['#/materia/fc','💊','Farmacoclínica','var(--fc)'],['#/materia/afp','🔬','AFP','var(--afp)'],['#/materia/sm','🩺','Semiologia','var(--sm)'],['#/materia/dp','🧠','Psicopatologia','var(--dp)'],['#/materia/abs','🏥','ABS4','var(--cy)'],['#/casos','🕵️','Casos sim/não','var(--cy)'],['#/checkin','💬','Check-in','var(--pk)'],['#/treino','🖼️','Treino de slides','var(--pk)'],['#/sons','🔊','Sons','var(--pu)'],['#/erros','❌','Meus erros','var(--fc)'],['#/calendario','📅','Calendário','var(--dp)'],['#/dicas','💡','Dicas do S4','var(--or)']];
   return {title:'Mais',html:`<div class="page"><section class="sec"><p class="crumb"><a href="#/">Início</a> › Mais</p><h1>Mais</h1><div class="hub">${hub.map(([h,i,t,c])=>`<a class="hubi" href="${h}" style="--acc:${c}"><span class="ic" aria-hidden="true">${i}</span><b>${t}</b></a>`).join('')}</div>${window.S4OFF?`<p class="omed-box"><b>Versão off-line</b> Você está usando o arquivo off-line: funciona sem internet. O progresso fica salvo neste arquivo, neste navegador; para levar para outro lugar, use o Backup.</p>`:`<div class="omed-box"><b>Usar sem internet</b> Baixe a plataforma inteira num arquivo só (4,4 MB, com aulas, questões, obras e fontes) e abra no celular ou no computador, mesmo sem internet. O progresso de lá é separado do daqui: para levar, faça o Backup aqui e restaure no arquivo. <p style="margin:10px 0 0"><a class="btn gold" href="S4-offline.html" download="Plataforma-S4-offline.html">Baixar versão off-line</a></p></div>`}</section>
   <section class="sec"><h2>Backup e ajustes</h2>
   <p class="note">${esc(syncMsg)} Você tem ${n} registros salvos (aulas, questões, provas, simulados).</p>
@@ -704,6 +707,7 @@ function resolve(){
     case 'jogo':return pgJogo(p[1],p[2]);
     case 'osce':return pgOsce(p[1]);
     case 'casos':return pgCasos(p[1]);
+    case 'modo-aula':return (window.S4AULA&&S4AULA.page(p[1],p[2]))||pg404();
     case 'materia':case 'materias':return MATBY[p[1]]?pgMateria(MATBY[p[1]]):pg404();
     case 'sons':return {title:'Sons da semiologia',html:'<section class="sec" id="sons-root"></section>',last:'Simulador de sons',after:()=>{const el=document.getElementById('sons-root');window.SONS?SONS.render(el,p[1]||'percussao'):el.innerHTML='<p class="empty">O simulador não carregou. Recarregue a página.</p>'}};
   }
@@ -825,6 +829,10 @@ if(!navigator.onLine)document.getElementById('net').textContent='offline';
 window.addEventListener('hashchange',()=>{const q=document.getElementById('q');if(q&&!location.hash.startsWith('#/busca')&&document.activeElement!==q)q.value=''});
 {const m=location.hash.match(/^#\/busca\/(.*)/);if(m)try{document.getElementById('q').value=decodeURIComponent(m[1])}catch(e){}}
 
+/* ---------- Modo aula (js/aula.js) ---------- */
+if(window.S4AULA)S4AULA.init({get,put,putSoft,drop,flushKey:k=>{if(PEND.has(k))sendOne(k)},S:()=>S,QS:()=>QS,esc,toast,today,fmt,quizCard,MAT,MATBY,rerender:()=>rerender(),rebuild:()=>{if(loaded)buildQS()},
+  simGo:(pool,n,label,lim)=>{if(simBegin(pool,n,label,lim))location.hash==='#/simulado'?route():location.hash='#/simulado'}});
+
 /* ---------- carregar conteúdo ---------- */
 route();
 Promise.all([
@@ -864,7 +872,7 @@ Promise.all([
         savePend();flush();
         setSync('Progresso sincronizado com sua conta: cada resposta é salva na hora e aparece igual no celular e no computador.');
       }
-      if(ch){saveLocal();const a=document.activeElement;if(!(a&&a.matches('input,textarea,select')))rerender()}
+      if(ch){saveLocal();if(loaded)buildQS();const a=document.activeElement;if(!(a&&a.matches('input,textarea,select')))rerender()}
     },()=>{clearTimeout(slow);setSync('Sem sincronização agora; o progresso fica salvo neste aparelho.')});
   }catch(e){clearTimeout(slow)}
 })();
